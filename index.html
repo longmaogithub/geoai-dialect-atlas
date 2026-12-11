@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="基于GeoAI的可互动中国汉语方言演变动态地图" />
+    <title>中国汉语方言演变动态地图</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#atlas" aria-label="返回地图">
+        <span class="brand-mark">方</span>
+        <span>
+          <strong>汉语方言演变地图</strong>
+          <small>GeoAI course project</small>
+        </span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#atlas">动态地图</a>
+        <a href="#lexicon">词语检索</a>
+        <a href="#method">GeoAI方法</a>
+        <a href="#about">研究说明</a>
+        <a href="paper/geoai-dialect-atlas-paper.pdf">研究论文</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="atlas">
+        <div class="intro-panel">
+          <p class="eyebrow">五个历史时期，一张可缩放地图</p>
+          <h1>基于GeoAI的可互动中国汉语方言演变动态地图</h1>
+          <p class="lead">
+            地图以方言区域的历史变化为主线。缩放地图，可以从主要区域逐步进入接触带、迁徙线和具体词汇证据。
+          </p>
+          <div class="era-summary" aria-live="polite">
+            <span id="eraYears"></span>
+            <h2 id="eraTitle"></h2>
+            <p id="eraSummary"></p>
+          </div>
+          <div class="legend" id="legend"></div>
+          <div class="level-guide">
+            <span><b>总览</b> 主要方言区域</span>
+            <span><b>中层</b> 接触带与迁徙</span>
+            <span><b>细节</b> 文献和调查点</span>
+          </div>
+        </div>
+
+        <div class="map-shell">
+          <div class="map-toolbar" aria-label="地图控制">
+            <button id="zoomIn" aria-label="放大地图">+</button>
+            <button id="zoomOut" aria-label="缩小地图">−</button>
+            <button id="resetMap" class="text-button">复位</button>
+          </div>
+          <div class="zoom-state" id="zoomState">总览层</div>
+          <a class="map-search-shortcut" href="#lexicon">检索一个词语</a>
+          <div class="map-viewport" id="mapViewport">
+            <div class="map-stage" id="mapStage">
+              <svg id="mapOverlay" viewBox="0 0 1590 1031" role="img" aria-label="历史方言区域叠加层">
+                <title>中华人民共和国标准地图上的历史方言区域</title>
+                <desc>底图审图号为GS(2022)4307号，边界保持原图状态</desc>
+                <image href="assets/china-standard-map-gs2022-4307.jpg" x="0" y="0" width="1590" height="1031" preserveAspectRatio="none"></image>
+                <defs>
+                  <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="10" />
+                  </filter>
+                  <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#304f4c" />
+                  </marker>
+                </defs>
+                <g id="regionsLayer"></g>
+                <g id="transitionLayer"></g>
+                <g id="migrationLayer"></g>
+                <g id="evidenceLayer"></g>
+                <g id="searchPinLayer"></g>
+              </svg>
+            </div>
+          </div>
+          <div class="map-caption">
+            <span>底图：中华人民共和国标准地图 GS(2022)4307号，边界未作改动</span>
+            <span id="precisionText">当前显示主要方言区域</span>
+          </div>
+          <div class="timeline" id="timeline" aria-label="历史时期选择"></div>
+          <div class="tooltip" id="tooltip" role="status"></div>
+        </div>
+      </section>
+
+      <section class="lexicon-section" id="lexicon">
+        <div class="lexicon-heading">
+          <div>
+            <p class="eyebrow">词语时空检索</p>
+            <h2>同一个词语，在不同时间和地区怎样称呼</h2>
+          </div>
+          <p>输入概念或称谓，再按时代和方言区筛选。每条结果都保留地点、读音、材料类型和资料出处，并可返回地图定位。</p>
+        </div>
+        <div class="lexicon-workspace">
+          <aside class="search-controls">
+            <label for="wordSearch">搜索概念、称谓或地区</label>
+            <div class="search-input-wrap">
+              <input id="wordSearch" type="search" placeholder="例如：茄子、落苏、番薯" autocomplete="off" />
+              <button id="clearSearch" type="button">清除</button>
+            </div>
+            <div class="quick-words" id="quickWords" aria-label="常用词语"></div>
+            <label for="eraFilter">时代</label>
+            <select id="eraFilter"><option value="">全部时代</option></select>
+            <label for="dialectFilter">方言或历史区域</label>
+            <select id="dialectFilter"><option value="">全部区域</option></select>
+            <div class="search-stat">
+              <strong id="searchCount">0</strong>
+              <span>条可追溯记录</span>
+            </div>
+          </aside>
+          <div class="search-results-wrap">
+            <div class="search-results-head">
+              <h3 id="searchTitle">全部词语记录</h3>
+              <span>历史文献与现代调查分别标识</span>
+            </div>
+            <div class="search-results" id="searchResults" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="method-section" id="method">
+        <div class="section-heading">
+          <p class="eyebrow">算法进入研究过程</p>
+          <h2>GeoAI负责整理证据、识别空间结构和估计区域连续性</h2>
+          <p>历史方言区由文献证据和研究成果确定骨架，算法用于批量处理材料、发现相似区域并量化空间聚集。</p>
+        </div>
+        <div class="method-grid">
+          <article>
+            <span>01</span>
+            <h3>历史文本区域识别</h3>
+            <p>使用结构化感知机从《方言》、韵书和地方志材料中识别地名、区域名及其对应语言特征。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>空间约束聚类</h3>
+            <p>用词汇差异构建距离矩阵，再加入地理距离约束，通过层次聚类寻找内部相近的调查点组合。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>空间分类与检验</h3>
+            <p>随机森林使用空间分块交叉验证，Moran's I 检验词汇特征是否形成显著空间聚集。</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>连续表面与可信度</h3>
+            <p>邻域加权生成方言特征连续表面，证据密度、年代可靠度和模型一致性共同形成可信度。</p>
+          </article>
+        </div>
+        <div class="result-strip">
+          <div><strong>18</strong><span>现代方言调查点</span></div>
+          <div><strong>0.642</strong><span>“番薯”词形 Moran's I</span></div>
+          <div><strong>0.000206</strong><span>精确单侧检验 p 值</span></div>
+          <div><strong>77.8%</strong><span>空间分块随机森林准确率</span></div>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="about-copy">
+          <p class="eyebrow">研究设计</p>
+          <h2>区域演变是主问题，具体词语是可以追溯的证据</h2>
+          <p>
+            本项目把汉代、魏晋南北朝、宋代、明清和近现代作为五个观察时期。每一层先显示方言区域的整体格局，再把迁徙、行政联系、山川阻隔和具体语言材料组织成可以查询的证据链。
+          </p>
+          <p>
+            历史层表达的是依据现有材料重建的区域范围。边界使用渐变和可信度表现材料密度，使地图既能展示变化方向，也保留历史研究应有的尺度感。
+          </p>
+        </div>
+        <aside class="paper-card">
+          <span>课程研究论文</span>
+          <h3>地图、数据、算法和结果已经写入完整论文</h3>
+          <p>正文采用宋体和简洁排版，包含研究背景、数据、GeoAI方法、实验结果、讨论与参考文献。</p>
+          <a class="primary-link" href="paper/geoai-dialect-atlas-paper.pdf">查看论文 PDF</a>
+          <a class="secondary-link" href="paper/geoai-dialect-atlas-paper.docx">下载 Word 文档</a>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <span>南京大学地理科学专业 GeoAI 课程大作业</span>
+      <a href="https://github.com/longmaogithub/geoai-dialect-atlas">GitHub 仓库</a>
+    </footer>
+
+    <script src="data/atlas-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

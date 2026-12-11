@@ -1,0 +1,61 @@
+ID,Local_ID,Language_ID,Parameter_ID,Value,Form,Segments,Comment,Source,Cognacy,Loan,Graphemes,Profile,Benzi
+Beijing-159_eggplant-1,,Beijing,159_eggplant,tɕʰie³⁵tsɿ⁰,tɕʰie³⁵tsɿ⁰,tɕʰ i/j e ³⁵ + ts ɿ ⁰,,Cihui,,,,,茄 子
+Jinan-159_eggplant-1,,Jinan,159_eggplant,tɕʰie⁴²tsɿ⁰,tɕʰie⁴²tsɿ⁰,tɕʰ i/j e ⁴² + ts ɿ ⁰,,Cihui,,,,,茄 子
+Shenyang-159_eggplant-1,,Shenyang,159_eggplant,tɕʰie³⁵tsɿ⁰,tɕʰie³⁵tsɿ⁰,tɕʰ i/j e ³⁵ + ts ɿ ⁰,,Cihui,,,,,茄 子
+XiAn-159_eggplant-1,,XiAn,159_eggplant,tɕʰie²⁴tsɿ⁰,tɕʰie²⁴tsɿ⁰,tɕʰ i/j e ²⁴ + ts ɿ ⁰,,Cihui,,,,,茄 子
+Chengdu-159_eggplant-1,,Chengdu,159_eggplant,tɕʰie³¹tsɿ⁵³,tɕʰie³¹tsɿ⁵³,tɕʰ i/j e ³¹ + ts ɿ ⁵³,,Cihui,,,,,茄 子
+Kunming-159_eggplant-1,,Kunming,159_eggplant,tɕʰie³¹tsɿ⁵³,tɕʰie³¹tsɿ⁵³,tɕʰ i/j e ³¹ + ts ɿ ⁵³,,Cihui,,,,,茄 子
+Hefei-159_eggplant-1,,Hefei,159_eggplant,tɕʰyɛ⁵⁵tsə⁰,tɕʰyɛ⁵⁵tsə⁰,tɕʰ y/ɥ ᴇ/ɛ ⁵⁵ + ts ə ⁰,,Cihui,,,,,茄 子
+Yangzhou-159_eggplant-1,,Yangzhou,159_eggplant,tsʰuəi³⁴tsɛ⁰,tsʰuəi³⁴tsɛ⁰,tsʰ u/w əi ³⁴ + ts ɛ ⁰,,Cihui,,,,,茄 子
+Suzhou-159_eggplant-1,,Suzhou,159_eggplant,loʔ²³səu⁵¹³₂₁,loʔ²³səu⁵¹³₂₁,l o ʔ ²³ + s əu ²¹/⁵¹³,,Cihui,,,,,綠 素
+Suzhou-159_eggplant-2,,Suzhou,159_eggplant,gɒ²⁴₂₂tsɿ⁴¹₄₄,gɒ²⁴₂₂tsɿ⁴¹₄₄,g ɒ ²²/²⁴ + ts ɿ ⁴⁴/⁴¹,,Cihui,,,,,茄 子
+Wenzhou-159_eggplant-1,,Wenzhou,159_eggplant,dzɿ³¹ῃ⁰,dzɿ³¹ῃ⁰,dz ɿ ³¹ + ŋ̍ ⁰,,Cihui,,,,,茄 如
+Changsha-159_eggplant-1,,Changsha,159_eggplant,tɕie¹³tsɿ⁰,tɕie¹³tsɿ⁰,tɕ i/j e ¹³ + ts ɿ ⁰,,Cihui,,,,,茄 子
+Nanchang-159_eggplant-1,,Nanchang,159_eggplant,tɕʰia²⁴tsɿ⁰,tɕʰia²⁴tsɿ⁰,tɕʰ i/j a ²⁴ + ts ɿ ⁰,,Cihui,,,,,茄 子
+Meixian-159_eggplant-1,,Meixian,159_eggplant,kʰiau¹²ɛ⁰,kʰiau¹²ɛ⁰,kʰ i/j au ¹² + ɛ ⁰,,Cihui,,,,,茄 囗
+Guangzhou-159_eggplant-1,,Guangzhou,159_eggplant,ɐi³⁵kwa⁵⁵,ɐi³⁵kwa⁵⁵,ɐi ³⁵ + k w a ⁵⁵,,Cihui,,,,,矮 瓜
+Yangjiang-159_eggplant-1,,Yangjiang,159_eggplant,kʰɛ⁴⁴³tʃei²¹,kʰɛ⁴⁴³tʃei²¹,kʰ ɛ ⁴⁴³ + tʃ ei ²¹,,Cihui,,,,,茄 予
+Xiamen-159_eggplant-1,,Xiamen,159_eggplant,kio²⁴,kio²⁴,k i/j o ²⁴,,Cihui,,,,,茄
+Chaozhou-159_eggplant-1,,Chaozhou,159_eggplant,kie⁵⁵,kie⁵⁵,k i/j e ⁵⁵,,Cihui,,,,,茄
+Fuzhou-159_eggplant-1,,Fuzhou,159_eggplant,tsie³¹₄₄zai²¹³,tsie³¹₄₄zai²¹³,ts i/j e ⁴⁴/³¹ + z ai ²¹³,,Cihui,,,,,紫 菜
+Beijing-151_sweetpotato-1,,Beijing,151_sweetpotato,pai³⁵ʂu²¹⁴,pai³⁵ʂu²¹⁴,p ai ³⁵ + ʂ u ²¹⁴,,Cihui,,,,,白 薯
+Chengdu-151_sweetpotato-1,,Chengdu,151_sweetpotato,xoŋ³¹sau³¹,xoŋ³¹sau³¹,x o ŋ ³¹ + s au ³¹,,Cihui,,,,,紅 苕
+Kunming-151_sweetpotato-1,,Kunming,151_sweetpotato,pə³¹tʂʰu⁵³,pə³¹tʂʰu⁵³,p ə ³¹ + ʈʂʰ u ⁵³,,Cihui,,,,,白 薯
+Kunming-151_sweetpotato-2,,Kunming,151_sweetpotato,xoŋ³¹tʂʰu⁵³,xoŋ³¹tʂʰu⁵³,x o ŋ ³¹ + ʈʂʰ u ⁵³,,Cihui,,,,,紅 薯
+Hefei-151_sweetpotato-1,,Hefei,151_sweetpotato,ʂæ̃²¹²y⁵³,ʂæ̃²¹²y⁵³,ʂ æ̃ ²¹² + y ⁵³,,Cihui,,,,,山 芋
+Hefei-151_sweetpotato-2,,Hefei,151_sweetpotato,y⁵³tʰɯ⁵⁵,y⁵³tʰɯ⁵⁵,y ⁵³ + tʰ ɯ ⁵⁵,,Cihui,,,,,芋 頭
+Yangzhou-151_sweetpotato-1,,Yangzhou,151_sweetpotato,sɛ̃³¹y⁵⁵,sɛ̃³¹y⁵⁵,s ɛ̃ ³¹ + y ⁵⁵,,Cihui,,,,,山 芋
+Suzhou-151_sweetpotato-1,,Suzhou,151_sweetpotato,sɛ⁴⁴y²⁴₂₁,sɛ⁴⁴y²⁴₂₁,s ᴇ/ɛ ⁴⁴ + y ²¹/²⁴,,Cihui,,,,,山 芋
+Suzhou-151_sweetpotato-2,,Suzhou,151_sweetpotato,sɛ⁴⁴zʮ³¹₂₁,sɛ⁴⁴zʮ³¹₂₁,s ᴇ/ɛ ⁴⁴ + z ʮ ²¹/³¹,,Cihui,,,,,山 薯
+Wenzhou-151_sweetpotato-1,,Wenzhou,151_sweetpotato,fa⁴⁴zei³¹,fa⁴⁴zei³¹,f a ⁴⁴ + z ei ³¹,,Cihui,,,,,番 薺
+Changsha-151_sweetpotato-1,,Changsha,151_sweetpotato,xən¹³ɕy²¹,xən¹³ɕy²¹,x ə n ¹³ + ɕ y ²¹,,Cihui,,,,,紅 薯
+Nanchang-151_sweetpotato-1,,Nanchang,151_sweetpotato,fan⁴²ɕy⁵⁵,fan⁴²ɕy⁵⁵,f a n ⁴² + ɕ y ⁵⁵,,Cihui,,,,,番 薯
+Nanchang-151_sweetpotato-2,,Nanchang,151_sweetpotato,lɔ⁵⁵pʰu⁰ɕy⁵⁵,lɔ⁵⁵pʰu⁰ɕy⁵⁵,l ɔ ⁵⁵ + pʰ u ⁰ + ɕ y ⁵⁵,,Cihui,,,,,蘿 蔔 薯
+Meixian-151_sweetpotato-1,,Meixian,151_sweetpotato,fan⁴⁴su¹²,fan⁴⁴su¹²,f a n ⁴⁴ + s u ¹²,,Cihui,,,,,番 薯
+Guangzhou-151_sweetpotato-1,,Guangzhou,151_sweetpotato,fan⁵³ʃy²¹₃₅,fan⁵³ʃy²¹₃₅,f a n ⁵³ + ʃ y ³⁵/²¹,,Cihui,,,,,番 薯
+Yangjiang-151_sweetpotato-1,,Yangjiang,151_sweetpotato,fan³³ʃi⁴⁴³,fan³³ʃi⁴⁴³,f a n ³³ + ʃ i ⁴⁴³,,Cihui,,,,,番 薯
+Xiamen-151_sweetpotato-1,,Xiamen,151_sweetpotato,han⁵⁵₃₃tsu²⁴,han⁵⁵₃₃tsu²⁴,h a n ³³/⁵⁵ + ts u ²⁴,,Cihui,,,,,番 薯
+Chaozhou-151_sweetpotato-1,,Chaozhou,151_sweetpotato,hueŋ³³₂₃tsɿ⁵⁵,hueŋ³³₂₃tsɿ⁵⁵,h u/w e ŋ ²³/³³ + ts ɿ ⁵⁵,,Cihui,,,,,番 薯
+Chaozhou-151_sweetpotato-2,,Chaozhou,151_sweetpotato,hueŋ³³₂₃kuaʔ²¹,hueŋ³³₂₃kuaʔ²¹,h u/w e ŋ ²³/³³ + k u/w a ʔ ²¹,,Cihui,,,,,番 葛
+Fuzhou-151_sweetpotato-1,,Fuzhou,151_sweetpotato,xuaŋ⁴⁴ny⁵²,xuaŋ⁴⁴ny⁵²,x u/w a ŋ ⁴⁴ + n y ⁵²,,Cihui,,,,,番 薯
+Jinan-151_sweetpotato-1,,Jinan,151_sweetpotato,ti²¹kua⁰,ti²¹kua⁰,t i ²¹ + k u/w a ⁰,,Cihui,,,,,地 瓜
+Shenyang-151_sweetpotato-1,,Shenyang,151_sweetpotato,ti⁴¹kua³³,ti⁴¹kua³³,t i ⁴¹ + k u/w a ³³,,Cihui,,,,,地 瓜
+XiAn-151_sweetpotato-1,,XiAn,151_sweetpotato,xuoŋ²⁴ʂɑu²⁴,xuoŋ²⁴ʂɑu²⁴,x u/w o ŋ ²⁴ + ʂ ɑu ²⁴,,Cihui,,,,,紅 苕
+Beijing-63_tiger-1,,Beijing,63_tiger,lau²¹⁴₃₅xu²¹⁴,lau²¹⁴₃₅xu²¹⁴,l au ³⁵/²¹⁴ + x u ²¹⁴,,Cihui,,,,,老 虎
+Jinan-63_tiger-1,,Jinan,63_tiger,lɔ⁵⁵xu⁵⁵,lɔ⁵⁵xu⁵⁵,l ɔ ⁵⁵ + x u ⁵⁵,,Cihui,,,,,老 虎
+Shenyang-63_tiger-1,,Shenyang,63_tiger,lau²¹³₃₅xu²¹³,lau²¹³₃₅xu²¹³,l au ³⁵/²¹³ + x u ²¹³,,Cihui,,,,,老 虎
+XiAn-63_tiger-1,,XiAn,63_tiger,lɑu⁵³₂₁xu⁰,lɑu⁵³₂₁xu⁰,l ɑu ²¹/⁵³ + x u ⁰,,Cihui,,,,,老 虎
+Chengdu-63_tiger-1,,Chengdu,63_tiger,nau⁵³fu⁵³,nau⁵³fu⁵³,n au ⁵³ + f u ⁵³,,Cihui,,,,,老 虎
+Kunming-63_tiger-1,,Kunming,63_tiger,lau⁵³xu⁵³,lau⁵³xu⁵³,l au ⁵³ + x u ⁵³,,Cihui,,,,,老 虎
+Hefei-63_tiger-1,,Hefei,63_tiger,nɔ²⁴xu²⁴,nɔ²⁴xu²⁴,n ɔ ²⁴ + x u ²⁴,,Cihui,,,,,老 虎
+Yangzhou-63_tiger-1,,Yangzhou,63_tiger,lɔ⁴²xu⁴²,lɔ⁴²xu⁴²,l ɔ ⁴² + x u ⁴²,,Cihui,,,,,老 虎
+Suzhou-63_tiger-1,,Suzhou,63_tiger,læ³¹₂₂həu⁴¹₄₄,læ³¹₂₂həu⁴¹₄₄,l æ ²²/³¹ + h əu ⁴⁴/⁴¹,,Cihui,,,,,老 虎
+Wenzhou-63_tiger-1,,Wenzhou,63_tiger,du¹¹mɜ³¹,du¹¹mɜ³¹,d u ¹¹ + m ɜ ³¹,,Cihui,,,,,大 貓
+Changsha-63_tiger-1,,Changsha,63_tiger,lau⁴¹fu⁴¹,lau⁴¹fu⁴¹,l au ⁴¹ + f u ⁴¹,,Cihui,,,,,老 虎
+Nanchang-63_tiger-1,,Nanchang,63_tiger,lau²¹³fu²¹³,lau²¹³fu²¹³,l au ²¹³ + f u ²¹³,,Cihui,,,,,老 虎
+Meixian-63_tiger-1,,Meixian,63_tiger,lau³¹fu³¹,lau³¹fu³¹,l au ³¹ + f u ³¹,,Cihui,,,,,老 虎
+Guangzhou-63_tiger-1,,Guangzhou,63_tiger,lou²³fu³⁵,lou²³fu³⁵,l ou ²³ + f u ³⁵,,Cihui,,,,,老 虎
+Yangjiang-63_tiger-1,,Yangjiang,63_tiger,ta⁴⁵⁴tʃʰʊŋ⁴⁴³,ta⁴⁵⁴tʃʰʊŋ⁴⁴³,t a ⁴⁵⁴ + tʃʰ ʊ ŋ ⁴⁴³,,Cihui,,,,,大 蟲
+Xiamen-63_tiger-1,,Xiamen,63_tiger,hɔ⁵¹,hɔ⁵¹,h ɔ ⁵¹,,Cihui,,,,,虎
+Chaozhou-63_tiger-1,,Chaozhou,63_tiger,liəu³⁵₂₁hõũ⁵³,liəu³⁵₂₁hõũ⁵³,l i/j əu ²¹/³⁵ + h õu ⁵³,,Cihui,,,,,老 虎
+Fuzhou-63_tiger-1,,Fuzhou,63_tiger,la⁵²u³¹,la⁵²u³¹,l a ⁵² + u ³¹,,Cihui,,,,,老 虎

@@ -1,0 +1,330 @@
+{
+  "dataset": {
+    "sites": 18,
+    "concepts_used_for_demo": 3,
+    "source": "Beijing University 1964, CLDF version 5.0.1",
+    "doi": "10.5281/zenodo.5119295"
+  },
+  "spatial_clustering": {
+    "selected_k": 3,
+    "candidates": [
+      {
+        "k": 2,
+        "silhouette": 0.3888
+      },
+      {
+        "k": 3,
+        "silhouette": 0.4197
+      },
+      {
+        "k": 4,
+        "silhouette": 0.3773
+      },
+      {
+        "k": 5,
+        "silhouette": 0.3335
+      },
+      {
+        "k": 6,
+        "silhouette": 0.2601
+      },
+      {
+        "k": 7,
+        "silhouette": 0.3517
+      }
+    ],
+    "adjusted_rand_vs_reference_groups": 0.5038
+  },
+  "sweet_potato_case": {
+    "positive_sites": 8,
+    "negative_sites": 10,
+    "moran_i": 0.6417,
+    "exact_one_sided_p": 0.000206,
+    "exhaustive_arrangements": 43758,
+    "random_forest": {
+      "accuracy": 0.7778,
+      "balanced_accuracy": 0.775,
+      "macro_f1": 0.775,
+      "confusion_matrix_0_1": [
+        [
+          8,
+          2
+        ],
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    "validation": {
+      "blocks": 4,
+      "block_sizes": [
+        6,
+        6,
+        3,
+        3
+      ],
+      "block_labels": [
+        3,
+        1,
+        1,
+        2,
+        0,
+        1,
+        0,
+        3,
+        2,
+        1,
+        0,
+        3,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0
+      ]
+    }
+  },
+  "sites": [
+    {
+      "id": "Beijing",
+      "name": "北京",
+      "longitude": 116.1172766,
+      "latitude": 39.9385466,
+      "reference_group": "Mandarin",
+      "geoai_cluster": 3,
+      "sweet_potato_forms": [
+        "白薯"
+      ],
+      "contains_fan": 0,
+      "rf_prediction": 0
+    },
+    {
+      "id": "Changsha",
+      "name": "长沙",
+      "longitude": 112.943344,
+      "latitude": 28.85032,
+      "reference_group": "Xiang",
+      "geoai_cluster": 3,
+      "sweet_potato_forms": [
+        "紅薯"
+      ],
+      "contains_fan": 0,
+      "rf_prediction": 1
+    },
+    {
+      "id": "Chaozhou",
+      "name": "潮州",
+      "longitude": 116.633333,
+      "latitude": 23.666667,
+      "reference_group": "Min",
+      "geoai_cluster": 1,
+      "sweet_potato_forms": [
+        "番葛",
+        "番薯"
+      ],
+      "contains_fan": 1,
+      "rf_prediction": 1
+    },
+    {
+      "id": "Chengdu",
+      "name": "成都",
+      "longitude": 103.970947,
+      "latitude": 30.605768,
+      "reference_group": "Mandarin",
+      "geoai_cluster": 3,
+      "sweet_potato_forms": [
+        "紅苕"
+      ],
+      "contains_fan": 0,
+      "rf_prediction": 0
+    },
+    {
+      "id": "Fuzhou",
+      "name": "福州",
+      "longitude": 119.294243,
+      "latitude": 26.08904,
+      "reference_group": "Min",
+      "geoai_cluster": 1,
+      "sweet_potato_forms": [
+        "番薯"
+      ],
+      "contains_fan": 1,
+      "rf_prediction": 1
+    },
+    {
+      "id": "Guangzhou",
+      "name": "广州",
+      "longitude": 112.9476548,
+      "latitude": 23.1253503,
+      "reference_group": "Yue",
+      "geoai_cluster": 1,
+      "sweet_potato_forms": [
+        "番薯"
+      ],
+      "contains_fan": 1,
+      "rf_prediction": 1
+    },
+    {
+      "id": "Hefei",
+      "name": "合肥",
+      "longitude": 117.223663,
+      "latitude": 31.873593,
+      "reference_group": "Mandarin",
+      "geoai_cluster": 3,
+      "sweet_potato_forms": [
+        "山芋",
+        "芋頭"
+      ],
+      "contains_fan": 0,
+      "rf_prediction": 0
+    },
+    {
+      "id": "Jinan",
+      "name": "济南",
+      "longitude": 116.997299,
+      "latitude": 36.690777,
+      "reference_group": "Mandarin",
+      "geoai_cluster": 3,
+      "sweet_potato_forms": [
+        "地瓜"
+      ],
+      "contains_fan": 0,
+      "rf_prediction": 0
+    },
+    {
+      "id": "Kunming",
+      "name": "昆明",
+      "longitude": 102.72274,
+      "latitude": 25.049711,
+      "reference_group": "Mandarin",
+      "geoai_cluster": 3,
+      "sweet_potato_forms": [
+        "白薯",
+        "紅薯"
+      ],
+      "contains_fan": 0,
+      "rf_prediction": 1
+    },
+    {
+      "id": "Meixian",
+      "name": "梅县",
+      "longitude": 115.8903375,
+      "latitude": 24.3522958,
+      "reference_group": "Hakka",
+      "geoai_cluster": 1,
+      "sweet_potato_forms": [
+        "番薯"
+      ],
+      "contains_fan": 1,
+      "rf_prediction": 1
+    },
+    {
+      "id": "Nanchang",
+      "name": "南昌",
+      "longitude": 115.857468,
+      "latitude": 28.706609,
+      "reference_group": "Gan",
+      "geoai_cluster": 1,
+      "sweet_potato_forms": [
+        "番薯",
+        "蘿蔔薯"
+      ],
+      "contains_fan": 1,
+      "rf_prediction": 0
+    },
+    {
+      "id": "Shenyang",
+      "name": "沈阳",
+      "longitude": 123.1563167,
+      "latitude": 41.8049906,
+      "reference_group": "Mandarin",
+      "geoai_cluster": 3,
+      "sweet_potato_forms": [
+        "地瓜"
+      ],
+      "contains_fan": 0,
+      "rf_prediction": 0
+    },
+    {
+      "id": "Suzhou",
+      "name": "苏州",
+      "longitude": 120.364116,
+      "latitude": 31.3280439,
+      "reference_group": "Wu",
+      "geoai_cluster": 3,
+      "sweet_potato_forms": [
+        "山芋",
+        "山薯"
+      ],
+      "contains_fan": 0,
+      "rf_prediction": 0
+    },
+    {
+      "id": "Wenzhou",
+      "name": "温州",
+      "longitude": 120.701179,
+      "latitude": 28.005496,
+      "reference_group": "Wu",
+      "geoai_cluster": 2,
+      "sweet_potato_forms": [
+        "番薺"
+      ],
+      "contains_fan": 1,
+      "rf_prediction": 0
+    },
+    {
+      "id": "XiAn",
+      "name": "西安",
+      "longitude": 108.960571,
+      "latitude": 34.228154,
+      "reference_group": "Mandarin",
+      "geoai_cluster": 3,
+      "sweet_potato_forms": [
+        "紅苕"
+      ],
+      "contains_fan": 0,
+      "rf_prediction": 0
+    },
+    {
+      "id": "Xiamen",
+      "name": "厦门",
+      "longitude": 118.08918,
+      "latitude": 24.49421,
+      "reference_group": "Min",
+      "geoai_cluster": 1,
+      "sweet_potato_forms": [
+        "番薯"
+      ],
+      "contains_fan": 1,
+      "rf_prediction": 1
+    },
+    {
+      "id": "Yangjiang",
+      "name": "阳江",
+      "longitude": 111.966667,
+      "latitude": 21.7895612,
+      "reference_group": "Yue",
+      "geoai_cluster": 1,
+      "sweet_potato_forms": [
+        "番薯"
+      ],
+      "contains_fan": 1,
+      "rf_prediction": 1
+    },
+    {
+      "id": "Yangzhou",
+      "name": "揚州",
+      "longitude": 119.209227,
+      "latitude": 32.4171449,
+      "reference_group": "Mandarin",
+      "geoai_cluster": 3,
+      "sweet_potato_forms": [
+        "山芋"
+      ],
+      "contains_fan": 0,
+      "rf_prediction": 0
+    }
+  ]
+}
