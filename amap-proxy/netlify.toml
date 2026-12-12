@@ -1,0 +1,7 @@
+[build]
+  publish = "public"
+  functions = "functions"
+
+[template.environment]
+  AMAP_WEB_KEY = "高德地图 Web 端（JS API）Key"
+  AMAP_SECURITY_CODE = "高德同一应用的安全密钥 securityJsCode，请勿在聊天或代码中填写"

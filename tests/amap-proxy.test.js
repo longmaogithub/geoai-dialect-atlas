@@ -1,14 +1,16 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const handler = require("../api/amap");
 const webKey = "dummy-public-key-1234";
 const code = "dummy-security-code-1234";
 const origin = "https://longmaogithub.github.io";
+global.Netlify={env:{get:key=>process.env[key]}};
 async function request(route,query="",headers={origin},method="GET") {
-  const output = { headers:{}, setHeader(k,v){this.headers[k]=v;}, status(n){this.code=n;return this;},
-    json(x){this.body=JSON.stringify(x);},end(s){this.body=s?.toString();} };
-  await handler({method,headers,query:{route},url:"/api/amap?route="+route+"&"+query},output);
+  const {default:handler,config}=await import("../amap-proxy/functions/atlas.mjs");
+  const path=route==="config"?"/atlas-config.json":"/_AMapService/"+route;
+  const res=await handler(new Request("https://gateway.example.org"+path+"?"+query,{method,headers}),{ip:"test"});
+  const output={body:await res.text(),code:res.status,headers:Object.fromEntries(res.headers)};
   assert.ok(!JSON.stringify(output).includes(code));
+  if(output.code===200) assert.ok(config.path.includes(path));
   return output;
 }
 test("代管凭据，配置端点只返回浏览器 Key", async () => {

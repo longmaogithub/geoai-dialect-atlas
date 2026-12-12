@@ -18,28 +18,28 @@ function withinLimit(client) {
   return ++rate.count <= 120;
 }
 
-module.exports = async function amap(req, res) {
-  const fail = code => res.status(code).json({error: "map service unavailable"});
-  res.setHeader("Cache-Control","no-store");
-  res.setHeader("Vary","Origin");
-  res.setHeader("X-Content-Type-Options","nosniff");
-  const ref = req.headers.referer;
+export default async function main(req, context) {
+  const headers = new Headers({"Cache-Control":"no-store","Vary":"Origin","X-Content-Type-Options":"nosniff"});
+  const fail = status => Response.json({error:"map service unavailable"},{status,headers});
+  const ref=req.headers.get("referer"), from=req.headers.get("origin");
   // XHR/fetch sends Origin. Script requests (JSONP) may send a Referer instead.
-  if (req.headers.origin ? req.headers.origin !== origin : !ref?.startsWith(origin + "/")) return fail(403);
-  res.setHeader("Access-Control-Allow-Origin",origin);
-  res.setHeader("Access-Control-Allow-Methods","GET, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers","Content-Type, X-Requested-With");
-  if (req.method === "OPTIONS") return res.status(204).end();
+  if (from ? from !== origin : !ref?.startsWith(origin + "/")) return fail(403);
+  headers.set("Access-Control-Allow-Origin",origin);
+  headers.set("Access-Control-Allow-Methods","GET, OPTIONS");
+  headers.set("Access-Control-Allow-Headers","Content-Type, X-Requested-With");
+  if (req.method === "OPTIONS") return new Response(null,{status:204,headers});
   if (req.method !== "GET") return fail(405);
   if (req.url.length > 8192) return fail(414);
-  const webKey = (process.env.AMAP_WEB_KEY || "").trim();
-  const code = (process.env.AMAP_SECURITY_CODE || "").trim();
+  const webKey = (Netlify.env.get('AMAP_WEB_KEY') || "").trim();
+  const code = (Netlify.env.get('AMAP_SECURITY_CODE') || "").trim();
   if (!valid(webKey) || !valid(code) || webKey === code) return fail(503);
-  const path = req.query.route;
-  if (path === "config") return res.status(200).json({webKey});
+  const url = new URL(req.url);
+  const path = url.pathname === "/atlas-config.json" ? "config" :
+    url.pathname.startsWith("/_AMapService/") ? url.pathname.slice("/_AMapService/".length) : "";
+  if (path === "config") return Response.json({webKey},{headers});
   if (typeof path !== "string" || !hosts.has("/"+path)) return fail(404);
-  if (!withinLimit(req.headers["x-real-ip"] || req.socket?.remoteAddress || "unknown")) return fail(429);
-  const params = new URL(req.url,"https://local.invalid").searchParams;
+  if (!withinLimit(context.ip || "unknown")) return fail(429);
+  const params = url.searchParams;
   params.delete("route");
   if (params.getAll("key").length !== 1 || params.get("key") !== webKey) return fail(403);
   for (const name of params.keys()) {
@@ -58,7 +58,11 @@ module.exports = async function amap(req, res) {
     const raw = response.headers.get("content-type") || "";
     const type = cb || raw.includes("javascript") ? "application/javascript; charset=utf-8" :
       raw.includes("json") ? "application/json; charset=utf-8" : "application/octet-stream";
-    res.setHeader("Content-Type",type);
-    return res.status(200).end(body);
+    headers.set("Content-Type",type);
+    return new Response(body,{headers});
   } catch {return fail(502);}
+};
+
+export const config = {
+  path: ["/atlas-config.json","/_AMapService/v3/log/init","/_AMapService/v3/log/track","/_AMapService/v4/map/styles"]
 };
