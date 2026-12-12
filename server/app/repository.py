@@ -297,8 +297,14 @@ def _check_references(
 ) -> None:
     """外键列允许留空。strict 时指向不存在的行会报错；导入时改为退回原值字段。"""
     for column, ref_column, table, label in REFERENCES.get(resource.name, []):
+        if column not in values:
+            # 局部修改没有带这个字段，保持原值不动
+            continue
         value = values.get(column)
-        if not value:
+        if value is None or not str(value).strip():
+            # 外键列留空必须写成 NULL：空字符串在 SQLite 里同样要过外键检查，
+            # 直接写入会抛 IntegrityError，接口返回 500
+            values[column] = None
             continue
         exists = conn.execute(f"SELECT 1 FROM {q(table)} WHERE id = ?", (value,)).fetchone()
         if exists is not None:
