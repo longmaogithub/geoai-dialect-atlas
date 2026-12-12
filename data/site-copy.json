@@ -248,7 +248,9 @@
       }
     ]
   },
-  "extensions": ["survey-corpus-ext.json"],
+  "extensions": [
+    "survey-corpus-ext.json"
+  ],
   "extensionEntries": {
     "hou2004": "word",
     "yongziguifan2017": "character",

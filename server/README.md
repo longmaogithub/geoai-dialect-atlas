@@ -325,9 +325,9 @@ python -m unittest discover -s server/tests
 
 结果：
 
-- 初始化导入：`sources=184，places=594，concepts=1112，records=33518，historicalWords=213，historicalFeatures=133，copyEntries=118`
+- 初始化导入：`sources=242，places=747，concepts=1379，records=33880，historicalWords=380，historicalFeatures=163，copyEntries=153`
 - 端到端验证：**80 项全部通过**
-- 导出自检：**七个目标全部与仓库文件一致**
+- 导出自检：**七个目标全部与仓库文件一致**（`site-config.js` 按接口地址生成，未配置公开地址时与仓库里的 `enabled: false` 一致）
 - 自动化测试：**16 个用例全部通过**（含外键留空的回归用例）
 
 `verify_api.py` 覆盖的内容与结果：
