@@ -134,6 +134,8 @@ def summarise_dataset(counties: gd.Counties, lexicon: gd.Lexicon) -> dict:
                 "ext_places_with_records": lexicon.stats["ext_places_with_records"],
                 "ext_places_passing_coverage": lexicon.stats.get(
                     "ext_places_passing_coverage"),
+                "ext_places_passing_coverage_merged_into_base": lexicon.stats.get(
+                    "ext_places_passing_coverage_merged"),
                 "ext_places_new_comparative": lexicon.stats.get(
                     "ext_places_new_comparative"),
                 "ext_records_controlled": lexicon.stats["ext_records_controlled"],

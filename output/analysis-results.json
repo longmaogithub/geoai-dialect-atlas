@@ -94,7 +94,8 @@
         "places_ext_only": 4,
         "ext_places": 280,
         "ext_places_with_records": 246,
-        "ext_places_passing_coverage": 20,
+        "ext_places_passing_coverage": 15,
+        "ext_places_passing_coverage_merged_into_base": 11,
         "ext_places_new_comparative": 4,
         "ext_records_controlled": 1935,
         "ext_records_uncontrolled": 8089,
@@ -2907,7 +2908,7 @@
     }
   },
   "pending": {
-    "survey_corpus_ext": "已合并 data/survey-corpus-ext.json：280 个扩充调查点里只有 20 个达到跨点比较的覆盖度门槛，合并同名调查点后新增 4 个比较源点。",
+    "survey_corpus_ext": "已合并 data/survey-corpus-ext.json：280 个扩充调查点里只有 15 个达到跨点比较的覆盖度门槛，合并同名调查点后新增 4 个比较源点。",
     "to_recheck": [
       "全国尺度距离衰减：比较源点只有 29 个，Mantel 检验功效仍然不足。",
       "特征词等语线与方言边界的重合度：只用了记录该概念的调查点，阳性点只有 2–3 个的词形仍是方向性证据。",

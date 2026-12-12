@@ -448,6 +448,7 @@ def load_lexicon() -> Lexicon:
         place_sources[rec["place"]].add(rec["source"])
 
     base_place_count = len(places)
+    base_ids = set(places)
     ext_stats = _merge_ext_corpus(
         places, forms, analysis_forms, sources, controlled_records, place_sources
     )
@@ -481,15 +482,20 @@ def load_lexicon() -> Lexicon:
 
     base_sources = {"beida1964", "liu2007"}
     ext_targets = ext_stats.get("ext_target_ids", [])
+    ext_place_targets = ext_stats.pop("ext_place_targets", {})
     ext_stats["ext_places_with_controlled"] = sum(
         1 for pid in ext_targets if controlled_records[pid] > 0
     )
-    ext_stats["ext_places_passing_coverage"] = sum(
-        1 for pid in ext_targets if _passes(pid)
+    ext_stats["ext_places_passing_coverage"] = len(
+        ext_stats.get("ext_places_passing_coverage_on_own", [])
+    )
+    ext_stats["ext_places_passing_coverage_merged"] = sum(
+        1 for pid in ext_stats.get("ext_places_passing_coverage_on_own", [])
+        if ext_place_targets.get(pid) in base_ids
     )
     ext_stats["ext_places_new_comparative"] = sum(
         1 for pid in ext_targets
-        if _passes(pid) and not (place_sources[pid] & base_sources)
+        if _passes(pid) and pid not in base_ids
     )
 
     stats = {
@@ -542,7 +548,8 @@ def _merge_ext_corpus(places, forms, analysis_forms, sources, controlled_records
         "ext_sources_with_records": 0, "ext_records_by_source": {},
         "ext_concepts_raw": 0, "ext_concepts_controlled": 0,
         "ext_records_controlled": 0, "ext_records_uncontrolled": 0,
-        "ext_target_ids": [], "ext_places_merged": [],
+        "ext_target_ids": [], "ext_place_targets": {},
+        "ext_places_passing_coverage_on_own": [], "ext_places_merged": [],
         "ext_median_concepts_per_place": None,
         "ext_min_concepts_per_place": None, "ext_max_concepts_per_place": None,
     }
@@ -600,6 +607,8 @@ def _merge_ext_corpus(places, forms, analysis_forms, sources, controlled_records
     raw_concepts: set[str] = set()
     controlled_concepts_seen: set[str] = set()
     per_place_concepts: dict[str, set] = defaultdict(set)
+    raw_controlled_records: Counter = Counter()
+    raw_controlled_concepts: dict[str, set] = defaultdict(set)
     record_places: set[str] = set()
     controlled_count = 0
     count = 0
@@ -623,6 +632,8 @@ def _merge_ext_corpus(places, forms, analysis_forms, sources, controlled_records
         if concept in controlled:
             controlled_count += 1
             controlled_records[pid] += 1
+            raw_controlled_records[raw_pid] += 1
+            raw_controlled_concepts[raw_pid].add(concept)
             controlled_concepts_seen.add(concept)
             place_sources[pid].add(rec.get("sourceId", "survey-corpus-ext"))
 
@@ -643,6 +654,12 @@ def _merge_ext_corpus(places, forms, analysis_forms, sources, controlled_records
         "ext_records_controlled": controlled_count,
         "ext_records_uncontrolled": count - controlled_count,
         "ext_target_ids": sorted(ext_targets),
+        "ext_place_targets": dict(place_map),
+        "ext_places_passing_coverage_on_own": sorted(
+            pid for pid, n in raw_controlled_records.items()
+            if n >= MIN_CONTROLLED_RECORDS
+            and len(raw_controlled_concepts[pid]) >= MIN_CONTROLLED_CONCEPTS
+        ),
         "ext_places_merged": merged,
         "ext_median_concepts_per_place": (
             int(sizes[len(sizes) // 2]) if sizes else None
