@@ -114,7 +114,21 @@ h1 {
   box-shadow: var(--shadow);
 }
 .map-viewport { position: relative; flex: 1 1 auto; min-height: 420px; overflow: hidden; background: #e8e3d7; }
-.atlas-map { position: absolute; inset: 0; isolation: isolate; background: #e8e3d7; font-family: inherit; }
+#geoBase { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#geoBase iframe { position: absolute; display: block; border: 0; transform-origin: center; pointer-events: none; }
+.atlas-map { position: absolute; inset: 0; isolation: isolate; background: transparent; font-family: inherit; }
+.atlas-map .leaflet-bottom { bottom: 30px; }
+.atlas-map .leaflet-bottom.leaflet-left { left: 92px; }
+.map-shell .zoom-state { top: 65px; left: 14px; }
+.map-shell .map-search-shortcut { top: 108px; left: 14px; }
+.map-shell .dialect-dock { bottom: 87px; }
+.map-shell .basemap-status { bottom: 80px; }
+@media(max-width: 520px) {
+  .atlas-map .leaflet-bottom.leaflet-left { left: 8px; bottom: 85px; }
+  .map-shell .map-toolbar { top: 10px; right: 8px; }
+  .map-shell .map-toolbar button { width: 33px; height: 36px; }
+  .map-shell .map-toolbar .text-button { width: 39px; }
+}
 .map-shell.basemap-failed .atlas-map { background: repeating-linear-gradient(45deg, #e8e3d7 0 14px, #ded6c6 14px 28px); }
 
 /* 叠加层：方言区域、接触带、迁徙线 */
@@ -237,21 +251,6 @@ h1 {
   font-size: 12px;
 }
 .map-search-shortcut:hover { color: var(--coral); }
-.basemap-switcher {
-  position: absolute;
-  z-index: 30;
-  top: 104px;
-  left: 20px;
-  display: flex;
-  overflow: hidden;
-  background: rgba(255,253,247,.92);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(25,40,38,.1);
-}
-.basemap-switcher button { padding: 8px 12px; border: 0; border-right: 1px solid var(--line); color: var(--muted); background: transparent; font-size: 12px; cursor: pointer; }
-.basemap-switcher button:last-child { border-right: 0; }
-.basemap-switcher button[aria-checked="true"] { color: #fff; background: var(--green); }
 .basemap-status {
   position: absolute;
   z-index: 40;
@@ -747,9 +746,6 @@ h1 {
 .about-copy h2 { max-width: 650px; margin: 0 0 28px; font-family: SimSun, serif; font-size: clamp(34px, 4vw, 56px); line-height: 1.14; }
 .about-copy > p:not(.eyebrow) { max-width: 720px; color: var(--muted); line-height: 1.9; }
 .about-subhead { margin: 36px 0 12px; font-family: SimSun, serif; font-size: 24px; }
-.standard-map { max-width: 720px; margin: 26px 0 0; }
-.standard-map img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
-.standard-map figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; }
 .paper-card { align-self: center; padding: 34px; background: #fffaf0; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
 .paper-card > span { color: var(--coral); font-size: 12px; }
 .paper-card h3 { margin: 18px 0 12px; font-family: SimSun, serif; font-size: 25px; line-height: 1.35; }

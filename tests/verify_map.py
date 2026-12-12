@@ -5,11 +5,10 @@
     C:\\Python\\python.exe tests/verify_map.py [--headed] [--skip-slow]
 
 覆盖的内容：滚轮缩放与拖动、双指缩放与平移、全国/城区/街巷三个尺度、
-点位与瓦片的叠加位置、点击资料点的气泡、五个时期切换、底图署名与切换、
+点位与高德视野的叠加位置、点击资料点的气泡、五个时期切换、底图署名和唯一性、
 断网和加载失败时的状态、从词语检索定位到地图。
 
-瓦片请求全部由本脚本用生成的 SVG 瓦片应答，不访问任何在线底图服务。
-SVG 瓦片在已知坐标处画一个黑色方块，用来核对资料点是否落在同一位置。
+以本地 HTML 模拟高德视野，核对视野参数与独立投影结果，不访问在线服务。
 截图写入 output/map-verify/。
 """
 import argparse
@@ -21,7 +20,9 @@ import re
 import sys
 import threading
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from analysis.build_dialect_regions import gcj_to_wgs
 
 from playwright.sync_api import sync_playwright
 
@@ -31,8 +32,8 @@ if hasattr(sys.stdout, "reconfigure"):
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "output" / "map-verify"
-TILE_RE = re.compile(r"https://[^/]*tile\.(?:openstreetmap|opentopomap)\.org/\d+/\d+/\d+\.png")
-TILE_PATH_RE = re.compile(r"^/(\d+)/(\d+)/(\d+)\.png$")
+VIEW_RE = re.compile(r"https://www\.amap\.com/ssr/embed/view\?")
+
 
 # 分散在不同区域的已知地点，用来核对投影和叠加位置。
 # 坐标取自 OSM 对象（关系或路径的质心）或维基百科条目，不凭记忆填写。
@@ -85,32 +86,17 @@ class Report:
 
 def mercator_px(lon, lat, zoom):
     """Web 墨卡托的世界像素坐标，独立于 Leaflet 实现。"""
+    x,y = display_center(lon,lat)
+    lon,lat = x,y
     size = 256 * 2 ** zoom
     x = (lon + 180.0) / 360.0 * size
     y = (1.0 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2.0 * size
     return x, y
 
 
-def tile_of(lon, lat, zoom):
-    x, y = mercator_px(lon, lat, zoom)
-    return int(x // 256), int(y // 256), x % 256, y % 256
-
-
-def tile_svg(z, x, y, marks):
-    parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256">',
-        '<rect width="256" height="256" fill="#f4f1e8"/>',
-        '<rect x="0.5" y="0.5" width="255" height="255" fill="none" stroke="#9aa5a2"/>',
-        f'<text x="8" y="20" font-size="13" fill="#55605d">{z}/{x}/{y}</text>',
-    ]
-    for lon, lat in marks:
-        lx, ly = tile_of(lon, lat, z)[2:]
-        if -8 <= lx <= 264 and -8 <= ly <= 264:
-            parts.append(
-                f'<rect x="{lx - 4:.2f}" y="{ly - 4:.2f}" width="8" height="8" fill="#000" stroke="#fff" stroke-width="1"/>'
-            )
-    parts.append("</svg>")
-    return "".join(parts)
+def display_center(lon, lat):
+    x,y = gcj_to_wgs(lon,lat)
+    return 2*lon-x, 2*lat-y
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -146,25 +132,17 @@ def load_marks():
     return marks
 
 
-def make_tile_handler(state, marks):
+def make_view_handler(state, marks):
     def handler(route):
-        url = route.request.url
-        parsed = urlparse(url)
-        match = TILE_PATH_RE.match(parsed.path)
-        if not match:
-            route.abort()
-            return
-        z, x, y = (int(value) for value in match.groups())
+        parsed = urlparse(route.request.url)
+        query = parse_qs(parsed.query)
+        z = int(query["zoom"][0])
+        x, y = float(query["lng"][0]), float(query["lat"][0])
         state["requests"].append((parsed.hostname, z, x, y))
-        mode = state["mode"]
-        if mode == "hang":
-            # 先挂起请求，测试结束前再补发，用来模拟“迟迟不返回、后来才返回”的服务。
-            state.setdefault("pending", []).append((route, z, x, y))
+        if state["mode"] in ("hang", "fail"):
+            state.setdefault("pending", []).append(route)
             return
-        if mode == "fail":
-            route.abort("failed")
-            return
-        route.fulfill(status=200, content_type="image/svg+xml", body=tile_svg(z, x, y, marks))
+        route.fulfill(status=200, content_type="text/html", body="<title>模拟视野</title><body style='background:#f4f1e8'>")
     return handler
 
 
@@ -176,7 +154,7 @@ def attach_error_log(page):
 
 
 def wait_idle(page, timeout=8000):
-    page.wait_for_timeout(150)
+    page.wait_for_timeout(215)
     return page.evaluate(
         """(timeout) => new Promise(resolve => {
             const map = window.atlasMap && window.atlasMap.map;
@@ -214,13 +192,11 @@ def point_selector(name):
     return f'.evidence-dot[aria-label^="{name}，"]'
 
 
-def loaded_tiles(page):
+def views(page):
     return page.evaluate(
-        """() => [...document.querySelectorAll('.leaflet-tile-loaded')].map(img => {
-            const m = img.src.match(/\\/(\\d+)\\/(\\d+)\\/(\\d+)\\.png$/);
-            const r = img.getBoundingClientRect();
-            return { z: m ? +m[1] : null, host: new URL(img.src).hostname, width: r.width, height: r.height };
-        })"""
+        """() => [...document.querySelectorAll('#geoBase iframe.ready')].map(frame => ({
+            z: Number(new URL(frame.src).searchParams.get('zoom')), host: new URL(frame.src).hostname
+        }))"""
     )
 
 
@@ -254,7 +230,7 @@ def click_point(page, name):
 def open_page(context, base, state, marks, json_mode="file", block_leaflet=False):
     page = context.new_page()
     log = attach_error_log(page)
-    page.route(TILE_RE, make_tile_handler(state, marks))
+    page.route(VIEW_RE, make_view_handler(state, marks))
     if json_mode == "fail":
         page.route("**/data/lexicon-records.json", lambda route: route.fulfill(status=500, body="fail"))
     elif json_mode == "legacy":
@@ -264,7 +240,7 @@ def open_page(context, base, state, marks, json_mode="file", block_leaflet=False
         )
     if block_leaflet:
         page.route("**/vendor/leaflet/leaflet.js", lambda route: route.abort())
-    # 瓦片一直不返回时页面的 load 事件不会触发，所以只等 DOM 就绪。
+    # 视野一直不返回时页面的 load 事件不会触发，所以只等 DOM 就绪。
     page.goto(base, wait_until="domcontentloaded")
     return page, log
 
@@ -282,7 +258,7 @@ def test_desktop(context, base, state, marks, report):
             const rect = attr.getBoundingClientRect();
             return {
                 hasL: !!window.L, version: window.L && window.L.version,
-                tiles: document.querySelectorAll('.leaflet-tile-loaded').length,
+                tiles: document.querySelectorAll('#geoBase iframe.ready').length,
                 regions: document.querySelectorAll('.region-shape').length,
                 transitions: document.querySelectorAll('.contact-shape.contact-band').length,
                 lines: document.querySelectorAll('.contact-shape.contact-line').length,
@@ -304,7 +280,7 @@ def test_desktop(context, base, state, marks, report):
         }"""
     )
     report.check("桌面：Leaflet 引擎载入", info["hasL"], f"Leaflet {info['version']}")
-    report.check("桌面：底图瓦片载入", info["tiles"] > 0, f"{info['tiles']} 张已载入瓦片")
+    report.check("桌面：底图视野载入", info["tiles"] > 0, f"{info['tiles']} 个已载入视野")
     report.check(
         "桌面：近现代显示区域和交界调查，不混入历史迁徙线",
         info["level"] == "nation" and info["regions"] == 10 and info["transitions"] == 1 and info["lines"] == 1 and not info["legacy"] and info["migrations"] == 0 and info["arrows"] == 0,
@@ -319,8 +295,8 @@ def test_desktop(context, base, state, marks, report):
     )
     report.check(
         "桌面：底图署名可见且含版权链接",
-        "OpenStreetMap" in info["attribution"]
-        and "https://www.openstreetmap.org/copyright" in info["attributionLinks"]
+        "高德地图" in info["attribution"]
+        and "https://www.amap.com/" in info["attributionLinks"]
         and info["attributionRect"]["right"] <= info["viewport"]["w"] + 1
         and info["attributionRect"]["bottom"] <= info["viewport"]["h"] + 1
         and info["attributionRect"]["right"] - info["attributionRect"]["left"] > 0,
@@ -421,7 +397,7 @@ def test_desktop(context, base, state, marks, report):
                 };
             }"""
         )
-        tiles = loaded_tiles(page)
+        tiles = views(page)
         zs = sorted({tile["z"] for tile in tiles})
         expected = {
             "nation": detail["regions"] > 0 and detail["lines"] == 0 and detail["labels"] == 0,
@@ -430,11 +406,11 @@ def test_desktop(context, base, state, marks, report):
         }[level]
         ok = detail["level"] == level and expected and zs == [zoom] and detail["zoomText"].startswith({"nation": "全国", "city": "城区", "street": "街巷"}[level])
         level_ok = level_ok and ok
-        level_rows.append(f"z{zoom} {detail['level']} 区域{detail['regions']} 线{detail['lines']} 点名{detail['labels']} 瓦片{zs}")
+        level_rows.append(f"z{zoom} {detail['level']} 区域{detail['regions']} 线{detail['lines']} 点名{detail['labels']} 视野{zs}")
         page.screenshot(path=str(OUT / f"desktop-{level}.png"))
     report.check("桌面：全国/城区/街巷三个尺度按需加载不同细节", level_ok, "；".join(level_rows))
-    requested = sorted({z for host, z, _, _ in state["requests"] if host.endswith("openstreetmap.org")})
-    report.check("桌面：不同尺度请求不同级别的瓦片", {5, 11, 16}.issubset(set(requested)), f"已请求级别 {requested}")
+    requested = sorted({z for host, z, _, _ in state["requests"] if host == "www.amap.com"})
+    report.check("桌面：不同尺度请求不同级别的视野", {5, 11, 16}.issubset(set(requested)), f"已请求级别 {requested}")
 
     # 点击调查点
     page.evaluate("([lat, lng]) => { window.atlasMap.map.setView([lat, lng], 11, { animate: false }); }", [suzhou["latitude"], suzhou["longitude"]])
@@ -527,48 +503,29 @@ def test_desktop(context, base, state, marks, report):
             ex, ey = mercator_px(lon, lat, z)
             worst = max(worst, abs(proj[index][0] - ex), abs(proj[index][1] - ey))
             index += 1
-    report.check("桌面：引擎投影与独立的 Web 墨卡托公式一致", worst < 1e-6, f"最大偏差 {worst:.2e} 像素")
+    report.check("桌面：引擎投影与独立的 GCJ-02 和 Web 墨卡托公式一致", worst < 1e-6, f"最大偏差 {worst:.2e} 像素")
 
     follow_rows = []
-    follow_ok = True
-    checked = 0
     for name in ["北京", "苏州", "广州", "成都", "福州", "济南"]:
         point = next(item for item in info["points"] if item["name"] == name)
-        for zoom in (5, 11, 16, 19):
-            tx, ty, lx, ly = tile_of(point["longitude"], point["latitude"], zoom)
-            if not (8 <= lx <= 248 and 8 <= ly <= 248):
-                continue
-            page.evaluate("([lat, lng, z]) => { window.atlasMap.map.setView([lat, lng], z, { animate: false }); }", [point["latitude"], point["longitude"], zoom])
+        lon,lat = point["longitude"], point["latitude"]
+        for zoom in (5, 11, 16, 18):
+            page.evaluate("([lat,lon,z])=>atlasMap.map.setView([lat+.0002,lon+.0003],z,{animate:false}) && true", [lat,lon,zoom])
             wait_idle(page)
-            page.wait_for_timeout(250)
-            measured = page.evaluate(
-                """([selector, lat, lng, z, x, y]) => {
-                    const img = document.querySelector(`.leaflet-tile-loaded[src$="/${z}/${x}/${y}.png"]`);
-                    const dot = document.querySelector(selector);
-                    if (!img || !dot) return null;
-                    const r = img.getBoundingClientRect();
-                    const d = dot.getBoundingClientRect();
-                    const box = document.getElementById('atlasMap').getBoundingClientRect();
-                    const p = window.atlasMap.map.latLngToContainerPoint([lat, lng]);
-                    return { tileLeft: r.left, tileTop: r.top, tileWidth: r.width, tileHeight: r.height,
-                             dotX: d.left + d.width / 2, dotY: d.top + d.height / 2,
-                             projX: box.left + p.x, projY: box.top + p.y };
-                }""",
-                [point_selector(name), point["latitude"], point["longitude"], zoom, tx, ty],
-            )
-            if measured is None:
-                follow_ok = False
-                follow_rows.append(f"{name} z{zoom} 缺少瓦片或标记")
-                continue
-            square_x = measured["tileLeft"] + lx * measured["tileWidth"] / 256
-            square_y = measured["tileTop"] + ly * measured["tileHeight"] / 256
-            error = max(abs(square_x - measured["dotX"]), abs(square_y - measured["dotY"]))
-            proj_error = max(abs(square_x - measured["projX"]), abs(square_y - measured["projY"]))
-            checked += 1
-            if error > 1.5 or proj_error > 1.5:
-                follow_ok = False
-                follow_rows.append(f"{name} z{zoom} 偏差 {error:.2f}/{proj_error:.2f}px")
-    report.check("桌面：缩放时资料点跟随瓦片地物", follow_ok and checked >= 12, "；".join(follow_rows) or f"核对 {checked} 组，最大偏差在 1.5 像素内")
+            measured = page.evaluate("""selector => {
+                const frame = document.querySelector('#geoBase iframe.ready');
+                const params = new URL(frame.src).searchParams, r = frame.getBoundingClientRect();
+                const dot = document.querySelector(selector).getBoundingClientRect();
+                return [+params.get('lng'),+params.get('lat'),+params.get('zoom'),
+                        dot.left+dot.width/2-r.left-r.width/2, dot.top+dot.height/2-r.top-r.height/2];
+            }""", point_selector(name))
+            cx,cy,z,dx,dy=measured
+            x,y=mercator_px(lon,lat,zoom)
+            size=256*2**z
+            error=max(abs(x-(cx+180)*size/360-dx),abs(y-(1-math.asinh(math.tan(math.radians(cy)))/math.pi)*size/2-dy))
+            if error>1.5 or z!=zoom:
+                follow_rows.append(f"{name} z{zoom} 误差 {error:.2f}px")
+    report.check("桌面：资料点与高德视野的坐标和比例尺同步",not follow_rows,"；".join(follow_rows) or "24 组，最大偏差在 1.5 像素内")
 
     # 从词语检索定位到地图
     page.evaluate("() => { window.atlasMap.map.setView([35, 105], 4.5, { animate: false }); }")
@@ -596,49 +553,24 @@ def test_desktop(context, base, state, marks, report):
     pin_after = page.evaluate("() => document.querySelectorAll('.leaflet-tooltip.search-pin-label').length")
     report.check("桌面：关闭气泡后定位标记消失", pin_after == 0)
 
-    # 底图切换与署名
-    page.evaluate("() => { window.atlasMap.map.setView([39.9, 116.4], 12, { animate: false }); }")
+    report.check("桌面：单图、单来源、无其他地图入口",
+                 page.locator("iframe").count()==1 and not page.locator("#basemapSwitcher,.standard-map").count()
+                 and all(h=="www.amap.com" for h, *_ in state["requests"]))
+    page.evaluate("() => { atlasMap.map.setZoom(18.4,{animate:false}); }")
     wait_idle(page)
-    page.click("#basemapSwitcher button[data-basemap='topo']")
-    wait_idle(page)
-    page.wait_for_timeout(300)
-    topo = page.evaluate(
-        """() => ({
-            attribution: document.querySelector('.leaflet-control-attribution').innerText,
-            links: [...document.querySelectorAll('.leaflet-control-attribution a')].map(a => a.href),
-            caption: document.getElementById('basemapCaption').textContent,
-            checked: [...document.querySelectorAll('#basemapSwitcher button')].map(b => [b.dataset.basemap, b.getAttribute('aria-checked')]),
-            statusHidden: document.getElementById('basemapStatus').hidden
-        })"""
-    )
-    topo_hosts = {host for host, _, _, _ in state["requests"] if "opentopomap" in host}
-    report.check(
-        "桌面：切换地形底图并保留来源标识",
-        "OpenTopoMap" in topo["attribution"]
-        and "CC-BY-SA" in topo["attribution"]
-        and "OpenStreetMap" in topo["attribution"]
-        and "https://opentopomap.org/" in topo["links"]
-        and "https://www.openstreetmap.org/copyright" in topo["links"]
-        and "OpenTopoMap" in topo["caption"]
-        and topo["checked"] == [["osm", "false"], ["topo", "true"]]
-        and bool(topo_hosts)
-        and topo["statusHidden"],
-        topo["attribution"].replace("\n", " "),
-    )
-    page.evaluate("() => { window.atlasMap.map.setZoom(18, { animate: false }); }")
-    wait_idle(page)
-    page.wait_for_timeout(300)
-    overzoom = sorted({tile["z"] for tile in loaded_tiles(page)})
-    report.check("桌面：地形底图超过原生级别时放大显示", overzoom == [17], f"z18 使用瓦片级别 {overzoom}")
-    page.screenshot(path=str(OUT / "desktop-topo.png"))
-    page.click("#basemapSwitcher button[data-basemap='osm']")
-    wait_idle(page)
+    scale = page.evaluate("""() => {
+        const f=document.querySelector("#geoBase iframe");
+        return f.getBoundingClientRect().width/f.width;
+    }""")
+    report.check("桌面：高德视野按小数缩放级别同步",abs(scale-2**.4)<1e-5)
 
     # 加载失败与重试
     log["errors"].clear()
     state["mode"] = "fail"
     beijing = next(point for point in info["points"] if point["name"] == "北京")
     page.evaluate("([lat, lng]) => { window.atlasMap.map.setView([lat, lng], 13, { animate: false }); }", [beijing["latitude"], beijing["longitude"]])
+    page.wait_for_timeout(380)
+    page.locator("#geoBase iframe").dispatch_event("error")
     page.wait_for_function("() => !document.getElementById('basemapStatus').hidden", timeout=10000)
     failed = page.evaluate(
         """() => ({
@@ -663,9 +595,9 @@ def test_desktop(context, base, state, marks, report):
     wait_idle(page)
     page.wait_for_timeout(300)
     recovered = page.evaluate(
-        """() => ({ hidden: document.getElementById('basemapStatus').hidden, tiles: document.querySelectorAll('.leaflet-tile-loaded').length })"""
+        """() => ({ hidden: document.getElementById('basemapStatus').hidden, tiles: document.querySelectorAll('#geoBase iframe.ready').length })"""
     )
-    report.check("桌面：重试后底图恢复", recovered["hidden"] and recovered["tiles"] > 0, f"{recovered['tiles']} 张瓦片")
+    report.check("桌面：重试后底图恢复", recovered["hidden"] and recovered["tiles"] > 0, f"{recovered['tiles']} 张视野")
     log["errors"].clear()
 
     # 断网与恢复
@@ -698,13 +630,13 @@ def test_timeout(context, base, state, marks, report):
         )
         text = page.evaluate("() => document.getElementById('basemapStatus').innerText")
         report.check("桌面：底图迟迟不返回时显示超时状态", "底图加载超时" in text, text.replace("\n", "｜"))
-        # 补发挂起的瓦片：超时提示应当随瓦片载入自动消失。
-        for route, z, x, y in state.pop("pending", []):
-            route.fulfill(status=200, content_type="image/svg+xml", body=tile_svg(z, x, y, marks))
+        # 补发挂起的视野：超时提示应当随视野载入自动消失。
+        for route in state.pop("pending", []):
+            route.fulfill(status=200, content_type="text/html", body="<title>模拟视野</title>")
         recovered = page.wait_for_function("() => document.getElementById('basemapStatus').hidden", timeout=8000)
         report.check(
-            "桌面：超时后瓦片返回时提示自动消失",
-            bool(recovered) and page.evaluate("() => document.querySelectorAll('.leaflet-tile-loaded').length") > 0,
+            "桌面：超时后视野返回时提示自动消失",
+            bool(recovered) and page.evaluate("() => document.querySelectorAll('#geoBase iframe.ready').length") > 0,
         )
         report.check("桌面：超时状态下没有脚本错误", not log["pageerrors"], "；".join(log["pageerrors"])[:200])
     finally:
@@ -902,10 +834,10 @@ def test_mobile(browser, base, state, marks, report):
                 return { level: window.atlasMap.level, regions: shown('.region-shape'), labels: shown('.leaflet-tooltip.point-label') };
             }"""
         )
-        zs = sorted({tile["z"] for tile in loaded_tiles(page)})
+        zs = sorted({tile["z"] for tile in views(page)})
         ok = detail["level"] == level and detail["regions"] == 0 and detail["labels"] > 0 and zs == [zoom]
         ok_all = ok_all and ok
-        rows.append(f"z{zoom} {detail['level']} 区域{detail['regions']} 点名{detail['labels']} 瓦片{zs}")
+        rows.append(f"z{zoom} {detail['level']} 区域{detail['regions']} 点名{detail['labels']} 视野{zs}")
         page.screenshot(path=str(OUT / f"mobile-{level}.png"))
     report.check("手机：城区与街巷尺度显示不同细节", ok_all, "；".join(rows))
 

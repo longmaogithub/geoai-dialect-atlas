@@ -1,8 +1,6 @@
 /*
- * 动态地图：Leaflet 引擎、瓦片底图、方言区域、接触带与迁徙线、资料点。
- *
- * 坐标系：资料点是 WGS84 经纬度（EPSG:4326），底图瓦片和地图引擎使用 Web 墨卡托（EPSG:3857），
- * 两者一致，不做偏移校正。底图显示的是现代地名，历史资料点在气泡里单独标注。
+ * 高德地图提供地理底图，Leaflet 管理视野、分期资料和专题图层。
+ * 研究数据使用 WGS84，经统一的显示投影叠加到 GCJ-02 地图上。
  * 词语检索在 app.js。现代调查点来自词表，历史地理资料按 data/atlas-data.js 分期。
  */
 (() => {
@@ -14,7 +12,6 @@
   const zoomState = document.getElementById("zoomState");
   const precisionText = document.getElementById("precisionText");
   const basemapCaption = document.getElementById("basemapCaption");
-  const basemapSwitcher = document.getElementById("basemapSwitcher");
   const basemapStatus = document.getElementById("basemapStatus");
   const timeline = document.getElementById("timeline");
   const legend = document.getElementById("legend");
@@ -24,28 +21,11 @@
   const HOME_MAX_ZOOM = 6;
   const NOTE_MIN_ZOOM = 5;
   const FOCUS_ZOOM = 13;
-  const TILE_TIMEOUT = 12000;
   const LEVELS = [
     { id: "nation", min: 0, label: "全国" },
     { id: "city", min: 9, label: "城区" },
     { id: "street", min: 14, label: "街巷" }
   ];
-  const BASEMAPS = {
-    osm: {
-      label: "标准",
-      name: "OpenStreetMap 标准图层",
-      url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-      options: { maxZoom: 19 },
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    },
-    topo: {
-      label: "地形",
-      name: "OpenTopoMap 地形图层",
-      url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
-      options: { subdomains: "abc", maxNativeZoom: 17, maxZoom: 19 },
-      attribution: 'Kartendaten: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, SRTM | Kartendarstellung: © <a href="https://opentopomap.org/">OpenTopoMap</a> (CC-BY-SA)'
-    }
-  };
   const GROUP_ZH = { Mandarin: "官话", Wu: "吴语", Yue: "粤语", Min: "闽语", Hakka: "客家话", Xiang: "湘语", Gan: "赣语" };
   const atlas = window.DIALECT_ATLAS || null;
   const MODERN_ERA = "近现代";
@@ -53,8 +33,7 @@
   const COUNTY_GEOJSON_URL = "data/county-geometry.json";
 
   let map = null;
-  let tileLayer = null;
-  let basemapKey = "osm";
+  let retryBasemap = () => {};
   let currentEra = data.eras.length - 1;
   let points = [];
   let focusedPoint = null;
@@ -63,8 +42,6 @@
   let contextLabels = [];
   let declutterFrame = 0;
   let declutterTimer = 0;
-  let tileWatchdog = 0;
-  let tileState = { loaded: 0, errors: 0, pending: false };
   const problems = { engine: false, offline: !navigator.onLine, tiles: "", data: false };
   const layers = {};
   const dialectSubscribers = new Set();
@@ -114,12 +91,11 @@
     basemapStatus.hidden = !state;
     basemapStatus.replaceChildren();
     if (!state) return;
-    const provider = BASEMAPS[basemapKey];
     const copy = {
       engine: ["地图引擎没有载入", "vendor/leaflet/leaflet.js 读取失败，地图无法显示。请检查文件是否完整。"],
       offline: ["当前处于离线状态", "网络恢复后会自动重试底图；现在仍可查看调查点和历史资料。"],
-      error: ["底图加载失败", `${provider.name}的瓦片没有载入，可能是网络中断或服务暂时不可用。调查点和历史资料仍可查看。`],
-      timeout: ["底图加载超时", `${provider.name}在 ${TILE_TIMEOUT / 1000} 秒内没有返回瓦片。调查点和历史资料仍可查看。`],
+      error: ["底图加载失败", `高德地图未载入，请检查网络后重试。调查点和历史资料仍可查看。`],
+      timeout: ["底图加载超时", `高德地图在 12 秒内没有返回视野。调查点和历史资料仍可查看。`],
       data: ["资料点没有载入", "data/lexicon-records.json 读取失败，词表资料点暂时不可用。"]
     }[state];
     basemapStatus.append(el("strong", "", copy[0]), el("span", "", copy[1]));
@@ -128,102 +104,19 @@
     retry.type = "button";
     retry.addEventListener("click", retryBasemap);
     basemapStatus.append(retry);
-    const otherKey = Object.keys(BASEMAPS).find(key => key !== basemapKey);
-    if (state !== "offline" && otherKey) {
-      const switchButton = el("button", "", `换用「${BASEMAPS[otherKey].label}」底图`);
-      switchButton.type = "button";
-      switchButton.addEventListener("click", () => setBasemap(otherKey));
-      basemapStatus.append(switchButton);
-    }
-  }
-
-  function resetTileState() {
-    tileState = { loaded: 0, errors: 0, pending: false };
-    window.clearTimeout(tileWatchdog);
-  }
-
-  function retryBasemap() {
-    problems.tiles = "";
-    resetTileState();
-    refreshStatus();
-    if (tileLayer) tileLayer.redraw();
-  }
-
-  // 每一轮加载单独计数：之前载入成功的瓦片不应掩盖这一轮的失败。
-  // loading 到 load 之间算一轮，引擎在这个区间之外不会发出瓦片事件。
-  function onTilesLoading() {
-    window.clearTimeout(tileWatchdog);
-    tileState = { loaded: 0, errors: 0, pending: true };
-    tileWatchdog = window.setTimeout(() => {
-      if (!tileState.pending) return;
-      problems.tiles = "timeout";
-      refreshStatus();
-    }, TILE_TIMEOUT);
-  }
-
-  function onTilesLoaded() {
-    tileState.pending = false;
-    window.clearTimeout(tileWatchdog);
-    if (problems.tiles === "timeout") {
-      problems.tiles = "";
-      refreshStatus();
-    }
-  }
-
-  function onTileLoad() {
-    tileState.loaded += 1;
-    if (problems.tiles && tileState.loaded > tileState.errors) {
-      problems.tiles = "";
-      refreshStatus();
-    }
-  }
-
-  function onTileError() {
-    tileState.errors += 1;
-    if (tileState.errors >= 4 && tileState.errors > tileState.loaded) {
-      problems.tiles = "error";
-      refreshStatus();
-    }
-  }
-
-  function buildBasemapSwitcher() {
-    Object.entries(BASEMAPS).forEach(([key, provider]) => {
-      const button = el("button", "", provider.label);
-      button.type = "button";
-      button.dataset.basemap = key;
-      button.setAttribute("role", "radio");
-      button.setAttribute("aria-checked", String(key === basemapKey));
-      button.addEventListener("click", () => setBasemap(key));
-      basemapSwitcher.append(button);
-    });
-  }
-
-  function setBasemap(key) {
-    if (!map || !BASEMAPS[key]) return;
-    basemapKey = key;
-    if (tileLayer) map.removeLayer(tileLayer);
-    problems.tiles = "";
-    resetTileState();
-    const provider = BASEMAPS[key];
-    tileLayer = L.tileLayer(provider.url, Object.assign({ attribution: provider.attribution }, provider.options));
-    tileLayer.on("loading", onTilesLoading).on("load", onTilesLoaded).on("tileload", onTileLoad).on("tileerror", onTileError);
-    tileLayer.addTo(map);
-    basemapCaption.textContent = `底图：${provider.name}（现代地名）`;
-    basemapSwitcher.querySelectorAll("button").forEach(button => {
-      button.setAttribute("aria-checked", String(button.dataset.basemap === key));
-    });
-    refreshStatus();
   }
 
   /* ---------- 地图与三个尺度 ---------- */
 
   function initMap() {
-    if (!window.L) {
+    if (!window.L || !window.AtlasBase) {
       problems.engine = true;
       return;
     }
     const padding = viewport.clientWidth < 520 ? [8, 8] : [28, 28];
     map = L.map("atlasMap", {
+      crs: AtlasBase.crs(),
+      zoomAnimation: false,
       zoomControl: false,
       fadeAnimation: false, // 切换时期立即清除旧标签与气泡，连续切换也不叠字。
       zoomSnap: 0,
@@ -243,8 +136,14 @@
     layers.pin = L.layerGroup().addTo(map);
     L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
     map.on("zoom", applyLevel).on("zoomend", onZoomEnd);
-    setBasemap(basemapKey);
     map.fitBounds(HOME_BOUNDS, { padding, maxZoom: HOME_MAX_ZOOM, animate: false });
+    basemapCaption.textContent = "高德地图（现代地名）";
+    map.attributionControl.setPrefix(false);
+    map.attributionControl.addAttribution('<a href="https://www.amap.com/" target="_blank" rel="noopener">高德地图</a> · <a href="https://map.amap.com/doc/serviceitem.html" target="_blank" rel="noopener">服务条款</a> · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+    retryBasemap = AtlasBase.attach(map, document.getElementById("geoBase"), state => {
+      problems.tiles = state;
+      refreshStatus();
+    });
     if (window.ResizeObserver) {
       new ResizeObserver(() => {
         map.invalidateSize({ animate: false });
@@ -1015,11 +914,11 @@
     refreshStatus();
   }
 
-  // 左上角的尺度标签、检索入口和底图切换不应被气泡压住：打开前把安全边距设到这些控件的下沿。
+  // 左上角的尺度标签和检索入口不应被气泡压住：打开前把安全边距设到这些控件的下沿。
   function topInset() {
     if (!viewport) return 26;
     const top = viewport.getBoundingClientRect().top;
-    const bottom = [".zoom-state", ".map-search-shortcut", ".basemap-switcher"]
+    const bottom = [".zoom-state", ".map-search-shortcut"]
       .map(selector => document.querySelector(selector))
       .filter(Boolean)
       .reduce((max, node) => Math.max(max, node.getBoundingClientRect().bottom - top), 0);
@@ -1183,7 +1082,6 @@
   function init() {
     ensureDialectIndex();
     buildTimeline();
-    buildBasemapSwitcher();
     initMap();
     setEra(currentEra);
     applyLevel();
@@ -1206,13 +1104,14 @@
     });
     window.addEventListener("online", () => {
       problems.offline = false;
+      refreshStatus();
       retryBasemap();
     });
   }
 
   window.atlasMap = {
     get map() { return map; },
-    get basemap() { return basemapKey; },
+    get basemap() { return "amap"; },
     get level() { return shell.dataset.level || ""; },
     get points() {
       const era = data.eras[currentEra];
@@ -1231,7 +1130,6 @@
       }));
     },
     setEra,
-    setBasemap,
     focusRecord,
     focusHistory,
     dialect: {

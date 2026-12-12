@@ -4,8 +4,8 @@ window.ATLAS_DATA = {
   crs: {
     surveyPoints: "EPSG:4326",
     historicalPoints: "EPSG:4326",
-    display: "EPSG:3857",
-    offsetCorrection: "none"
+    display: "GCJ-02 / Web Mercator",
+    offsetCorrection: "WGS84 to GCJ-02 at display time"
   },
   sources: {
     fangyan: ["扬雄《方言》卷八「虎」", "https://zh.wikisource.org/wiki/方言/卷八"],

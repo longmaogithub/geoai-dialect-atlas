@@ -57,6 +57,7 @@
 
         <div class="map-shell" id="mapShell">
           <div class="map-viewport" id="mapViewport">
+            <div id="geoBase" aria-hidden="true"></div>
             <div class="atlas-map" id="atlasMap" role="application" aria-label="可缩放的中国方言地图"></div>
             <div class="zoom-state" id="zoomState">全国</div>
             <a class="map-search-shortcut" href="#lexicon">检索一个词语</a>
@@ -65,7 +66,6 @@
               <button id="zoomOut" type="button" aria-label="缩小地图">−</button>
               <button id="resetMap" type="button" class="text-button">复位</button>
             </div>
-            <div class="basemap-switcher" id="basemapSwitcher" role="radiogroup" aria-label="底图选择"></div>
             <div class="basemap-status" id="basemapStatus" role="status" aria-live="polite" hidden></div>
             <aside class="dialect-dock" id="dialectDock" aria-label="近现代分区选择" hidden>
               <span class="dialect-dock-level" id="dialectDockLevel">近现代 · 分区核对</span>
@@ -224,15 +224,8 @@
           </p>
           <h3 class="about-subhead">底图、坐标系与地名</h3>
           <p>
-            交互地图以 OpenStreetMap 瓦片为底图，显示的是现代地名，也可以切换到 OpenTopoMap 地形图层。调查点和历史资料点的坐标是 WGS84 经纬度（EPSG:4326），底图瓦片与地图引擎使用 Web 墨卡托投影（EPSG:3857），两者一致，不做偏移校正。历史资料点按文献时期标注，位置为示意。
+            高德地图提供现代地名、道路和水系。方言分区、资料点与迁徙方向都叠加在同一张地图上。调查点和历史资料保留 WGS84 经纬度，显示时统一换算到高德地图的 GCJ-02 坐标。切换时期只更新专题资料，底图始终表示今天的地理环境。
           </p>
-          <p>
-            下方标准地图（审图号 GS(2022)4307）保持原图，仅作静态对照。交互底图不带审图号，公开使用时请遵守地图审核与审图号标注要求。
-          </p>
-          <figure class="standard-map">
-            <img src="assets/china-standard-map-gs2022-4307.jpg" alt="中华人民共和国标准地图，审图号 GS(2022)4307" width="1590" height="1031" loading="lazy" />
-            <figcaption>中华人民共和国标准地图，审图号 GS(2022)4307，边界未作改动。</figcaption>
-          </figure>
         </div>
         <aside class="paper-card">
           <span>课程研究论文</span>
@@ -253,6 +246,7 @@
     <script src="data/atlas-data.js"></script>
     <script src="data/dialect-atlas.js"></script>
     <script src="lexicon-search.js"></script>
+    <script src="amap-base.js"></script>
     <script src="map.js"></script>
     <script src="data/contact-study.js"></script>
     <script src="contact-study.js"></script>
