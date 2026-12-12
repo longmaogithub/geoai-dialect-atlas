@@ -546,6 +546,9 @@ def _merge_ext_corpus(places, forms, analysis_forms, sources, controlled_records
         "used": False, "ext_places": 0, "ext_records": 0,
         "ext_places_with_records": 0, "ext_sources_declared": 0,
         "ext_sources_with_records": 0, "ext_records_by_source": {},
+        "ext_concepts_by_source": {}, "ext_places_by_source": {},
+        "ext_records_controlled_by_source": {},
+        "ext_concepts_overlapping_base": {"raw": {}, "after_alias": {}},
         "ext_concepts_raw": 0, "ext_concepts_controlled": 0,
         "ext_records_controlled": 0, "ext_records_uncontrolled": 0,
         "ext_target_ids": [], "ext_place_targets": {},
@@ -604,6 +607,9 @@ def _merge_ext_corpus(places, forms, analysis_forms, sources, controlled_records
                 entry["sourceIds"].append(sid)
 
     records_by_source: Counter = Counter()
+    concepts_by_source: dict[str, set] = defaultdict(set)
+    places_by_source: dict[str, set] = defaultdict(set)
+    controlled_by_source: Counter = Counter()
     raw_concepts: set[str] = set()
     controlled_concepts_seen: set[str] = set()
     per_place_concepts: dict[str, set] = defaultdict(set)
@@ -625,6 +631,8 @@ def _merge_ext_corpus(places, forms, analysis_forms, sources, controlled_records
         analysis_forms[(pid, concept)].add(form)
         sources[rec.get("sourceId", "survey-corpus-ext")] += 1
         records_by_source[rec.get("sourceId", "survey-corpus-ext")] += 1
+        concepts_by_source[rec.get("sourceId", "survey-corpus-ext")].add(raw_concept)
+        places_by_source[rec.get("sourceId", "survey-corpus-ext")].add(raw_pid)
         raw_concepts.add(raw_concept)
         per_place_concepts[raw_pid].add(raw_concept)
         record_places.add(raw_pid)
@@ -635,11 +643,14 @@ def _merge_ext_corpus(places, forms, analysis_forms, sources, controlled_records
             raw_controlled_records[raw_pid] += 1
             raw_controlled_concepts[raw_pid].add(concept)
             controlled_concepts_seen.add(concept)
+            controlled_by_source[rec.get("sourceId", "survey-corpus-ext")] += 1
             place_sources[pid].add(rec.get("sourceId", "survey-corpus-ext"))
 
     # 合并后按目标点统计覆盖度
     ext_targets = {place_map[p] for p in ext_place_ids}
     sizes = sorted(len(v) for v in per_place_concepts.values())
+    beida_concepts, liu_concepts = load_base_concept_sets()
+    aliased_raw = {CONCEPT_ALIASES.get(c, c) for c in raw_concepts}
 
     return {
         "used": True,
@@ -649,6 +660,23 @@ def _merge_ext_corpus(places, forms, analysis_forms, sources, controlled_records
         "ext_sources_declared": len(payload.get("sources", {})),
         "ext_sources_with_records": len(records_by_source),
         "ext_records_by_source": dict(records_by_source),
+        "ext_concepts_by_source": {
+            k: len(v) for k, v in sorted(concepts_by_source.items())
+        },
+        "ext_places_by_source": {
+            k: len(v) for k, v in sorted(places_by_source.items())
+        },
+        "ext_records_controlled_by_source": dict(sorted(controlled_by_source.items())),
+        "ext_concepts_overlapping_base": {
+            "raw": {
+                "beida1964": len(raw_concepts & beida_concepts),
+                "liu2007": len(raw_concepts & liu_concepts),
+            },
+            "after_alias": {
+                "beida1964": len(aliased_raw & beida_concepts),
+                "liu2007": len(aliased_raw & liu_concepts),
+            },
+        },
         "ext_concepts_raw": len(raw_concepts),
         "ext_concepts_controlled": len(controlled_concepts_seen),
         "ext_records_controlled": controlled_count,

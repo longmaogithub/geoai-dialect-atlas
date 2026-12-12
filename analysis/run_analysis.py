@@ -145,6 +145,12 @@ def summarise_dataset(counties: gd.Counties, lexicon: gd.Lexicon) -> dict:
                 "ext_sources_declared": lexicon.stats["ext_sources_declared"],
                 "ext_sources_with_records": lexicon.stats["ext_sources_with_records"],
                 "ext_records_by_source": lexicon.stats["ext_records_by_source"],
+                "ext_concepts_by_source": lexicon.stats.get("ext_concepts_by_source"),
+                "ext_places_by_source": lexicon.stats.get("ext_places_by_source"),
+                "ext_records_controlled_by_source": lexicon.stats.get(
+                    "ext_records_controlled_by_source"),
+                "ext_concepts_overlapping_base": lexicon.stats.get(
+                    "ext_concepts_overlapping_base"),
                 "ext_concepts_per_place": {
                     "median": lexicon.stats["ext_median_concepts_per_place"],
                     "min": lexicon.stats["ext_min_concepts_per_place"],

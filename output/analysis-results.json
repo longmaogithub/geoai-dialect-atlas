@@ -108,6 +108,31 @@
           "yongziguifan2017": 6020,
           "mcpdict": 1215
         },
+        "ext_concepts_by_source": {
+          "hou2004": 140,
+          "mcpdict": 295,
+          "yongziguifan2017": 3109
+        },
+        "ext_places_by_source": {
+          "hou2004": 15,
+          "mcpdict": 137,
+          "yongziguifan2017": 94
+        },
+        "ext_records_controlled_by_source": {
+          "hou2004": 1789,
+          "mcpdict": 69,
+          "yongziguifan2017": 77
+        },
+        "ext_concepts_overlapping_base": {
+          "raw": {
+            "beida1964": 97,
+            "liu2007": 61
+          },
+          "after_alias": {
+            "beida1964": 117,
+            "liu2007": 61
+          }
+        },
         "ext_concepts_per_place": {
           "median": 8,
           "min": 1,
