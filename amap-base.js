@@ -131,6 +131,7 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
       frame.style.left = (size.x-frame.width)/2+"px";
       frame.style.top = (size.y-frame.height)/2+"px";
       frame.style.transform = "scale("+scale+")";
+      host.setAttribute("aria-busy", "true");
       // 只保留一个视野，避免拖动时向浏览器的后退记录写入 URL。
       active = {frame, center, z, size, scale};
       clearTimeout(timeout);
@@ -139,6 +140,7 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
       frame.addEventListener("load", () => {
         if (frame !== active.frame) return;
         clearTimeout(timeout);
+        host.setAttribute("aria-busy", "false");
         frame.classList.add("ready");
         status("");
       });

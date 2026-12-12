@@ -137,7 +137,10 @@
     L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
     map.on("zoom", applyLevel).on("zoomend", onZoomEnd);
     map.fitBounds(HOME_BOUNDS, { padding, maxZoom: HOME_MAX_ZOOM, animate: false });
-    basemapCaption.textContent = "高德地图（现代地名）";
+    const refresh = el("button","reload-base","刷新底图");
+    refresh.type = "button";
+    refresh.addEventListener("click", () => retryBasemap());
+    basemapCaption.replaceChildren("高德地图（现代地名）",refresh);
     map.attributionControl.setPrefix(false);
     map.attributionControl.addAttribution('<a href="https://www.amap.com/" target="_blank" rel="noopener">高德地图</a> · <a href="https://map.amap.com/doc/serviceitem.html" target="_blank" rel="noopener">服务条款</a> · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
     retryBasemap = AtlasBase.attach(map, document.getElementById("geoBase"), state => {
