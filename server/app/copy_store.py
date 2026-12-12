@@ -1,7 +1,8 @@
 """网站文案：按「点路径」逐条存储，导出时还原成 data/site-copy.json 的嵌套结构。
 
-叶子节点可以是字符串、数字、布尔、数组或对象；数组整体作为一条记录保存，
-这样图层面板、快捷词、来源清单这类列表可以在后台整块编辑。
+叶子节点可以是字符串或数组；数组整体作为一条记录保存，这样图层面板、快捷词、
+来源清单这类列表可以在后台整块编辑。哪些键可以编辑、每个键是什么类型由
+copy_schema 决定——只有站点真正读取的键才开放编辑。
 """
 
 from __future__ import annotations
@@ -10,55 +11,11 @@ import json
 import sqlite3
 from typing import Any
 
+from . import copy_schema
 from .db import bump_data_version, now_iso
 
-DEFAULT_COPY: dict[str, Any] = {
-    "version": "1",
-    "site": {
-        "title": "中国方言地图",
-        "tagline": "查一个词在不同地方怎么说，看方言在历史时期怎么变",
-    },
-    "map": {
-        "zoomLabel": "放大倍数",
-        "resetLabel": "复位",
-        "zoomHint": "输入倍数后地图定位到对应级别",
-    },
-    "layers": [
-        {"id": "dialect-range", "label": "方言分区", "hint": "显示各主要方言的范围"},
-        {"id": "county-attribution", "label": "县级归属", "hint": "放大后按县界显示方言归属"},
-        {"id": "survey-points", "label": "调查点", "hint": "词表调查的地点与坐标精度"},
-        {"id": "historical-region", "label": "文献区域", "hint": "历史时期的方言区域"},
-        {"id": "historical-site", "label": "城址", "hint": "可以定位到具体城址的记录"},
-        {"id": "contact", "label": "接触带", "hint": "不同方言相遇的地带"},
-        {"id": "migration", "label": "迁徙", "hint": "人口迁徙的方向"},
-    ],
-    "search": {
-        "title": "查一个词",
-        "placeholder": "例如：茄子、落苏、番薯",
-        "quickWords": ["茄子", "落苏", "番薯", "外公"],
-        "emptyText": "没有找到相关记录",
-    },
-    "about": {
-        "title": "关于这张地图",
-        "paragraphs": [
-            "地图把五个历史时期放在同一张底图上：汉代、魏晋南北朝、宋代、明清和近现代。切换时期不会改变你正在看的中心和倍数。",
-            "近现代的词条来自公开整理的词表：北京大学《汉语方言词汇》（1964）与刘俐李等《现代汉语方言核心词·特征词集》（2007）。每条记录都能回到原书页码或整理版的行号。",
-            "历史时期的区域、城址、接触带和迁徙方向都写明释地依据和空间精度。范围待考的条目保留原称，放在名录里，不强行落到地图上。",
-        ],
-    },
-    "sources": [
-        {"name": "北京大学《汉语方言词汇》1964（CLDF 整理版 v5.1）", "url": "https://doi.org/10.5281/zenodo.13149151"},
-        {"name": "刘俐李等《现代汉语方言核心词·特征词集》2007（整理版 v1.4）", "url": "https://doi.org/10.5281/zenodo.13254682"},
-        {"name": "《中国语言地图集（第2版）》县级整理表", "url": "https://doi.org/10.5281/zenodo.15897647"},
-        {"name": "项目仓库与完整来源清单", "url": "https://github.com/longmaogithub/geoai-dialect-atlas"},
-    ],
-    "footer": {
-        "note": "底图为高德地图，专题内容由本项目整理。资料有误欢迎反馈。",
-        "links": [
-            {"label": "GitHub", "href": "https://github.com/longmaogithub/geoai-dialect-atlas"},
-        ],
-    },
-}
+#: 仓库里没有 data/site-copy.json 时写入的占位文案（站点读不到会用自己的默认值）。
+DEFAULT_COPY: dict[str, Any] = copy_schema.default_document()
 
 
 def flatten(document: dict[str, Any], prefix: str = "") -> list[tuple[str, Any]]:
@@ -128,25 +85,33 @@ def list_entries(
         params.extend([like, like, like])
     where = (" WHERE " + " AND ".join(clauses)) if clauses else ""
     rows = conn.execute(
-        f"SELECT * FROM copy_entries{where} ORDER BY section, sort_order, key", params
+        f"SELECT * FROM copy_entries{where} ORDER BY sort_order, key", params
     ).fetchall()
-    return [
-        {
-            "key": row["key"],
-            "section": row["section"],
-            "value": _load(row["value"]),
-            "valueType": row["value_type"],
-            "description": row["description"],
-            "sortOrder": row["sort_order"],
-            "updatedAt": row["updated_at"],
-            "updatedBy": row["updated_by"],
-        }
-        for row in rows
-    ]
+    return [_entry_api(row) for row in rows]
+
+
+def _entry_api(row: sqlite3.Row) -> dict[str, Any]:
+    key = row["key"]
+    return {
+        "key": key,
+        "section": row["section"],
+        "value": _load(row["value"]),
+        "valueType": row["value_type"],
+        "description": row["description"],
+        "sortOrder": row["sort_order"],
+        "updatedAt": row["updated_at"],
+        "updatedBy": row["updated_by"],
+        "editable": copy_schema.is_site_key(key),
+        "label": copy_schema.key_label(key),
+        "note": copy_schema.key_note(key),
+    }
 
 
 def get_document(conn: sqlite3.Connection) -> dict[str, Any]:
-    rows = conn.execute("SELECT key, value FROM copy_entries ORDER BY section, sort_order, key").fetchall()
+    """按文件里的原始顺序还原嵌套结构（sort_order 就是导入时的文档顺序）。"""
+    rows = conn.execute(
+        "SELECT key, value FROM copy_entries ORDER BY sort_order, key"
+    ).fetchall()
     return unflatten([(row["key"], _load(row["value"])) for row in rows])
 
 
@@ -158,12 +123,23 @@ def upsert_entry(
     description: str | None = None,
     actor: str = "",
     sort_order: int | None = None,
+    validate: bool = True,
 ) -> dict[str, Any]:
     key = key.strip()
     if not key:
         raise ValueError("文案键不能为空")
+    if validate:
+        copy_schema.validate_entry(key, value)
     existing = conn.execute("SELECT * FROM copy_entries WHERE key = ?", (key,)).fetchone()
-    order = sort_order if sort_order is not None else (existing["sort_order"] if existing else 0)
+    if sort_order is not None:
+        order = sort_order
+    elif existing is not None:
+        order = existing["sort_order"]
+    else:
+        # 新键接在文档末尾，不打乱原有顺序
+        order = int(
+            conn.execute("SELECT COALESCE(MAX(sort_order), -1) + 1 AS n FROM copy_entries").fetchone()["n"]
+        )
     desc = description if description is not None else (existing["description"] if existing else "")
     conn.execute(
         "INSERT INTO copy_entries(key, section, value, value_type, description, sort_order, updated_at, updated_by) "
@@ -175,19 +151,12 @@ def upsert_entry(
     )
     bump_data_version(conn)
     row = conn.execute("SELECT * FROM copy_entries WHERE key = ?", (key,)).fetchone()
-    return {
-        "key": row["key"],
-        "section": row["section"],
-        "value": _load(row["value"]),
-        "valueType": row["value_type"],
-        "description": row["description"],
-        "sortOrder": row["sort_order"],
-        "updatedAt": row["updated_at"],
-        "updatedBy": row["updated_by"],
-    }
+    return _entry_api(row)
 
 
 def delete_entry(conn: sqlite3.Connection, key: str) -> None:
+    if copy_schema.is_site_key(key):
+        raise copy_schema.CopyError(f"{key} 是站点要用的文案，不能删除；可以改成空字符串")
     cursor = conn.execute("DELETE FROM copy_entries WHERE key = ?", (key,))
     if cursor.rowcount == 0:
         raise KeyError(key)
@@ -195,10 +164,12 @@ def delete_entry(conn: sqlite3.Connection, key: str) -> None:
 
 
 def replace_document(conn: sqlite3.Connection, document: dict[str, Any], *, actor: str = "") -> int:
+    copy_schema.validate_document(document)
     conn.execute("DELETE FROM copy_entries")
     count = 0
     for order, (key, value) in enumerate(flatten(document)):
-        upsert_entry(conn, key, value, actor=actor, sort_order=order)
+        # 整份文档已经校验过；站点没读取的键也要原样保存
+        upsert_entry(conn, key, value, actor=actor, sort_order=order, validate=False)
         count += 1
     bump_data_version(conn)
     return count
