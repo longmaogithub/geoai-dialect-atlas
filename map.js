@@ -1881,8 +1881,6 @@
       renderPanel();
       scheduleDeclutter();
     });
-    // 窄屏上图层面板展开会盖住大半个地图，默认收起。
-    if (window.matchMedia && window.matchMedia("(max-width: 720px)").matches) setPanelOpen(false);
   }
 
   // 这些节点由脚本随时改写，文案文件晚到时不能覆盖它们的内容。

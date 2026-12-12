@@ -235,10 +235,15 @@ function renderCoverage() {
     p.textContent = text;
     output.append(p);
   };
-  const values = { name: node ? node.name : "", points: after.points, concepts: after.concepts, sources: after.sources, names: sourceNames(after) };
+  const values = {
+    name: node ? node.name : "",
+    points: after.points, beforePoints: before.points,
+    concepts: after.concepts, beforeConcepts: before.concepts,
+    sources: after.sources, names: sourceNames(after)
+  };
   line(node
-    ? fill(copyText("search.coverageNode", "「{name}」有 {points} 个调查点、{concepts} 个概念，来自 {sources} 部词表（{names}）。"), values)
-    : fill(copyText("search.coverageTotal", "一共 {points} 个调查点、{concepts} 个概念，来自 {sources} 部词表（{names}）。"), values));
+    ? fill(copyText("search.coverageNode", "「{name}」有 {points} 个调查点（{beforePoints} → {points}），{concepts} 个概念，资料来自 {names}。"), values)
+    : fill(copyText("search.coverageTotal", "一共 {points} 个调查点（{beforePoints} → {points}），{concepts} 个概念（{beforeConcepts} → {concepts}），资料来自 {names}。"), values));
   const links = document.createElement("div");
   links.className = "coverage-places";
   function button(text, filter, added) {
@@ -265,9 +270,9 @@ function renderCoverage() {
     const pending = report.nodes.filter(n => n.level === "area" && !n.after.points);
     if (pending.length) line(fill(copyText("search.coveragePendingAreas", "还没有调查点的方言区：{names}。"), { names: join(pending.map(n => n.name)) }));
   } else {
-    if (!after.points) line(copyText("search.coverageEmpty", "这个方言区暂时没有词表调查点。"));
+    if (!after.points) line(copyText("search.coverageEmpty", "这个方言区尚无词表调查点。"));
     if (after.missing.length) line(fill(copyText("search.coveragePendingProvinces", "还没有调查点的省区：{names}。"), { names: join(after.missing) }));
-    if (after.places.includes("Guilin")) line(copyText("search.coverageGuilin", "桂林的调查点归在平话下面。"));
+    if (after.places.includes("Guilin")) line(copyText("search.coverageGuilin", "桂林的调查点按 Pinghua 归入平话。"));
     if (node.id.includes(":mandarin")) line(copyText("search.coverageMandarin", "官话按通行范围细分，完整清单里列出了参考行号。"));
   }
   line(copyText("search.coverageFootnote", "同一个地点的多个词、多个来源合在一起算一个调查点。调查点只代表这个地点，不代表整个省区。"));
@@ -308,7 +313,7 @@ function createRecordCard(record, query) {
     : `<p class="record-source">${escapeHtml(copyText("search.record.sourceLabel", "出处："))}${escapeHtml(record.sourceName)}${escapeHtml(record.locator)}</p>` +
       `<p class="record-source-meta">${escapeHtml(record.edition)}</p>`;
   const place = historical
-    ? fill(copyText("search.record.historicalPlace", "{place}（{date}）"), { place: escapeHtml(record.scope || record.placeName), date: escapeHtml(record.date) })
+    ? [record.scope || record.placeName, record.date].map(escapeHtml).join(" · ")
     : [...new Set([record.province, record.placeName, record.group, record.region])].filter(Boolean).map(escapeHtml).join("｜");
   card.innerHTML = `
       <div class="record-form${record.written ? "" : " unwritten"}">${escapeHtml(record.written ? record.form : copyText("search.record.noWrittenForm", "无字形"))}</div>
