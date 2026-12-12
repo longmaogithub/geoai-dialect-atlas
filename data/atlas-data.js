@@ -399,6 +399,42 @@ window.ATLAS_DATA = {
     "chgis-v6-points": [
       "CHGIS V6 Time Series County Points（哈佛 Dataverse，doi:10.7910/DVN/Q9VOF5）",
       "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/Q9VOF5"
+    ],
+    "mingqing-kezuo-1": [
+      "顾起元《客座赘语》卷一",
+      "https://zh.wikisource.org/wiki/客座贅語/01"
+    ],
+    "mingqing-guangdongxinyu-11": [
+      "屈大均《广东新语》卷十一「土言」",
+      "https://zh.wikisource.org/wiki/廣東新語/卷11"
+    ],
+    "mingqing-xihu-25": [
+      "田汝成《西湖游览志余》卷二十五「委巷丛谈」",
+      "https://zh.wikisource.org/wiki/西湖遊覽志餘/下"
+    ],
+    "mingqing-wuzazu-3": [
+      "谢肇淛《五杂俎》卷三「地部一」",
+      "https://zh.wikisource.org/wiki/五雜俎/卷03"
+    ],
+    "mingqing-taiwanfu-5": [
+      "蒋毓英《台湾府志》卷五「风俗」",
+      "https://zh.wikisource.org/wiki/臺灣府志_(蔣志)/卷05"
+    ],
+    "mingqing-taiwanfu-6": [
+      "蒋毓英《台湾府志》卷六「岁时」",
+      "https://zh.wikisource.org/wiki/臺灣府志_(蔣志)/卷06"
+    ],
+    "mingqing-minxiaoji": [
+      "周亮工《闽小记》卷一",
+      "https://zh.wikisource.org/wiki/閩小記"
+    ],
+    "mingqing-qixiu-26": [
+      "郎瑛《七修类稿》卷二十六「杭音」",
+      "https://zh.wikisource.org/wiki/七修類稿/卷26"
+    ],
+    "osm-relation-288600": [
+      "OpenStreetMap 关系 288600「北京市东城区」（数据 © OpenStreetMap contributors，ODbL 1.0）",
+      "https://www.openstreetmap.org/relation/288600"
     ]
   },
   "eras": [
@@ -4093,6 +4129,664 @@ window.ATLAS_DATA = {
             "nongzheng"
           ],
           "basis": "元扈先生所记传闻未指明番藷种源的具体港口，保留原称。"
+        },
+        {
+          "id": "mingqing-nanjing",
+          "kind": "site",
+          "name": "南京（留都）",
+          "original": "留都、南都",
+          "placeId": "南京",
+          "date": "明万历（1617 年前后）",
+          "precision": "城址级",
+          "sources": [
+            "mingqing-kezuo-1",
+            "chgis-v6-points"
+          ],
+          "basis": "顾起元为南京人，卷一「方言」「辨訛」「鳥獸呼音」皆以「南都」「留都」起首，「市井」条并举三山街、斗门桥、三牌楼、弓箭坊、木匠营、钞库街、应天府街等明代街巷，可证所记为南京城内外。坐标取 CHGIS V6 县点 1700 年上元县（系统号 40547，今江苏南京市区）。",
+          "coordinates": [
+            32.05256,
+            118.76899
+          ]
+        },
+        {
+          "id": "mingqing-guangzhou",
+          "kind": "site",
+          "name": "广州",
+          "original": "廣州",
+          "placeId": "广州",
+          "date": "清康熙年间",
+          "precision": "城址级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "《广东新语》卷十一「土言」以「廣州謂……」起首的条目最多，所记为广州城一带的通行说法；同条并称「番愚（番禺）謂人曰寅」，番禺与南海同为广州附郭首县。坐标取 CHGIS V6 县点 1700 年南海县（系统号 42197，广东省广州市）。",
+          "coordinates": [
+            23.13462,
+            113.25607
+          ]
+        },
+        {
+          "id": "mingqing-dongguan",
+          "kind": "site",
+          "name": "东莞",
+          "original": "東莞",
+          "placeId": "东莞",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」有数条径以「東莞」起首（女子称谓、曾祖称谓、语讹、形容词），并记「東莞之南頭」一语。坐标取 CHGIS V6 县点 1700 年东莞县（系统号 42205，广东省东莞县）。",
+          "coordinates": [
+            23.04662,
+            113.74982
+          ]
+        },
+        {
+          "id": "mingqing-yangchun",
+          "kind": "site",
+          "name": "阳春",
+          "original": "陽春",
+          "placeId": "阳春",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」记「陽春謂外祖父曰翁爹，外祖母曰婆爹，自稱則曰儂」，为该县特有的亲属称谓。坐标取 CHGIS V6 县点 1700 年阳春县（系统号 42291，广东省阳春县北春湾镇）。",
+          "coordinates": [
+            22.44018,
+            111.94008
+          ]
+        },
+        {
+          "id": "mingqing-gaoming",
+          "kind": "site",
+          "name": "高明",
+          "original": "高明",
+          "placeId": "高明",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」记「高明謂外祖父曰公低，外祖母曰婆低」，与阳春的「翁爹／婆爹」形成对照。坐标取 CHGIS V6 县点 1700 年高明县（系统号 42325，广东省高明县明城镇）。",
+          "coordinates": [
+            22.88904,
+            112.84849
+          ]
+        },
+        {
+          "id": "mingqing-xinhui",
+          "kind": "site",
+          "name": "新会",
+          "original": "新會",
+          "placeId": "新会",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」记「新會則曰長仔，或曰屘」「新會曰流，指何處曰蓬蓬」，又记「新會音多以平仄相易，如通作痛，痛作通」。坐标取 CHGIS V6 县点 1700 年新会县（系统号 42218，广东省新会县）。",
+          "coordinates": [
+            22.52658,
+            113.0384
+          ]
+        },
+        {
+          "id": "mingqing-huizhou",
+          "kind": "site",
+          "name": "惠州",
+          "original": "惠州",
+          "placeId": "惠州",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」记奴仆「惠州曰賴子，言主人所賴者也」。惠州为府名，府治归善县，坐标取 CHGIS V6 县点 1700 年归善县（系统号 42168，今广东惠州市）。",
+          "coordinates": [
+            23.08979,
+            114.41498
+          ]
+        },
+        {
+          "id": "mingqing-xiangshan",
+          "kind": "site",
+          "name": "香山",
+          "original": "香山",
+          "placeId": "香山",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」记「香山謂佃而服役者曰入倩，謂田主曰使頭」「香山謂人曰能」，并记香山中秋与发引的习俗名目。坐标取 CHGIS V6 县点 1700 年香山县（系统号 42226，今广东中山市）。",
+          "coordinates": [
+            22.52581,
+            113.3736
+          ]
+        },
+        {
+          "id": "mingqing-shunde",
+          "kind": "site",
+          "name": "顺德",
+          "original": "順德",
+          "placeId": "顺德",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」记「順德曰仙，曰欣」「順德謂欺曰到」，并引《史记》《索隐》释「到」为欺。坐标取 CHGIS V6 县点 1700 年顺德县（系统号 42202，广东省顺德县）。",
+          "coordinates": [
+            22.84786,
+            113.25392
+          ]
+        },
+        {
+          "id": "mingqing-xingning",
+          "kind": "site",
+          "name": "兴宁",
+          "original": "興寧",
+          "placeId": "兴宁",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」记「興寧、長樂人曰哎子」，兴宁、长乐并称，指粤东两县。坐标取 CHGIS V6 县点 1700 年兴宁县（系统号 42582，广东省兴宁市；同名湖南兴宁县为系统号 41697，不取）。",
+          "coordinates": [
+            24.13869,
+            115.72735
+          ]
+        },
+        {
+          "id": "mingqing-changle",
+          "kind": "site",
+          "name": "长乐",
+          "original": "長樂",
+          "placeId": "长乐",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "同上条，「興寧、長樂人曰哎子」。坐标取 CHGIS V6 县点 1700 年长乐县（系统号 42587，广东省五华县；同名福建长乐县为系统号 40828，不取）。",
+          "coordinates": [
+            24.06605,
+            115.61644
+          ]
+        },
+        {
+          "id": "mingqing-zengcheng",
+          "kind": "site",
+          "name": "增城",
+          "original": "增城",
+          "placeId": "增城",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」记「增城謂屋曰竄」，为该县特有的说法。坐标取 CHGIS V6 县点 1700 年增城县（系统号 42214，广东省增城县）。",
+          "coordinates": [
+            23.29256,
+            113.82916
+          ]
+        },
+        {
+          "id": "mingqing-longmen",
+          "kind": "site",
+          "name": "龙门",
+          "original": "龍門",
+          "placeId": "龙门",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」记「龍門謂娶婦時置酒延賓以迎之，曰接路」。坐标取 CHGIS V6 县点 1700 年龙门县（系统号 42210，广东省龙门县；同名河北龙门县为系统号 88270，不取）。",
+          "coordinates": [
+            23.73928,
+            114.24309
+          ]
+        },
+        {
+          "id": "mingqing-gaoyao",
+          "kind": "site",
+          "name": "高要",
+          "original": "高要",
+          "placeId": "高要",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」记「高要人謂婿曰郎家」。高要为肇庆府附郭首县，坐标取 CHGIS V6 县点 1700 年高要县（系统号 42266，广东省高要县）。",
+          "coordinates": [
+            23.05692,
+            112.45316
+          ]
+        },
+        {
+          "id": "mingqing-haifeng",
+          "kind": "site",
+          "name": "海丰",
+          "original": "海豐",
+          "placeId": "海丰",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」记「海豐方言，其濱海者，大約與潮相近……其屬於山者，語又不同」，一县之内已分滨海与山地两套说法。坐标取 CHGIS V6 县点 1700 年海丰县（系统号 42180，广东省海丰县；同名山东海丰县为系统号 85565，不取）。",
+          "coordinates": [
+            22.97571,
+            115.33481
+          ]
+        },
+        {
+          "id": "mingqing-xining",
+          "kind": "site",
+          "name": "西宁",
+          "original": "西寧",
+          "placeId": "西宁",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」记「西寧謂魚種曰魚口，小豬曰豬口」，与广州以「春」称卵、以「仔」称小物的格局不同。坐标取 CHGIS V6 县点 1700 年西宁县（系统号 42646，广东省郁南县南建城镇；同名山西西宁县为系统号 88272，不取）。",
+          "coordinates": [
+            23.14552,
+            111.54056
+          ]
+        },
+        {
+          "id": "mingqing-qiongzhou",
+          "kind": "site",
+          "name": "琼州",
+          "original": "瓊",
+          "placeId": "琼州",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」记「瓊語有數種，曰東語，又曰客語，似閩音」，是琼州府境内汉语方言分层的第一手记录。坐标取 CHGIS V6 县点 1700 年琼山县（系统号 42455，琼州府附郭首县）。",
+          "coordinates": [
+            20.00817,
+            110.35794
+          ]
+        },
+        {
+          "id": "mingqing-nantou",
+          "kind": "site",
+          "name": "南头（新安）",
+          "original": "東莞之南頭",
+          "placeId": "南头",
+          "date": "清康熙年间",
+          "precision": "县级",
+          "sources": [
+            "mingqing-guangdongxinyu-11",
+            "chgis-v6-points"
+          ],
+          "basis": "「土言」记「東莞之南頭謂刀曰多」。南头为明代新安县治，屈大均仍沿旧属称「東莞之南頭」。坐标取 CHGIS V6 县点 1700 年新安县（系统号 42207，广东省深圳市南头）。",
+          "coordinates": [
+            22.54515,
+            113.91858
+          ]
+        },
+        {
+          "id": "mingqing-hangzhou",
+          "kind": "site",
+          "name": "杭州",
+          "original": "杭人",
+          "placeId": "杭州",
+          "date": "明嘉靖（1547 年前后）",
+          "precision": "城址级",
+          "sources": [
+            "mingqing-xihu-25",
+            "chgis-v6-points"
+          ],
+          "basis": "田汝成《西湖游览志余》卷二十五「委巷丛谈」屡以「杭人」「杭諺」「杭人市語」起首，所记为杭州城内的市井说法与谚语。坐标取 CHGIS V6 县点 1700 年钱塘县（系统号 40079，杭州府附郭首县）。",
+          "coordinates": [
+            30.29412,
+            120.16862
+          ]
+        },
+        {
+          "id": "mingqing-fuzhou",
+          "kind": "site",
+          "name": "福州",
+          "original": "閩中、吾郡",
+          "placeId": "福州",
+          "date": "明万历至天启年间",
+          "precision": "城址级",
+          "sources": [
+            "mingqing-wuzazu-3",
+            "chgis-v6-points"
+          ],
+          "basis": "谢肇淛为福建长乐人，《五杂俎》卷三以「吾閩」「吾郡」称福建、福州府；「吾郡城內外溫泉共十五處，而其一在湯門外」中的汤门为福州城东门，同卷「閩中方言：家中小巷謂之弄」亦属福州一带的说法。坐标取 CHGIS V6 县点 1700 年闽县（系统号 40172，福建省福州市）。",
+          "coordinates": [
+            26.07395,
+            119.32158
+          ]
+        },
+        {
+          "id": "mingqing-taiwan",
+          "kind": "site",
+          "name": "台湾府（台湾县）",
+          "original": "臺灣、郡治",
+          "placeId": "台湾府",
+          "date": "清康熙二十四年（1685）",
+          "precision": "城址级",
+          "sources": [
+            "mingqing-taiwanfu-5",
+            "mingqing-taiwanfu-6",
+            "chgis-v6-points"
+          ],
+          "basis": "蒋毓英《台湾府志》卷五「风俗」称「民非土著，逋逃之淵藪，五方所集處，未盡同風而易俗」，并记「郭外之鄉……總名之曰草地」；卷六「岁时」所记贺正、闹厅、闹元宵、合福、上坟、洗佛、长命缕等均为台湾府治一带的岁时名目。坐标取 CHGIS V6 县点 1700 年台湾县（系统号 40348，台湾省台南市）。",
+          "coordinates": [
+            23.00415,
+            120.20026
+          ]
+        },
+        {
+          "id": "mingqing-wu",
+          "kind": "region",
+          "name": "吴人",
+          "original": "吳人",
+          "placeId": "吴人",
+          "date": "明万历（1617 年前后）",
+          "precision": "跨地域示意",
+          "sources": [
+            "mingqing-kezuo-1"
+          ],
+          "basis": "顾起元在「父母稱謂」条中以「吳人」与「留都」「閩人」「齊人」并举，只给出称谓的归属人群，未划界。此处以苏松嘉湖一带概示「吳人」所指，面为示意轮廓，不作方言分区界线。",
+          "coordinates": [
+            [
+              31.6,
+              120.2
+            ],
+            [
+              31.4,
+              121.3
+            ],
+            [
+              30.8,
+              121.6
+            ],
+            [
+              30.3,
+              121.0
+            ],
+            [
+              30.2,
+              120.0
+            ],
+            [
+              30.7,
+              119.6
+            ],
+            [
+              31.3,
+              119.9
+            ]
+          ]
+        },
+        {
+          "id": "mingqing-minren",
+          "kind": "region",
+          "name": "闽人",
+          "original": "閩人",
+          "placeId": "闽人",
+          "date": "明万历（1617 年前后）至清初",
+          "precision": "跨地域示意",
+          "sources": [
+            "mingqing-kezuo-1",
+            "mingqing-minxiaoji"
+          ],
+          "basis": "顾起元「父母稱謂」条记「閩人曰郎罷」「閩人曰郎奶」，与「留都」「吳人」「齊人」并举，未指明具体州县。此处以今福建一带概示，轮廓为示意，不作方言分区界线。又《闽小记》卷一「沒子」条以「閩地有小蟲若微塵」起首，「土筍」条称「閩人誤呼為筍」，「莆田宋去損祖謙閩酒曲」注称「閩人讀醅為妹」，均未限州县；《四库全书总目》称该书「自始至終，皆談閩事，究為方志之支流」。",
+          "coordinates": [
+            [
+              28.3,
+              116.0
+            ],
+            [
+              28.0,
+              119.5
+            ],
+            [
+              26.5,
+              120.0
+            ],
+            [
+              25.0,
+              118.8
+            ],
+            [
+              23.8,
+              117.3
+            ],
+            [
+              24.6,
+              116.0
+            ],
+            [
+              26.5,
+              116.0
+            ]
+          ]
+        },
+        {
+          "id": "mingqing-qi",
+          "kind": "region",
+          "name": "齐人",
+          "original": "齊人",
+          "placeId": "齐人",
+          "date": "明万历（1617 年前后）",
+          "precision": "跨地域示意",
+          "sources": [
+            "mingqing-kezuo-1"
+          ],
+          "basis": "顾起元「父母稱謂」条记「齊人曰阿㜷……又曰嬭」，与「留都」「吳人」「閩人」并举。「齊」在此为古称，未指明州县。此处以今山东一带概示，轮廓为示意。",
+          "coordinates": [
+            [
+              37.5,
+              116.0
+            ],
+            [
+              37.6,
+              119.5
+            ],
+            [
+              36.5,
+              120.3
+            ],
+            [
+              35.5,
+              119.0
+            ],
+            [
+              35.0,
+              116.5
+            ],
+            [
+              36.0,
+              115.5
+            ]
+          ]
+        },
+        {
+          "id": "mingqing-zhangquan-contact",
+          "kind": "contact",
+          "name": "漳、泉言语入台湾",
+          "original": "彰、泉言語、中州語",
+          "date": "清康熙二十四年（1685）",
+          "precision": "起讫城市示意",
+          "sources": [
+            "mingqing-taiwanfu-5",
+            "chgis-v6-points"
+          ],
+          "basis": "《台湾府志》卷五「风俗」记「番中亦有聰慧能通彰、泉言語，間能作中州語者。若半線以上，則非使令之所能及也」，是漳、泉话与中州语在台湾府并行的直接记录。起点取 CHGIS V6 县点 1700 年龙溪县（系统号 40328，漳州府治）与晋江县（系统号 40257，泉州府治），终点取台湾县（系统号 40348）。仅为起讫示意，不代表实际航线。",
+          "direction": "漳州、泉州 → 台湾府；与中州语并行，未定单向",
+          "coordinates": [
+            [
+              24.51174,
+              117.65305
+            ],
+            [
+              24.90964,
+              118.58991
+            ],
+            [
+              23.00415,
+              120.20026
+            ]
+          ]
+        },
+        {
+          "id": "mingqing-leqing",
+          "kind": "site",
+          "name": "乐清",
+          "original": "樂清人",
+          "placeId": "乐清",
+          "date": "清初（周亮工 1612—1672）",
+          "precision": "县级",
+          "sources": [
+            "mingqing-minxiaoji",
+            "chgis-v6-points"
+          ],
+          "basis": "《闽小记》卷一「土筍」条记「謝在杭作泥筍，樂清人呼為沙蒜」，以「樂清人」与闽人并举，「樂清」即浙江温州府乐清县。坐标取 CHGIS V6 县点 1700 年乐清县（系统号 40680，今浙江乐清县治乐成镇）。",
+          "coordinates": [
+            28.13068,
+            120.95769
+          ]
+        },
+        {
+          "id": "mingqing-yanping",
+          "kind": "site",
+          "name": "延平府（南平）",
+          "original": "延平一郡、延人",
+          "placeId": "延平府",
+          "date": "清初（周亮工 1612—1672）",
+          "precision": "县级",
+          "sources": [
+            "mingqing-minxiaoji",
+            "chgis-v6-points"
+          ],
+          "basis": "《闽小记》卷一「線蟲」条以「延平一郡人皆接竹取水」起首，同卷「莆田宋去損祖謙閩酒曲」注又云「短白即延之水酒，延人至今猶用宋錢相貿易」，两处「延」均指延平府，府治为南平县。坐标取 CHGIS V6 县点 1700 年南平县（系统号 40308，福建省南平市）。",
+          "coordinates": [
+            26.64217,
+            118.16918
+          ]
+        },
+        {
+          "id": "mingqing-jingshi",
+          "kind": "site",
+          "name": "京师（北京）",
+          "original": "京師",
+          "placeId": "京师",
+          "date": "清初（周亮工 1612—1672）",
+          "precision": "城址级",
+          "sources": [
+            "mingqing-minxiaoji",
+            "osm-relation-288600"
+          ],
+          "basis": "《闽小记》卷一「沒子」条以「閩地」「江南」「京師」三地并举，「京師卑濕處亦有之，俗名金剛鑽」中的京师即北京。CHGIS V6 县点未收顺天府大兴、宛平两县，故坐标取 OpenStreetMap 关系 288600「北京市东城区」的中心点（Nominatim 检索「北京市东城区」所得，39.9269012, 116.4100395），即明清北京内城所在。",
+          "coordinates": [
+            39.9269012,
+            116.4100395
+          ]
+        },
+        {
+          "id": "mingqing-jiangnan",
+          "kind": "region",
+          "name": "江南",
+          "original": "江南人",
+          "placeId": "江南",
+          "date": "清初（周亮工 1612—1672）",
+          "precision": "跨地域示意",
+          "sources": [
+            "mingqing-minxiaoji"
+          ],
+          "basis": "《闽小记》卷一「沒子」条记闽地小虫「名沒子，江南人謂之莫」，「江南」与「閩地」「京師」并举，未指州县。此处以长江下游南岸（南京至杭州一带）概示，轮廓为示意，不作方言分区界线。",
+          "coordinates": [
+            [
+              32.0,
+              118.6
+            ],
+            [
+              31.7,
+              120.6
+            ],
+            [
+              31.0,
+              121.4
+            ],
+            [
+              30.3,
+              120.6
+            ],
+            [
+              29.9,
+              119.4
+            ],
+            [
+              30.4,
+              118.0
+            ],
+            [
+              31.3,
+              117.2
+            ],
+            [
+              32.0,
+              117.8
+            ]
+          ]
+        },
+        {
+          "id": "mingqing-hangzhou-bianyin",
+          "kind": "contact",
+          "name": "汴音入杭州城",
+          "original": "汴人、汴音",
+          "date": "明嘉靖（郎瑛 1487—1566）",
+          "precision": "起讫城市示意",
+          "sources": [
+            "mingqing-qixiu-26",
+            "chgis-v6-points"
+          ],
+          "basis": "郎瑛《七修类稿》卷二十六「杭音」记「城中語音，好於他郡，蓋初皆汴人，扈宋南渡，遂家焉。故至今與汴音頗相似」，「杭音」即该条标题，「城中」指杭州城，「汴」即北宋都城东京开封府。起点取 CHGIS V6 县点 1700 年祥符县（系统号 44316，开封府治），终点取钱塘县（系统号 40079，杭州府治）。仅为起讫示意，不代表实际路线。",
+          "direction": "汴京（开封）→ 杭州城；南渡汴人定居城中，江干一带仍存杭人旧音",
+          "coordinates": [
+            [
+              34.79006,
+              114.34618
+            ],
+            [
+              30.29412,
+              120.16862
+            ]
+          ]
         }
       ]
     },
