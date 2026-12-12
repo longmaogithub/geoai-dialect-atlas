@@ -16,11 +16,11 @@ from pydantic import BaseModel, Field
 from .. import audit, github_publish
 from ..config import get_settings
 from ..deps import Admin, client_ip, get_conn, require_admin
-from ..exporter import build_publish_targets
+from ..exporter import PUBLISH_TARGETS, build_publish_targets
 
 router = APIRouter()
 
-ALL_TARGETS = ["survey-corpus", "historical-atlas", "historical-lexicon", "site-copy", "site-config"]
+ALL_TARGETS = list(PUBLISH_TARGETS)
 
 
 class GitHubOptions(BaseModel):
@@ -45,11 +45,25 @@ def _resolve_output_dir(raw: str | None) -> Path:
     return path if path.is_absolute() else (Path.cwd() / path).resolve()
 
 
+def _repo_text(name: str) -> str | None:
+    path = get_settings().data_dir / name
+    if not path.exists():
+        return None
+    try:
+        return path.read_text(encoding="utf-8")
+    except OSError:  # pragma: no cover - 读不到就当作没有
+        return None
+
+
 @router.get("/status")
 def publish_status(admin: Admin = Depends(require_admin)) -> dict:
     settings = get_settings()
     return {
         "targets": ALL_TARGETS,
+        "targetInfo": [
+            {"target": target, "file": filename, "label": label, "protected": protected}
+            for target, (filename, label, protected) in PUBLISH_TARGETS.items()
+        ],
         "outputDir": str(settings.publish_dir),
         "repoRoot": str(settings.repo_root),
         "dataDir": str(settings.data_dir),
@@ -80,9 +94,12 @@ def publish_preview(
             {
                 "name": name,
                 "target": item["target"],
+                "label": item.get("label", ""),
                 "protected": item["protected"],
                 "bytes": len(item["content"].encode("utf-8")),
                 "exists": (output_dir / name).exists(),
+                # 发布前的自检：导出结果与仓库里的现有文件是否完全一致
+                "sameAsRepo": _repo_text(name) == item["content"],
                 "preview": item["content"][:4000],
             }
             for name, item in built.items()

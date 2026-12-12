@@ -14,7 +14,13 @@ from pathlib import Path
 
 SERVER_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = SERVER_DIR.parent
+DATA_DIR = REPO_ROOT / "data"
 sys.path.insert(0, str(SERVER_DIR))
+
+
+def load_json(name: str) -> dict:
+    """从仓库数据文件读取，测试里的数量都从这里推导，不写死。"""
+    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
 
 TEST_PASSWORD = "TestPass!2026"  # 仅用于本测试库，不对应任何真实环境
 
@@ -204,21 +210,56 @@ class ApiTestCase(unittest.TestCase):
     # ------------------------------------------------------------------ 文案
 
     def test_copy_roundtrip(self) -> None:
-        entry = self.client.post(
-            "/api/copy/entries",
-            headers=self.headers,
-            json={"key": "test.note", "value": "一句话", "description": "测试"},
-        )
-        self.assertEqual(entry.status_code, 201, entry.text)
+        original = self.client.get("/api/copy/document", headers=self.headers).json()
+        self.assertIn("site", original)
+
         updated = self.client.put(
-            "/api/copy/entries/test.note", headers=self.headers, json={"value": ["数组", "值"]}
+            "/api/copy/entries/site.title", headers=self.headers, json={"value": "测试站名"}
         )
-        self.assertEqual(updated.json()["value"], ["数组", "值"])
+        self.assertEqual(updated.status_code, 200, updated.text)
         document = self.client.get("/api/copy/document", headers=self.headers).json()
-        self.assertEqual(document["test"]["note"], ["数组", "值"])
-        self.assertIn("site", document)
+        self.assertEqual(document["site"]["title"], "测试站名")
+
+        # 站点读取的键不能删，类型也要对
         self.assertEqual(
-            self.client.delete("/api/copy/entries/test.note", headers=self.headers).status_code, 200
+            self.client.delete("/api/copy/entries/site.title", headers=self.headers).status_code,
+            400,
+        )
+        self.assertEqual(
+            self.client.put(
+                "/api/copy/entries/site.title", headers=self.headers, json={"value": 123}
+            ).status_code,
+            400,
+        )
+        self.assertEqual(
+            self.client.put(
+                "/api/copy/entries/layers", headers=self.headers, json={"value": "不是数组"}
+            ).status_code,
+            400,
+        )
+
+        # 站点没有读取的键不能在后台编辑
+        self.assertEqual(
+            self.client.post(
+                "/api/copy/entries", headers=self.headers, json={"key": "site.tagline", "value": "x"}
+            ).status_code,
+            400,
+        )
+
+        restored = self.client.put(
+            "/api/copy/entries/site.title",
+            headers=self.headers,
+            json={"value": original["site"]["title"]},
+        )
+        self.assertEqual(restored.status_code, 200, restored.text)
+
+    def test_copy_schema_lists_site_keys(self) -> None:
+        schema = self.client.get("/api/copy/schema", headers=self.headers).json()
+        self.assertGreater(len(schema["stringKeys"]), 0)
+        self.assertIn("site.title", schema["stringKeys"])
+        self.assertIn("layers", [item["key"] for item in schema["arrayKeys"]])
+        self.assertEqual(
+            schema["total"], len(schema["stringKeys"]) + len(schema["arrayKeys"])
         )
 
     # ------------------------------------------------------------------ 导入导出
@@ -228,7 +269,9 @@ class ApiTestCase(unittest.TestCase):
             "/api/export/places", headers=self.headers, params={"format": "json"}
         )
         self.assertEqual(exported.status_code, 200)
-        self.assertTrue(any(item["id"] == "Beijing" for item in exported.json()))
+        self.assertTrue(
+            any(item["id"] == "survey-supplement:Beijing" for item in exported.json())
+        )
 
         csv_text = self.client.get(
             "/api/export/records", headers=self.headers, params={"format": "csv", "limit": 5}
@@ -262,28 +305,32 @@ class ApiTestCase(unittest.TestCase):
     # ------------------------------------------------------------------ 发布
 
     def test_publish_writes_files_and_respects_overwrite(self) -> None:
+        publish_dir = Path(os.environ["ATLAS_PUBLISH_DIR"])
+        for name in ("survey-supplement.json", "site-config.js"):
+            (publish_dir / name).unlink(missing_ok=True)
+
         preview = self.client.post(
-            "/api/publish/preview", headers=self.headers, json={"targets": ["survey-corpus"]}
+            "/api/publish/preview", headers=self.headers, json={"targets": ["survey-supplement"]}
         )
         self.assertEqual(preview.status_code, 200)
-        self.assertEqual(preview.json()["files"][0]["name"], "survey-corpus.json")
+        self.assertEqual(preview.json()["files"][0]["name"], "survey-supplement.json")
 
         first = self.client.post(
-            "/api/publish", headers=self.headers, json={"targets": ["survey-corpus", "site-config"]}
+            "/api/publish", headers=self.headers, json={"targets": ["survey-supplement", "site-config"]}
         )
         actions = {item["name"]: item["action"] for item in first.json()["files"]}
-        self.assertEqual(actions["survey-corpus.json"], "written")
+        self.assertEqual(actions["survey-supplement.json"], "written")
         self.assertEqual(actions["site-config.js"], "written")
 
         second = self.client.post(
-            "/api/publish", headers=self.headers, json={"targets": ["survey-corpus"]}
+            "/api/publish", headers=self.headers, json={"targets": ["survey-supplement"]}
         )
         self.assertEqual(second.json()["files"][0]["action"], "skipped")
 
         third = self.client.post(
             "/api/publish",
             headers=self.headers,
-            json={"targets": ["survey-corpus"], "overwrite": True},
+            json={"targets": ["survey-supplement"], "overwrite": True},
         )
         self.assertEqual(third.json()["files"][0]["action"], "written")
 
@@ -291,6 +338,188 @@ class ApiTestCase(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("https://example.invalid", config_text)
+
+    # ------------------------------------------------------------------ 导入与导出比对
+
+    def test_import_covers_every_data_file(self) -> None:
+        """五个数据文件都要进库；数量从文件推导，不写死。"""
+        stats = self.client.get("/api/stats", headers=self.headers).json()["counts"]
+        supplement = load_json("survey-supplement.json")
+        lexicon = load_json("lexicon-records.json")
+        ext = load_json("survey-corpus-ext.json")
+        historical = load_json("historical-lexicon.json")
+
+        self.assertGreaterEqual(
+            stats["records"],
+            len(supplement["records"]) + len(lexicon["records"]) + len(ext["records"]),
+        )
+        self.assertGreaterEqual(
+            stats["places"],
+            len(supplement["places"])
+            + len(lexicon["places"])
+            + len(ext["places"])
+            + len(historical["places"]),
+        )
+        self.assertGreaterEqual(
+            stats["concepts"], len(supplement["concepts"]) + len(lexicon["concepts"])
+        )
+        self.assertGreaterEqual(
+            stats["historical-words"],
+            sum(len(passage.get("words", [])) for passage in historical["passages"]),
+        )
+        self.assertGreaterEqual(stats["sources"], len(ext["sources"]))
+
+        for dataset, expected in (
+            ("survey-supplement", len(supplement["records"])),
+            ("lexicon-records", len(lexicon["records"])),
+            ("survey-corpus-ext", len(ext["records"])),
+        ):
+            listed = self.client.get(
+                "/api/records", headers=self.headers, params={"dataset": dataset, "limit": 1}
+            )
+            self.assertGreaterEqual(listed.json()["total"], expected)
+
+    def test_export_is_identical_to_repo_files(self) -> None:
+        """未改动任何数据时，导出结果必须与仓库里的文件逐字节一致。"""
+        preview = self.client.post(
+            "/api/publish/preview",
+            headers=self.headers,
+            json={
+                "targets": [
+                    "survey-supplement",
+                    "lexicon-records",
+                    "survey-corpus-ext",
+                    "historical-lexicon",
+                    "atlas-data",
+                    "site-copy",
+                ]
+            },
+        )
+        self.assertEqual(preview.status_code, 200, preview.text)
+        files = {item["name"]: item for item in preview.json()["files"]}
+        self.assertEqual(len(files), 6)
+        for name, item in files.items():
+            self.assertTrue(item["sameAsRepo"], f"{name} 与仓库文件不一致")
+
+    def test_modified_entry_is_the_only_difference(self) -> None:
+        """改一条记录后重新导出，只有被改的条目不同。"""
+        record_id = "survey-supplement:liu2007:Beijing-91_vomit-1"
+        before = self.client.get(f"/api/records/{record_id}", headers=self.headers).json()
+        patched = self.client.patch(
+            f"/api/records/{record_id}", headers=self.headers, json={"word": "吐了"}
+        )
+        self.assertEqual(patched.status_code, 200, patched.text)
+        try:
+            published = self.client.post(
+                "/api/publish",
+                headers=self.headers,
+                json={"targets": ["survey-supplement"], "overwrite": True},
+            )
+            self.assertEqual(published.status_code, 200, published.text)
+            written = (Path(os.environ["ATLAS_PUBLISH_DIR"]) / "survey-supplement.json").read_text(
+                encoding="utf-8"
+            )
+            original = (DATA_DIR / "survey-supplement.json").read_text(encoding="utf-8")
+            self.assertNotEqual(written, original)
+            # 整份文件只多了一个字，说明没有被改动的条目都原样写回
+            self.assertEqual(len(written), len(original) + 1)
+
+            expected = json.loads(original)
+            actual = json.loads(written)
+            for key in ("sources", "places", "concepts"):
+                self.assertEqual(expected[key], actual[key])
+            self.assertEqual(len(expected["records"]), len(actual["records"]))
+            changed = [
+                (left, right)
+                for left, right in zip(expected["records"], actual["records"])
+                if left != right
+            ]
+            self.assertEqual(len(changed), 1)
+            left, right = changed[0]
+            self.assertEqual(left["form"], "吐")
+            self.assertEqual(right["form"], "吐了")
+            self.assertEqual(
+                {k: v for k, v in left.items() if k != "form"},
+                {k: v for k, v in right.items() if k != "form"},
+            )
+        finally:
+            self.client.patch(
+                f"/api/records/{record_id}", headers=self.headers, json={"word": before["word"]}
+            )
+
+    def test_character_records_are_validated(self) -> None:
+        """字音的 word 只能是单字或 IDS，且必须填读音。"""
+        bad_word = self.client.post(
+            "/api/records",
+            headers=self.headers,
+            json={
+                "id": "t-char-bad",
+                "concept": "太阳",
+                "word": "日头",
+                "entryKind": "character",
+                "phonetic": "ŋit",
+            },
+        )
+        self.assertEqual(bad_word.status_code, 400, bad_word.text)
+
+        no_phonetic = self.client.post(
+            "/api/records",
+            headers=self.headers,
+            json={"id": "t-char-bad", "concept": "太阳", "word": "日", "entryKind": "character"},
+        )
+        self.assertEqual(no_phonetic.status_code, 400, no_phonetic.text)
+
+        created = self.client.post(
+            "/api/records",
+            headers=self.headers,
+            json={
+                "id": "t-char",
+                "concept": "太阳",
+                "word": "日",
+                "entryKind": "character",
+                "phonetic": "ŋit",
+            },
+        )
+        self.assertEqual(created.status_code, 201, created.text)
+        self.assertEqual(created.json()["entryKind"], "character")
+
+        # 来源提供的是字音时，不能按词条保存
+        character_source = self.client.post(
+            "/api/sources",
+            headers=self.headers,
+            json={"id": "t-char-src", "name": "字音来源", "entryKind": "character"},
+        )
+        self.assertEqual(character_source.status_code, 201, character_source.text)
+        mismatch = self.client.post(
+            "/api/records",
+            headers=self.headers,
+            json={
+                "id": "t-char-mismatch",
+                "concept": "太阳",
+                "word": "日头",
+                "sourceId": "t-char-src",
+                "entryKind": "lexeme",
+            },
+        )
+        self.assertEqual(mismatch.status_code, 400, mismatch.text)
+
+        for path in ("/api/records/t-char", "/api/sources/t-char-src"):
+            self.assertEqual(self.client.delete(path, headers=self.headers).status_code, 200)
+
+    def test_imported_records_keep_entry_kind(self) -> None:
+        """导入时按来源区分词条与字音。"""
+        lexeme = self.client.get(
+            "/api/records",
+            headers=self.headers,
+            params={"dataset": "survey-corpus-ext", "entryKind": "lexeme", "limit": 1},
+        ).json()
+        character = self.client.get(
+            "/api/records",
+            headers=self.headers,
+            params={"dataset": "survey-corpus-ext", "entryKind": "character", "limit": 1},
+        ).json()
+        self.assertGreater(lexeme["total"], 0)
+        self.assertGreater(character["total"], 0)
 
     # ------------------------------------------------------------------ 会话
 

@@ -316,6 +316,15 @@ def seed_dataset(
         "head": head,
         "header": header,
         "suffix": suffix,
+        "shapes": {
+            collection: (
+                "dict"
+                if isinstance(data.get(collection), dict)
+                else "list"
+            )
+            for collection in collections
+            if collection not in {"passages", "eras"}
+        },
         "keyOrder": _key_orders(dataset, data),
     }
 
