@@ -94,7 +94,10 @@ test("多个词同时出现时取交集", () => {
 
 test("时期筛选只返回该时期的记录", () => {
   const han = lexiconSearch.search(index, { query: "", era: "汉代" });
-  assert.equal(han.length, 4);
+  // 汉代词例条数随文献扩充变化，按数据推导，不写死数字。
+  const hanExpected = payload.records.filter(record => record.era === "汉代" && record.type === "historical");
+  assert.ok(hanExpected.length > 0);
+  assert.equal(han.length, hanExpected.length);
   assert.ok(han.every(record => record.era === "汉代" && record.type === "historical"));
 
   const modern = lexiconSearch.search(index, { query: "茄子", era: "近现代" });
@@ -208,7 +211,7 @@ test("跨来源同地点计一次，地点与简繁词形返回同一南京原�
   assert.equal(byPlace.publishedYear, 2007);
   const modern = lexiconSearch.search(merged, {era:"近现代"});
   assert.equal(modern.length, 22361);
-  assert.deepEqual(lexiconSearch.summarize(modern), {places:25, concepts:1022});
+  assert.deepEqual(lexiconSearch.summarize(modern), {places:25, concepts:1022, characters:0});
   assert.equal(lexiconSearch.search(merged, {placeId:"Suzhou"}).length, 1272);
   assert.equal(lexiconSearch.search(merged, {sourceId:"liu2007"}).length, 4302);
   assert.equal(lexiconSearch.search(merged, {area:"平话"}).length, 203);

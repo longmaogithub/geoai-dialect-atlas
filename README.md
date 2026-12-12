@@ -79,12 +79,15 @@ python analysis/build_dialect_regions.py --check   # 离线核对已提交产物
 ```bash
 python -m unittest discover -s tests
 node --test tests/lexicon-search.test.js
+node --test tests/amap-proxy.test.js
 python analysis/build_lexicon.py --check
 python analysis/build_surveys.py --check
 python analysis/build_dialect_regions.py --check
+python analysis/merge_historical_ext.py --check
+python analysis/validate_historical_merged.py
 ```
 
-第一项核对导入结果、县级分区与已提交产物，第二项核对浏览器端检索模块；三个 `--check` 只核对已提交数据与固定源表是否一致，不访问网络。
+第一项核对导入结果、县级分区与已提交产物，第二、三项核对浏览器端检索模块与高德代理函数（代理不得把安全密钥写进响应）；三个 `--check` 只核对已提交数据与固定源表是否一致，不访问网络；最后两项核对历史扩充数据合并后各期要素与词例数量、词形是否见于引文、来源与地名能否回查。
 
 地图功能用 Playwright 核对，高德视野由脚本在本地模拟，不访问在线底图服务：
 
