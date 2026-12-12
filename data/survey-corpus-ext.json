@@ -4119,10 +4119,10 @@
   },
   {
    "name": "桂林二塘东村土",
-   "adminPath": "广西壮族自治区/桂林市/象山县/二塘镇/红光村",
+   "adminPath": "广西壮族自治区/桂林市/象山区/二塘镇/红光村",
    "province": "广西壮族自治区",
    "city": "桂林市",
-   "county": "象山县",
+   "county": "象山区",
    "town": "二塘镇",
    "village": "红光村",
    "latitude": 25.207068,
@@ -4137,7 +4137,7 @@
     "s-guilin-chengqu",
     "mcpdict"
    ],
-   "notes": "MCPDict 簡稱=桂林東村；字表來源=《桂林市城区土话语音研究》；地圖集二分區=平话和土话－桂北片；行政區級別=自然村級；【坐标落在所声明县级边界之外】",
+   "notes": "MCPDict 簡稱=桂林東村；字表來源=《桂林市城区土话语音研究》；地圖集二分區=平话和土话－桂北片；行政區級別=自然村級；【MCPDict 原文「縣=象山」，按桂林市实际建制应为象山区，已更正行政区划，坐标未动】",
    "id": "p-0165"
   },
   {
@@ -4257,8 +4257,8 @@
   },
   {
    "name": "资源大坨土",
-   "adminPath": "湖南省/桂林市/资源县/梅溪镇/大坨村",
-   "province": "湖南省",
+   "adminPath": "广西壮族自治区/桂林市/资源县/梅溪镇/大坨村",
+   "province": "广西壮族自治区",
    "city": "桂林市",
    "county": "资源县",
    "town": "梅溪镇",
@@ -4275,7 +4275,7 @@
     "s-xingquanguan",
     "mcpdict"
    ],
-   "notes": "MCPDict 簡稱=資源大坨；字表來源=《桂北兴全灌土话语音研究》；地圖集二分區=湘语－永全片－全资小片；行政區級別=村級",
+   "notes": "MCPDict 簡稱=資源大坨；字表來源=《桂北兴全灌土话语音研究》；地圖集二分區=湘语－永全片－全资小片；行政區級別=村級；【MCPDict 原文「省=湖南」有误，资源县属广西壮族自治区桂林市，已更正行政区划，坐标未动】",
    "id": "p-0171"
   },
   {
@@ -4308,10 +4308,10 @@
    "county": "长沙市",
    "town": "",
    "village": "",
-   "latitude": 28.85032,
-   "longitude": 112.943344,
+   "latitude": 28.227147,
+   "longitude": 113.15349,
    "precision": "市级",
-   "coordSource": "Glottolog v5.0（CLDF languages.csv，WGS84）",
+   "coordSource": "县级中心点（data/county-geometry.json 该要素质心，WGS84）",
    "group": "湘语",
    "region": "长益片",
    "subregion": "长株潭小片",
@@ -4319,7 +4319,7 @@
    "sourceIds": [
     "hou2004"
    ],
-   "notes": "侯精一主编《现代汉语方言音库》代表点；CLDF Language_ID=Changsha；【坐标落在所声明县级边界之外】",
+   "notes": "侯精一主编《现代汉语方言音库》代表点；CLDF Language_ID=Changsha；【Glottolog v5.0 坐标落在所声明边界外、偏离约 64 km，改用 county-geometry 该要素质心】",
    "id": "p-0173"
   },
   {
@@ -4352,10 +4352,10 @@
    "county": "广州市",
    "town": "",
    "village": "",
-   "latitude": 23.12535,
-   "longitude": 112.947655,
+   "latitude": 23.331231,
+   "longitude": 113.539574,
    "precision": "市级",
-   "coordSource": "Glottolog v5.0（CLDF languages.csv，WGS84）",
+   "coordSource": "县级中心点（data/county-geometry.json 该要素质心，WGS84）",
    "group": "粤语",
    "region": "广府片",
    "subregion": "",
@@ -4363,7 +4363,7 @@
    "sourceIds": [
     "hou2004"
    ],
-   "notes": "侯精一主编《现代汉语方言音库》代表点；CLDF Language_ID=Guangzhou；【坐标落在所声明县级边界之外】",
+   "notes": "侯精一主编《现代汉语方言音库》代表点；CLDF Language_ID=Guangzhou；【Glottolog v5.0 坐标落在所声明边界外、偏离约 64 km，改用 county-geometry 该要素质心】",
    "id": "p-0175"
   },
   {
@@ -4550,10 +4550,10 @@
    "county": "歙县",
    "town": "",
    "village": "",
-   "latitude": 30.589829,
-   "longitude": 118.428268,
+   "latitude": 29.868134,
+   "longitude": 118.563429,
    "precision": "县级",
-   "coordSource": "Glottolog v5.0（CLDF languages.csv，WGS84）",
+   "coordSource": "县级中心点（data/county-geometry.json 该要素质心，WGS84）",
    "group": "徽语",
    "region": "绩歙片",
    "subregion": "",
@@ -4561,7 +4561,7 @@
    "sourceIds": [
     "hou2004"
    ],
-   "notes": "侯精一主编《现代汉语方言音库》代表点；CLDF Language_ID=Shexian；【坐标落在所声明县级边界之外】",
+   "notes": "侯精一主编《现代汉语方言音库》代表点；CLDF Language_ID=Shexian；【Glottolog v5.0 坐标落在所声明边界外、偏离约 70 km，改用 county-geometry 该要素质心】",
    "id": "p-0184"
   },
   {
@@ -4836,8 +4836,8 @@
    "county": "南京市",
    "town": "",
    "village": "",
-   "latitude": 31.721529,
-   "longitude": 118.846702,
+   "latitude": 31.928097,
+   "longitude": 118.842186,
    "precision": "市级",
    "coordSource": "县级中心点（data/county-geometry.json 该要素质心，WGS84）",
    "group": "官话",
@@ -4847,7 +4847,7 @@
    "sourceIds": [
     "yongziguifan2017"
    ],
-   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=官；原数据无坐标，采用所声明县级/地级市要素质心",
+   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=官；原数据无坐标，采用所声明县级/地级市要素质心；【原坐标按未加权的环心平均算得，与面积加权质心不符，已重算，位移 19.6 km】",
    "id": "p-0197"
   },
   {
@@ -4924,8 +4924,8 @@
    "county": "南通市",
    "town": "",
    "village": "",
-   "latitude": 32.355502,
-   "longitude": 121.229011,
+   "latitude": 32.183912,
+   "longitude": 121.043277,
    "precision": "市级",
    "coordSource": "县级中心点（data/county-geometry.json 该要素质心，WGS84）",
    "group": "官话",
@@ -4935,7 +4935,7 @@
    "sourceIds": [
     "yongziguifan2017"
    ],
-   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=官；原数据无坐标，采用所声明县级/地级市要素质心",
+   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=官；原数据无坐标，采用所声明县级/地级市要素质心；【原坐标按未加权的环心平均算得，与面积加权质心不符，已重算，位移 23.8 km】",
    "id": "p-0201"
   },
   {
@@ -5166,10 +5166,10 @@
    "county": "宜章县",
    "town": "",
    "village": "",
-   "latitude": 25.267484,
-   "longitude": 112.921561,
+   "latitude": 25.29725,
+   "longitude": 112.788834,
    "precision": "县级",
-   "coordSource": "县级中心点（data/county-geometry.json 该要素质心，WGS84）",
+   "coordSource": "县级中心点（data/county-geometry.json 该要素 representative_point，WGS84）",
    "group": "官话",
    "region": "西南官话",
    "subregion": "桂柳片",
@@ -5177,7 +5177,7 @@
    "sourceIds": [
     "yongziguifan2017"
    ],
-   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=平；原数据无坐标，采用所声明县级/地级市要素质心",
+   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=平；原数据无坐标，采用所声明县级/地级市要素质心；【原坐标落在所声明边界外；要素质心落在边界外，改用 shapely representative_point（保证落在要素内），位移 13.7 km】",
    "id": "p-0212"
   },
   {
@@ -5254,8 +5254,8 @@
    "county": "宁波市",
    "town": "",
    "village": "",
-   "latitude": 29.371921,
-   "longitude": 122.016711,
+   "latitude": 29.731656,
+   "longitude": 121.477986,
    "precision": "市级",
    "coordSource": "县级中心点（data/county-geometry.json 该要素质心，WGS84）",
    "group": "吴语",
@@ -5265,7 +5265,7 @@
    "sourceIds": [
     "yongziguifan2017"
    ],
-   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=吳；原数据无坐标，采用所声明县级/地级市要素质心",
+   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=吳；原数据无坐标，采用所声明县级/地级市要素质心；【原坐标落在所声明边界外；原坐标按未加权的环心平均算得，与面积加权质心不符，已重算，位移 62.8 km】",
    "id": "p-0216"
   },
   {
@@ -5694,8 +5694,8 @@
    "county": "武汉市",
    "town": "",
    "village": "",
-   "latitude": 30.827981,
-   "longitude": 114.637812,
+   "latitude": 30.624542,
+   "longitude": 114.343592,
    "precision": "市级",
    "coordSource": "县级中心点（data/county-geometry.json 该要素质心，WGS84）",
    "group": "官话",
@@ -5705,7 +5705,7 @@
    "sourceIds": [
     "yongziguifan2017"
    ],
-   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=官；原数据无坐标，采用所声明县级/地级市要素质心",
+   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=官；原数据无坐标，采用所声明县级/地级市要素质心；【原坐标按未加权的环心平均算得，与面积加权质心不符，已重算，位移 34.2 km】",
    "id": "p-0236"
   },
   {
@@ -5782,8 +5782,8 @@
    "county": "洛阳市",
    "town": "",
    "village": "",
-   "latitude": 34.537641,
-   "longitude": 112.024623,
+   "latitude": 34.292397,
+   "longitude": 112.032211,
    "precision": "市级",
    "coordSource": "县级中心点（data/county-geometry.json 该要素质心，WGS84）",
    "group": "官话",
@@ -5793,7 +5793,7 @@
    "sourceIds": [
     "yongziguifan2017"
    ],
-   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=官；原数据无坐标，采用所声明县级/地级市要素质心",
+   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=官；原数据无坐标，采用所声明县级/地级市要素质心；【原坐标按未加权的环心平均算得，与面积加权质心不符，已重算，位移 22.5 km】",
    "id": "p-0240"
   },
   {
@@ -5914,8 +5914,8 @@
    "county": "温州市",
    "town": "",
    "village": "",
-   "latitude": 27.717906,
-   "longitude": 121.046961,
+   "latitude": 27.895145,
+   "longitude": 120.462181,
    "precision": "市级",
    "coordSource": "县级中心点（data/county-geometry.json 该要素质心，WGS84）",
    "group": "吴语",
@@ -5925,7 +5925,7 @@
    "sourceIds": [
     "yongziguifan2017"
    ],
-   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=吳；原数据无坐标，采用所声明县级/地级市要素质心",
+   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=吳；原数据无坐标，采用所声明县级/地级市要素质心；【原坐标落在所声明边界外；原坐标按未加权的环心平均算得，与面积加权质心不符，已重算，位移 60.2 km】",
    "id": "p-0246"
   },
   {
@@ -5936,8 +5936,8 @@
    "county": "漳州市",
    "town": "",
    "village": "",
-   "latitude": 24.004555,
-   "longitude": 117.732674,
+   "latitude": 24.332277,
+   "longitude": 117.453383,
    "precision": "市级",
    "coordSource": "县级中心点（data/county-geometry.json 该要素质心，WGS84）",
    "group": "闽语",
@@ -5947,7 +5947,7 @@
    "sourceIds": [
     "yongziguifan2017"
    ],
-   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=閩；原数据无坐标，采用所声明县级/地级市要素质心",
+   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=閩；原数据无坐标，采用所声明县级/地级市要素质心；【原坐标按未加权的环心平均算得，与面积加权质心不符，已重算，位移 43.8 km】",
    "id": "p-0247"
   },
   {
@@ -6046,10 +6046,10 @@
    "county": "无锡市",
    "town": "",
    "village": "",
-   "latitude": 31.524849,
-   "longitude": 120.076431,
+   "latitude": 31.55265,
+   "longitude": 120.341198,
    "precision": "市级",
-   "coordSource": "县级中心点（data/county-geometry.json 该要素质心，WGS84）",
+   "coordSource": "县级中心点（data/county-geometry.json 该要素 representative_point，WGS84）",
    "group": "吴语",
    "region": "太湖片",
    "subregion": "苏嘉湖小片",
@@ -6057,7 +6057,7 @@
    "sourceIds": [
     "yongziguifan2017"
    ],
-   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=吳；原数据无坐标，采用所声明县级/地级市要素质心",
+   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=吳；原数据无坐标，采用所声明县级/地级市要素质心；【原坐标落在所声明边界外；要素质心落在边界外，改用 shapely representative_point（保证落在要素内），位移 25.3 km】",
    "id": "p-0252"
   },
   {
@@ -6178,8 +6178,8 @@
    "county": "神木市",
    "town": "",
    "village": "",
-   "latitude": 38.731552,
-   "longitude": 110.067832,
+   "latitude": 38.819865,
+   "longitude": 110.321953,
    "precision": "县级",
    "coordSource": "县级中心点（data/county-geometry.json 该要素质心，WGS84）",
    "group": "晋语",
@@ -6189,7 +6189,7 @@
    "sourceIds": [
     "yongziguifan2017"
    ],
-   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=晉；原数据无坐标，采用所声明县级/地级市要素质心",
+   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=晉；原数据无坐标，采用所声明县级/地级市要素质心；【原坐标按未加权的环心平均算得，与面积加权质心不符，已重算，位移 23.4 km】",
    "id": "p-0258"
   },
   {
@@ -6200,8 +6200,8 @@
    "county": "福州市",
    "town": "",
    "village": "",
-   "latitude": 25.895397,
-   "longitude": 119.7769,
+   "latitude": 26.048439,
+   "longitude": 119.200703,
    "precision": "市级",
    "coordSource": "县级中心点（data/county-geometry.json 该要素质心，WGS84）",
    "group": "闽语",
@@ -6211,7 +6211,7 @@
    "sourceIds": [
     "yongziguifan2017"
    ],
-   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=閩；原数据无坐标，采用所声明县级/地级市要素质心",
+   "notes": "《中国语言资源保护工程汉语方言用字规范》所列方言点；用字表分组=閩；原数据无坐标，采用所声明县级/地级市要素质心；【原坐标落在所声明边界外；原坐标按未加权的环心平均算得，与面积加权质心不符，已重算，位移 59.7 km】",
    "id": "p-0259"
   },
   {
@@ -37526,11 +37526,11 @@
    "id": "r-002805",
    "placeId": "p-0271",
    "concept": "姓。即“戴”姓",
-   "word": "",
+   "word": "⿱十八",
    "phonetic": "tɛ˥",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 10 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 10 项（char=，ids=⿱十八，glyph=ids，note=可以直接寫“戴”）",
    "confidence": "中"
   },
   {
@@ -37834,11 +37834,11 @@
    "id": "r-002833",
    "placeId": "p-0246",
    "concept": "①稻麥等作物兩行之間的空間；②時間上的距離",
-   "word": "",
+   "word": "⿲㇇丨𰛅",
    "phonetic": "guɔ˨˦",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 27 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 27 项（char=，ids=⿲㇇丨𰛅，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -38186,11 +38186,11 @@
    "id": "r-002865",
    "placeId": "p-0216",
    "concept": "洗",
-   "word": "",
+   "word": "⿰氵丈",
    "phonetic": "ʥiã˨˩˧",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 55 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 55 项（char=，ids=⿰氵丈，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -38263,11 +38263,11 @@
    "id": "r-002872",
    "placeId": "p-0220",
    "concept": "將器具舉起蓋打",
-   "word": "",
+   "word": "⿰扌五",
    "phonetic": "u˧",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 60 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 60 项（char=，ids=⿰扌五，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -38692,11 +38692,11 @@
    "id": "r-002911",
    "placeId": "p-0201",
    "concept": "～臉：剃去臉上的鬍鬚、汗毛",
-   "word": "",
+   "word": "⿰光刂",
    "phonetic": "kuõ˦˨",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 97 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 97 项（char=，ids=⿰光刂，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -39638,11 +39638,11 @@
    "id": "r-002997",
    "placeId": "p-0263",
    "concept": "①尋：～人不到聚；②收：把牌～攏來",
-   "word": "",
+   "word": "⿸广⿱火乂",
    "phonetic": "sau˩˧",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 162 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 162 项（char=，ids=⿸广⿱火乂，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -40287,11 +40287,11 @@
    "id": "r-003056",
    "placeId": "p-0233",
    "concept": "囉唆：倫～",
-   "word": "",
+   "word": "⿰亻爭",
    "phonetic": "ʦɐn˧˩",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 202 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 202 项（char=，ids=⿰亻爭，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -40408,11 +40408,11 @@
    "id": "r-003067",
    "placeId": "p-0259",
    "concept": "停放待葬的棺材的房子",
-   "word": "",
+   "word": "⿱穴占",
    "phonetic": "tiŋ˥",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 213 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 213 项（char=，ids=⿱穴占，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -40452,11 +40452,11 @@
    "id": "r-003071",
    "placeId": "p-0271",
    "concept": "“弗用”的合音。①副詞。不用，不必；②不要，別",
-   "word": "",
+   "word": "⿰弗用",
    "phonetic": "foŋ˥",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 218 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 218 项（char=，ids=⿰弗用，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -40639,11 +40639,11 @@
    "id": "r-003088",
    "placeId": "p-0260",
    "concept": "～眼：眼珠子深陷在眼眶裏邊的眼睛",
-   "word": "",
+   "word": "⿰目因",
    "phonetic": "iã˧˩",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 233 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 233 项（char=，ids=⿰目因，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -40925,11 +40925,11 @@
    "id": "r-003114",
    "placeId": "p-0275",
    "concept": "捕魚簍子",
-   "word": "",
+   "word": "⿱𥫗卡",
    "phonetic": "k ̕a˥",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 247 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 247 项（char=，ids=⿱𥫗卡，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -41167,11 +41167,11 @@
    "id": "r-003136",
    "placeId": "p-0217",
    "concept": "糞：大～",
-   "word": "",
+   "word": "⿱威土",
    "phonetic": "væ˦˧˥",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 267 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 267 项（char=，ids=⿱威土，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -41332,11 +41332,11 @@
    "id": "r-003151",
    "placeId": "p-0232",
    "concept": "唔～耕：不相干；不着邊際",
-   "word": "",
+   "word": "⿱呶于",
    "phonetic": "ŋa˨˩˧",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 280 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 280 项（char=，ids=⿱呶于，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -41387,11 +41387,11 @@
    "id": "r-003156",
    "placeId": "p-0219",
    "concept": "手～：手上長的趼子",
-   "word": "",
+   "word": "⿰月枕",
    "phonetic": "ʦɐm˧˥",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 287 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 287 项（char=，ids=⿰月枕，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -41717,11 +41717,11 @@
    "id": "r-003186",
    "placeId": "p-0263",
    "concept": "用嘴倒吸涼氣（多由於吃了辣的食物）",
-   "word": "",
+   "word": "⿰口欮",
    "phonetic": "ʂɔ˩˧",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 309 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 309 项（char=，ids=⿰口欮，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -41871,11 +41871,11 @@
    "id": "r-003200",
    "placeId": "p-0201",
    "concept": "輕輕地震動；擺動：～動",
-   "word": "",
+   "word": "⿸疒幸",
    "phonetic": "seŋ˨˩˧",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 320 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 320 项（char=，ids=⿸疒幸，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -41926,11 +41926,11 @@
    "id": "r-003205",
    "placeId": "p-0268",
    "concept": "不正，歪斜",
-   "word": "",
+   "word": "⿰立咼",
    "phonetic": "fe˧˩",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 325 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 325 项（char=，ids=⿰立咼，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -41981,11 +41981,11 @@
    "id": "r-003210",
    "placeId": "p-0233",
    "concept": "打；揍",
-   "word": "",
+   "word": "⿰帚召",
    "phonetic": "sɑ˧˩",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 329 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 329 项（char=，ids=⿰帚召，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -42124,11 +42124,11 @@
    "id": "r-003223",
    "placeId": "p-0201",
    "concept": "量詞。用於計田畝，為二十五市畝",
-   "word": "",
+   "word": "⿰土窕",
    "phonetic": "t ̕iɤ˨˩˧",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 341 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 341 项（char=，ids=⿰土窕，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -42509,11 +42509,11 @@
    "id": "r-003258",
    "placeId": "p-0233",
    "concept": "倒～子：倒胃口；敗興",
-   "word": "",
+   "word": "⿰月索",
    "phonetic": "ɕy˨˦",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 364 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 364 项（char=，ids=⿰月索，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -42674,11 +42674,11 @@
    "id": "r-003273",
    "placeId": "p-0259",
    "concept": "瓜類蔬菜",
-   "word": "",
+   "word": "⿱艹越",
    "phonetic": "ŋuoʔ˥",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 380 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 380 项（char=，ids=⿱艹越，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -42707,11 +42707,11 @@
    "id": "r-003276",
    "placeId": "p-0220",
    "concept": "騙",
-   "word": "",
+   "word": "⿰貝並",
    "phonetic": "tʂuæ˥˩",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 385 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 385 项（char=，ids=⿰貝並，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -42861,11 +42861,11 @@
    "id": "r-003290",
    "placeId": "p-0216",
    "concept": "糯米蒸熟後搗碎做成掌心大的扁圓塊兒，無餡",
-   "word": "",
+   "word": "⿰米鬼",
    "phonetic": "k ̕uɐɪ˦",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 397 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 397 项（char=，ids=⿰米鬼，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -42905,11 +42905,11 @@
    "id": "r-003294",
    "placeId": "p-0259",
    "concept": "没于水中",
-   "word": "",
+   "word": "⿱刀火⿰頁",
    "phonetic": "køyʔ˨˦",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 402 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 402 项（char=，ids=⿱刀火⿰頁，glyph=，note=）",
    "confidence": "中"
   },
   {
@@ -42927,11 +42927,11 @@
    "id": "r-003296",
    "placeId": "p-0192",
    "concept": "泥不～：灶臺下面放煤泥的坑",
-   "word": "",
+   "word": "⿱殘灬",
    "phonetic": "ʦ ̕aʔ",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 406 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 406 项（char=，ids=⿱殘灬，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -43092,11 +43092,11 @@
    "id": "r-003311",
    "placeId": "p-0209",
    "concept": "把粉末狀的東西撒在物體表面",
-   "word": "",
+   "word": "⿰焱攴",
    "phonetic": "ni˩",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 418 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 418 项（char=，ids=⿰焱攴，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -43158,11 +43158,11 @@
    "id": "r-003317",
    "placeId": "p-0201",
    "concept": "量詞。一大捆稻、麥和柴草等",
-   "word": "",
+   "word": "⿰木雹",
    "phonetic": "p ̕ɤ˦˨",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 424 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 424 项（char=，ids=⿰木雹，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -43312,22 +43312,22 @@
    "id": "r-003331",
    "placeId": "p-0205",
    "concept": "和泥用的麥草",
-   "word": "",
+   "word": "⿰禾然",
    "phonetic": "ʐie˥˧",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 435 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 435 项（char=，ids=⿰禾然，glyph=ids，note=）",
    "confidence": "中"
   },
   {
    "id": "r-003332",
    "placeId": "p-0222",
    "concept": "和泥用的麥草",
-   "word": "",
+   "word": "⿰禾然",
    "phonetic": "zɛ̃˧",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 435 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 435 项（char=，ids=⿰禾然，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -43345,11 +43345,11 @@
    "id": "r-003334",
    "placeId": "p-0275",
    "concept": "鐵製的小鈀子",
-   "word": "",
+   "word": "⿰金面",
    "phonetic": "niau˥",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 438 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 438 项（char=，ids=⿰金面，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -43400,11 +43400,11 @@
    "id": "r-003339",
    "placeId": "p-0259",
    "concept": "動物或人的叫罵聲",
-   "word": "",
+   "word": "⿰交虚",
    "phonetic": "ŋau˥",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 442 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 442 项（char=，ids=⿰交虚，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -43631,11 +43631,11 @@
    "id": "r-003360",
    "placeId": "p-0232",
    "concept": "欺騙",
-   "word": "",
+   "word": "⿰月察",
    "phonetic": "ʦ ̕ɐk˨",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 459 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 459 项（char=，ids=⿰月察，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -43686,22 +43686,22 @@
    "id": "r-003365",
    "placeId": "p-0275",
    "concept": "①憎恨；②喜爱",
-   "word": "",
+   "word": "⿰忄魯",
    "phonetic": "lɛu˧˩",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 464 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 464 项（char=，ids=⿰忄魯，glyph=ids，note=）",
    "confidence": "中"
   },
   {
    "id": "r-003366",
    "placeId": "p-0259",
    "concept": "豬叫聲",
-   "word": "",
+   "word": "⿱彀豕",
    "phonetic": "uaʔ˨˦",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 467 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 467 项（char=，ids=⿱彀豕，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -43730,11 +43730,11 @@
    "id": "r-003369",
    "placeId": "p-0246",
    "concept": "發腫",
-   "word": "",
+   "word": "⿰氣頁",
    "phonetic": "gaŋ˨˦",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 470 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 470 项（char=，ids=⿰氣頁，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -43862,22 +43862,22 @@
    "id": "r-003381",
    "placeId": "p-0216",
    "concept": "用竹篾編成的器具",
-   "word": "",
+   "word": "⿱𥫗寨",
    "phonetic": "za˨˩˧",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 483 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 483 项（char=，ids=⿱𥫗寨，glyph=ids，note=）",
    "confidence": "中"
   },
   {
    "id": "r-003382",
    "placeId": "p-0220",
    "concept": "（脾氣）怪",
-   "word": "",
+   "word": "⿰亻題",
    "phonetic": "ʦ̕ɛ˥",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 484 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 484 项（char=，ids=⿰亻題，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -43928,11 +43928,11 @@
    "id": "r-003387",
    "placeId": "p-0191",
    "concept": "指大木魚",
-   "word": "",
+   "word": "⿰木幫",
    "phonetic": "pɔ̃˧˩",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 491 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 491 项（char=，ids=⿰木幫，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -43950,44 +43950,44 @@
    "id": "r-003389",
    "placeId": "p-0240",
    "concept": "小腳女人用腳後跟走路",
-   "word": "",
+   "word": "⿰𧾷寧",
    "phonetic": "niŋ˦˩˨",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 494 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 494 项（char=，ids=⿰𧾷寧，glyph=ids，note=）",
    "confidence": "中"
   },
   {
    "id": "r-003390",
    "placeId": "p-0207",
    "concept": "支撐",
-   "word": "",
+   "word": "⿰𧾷凳",
    "phonetic": "təŋ˦˥",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 495 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 495 项（char=，ids=⿰𧾷凳，glyph=ids，note=）",
    "confidence": "中"
   },
   {
    "id": "r-003391",
    "placeId": "p-0216",
    "concept": "“咋會”的合音詞，怎么會",
-   "word": "",
+   "word": "⿱咋會",
    "phonetic": "ʣɐɪ˨˦",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 496 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 496 项（char=，ids=⿱咋會，glyph=ids，note=）",
    "confidence": "中"
   },
   {
    "id": "r-003392",
    "placeId": "p-0207",
    "concept": "餄～：一種麵食",
-   "word": "",
+   "word": "⿰飠勞",
    "phonetic": "lau˦˥",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 498 项（char=，sup=2）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 498 项（char=，ids=⿰飠勞，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -44225,11 +44225,11 @@
    "id": "r-003414",
    "placeId": "p-0232",
    "concept": "用來除草、整壟的鐵鑄農具",
-   "word": "",
+   "word": "⿰金幫",
    "phonetic": "pɔŋ˨˩˧",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 512 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 512 项（char=，ids=⿰金幫，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -44247,11 +44247,11 @@
    "id": "r-003416",
    "placeId": "p-0233",
    "concept": "①哄騙；②逗弄",
-   "word": "",
+   "word": "⿰言羅",
    "phonetic": "lo˥˦",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 514 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 514 项（char=，ids=⿰言羅，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -44357,44 +44357,44 @@
    "id": "r-003426",
    "placeId": "p-0240",
    "concept": "黏糊，發黏",
-   "word": "",
+   "word": "⿰米戀",
    "phonetic": "lyan˦˩˨",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 518 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 518 项（char=，ids=⿰米戀，glyph=ids，note=）",
    "confidence": "中"
   },
   {
    "id": "r-003427",
    "placeId": "p-0207",
    "concept": "黏糊，發黏",
-   "word": "",
+   "word": "⿰米戀",
    "phonetic": "lye˦˥",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 518 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 518 项（char=，ids=⿰米戀，glyph=ids，note=）",
    "confidence": "中"
   },
   {
    "id": "r-003428",
    "placeId": "p-0258",
    "concept": "黏糊，發黏",
-   "word": "",
+   "word": "⿰米戀",
    "phonetic": "lyɛ˥˧",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 518 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 518 项（char=，ids=⿰米戀，glyph=ids，note=）",
    "confidence": "中"
   },
   {
    "id": "r-003429",
    "placeId": "p-0274",
    "concept": "黏糊，發黏",
-   "word": "",
+   "word": "⿰米戀",
    "phonetic": "uɑŋ˨˦",
    "gloss": "嚴式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 518 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 518 项（char=，ids=⿰米戀，glyph=ids，note=）",
    "confidence": "中"
   },
   {
@@ -52112,11 +52112,11 @@
    "id": "r-004131",
    "placeId": "p-0219",
    "concept": "①猛一跳動：眼皮～一～；②豎立：～起幢眼眉；③撩：～起褲腳",
-   "word": "",
+   "word": "⿱日攴",
    "phonetic": "ʦ ̕ek˥",
    "gloss": "寬式",
    "sourceId": "yongziguifan2017",
-   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 833 项（char=，sup=）",
+   "locator": "https://github.com/ambar/fangyanzi — fangyanzi.json 第 833 项（char=，ids=⿱日攴，glyph=ids，note=）",
    "confidence": "中"
   },
   {

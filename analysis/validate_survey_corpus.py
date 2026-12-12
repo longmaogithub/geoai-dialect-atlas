@@ -176,8 +176,23 @@ def km(deg: float, latitude: float) -> float:
 # 校验
 # --------------------------------------------------------------------------
 
-def check_schema(corpus: dict) -> list[str]:
+def locator_kind(text: str) -> str:
+    """把词条定位分成能定位到具体记录的和只能定位到文件的。"""
+    text = str(text)
+    if "forms.csv ID=" in text:
+        return "数据集记录 ID"
+    if "fangyanzi.json 第" in text:
+        return "数据集条目序号"
+    if "p." in text or "页" in text:
+        return "页码"
+    if text.startswith("http"):
+        return "仅文件 URL"
+    return "其他"
+
+
+def check_schema(corpus: dict) -> tuple[list[str], list[str]]:
     errors: list[str] = []
+    warnings: list[str] = []
 
     def need(obj, fields, where):
         for field in fields:
@@ -197,7 +212,9 @@ def check_schema(corpus: dict) -> list[str]:
             errors.append(f"{where}：id 字段 {src.get('id')!r} 与键不一致")
         if src.get("kind") not in SOURCE_KINDS:
             errors.append(f"{where}：kind 取值非法 {src.get('kind')!r}")
-        if not isinstance(src.get("year"), int):
+        if src.get("year") is None:
+            warnings.append(f"{where}：year 为空，出版年份待补")
+        elif not isinstance(src.get("year"), int):
             errors.append(f"{where}：year 应为整数，实为 {src.get('year')!r}")
         if not (src.get("url") or src.get("doi") or src.get("locator")):
             errors.append(f"{where}：url / doi / locator 全为空，无法追溯")
@@ -246,7 +263,7 @@ def check_schema(corpus: dict) -> list[str]:
         if not rec.get("word"):
             errors.append(f"{where}：word 为空")
 
-    return errors
+    return errors, warnings
 
 
 def coord_source_bucket(text: str) -> str:
@@ -325,7 +342,7 @@ def check_geometry(corpus: dict, index: CountyIndex) -> tuple[list[dict], list[d
 # --------------------------------------------------------------------------
 
 def build_report(corpus: dict, index: CountyIndex) -> dict:
-    errors = check_schema(corpus)
+    errors, warnings = check_schema(corpus)
     outside, unresolved = check_geometry(corpus, index)
 
     places = corpus.get("places", [])
@@ -340,10 +357,7 @@ def build_report(corpus: dict, index: CountyIndex) -> dict:
     places_without_records = sorted(
         p["id"] for p in places if records_per_place.get(p["id"], 0) == 0
     )
-    locator_only_url = sum(
-        1 for r in records
-        if str(r.get("locator", "")).startswith("http")
-    )
+    by_locator = Counter(locator_kind(r.get("locator", "")) for r in records)
 
     return {
         "meta": corpus.get("meta", {}),
@@ -357,9 +371,10 @@ def build_report(corpus: dict, index: CountyIndex) -> dict:
         "placesByGroup": dict(by_group),
         "placesByProvince": dict(by_province),
         "sourcesByKind": dict(Counter(s.get("kind") for s in sources.values())),
-        "recordsWithUrlOnlyLocator": locator_only_url,
+        "recordsByLocator": dict(by_locator),
         "placesWithoutRecords": places_without_records,
         "schemaErrors": errors,
+        "schemaWarnings": warnings,
         "outsidePoints": outside,
         "unresolvedAdmin": unresolved,
     }
@@ -391,8 +406,11 @@ def print_report(report: dict) -> None:
     for key, value in sorted(report["placesByGroup"].items(), key=lambda kv: -kv[1])[:12]:
         print(f"  {value:>4}  {key}")
 
-    print(f"\nlocator 只写了 URL（无页码）的词条：{report['recordsWithUrlOnlyLocator']}")
-    print(f"没有任何词条的调查点：{len(report['placesWithoutRecords'])}")
+    print("\n词条定位方式")
+    for key, value in sorted(report["recordsByLocator"].items(), key=lambda kv: -kv[1]):
+        print(f"  {value:>6}  {key}")
+
+    print(f"\n没有任何词条的调查点：{len(report['placesWithoutRecords'])}")
 
     errors = report["schemaErrors"]
     print(f"\nschema 错误：{len(errors)}")
@@ -400,6 +418,13 @@ def print_report(report: dict) -> None:
         print(f"  - {err}")
     if len(errors) > 40:
         print(f"  … 另有 {len(errors) - 40} 条")
+
+    warnings = report["schemaWarnings"]
+    print(f"\nschema 提示：{len(warnings)}")
+    for warn in warnings[:40]:
+        print(f"  - {warn}")
+    if len(warnings) > 40:
+        print(f"  … 另有 {len(warnings) - 40} 条")
 
     outside = report["outsidePoints"]
     print(f"\n落在声明行政区划之外的调查点：{len(outside)}")
