@@ -1,0 +1,14 @@
+.git
+.github
+server/var
+server/__pycache__
+server/app/__pycache__
+server/tests
+**/__pycache__
+*.pyc
+output
+paper
+analysis
+tests
+vendor
+assets
