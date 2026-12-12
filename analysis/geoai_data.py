@@ -48,6 +48,75 @@ ADJACENCY_TOLERANCE_DEG = 0.01
 # 「今吳人正謂之落蘇」是同一个词形。词形表只做这一处人工归并。
 FORM_ALIASES = {"绿素": "落苏"}
 
+# --------------------------------------------------------------------------- #
+# 受控概念表与概念别名
+# --------------------------------------------------------------------------- #
+# 跨点比较（词汇距离、PCoA、反距离加权插值、空间约束聚类、距离衰减与 Mantel）
+# 只允许使用「受控概念表」里的概念，也就是两部原词表（北大《汉语方言词汇》1964、
+# 刘俐李等《现代汉语方言核心词·特征词集》2007）的概念名并集，共 1022 个。
+#
+# 原因：data/survey-corpus-ext.json 的 concept 字段没有归一。
+#   - yongziguifan2017 的 3109 个「概念」是词典释义（「將器具舉起蓋打」这类）；
+#   - mcpdict 的 295 个「概念」是字表栏目（「動詞」「名詞」「文」「on」「under」）；
+#   - hou2004 的 140 个概念里有 65 个直接用英文释义（"left hand"）。
+# 把它们当作可比概念并入，会把「两个点没有共同概念」算成「词形不同」。
+#
+# 覆盖度门槛：受控概念记录数与受控概念个数都 ≥ 20 的调查点才作跨点比较的源点。
+# 280 个扩充调查点里只有 15 个（侯精一《现代汉语方言音库》的 15 个点）达到门槛。
+MIN_CONTROLLED_RECORDS = 20
+MIN_CONTROLLED_CONCEPTS = 20
+
+# 显式概念别名表：把扩充语料里的同义概念名映射到受控表里的概念名。
+# 派生方式：hou2004 每条记录的 gloss 与两部原词表 concepts[].english 逐字相同
+# （大小写、空格归一后），目标概念在受控表内，且候选唯一；再逐条核对词形是否
+# 确实同义。共 24 条，全部来自 hou2004，其余来源没有可用的英文释义。
+CONCEPT_ALIASES = {
+    # 英文释义 → 受控表里的中文概念名
+    "boy": "男孩儿",
+    "breakfast": "早饭",
+    "catch a cold": "著凉",
+    "cheap": "便宜",
+    "chopsticks": "筷子",
+    "clean": "干净",
+    "daughter": "女儿",
+    "fat": "胖",
+    "fingernail": "指甲",
+    "from": "从",
+    "girl": "女孩儿",
+    "lunch": "午饭",
+    "old man": "老头儿",
+    "salty": "咸",
+    "son": "儿子",
+    "spoon": "调羹",
+    "stinky": "臭",
+    "well smelling": "香",
+    "what kind of": "哪个",
+    # 人工补一条：hou2004 的 109_you 词形是「你们／尔们／你丁人」，是复数，
+    # 对应北大词表的「你们」。
+    "you": "你们",
+    # 中文概念名不同、但指的是同一个概念
+    "彩虹": "虹",
+    "窗户": "窗子",
+    "额头": "前额",
+    "红薯": "甘薯",
+}
+
+# 逐字匹配成立但语义不符、明确排除的两条（不写进别名表）：
+#   you → 你：hou2004 的 109_you 是复数「你们」，刘俐李词表「你」的 english
+#     恰好写作 you，逐字匹配会误配到单数；正确映射见上表的 "you": "你们"。
+#   白菜 → 卷心菜：hou2004 的 gloss 是 CABBAGE，但「白菜」与「卷心菜」是两种菜。
+CONCEPT_ALIAS_EXCLUDED = {
+    "you": "你",
+    "白菜": "卷心菜",
+}
+
+# 同一地点的多次调查合并成一个调查点：扩充语料里与原词表调查点同名的点
+# （北京、长沙、成都、广州、合肥、济南、昆明、梅县、南昌、太原、厦门、南京、
+# 娄底、温州、福州、绩溪）并入原词表调查点，词形按概念取并集。
+# 不合并会在同一坐标上留下两个「独立」样本：Mantel 出现距离为 0 的配对，
+# k 近邻权重把重复点互相连成邻居，Moran's I 被人为抬高。
+MERGE_EXT_PLACES_BY_NAME = True
+
 
 # --------------------------------------------------------------------------- #
 # 基础地理工具
@@ -282,12 +351,19 @@ def _build_adjacency(polys, ids):
 @dataclass
 class Lexicon:
     places: dict[str, dict]            # placeId -> {name, lat, lon, group, ...}
-    forms: dict[tuple[str, str], set]  # (placeId, concept) -> {formKey}
+    forms: dict[tuple[str, str], set]  # (placeId, concept) -> {formKey}，原始概念名
     sources: dict[str, str]            # sourceId -> 记录条数
     concept_counts: Counter
     ext_used: bool = False
     ext_places: int = 0
     ext_records: int = 0
+    # 下面四项是跨点比较用的「受控视图」
+    controlled_concepts: set[str] = field(default_factory=set)
+    controlled_forms: dict = field(default_factory=dict)   # 全部调查点 × 受控概念
+    comparative_places: list[str] = field(default_factory=list)
+    comparative_forms: dict = field(default_factory=dict)  # 仅覆盖度达标的调查点
+    place_sources: dict = field(default_factory=dict)      # placeId -> {sourceId}
+    stats: dict = field(default_factory=dict)
 
 
 def _normalise_form(value: str) -> str:
@@ -295,16 +371,39 @@ def _normalise_form(value: str) -> str:
     return FORM_ALIASES.get(value, value)
 
 
+def load_base_concept_sets() -> tuple[set[str], set[str]]:
+    """两部原词表各自的概念名集合（北大 1964、刘俐李等 2007）。"""
+    lexicon = json.loads((DATA / "lexicon-records.json").read_text("utf8"))
+    supplement = json.loads((DATA / "survey-supplement.json").read_text("utf8"))
+    beida = {r["concept"] for r in lexicon["records"] if r.get("type") == "survey"}
+    liu = {r["concept"] for r in supplement["records"]}
+    return beida, liu
+
+
+def load_controlled_concepts() -> set[str]:
+    """受控概念表：两部原词表概念名的并集。"""
+    beida, liu = load_base_concept_sets()
+    return beida | liu
+
+
 def load_lexicon() -> Lexicon:
-    """合并北大《汉语方言词汇》与刘俐李等《核心词·特征词集》。
+    """合并北大《汉语方言词汇》、刘俐李等《核心词·特征词集》与近现代补充语料。
 
     概念用中文检索名统一，这样两部词表里同名的概念可以互相补齐。
     ``data/survey-corpus-ext.json`` 存在时按同一 schema 合并，不存在就跳过。
+
+    合并后同时给出两个视图：
+
+    - ``forms``：原始记录，概念名不做归一，只用于描述性统计。
+    - ``controlled_forms`` / ``comparative_forms``：概念名先过别名表再限制在
+      受控概念表内；后者进一步只保留覆盖度达标的调查点。跨点比较只用后者。
     """
     places: dict[str, dict] = {}
     forms: dict[tuple[str, str], set] = defaultdict(set)
+    analysis_forms: dict[tuple[str, str], set] = defaultdict(set)
     sources: Counter = Counter()
-    concept_counts: Counter = Counter()
+    controlled_records: Counter = Counter()
+    place_sources: dict[str, set] = defaultdict(set)
 
     lexicon = json.loads((DATA / "lexicon-records.json").read_text("utf8"))
     for place in lexicon["places"]:
@@ -319,8 +418,12 @@ def load_lexicon() -> Lexicon:
         if rec.get("type") != "survey" or not rec.get("form"):
             continue
         key = (rec["place"], rec["concept"])
-        forms[key].add(_normalise_form(rec["formKey"] or rec["form"]))
+        form = _normalise_form(rec["formKey"] or rec["form"])
+        forms[key].add(form)
+        analysis_forms[key].add(form)
         sources[rec["source"]] += 1
+        controlled_records[rec["place"]] += 1
+        place_sources[rec["place"]].add(rec["source"])
 
     supplement = json.loads((DATA / "survey-supplement.json").read_text("utf8"))
     for place in supplement["places"]:
@@ -337,38 +440,151 @@ def load_lexicon() -> Lexicon:
         if not rec.get("written") or not rec.get("form"):
             continue
         key = (rec["place"], rec["concept"])
-        forms[key].add(_normalise_form(rec["formKey"] or rec["form"]))
+        form = _normalise_form(rec["formKey"] or rec["form"])
+        forms[key].add(form)
+        analysis_forms[key].add(form)
         sources[rec["source"]] += 1
+        controlled_records[rec["place"]] += 1
+        place_sources[rec["place"]].add(rec["source"])
 
-    ext_used, ext_places, ext_records = _merge_ext_corpus(places, forms, sources)
+    base_place_count = len(places)
+    ext_stats = _merge_ext_corpus(
+        places, forms, analysis_forms, sources, controlled_records, place_sources
+    )
 
+    concept_counts: Counter = Counter()
     for (_, concept), values in forms.items():
         if values:
             concept_counts[concept] += 1
 
+    controlled = load_controlled_concepts()
+    controlled_forms = {
+        key: values for key, values in analysis_forms.items()
+        if key[1] in controlled and values
+    }
+    concepts_by_place: dict[str, set] = defaultdict(set)
+    for place, concept in controlled_forms:
+        concepts_by_place[place].add(concept)
+
+    def _passes(place: str) -> bool:
+        return (
+            controlled_records[place] >= MIN_CONTROLLED_RECORDS
+            and len(concepts_by_place[place]) >= MIN_CONTROLLED_CONCEPTS
+        )
+
+    comparative_places = sorted(place for place in places if _passes(place))
+    comparative_set = set(comparative_places)
+    comparative_forms = {
+        key: values for key, values in controlled_forms.items()
+        if key[0] in comparative_set
+    }
+
+    base_sources = {"beida1964", "liu2007"}
+    ext_targets = ext_stats.get("ext_target_ids", [])
+    ext_stats["ext_places_with_controlled"] = sum(
+        1 for pid in ext_targets if controlled_records[pid] > 0
+    )
+    ext_stats["ext_places_passing_coverage"] = sum(
+        1 for pid in ext_targets if _passes(pid)
+    )
+    ext_stats["ext_places_new_comparative"] = sum(
+        1 for pid in ext_targets
+        if _passes(pid) and not (place_sources[pid] & base_sources)
+    )
+
+    stats = {
+        "base_places": base_place_count,
+        "controlled_concepts": len(controlled),
+        "concept_aliases": len(CONCEPT_ALIASES),
+        "concept_alias_excluded": CONCEPT_ALIAS_EXCLUDED,
+        "min_controlled_records": MIN_CONTROLLED_RECORDS,
+        "min_controlled_concepts": MIN_CONTROLLED_CONCEPTS,
+        "places_total": len(places),
+        "places_comparative": len(comparative_places),
+        "places_below_coverage": len(places) - len(comparative_places),
+        "comparative_places_with_base_records": sum(
+            1 for p in comparative_places if place_sources[p] & base_sources
+        ),
+        "comparative_places_ext_only": sum(
+            1 for p in comparative_places if not (place_sources[p] & base_sources)
+        ),
+        "controlled_records_per_comparative_place": {
+            p: int(controlled_records[p]) for p in comparative_places
+        },
+        "controlled_concepts_per_comparative_place": {
+            p: len(concepts_by_place[p]) for p in comparative_places
+        },
+        **ext_stats,
+    }
+
     return Lexicon(
         places=places, forms=dict(forms), sources=dict(sources),
-        concept_counts=concept_counts, ext_used=ext_used,
-        ext_places=ext_places, ext_records=ext_records,
+        concept_counts=concept_counts, ext_used=ext_stats.get("used", False),
+        ext_places=ext_stats.get("ext_places", 0),
+        ext_records=ext_stats.get("ext_records", 0),
+        controlled_concepts=controlled, controlled_forms=controlled_forms,
+        comparative_places=comparative_places, comparative_forms=comparative_forms,
+        place_sources={k: set(v) for k, v in place_sources.items()},
+        stats=stats,
     )
 
 
-def _merge_ext_corpus(places, forms, sources) -> tuple[bool, int, int]:
-    """按工单 T2 的 schema 读取近现代补充语料；文件不存在就跳过。"""
+def _merge_ext_corpus(places, forms, analysis_forms, sources, controlled_records,
+                      place_sources) -> dict:
+    """按工单 T2 的 schema 读取近现代补充语料；文件不存在就跳过。
+
+    概念名先过 ``CONCEPT_ALIASES`` 再进 ``analysis_forms``；原始概念名保留在
+    ``forms`` 里供描述性统计使用。与原词表调查点同名的点并入原词表调查点。
+    """
+    empty = {
+        "used": False, "ext_places": 0, "ext_records": 0,
+        "ext_places_with_records": 0, "ext_sources_declared": 0,
+        "ext_sources_with_records": 0, "ext_records_by_source": {},
+        "ext_concepts_raw": 0, "ext_concepts_controlled": 0,
+        "ext_records_controlled": 0, "ext_records_uncontrolled": 0,
+        "ext_target_ids": [], "ext_places_merged": [],
+        "ext_median_concepts_per_place": None,
+        "ext_min_concepts_per_place": None, "ext_max_concepts_per_place": None,
+    }
     path = DATA / "survey-corpus-ext.json"
     if not path.exists():
-        return False, 0, 0
+        return empty
     try:
         payload = json.loads(path.read_text("utf8"))
     except (json.JSONDecodeError, UnicodeDecodeError):
-        return False, 0, 0
+        return empty
 
-    place_ids = set()
+    controlled = load_controlled_concepts()
+    name_to_base = {
+        entry["name"]: pid for pid, entry in places.items()
+    } if MERGE_EXT_PLACES_BY_NAME else {}
+
+    merged: list[dict] = []
+    place_map: dict[str, str] = {}
+    ext_place_ids: set[str] = set()
     for place in payload.get("places", []):
         if place.get("latitude") is None or place.get("longitude") is None:
             continue
         pid = place["id"]
-        place_ids.add(pid)
+        ext_place_ids.add(pid)
+        target = name_to_base.get(place.get("name", ""))
+        if target is not None:
+            place_map[pid] = target
+            entry = places[target]
+            km = float(haversine_km(
+                float(place["latitude"]), float(place["longitude"]),
+                entry["latitude"], entry["longitude"],
+            ))
+            merged.append({
+                "ext_id": pid, "name": place.get("name"), "place": target,
+                "distance_km": round(km, 1),
+                "precision": place.get("precision", ""),
+            })
+            for sid in place.get("sourceIds", []):
+                if sid not in entry["sourceIds"]:
+                    entry["sourceIds"].append(sid)
+            continue
+        place_map[pid] = pid
         entry = places.setdefault(pid, {
             "id": pid, "name": place.get("name", pid), "group": place.get("group"),
             "latitude": float(place["latitude"]), "longitude": float(place["longitude"]),
@@ -380,16 +596,60 @@ def _merge_ext_corpus(places, forms, sources) -> tuple[bool, int, int]:
             if sid not in entry["sourceIds"]:
                 entry["sourceIds"].append(sid)
 
+    records_by_source: Counter = Counter()
+    raw_concepts: set[str] = set()
+    controlled_concepts_seen: set[str] = set()
+    per_place_concepts: dict[str, set] = defaultdict(set)
+    record_places: set[str] = set()
+    controlled_count = 0
     count = 0
     for rec in payload.get("records", []):
-        pid = rec.get("placeId")
+        raw_pid = rec.get("placeId")
+        pid = place_map.get(raw_pid)
         word = (rec.get("word") or "").strip()
-        if pid not in place_ids or not word:
+        if pid is None or not word:
             continue
-        forms[(pid, rec.get("concept", ""))].add(_normalise_form(word))
+        raw_concept = rec.get("concept", "")
+        concept = CONCEPT_ALIASES.get(raw_concept, raw_concept)
+        form = _normalise_form(word)
+        forms[(pid, raw_concept)].add(form)
+        analysis_forms[(pid, concept)].add(form)
         sources[rec.get("sourceId", "survey-corpus-ext")] += 1
+        records_by_source[rec.get("sourceId", "survey-corpus-ext")] += 1
+        raw_concepts.add(raw_concept)
+        per_place_concepts[raw_pid].add(raw_concept)
+        record_places.add(raw_pid)
         count += 1
-    return True, len(place_ids), count
+        if concept in controlled:
+            controlled_count += 1
+            controlled_records[pid] += 1
+            controlled_concepts_seen.add(concept)
+            place_sources[pid].add(rec.get("sourceId", "survey-corpus-ext"))
+
+    # 合并后按目标点统计覆盖度
+    ext_targets = {place_map[p] for p in ext_place_ids}
+    sizes = sorted(len(v) for v in per_place_concepts.values())
+
+    return {
+        "used": True,
+        "ext_places": len(ext_place_ids),
+        "ext_records": count,
+        "ext_places_with_records": len(record_places),
+        "ext_sources_declared": len(payload.get("sources", {})),
+        "ext_sources_with_records": len(records_by_source),
+        "ext_records_by_source": dict(records_by_source),
+        "ext_concepts_raw": len(raw_concepts),
+        "ext_concepts_controlled": len(controlled_concepts_seen),
+        "ext_records_controlled": controlled_count,
+        "ext_records_uncontrolled": count - controlled_count,
+        "ext_target_ids": sorted(ext_targets),
+        "ext_places_merged": merged,
+        "ext_median_concepts_per_place": (
+            int(sizes[len(sizes) // 2]) if sizes else None
+        ),
+        "ext_min_concepts_per_place": sizes[0] if sizes else None,
+        "ext_max_concepts_per_place": sizes[-1] if sizes else None,
+    }
 
 
 # --------------------------------------------------------------------------- #
