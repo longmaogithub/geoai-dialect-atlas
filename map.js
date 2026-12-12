@@ -618,6 +618,17 @@
     const row = (key, value) => meta.append(el("dt", "", key), el("dd", "", value));
     row("原称", record.original);
     row("精度", record.precision);
+    if (word?.scope) row("所指", word.scope);
+    if (word?.quote) row("原文", word.quote);
+    if (word?.sourceUrl && word.locator) {
+      const link = sourceLink(word.sourceUrl);
+      if (link) {
+        link.textContent = word.sourceName + word.locator;
+        const citation = el("dd");
+        citation.append(link);
+        meta.append(el("dt", "", "词例"), citation);
+      }
+    }
     if (record.direction) row("方向", record.direction);
     row("释地", record.basis);
     const refs = el("dd");
@@ -627,7 +638,7 @@
       link.textContent = name;
       refs.append(link);
     });
-    meta.append(el("dt", "", "来源"), refs);
+    meta.append(el("dt", "", word?.quote ? "释地来源" : "来源"), refs);
     card.append(meta, el("p", "popup-note", record.coordinates
       ? "底图为现代地名。历史位置依文献示意。" : "名录保留原称与出处，不作地图定位。"));
     return card;

@@ -11,9 +11,15 @@
     "places": 18
   },
   "imported": {
-    "records": 18068,
+    "records": 18077,
     "survey": 18059,
-    "historical": 9,
+    "historical": 18,
+    "byEra": {
+      "汉代": 4,
+      "魏晋南北朝": 6,
+      "宋代": 4,
+      "明清": 4
+    },
     "legacyRowsRead": 60
   },
   "merged": {
@@ -523,16 +529,21 @@
     "placeholder_box_kept": 863
   },
   "concepts": {
-    "imported": 905,
+    "imported": 909,
     "aliases": {
       "151_sweetpotato": [
         "番薯"
       ]
     },
-    "historicalOnly": []
+    "historicalOnly": [
+      "本名",
+      "表字",
+      "茄子（东莞圆茄）",
+      "薯类（《图经》旧称）"
+    ]
   },
   "places": {
     "survey": 18,
-    "historical": 8
+    "historical": 11
   }
 }

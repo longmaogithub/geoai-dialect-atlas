@@ -175,13 +175,13 @@ test("索引提供筛选选项和数据出处", () => {
   assert.ok(index.groups.includes("官话"));
   assert.ok(index.groups.includes("吴语"));
   assert.ok(index.groups.includes("历史区域词"));
-  assert.deepEqual(index.examples, ["茄子", "老虎", "甘薯", "太阳", "月亮"]);
+  assert.deepEqual(index.examples, ["茄子", "老虎", "甘薯", "太阳", "月亮", "家公"]);
   assert.equal(index.meta.upstream.version, "v5.1");
 });
 
 test("汇总给出概念数和调查地数", () => {
   const eggplant = lexiconSearch.summarize(lexiconSearch.search(index, { query: "茄子" }));
-  assert.equal(eggplant.concepts, 2);
+  assert.equal(eggplant.concepts, 3);
   assert.equal(eggplant.places, 21);
   const homograph = lexiconSearch.summarize(lexiconSearch.search(index, { query: "俺" }));
   assert.equal(homograph.concepts, 3);
@@ -229,4 +229,41 @@ test("同名异地可按 ID 分开，跨表同名概念保留各自标识", () =
   assert.ok(sun.some(r => r.conceptId === "1_sun"));
   assert.ok(sun.some(r => r.conceptId === "liu2007:133_sun"));
   assert.ok(!lexiconSearch.search(merged, {sourceId:"liu2007", query:"狮子"}).some(r => r.concept === "虱子"));
+});
+
+test("历史词例按地名与义项检索，同段的其他词形不串入", () => {
+  const find = (query, era = "魏晋南北朝") => lexiconSearch.search(merged, {query, era});
+  const kin = find("家公");
+  assert.deepEqual(kin, find("外公"));
+  assert.deepEqual(kin, find("外祖父"));
+  assert.deepEqual(kin.map(r => r.scope), ["河北士人", "江南田里間"]);
+  assert.equal(find("河北 家母").length, 1);
+  assert.equal(find("家公", "汉代").length, 0);
+  assert.equal(find("家公 家母").length, 0);
+  assert.equal(find("金陵").length, 0);
+  assert.equal(find("焉").length, 0);
+  assert.deepEqual(find("字").map(r => r.concept).sort(), ["本名", "表字"]);
+  assert.equal(find("字 本名")[0].form, "字");
+  assert.equal(find("字 表字")[0].form, "字");
+  assert.deepEqual(find("於菟", "汉代"), find("於䖘", "汉代"));
+  assert.equal(find("伯都", "汉代")[0].unlocated, true);
+  assert.equal(find("朝时 广西", "宋代")[0].concept, "早晨");
+  assert.equal(find("番薯", "明清").length, 1);
+  assert.equal(find("甘薯", "明清").length, 2);
+  assert.equal(find("甘藷", "明清")[0].unlocated, true);
+  assert.equal(find("荷包茄", "明清")[0].concept, "茄子（东莞圆茄）");
+});
+
+test("不同整理版并列回查，独立文献各保留一条落苏记载", () => {
+  const song = {query: "落苏", era: "宋代"};
+  const records = lexiconSearch.search(merged, song);
+  assert.equal(records.length, 2);
+  assert.deepEqual(records, lexiconSearch.search(merged, {...song, query: "落蘇"}));
+  const wang = lexiconSearch.search(merged, {...song, sourceId:"wang"});
+  assert.equal(wang.length, 1);
+  assert.match(wang[0].locator, /卷十/);
+  assert.match(wang[0].sourceUrl, /卷10/);
+  assert.match(wang[0].parallels[0].url, /卷九/);
+  assert.match(wang[0].quote, /乃稱茄為落蘇/);
+  assert.equal(lexiconSearch.search(merged, {...song, sourceId:"lu"})[0].historyId, "song-wu");
 });

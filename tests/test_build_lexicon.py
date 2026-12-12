@@ -36,7 +36,8 @@ class UpstreamImportTests(unittest.TestCase):
         self.assertEqual(upstream["places"], 18)
 
     def test_concepts_and_places_match_upstream(self) -> None:
-        self.assertEqual(len(self.payload["concepts"]), 905)
+        self.assertEqual(len([c for c in self.payload["concepts"] if not c["id"].startswith("hist:")]), 905)
+        self.assertEqual(len(self.payload["concepts"]), 909)
         survey_places = [place for place in self.payload["places"] if place["kind"] == "survey"]
         self.assertEqual(len(survey_places), 18)
 
@@ -115,14 +116,28 @@ class UpstreamImportTests(unittest.TestCase):
         historical = [
             record for record in self.payload["records"] if record["type"] == "historical"
         ]
-        self.assertEqual(len(historical), 9)
+        self.assertEqual(len(historical), 18)
+        self.assertEqual(self.report["imported"]["byEra"],
+                         {"汉代": 4, "魏晋南北朝": 6, "宋代": 4, "明清": 4})
         self.assertEqual(self.records["hist-fangyan-han-lifu"]["form"], "李父")
-        self.assertEqual(self.records["hist-fangyan-han-wutu"]["ipa"], "wūtú")
+        tiger = self.records["hist-fangyan-han-wutu"]
+        self.assertEqual(tiger["form"], "於䖘")
+        self.assertIn("於菟", tiger["formAliases"])
+        self.assertNotIn("ipa", tiger)
         self.assertEqual(self.records["hist-nongzhengquanshu-mingqing-fanshu"]["concept"], "甘薯")
-        self.assertEqual(
-            self.payload["sources"]["hist-fangyan-han-lifu"]["detail"],
-            "虎，陈、魏、宋、楚之间或谓之李父。",
-        )
+        self.assertNotEqual(self.records["hist-nongzhengquanshu-mingqing-ganshu"]["concept"], "甘薯")
+        places = {p["id"]: p for p in self.payload["places"] if p["kind"] == "historical"}
+        self.assertEqual(set(places), {r["historyId"] for r in historical})
+        for record in historical:
+            place = places[record["place"]]
+            source = self.payload["sources"][record["source"]]
+            self.assertTrue(record["date"] and record["era"] != "近现代")
+            self.assertEqual(self.concepts[record["conceptId"]]["name"], record["concept"])
+            self.assertIn(record["form"], record["quote"])
+            self.assertTrue(place["nameUpstream"] and place["precision"])
+            self.assertFalse({"longitude", "latitude", "coordinates"} & (place.keys() | record.keys()))
+            self.assertTrue(source["name"] and source["edition"] and "卷" in source["locator"])
+            self.assertTrue(source["url"].startswith("https://"))
 
     def test_legacy_subset_is_merged_without_duplicates(self) -> None:
         self.assertEqual(self.report["imported"]["legacyRowsRead"], 60)
@@ -130,8 +145,8 @@ class UpstreamImportTests(unittest.TestCase):
         self.assertEqual(
             self.report["merged"]["byReason"], {"legacy_subset_duplicate": 60}
         )
-        self.assertEqual(len(self.payload["records"]), 18068)
-        self.assertEqual(len(self.records), 18068)
+        self.assertEqual(len(self.payload["records"]), 18077)
+        self.assertEqual(len(self.records), 18077)
 
     def test_build_is_idempotent(self) -> None:
         first_payload, first_report = build_lexicon.build()

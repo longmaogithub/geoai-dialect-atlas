@@ -14,6 +14,7 @@
 | `upstream/liusinitic/` | 从上游取回 | 刘俐李等 2007 年词表整理版 v1.4，见 [副本说明](upstream/liusinitic/SOURCE.md) |
 | `survey-supplement.json` | `python analysis/build_surveys.py` | 两表 25 个调查地、两种来源、刘等 203 个概念和 4,302 条词例 |
 | `survey-coverage.json` | 同上 | 按 16 个方言大区、24 个方言区和各调查地分列扩充前后覆盖，见[可读清单](../docs/survey-coverage.md) |
+| `historical-lexicon.json` | 按原文逐段核对 | 四期七部文献的底本、对读本、区域和 18 条词例，见[逐期核对清单](../docs/adr/0008-historical-lexicon.md) |
 | `lexicon-records.json` | `python analysis/build_lexicon.py` | 词语时空检索数据 |
 | `lexicon-import-report.json` | `python analysis/build_lexicon.py` | 导入数量、合并、无法索引和清理记录 |
 | `dialect-atlas.js` | `python analysis/build_dialect_regions.py` | 近现代分区：16 个方言大区、260 个层级节点、2,982 个单位、10 个示意范围、统计与来源，网页直接加载 |
@@ -30,11 +31,13 @@
 | `meta` | `title`、`generatedBy`、上游版本与 DOI、许可、原始著录、调查年代、出版年份、`counts`（概念、地点、记录数）和 `examples`（侧栏常用概念） |
 | `eras` | 五个时期的名称，顺序即时间顺序 |
 | `concepts` | 概念表：`id`、`number`、`name`（检索用名）、`gloss`（上游释义）、`english`、`pinyin`、`pinyinKey`，可选 `aliases` |
-| `places` | 地点表：`id`、`name`（简体显示名）、`nameUpstream`（上游写法）、`group`（方言分区或历史层）、`groupUpstream`（上游分区标签）、`longitude`、`latitude`、`kind`（`survey` 或 `historical`），历史地点另有 `region` |
-| `sources` | 出处表：现代调查一条，历史记录每条一个键，含 `name`、`detail`、`url`、`confidence`；现代调查另有 `surveyPeriod`、`publishedYear`、`edition`、`license` |
+| `places` | 地点表：`id`、`name`（简体显示名）、`nameUpstream`（上游写法）、`group`（方言分区或历史层）、`groupUpstream`（上游分区标签）、`longitude`、`latitude`、`kind`（`survey` 或 `historical`），经纬度用于调查点。文献区域以 `id` 关联历史图层，保留 `nameUpstream` 原称和 `precision`，范围待考标 `unlocated` |
+| `sources` | 出处表：现代调查和历史著作分别建键，含 `name`、`url`、`edition`。调查另有 `surveyPeriod`、`publishedYear`、`license`，文献含篇卷 `locator` 和可选的对读本 `parallels` |
 | `records` | 词例：`id`、`type`、`concept`、`form`、`formKey`、`ipa`、`place`、`era`、`source`、`page`，可选 `sourceForm`、`note`、`written` |
 
 记录中的 `concept` 是概念名，`place` 是地点 `id`，`source` 是出处表的键。`form` 是去掉数字化痕迹后的词形，`sourceForm` 是原书字形（与 `form` 不同时才出现，占位符按上游原样保留），`formKey` 是繁体转简体后的检索键。`written` 为 `false` 表示词形里没有可索引的汉字（为空或只有缺字占位符），此时 `form` 与 `formKey` 为空。
+
+历史记录另含 `date`（材料年代）、`quote`（引文）、`historyId`（对应 `atlas-data.js` 的当期文献区域或待考名录），以及可选的 `scope`（所指人群或物产）、`anchor`（段落定位词）、`aliases`（今义同义词）、`formAliases`（字形检索别名）。检索使用本条的概念和词形，避免同段其他地名或异称误命中。`note` 在历史记录中为编者释义，原文另列。
 
 ## survey-supplement.json
 

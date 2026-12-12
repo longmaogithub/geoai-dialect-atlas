@@ -15,7 +15,7 @@ def exercise(browser, base, width):
     assert select.locator("optgroup").nth(1).locator("option").count() == 24
     detail = page.locator("#coverageDetail")
     assert "18 → 25" in detail.inner_text() and detail.locator(".added").count() == 7
-    assert page.locator("#searchCount").inner_text() == "22370"
+    assert page.locator("#searchCount").inner_text() == str(22361 + 18)
     select.select_option("a:mandarin:兰银官话")
     assert "尚无" in detail.inner_text() and "甘肃省" in detail.inner_text()
     select.select_option("a:ping:平话")

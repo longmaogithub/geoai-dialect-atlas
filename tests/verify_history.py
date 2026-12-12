@@ -1,4 +1,4 @@
-"""分期历史资料验收。模拟本地瓦片，核对图形、词表关联与四期原文入口。"""
+"""分期历史资料验收。模拟嵌入页，核对图形、词表关联与四期原文入口。"""
 import json
 
 from playwright.sync_api import sync_playwright
@@ -74,18 +74,57 @@ def exercise(browser, base, width):
     page.locator('button[data-history="han-pass"]').click()
     assert "自關東西" in page.locator("#historyList").inner_text()
     assert before == map_state(page) and not page.locator(".leaflet-popup").count()
-    # 旧词表里的地域中心不能变成点。每个历史词都可回查区域或名录。
+    # 逐条核对时代、地名、精度和图层。词例不落到城址、接触带或迁徙线上。
     payload = json.loads((REPO / "data/lexicon-records.json").read_text("utf8"))
+    regions = {r["id"]: (era["name"], r) for era in data["eras"] for r in era.get("records", [])}
+    places = {p["id"]: p for p in payload["places"]}
     for word in (r for r in payload["records"] if r["type"] == "historical"):
+        era, region = regions[word["historyId"]]
+        place = places[word["place"]]
+        assert region["kind"] in ("region", "unlocated")
+        assert place.get("unlocated", False) == (region["kind"] == "unlocated")
+        assert region["precision"] == place["precision"] and region["original"] == place["nameUpstream"]
+        assert era == word["era"] and region["date"] == word["date"]
         assert page.evaluate("word=>atlasMap.focusRecord(word)", word), word
         key = page.locator(".history-card").last.get_attribute("data-history")
-        assert key in ids and not page.locator(".search-pin").count()
+        assert key == word["historyId"] and not page.locator(".search-pin").count()
         page.evaluate("() => { atlasMap.map.closePopup(); }")
         page.wait_for_selector(".leaflet-popup .history-card", state="detached")
     page.evaluate("() => { atlasMap.setEra(1); atlasMap.map.setZoom(13,{animate:false}); }")
     assert page.locator(".point-historical:visible, .history-belt:visible, .region-shape:visible").count() == 0
     page.evaluate("() => { atlasMap.map.setZoom(5,{animate:false}); atlasMap.setEra(4); }")
     assert page.locator(".evidence-dot").count() == 25 and not page.locator(".history-key,.history-card,.migration-line").count()
+    page.select_option("#eraFilter", "魏晋南北朝")
+    page.fill("#wordSearch", "外公")
+    cards = page.locator("#searchResults article")
+    ids_by_concept = cards.evaluate_all("rows => rows.map(r => r.dataset.recordId)")
+    assert set(ids_by_concept) == {"hist-yan-hebei-jiagong", "hist-yan-jiangnan-jiagong"}
+    page.fill("#wordSearch", "家公")
+    assert cards.evaluate_all("rows => rows.map(r => r.dataset.recordId)") == ids_by_concept
+    card = cards.filter(has_text="江南田里間 ·")
+    assert all(t in card.inner_text() for t in ["按词形命中", "外公", "家公", "六世纪后期", "江南",
+                                               "流域方位示意", "皆呼外祖父母", "颜氏家训", "卷二", "风操", "2596811"])
+    href = card.get_by_text("打开原文").get_attribute("href")
+    assert "顏氏家訓/卷第2#風操第六:~:text=" in href
+    card.get_by_text("在地图中查看").click()
+    popup = page.locator('.history-card[data-history="weijin-jiangnan"]')
+    popup.wait_for()
+    assert "皆呼外祖父母" in popup.inner_text() and "家公" in popup.inner_text()
+    assert popup.locator('a').first.get_attribute("href") == href
+    assert not page.locator(".search-pin").count()
+    page.select_option("#eraFilter", "宋代")
+    assert not cards.count()
+    page.fill("#wordSearch", "落苏")
+    assert cards.count() == 2
+    page.select_option("#sourceFilter", "wang")
+    assert cards.count() == 1 and "卷九" in cards.inner_text() and "卷十" in cards.inner_text()
+    assert cards.locator("a").count() == 3
+    page.click("#clearSearch")
+    page.fill("#wordSearch", "伯都")
+    cards.get_by_text("查看待考名录").click()
+    assert "自關東西" in page.locator("#historyList").inner_text()
+    assert not page.locator(".leaflet-popup,.search-pin").count()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.wait_for_load_state("networkidle")
     assert not log["pageerrors"] and not log["errors"], log
     context.close()

@@ -1,0 +1,140 @@
+{
+  "sources": {
+    "fangyan": {
+      "name": "扬雄《方言》", "locator": "卷八「虎」",
+      "edition": "维基文库 · 修订 6873613",
+      "url": "https://zh.wikisource.org/wiki/方言/卷八#:~:text=陳魏宋楚之間或謂之李父",
+      "parallels": [
+        {"edition": "中国哲学书电子化计划 · 《古今逸史》本第八", "url": "https://ctext.org/fang-yan/di-ba#:~:text=陳魏宋楚之間或謂之李父"}
+      ]
+    },
+    "yan-fengcao": {
+      "name": "颜之推《颜氏家训》", "locator": "卷二《风操第六》",
+      "edition": "维基文库 · 修订 2596811",
+      "url": "https://zh.wikisource.org/wiki/顏氏家訓/卷第2#風操第六"
+    },
+    "wang": {
+      "name": "王辟之《渑水燕谈录》", "locator": "卷十「钱镠之据钱塘也」",
+      "edition": "维基文库 · 四库全书本 · 修订 788399",
+      "url": "https://zh.wikisource.org/wiki/澠水燕談録_(四庫全書本)/卷10#:~:text=杭人為諱之乃稱茄為落蘇",
+      "parallels": [
+        {"edition": "维基文库 · 卷九（录作“乃秒”）· 修订 1307954", "url": "https://zh.wikisource.org/wiki/澠水燕談錄/卷九#:~:text=杭人為諱之"},
+        {"edition": "识典古籍 · 四库本卷十", "url": "https://www.shidianguji.com/zh/book/SK2041/chapter/1jurfy3e0nb51"}
+      ]
+    },
+    "lu": {
+      "name": "陆游《老学庵笔记》", "locator": "卷二引《酉阳杂俎》茄子条",
+      "edition": "维基文库 · 修订 2257598",
+      "url": "https://zh.wikisource.org/wiki/老學庵筆記/卷二#:~:text=今吳人正謂之落蘇",
+      "parallels": [
+        {"edition": "维基文库 · 四库全书本卷二 · 修订 635772", "url": "https://zh.wikisource.org/wiki/老學庵筆記_(四庫全書本)/卷02#:~:text=今吴人正謂之落蘇"}
+      ]
+    },
+    "lingwai": {
+      "name": "周去非《岭外代答》", "locator": "卷四「方言」",
+      "edition": "维基文库 · 四库全书本 · 修订 596641",
+      "url": "https://zh.wikisource.org/wiki/嶺外代答_(四庫全書本)/卷04#:~:text=早曰朝時晚曰晡時"
+    },
+    "guangdong": {
+      "name": "屈大均《广东新语》", "locator": "卷二十七「茄」",
+      "edition": "维基文库 · 修订 2399654",
+      "url": "https://zh.wikisource.org/wiki/廣東新語/卷27#茄"
+    },
+    "nongzheng": {
+      "name": "徐光启《农政全书》", "locator": "《古今图书集成·草木典》卷五十四引「甘藷」",
+      "edition": "维基文库 · 类书引文 · 修订 1943357",
+      "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/草木典/第054卷#甘藷"
+    }
+  },
+  "places": {
+    "han-chen": {"name": "陈、魏、宋、楚之间", "nameUpstream": "陳魏宋楚之間", "precision": "跨地域示意"},
+    "han-huai": {"name": "江淮南楚之间", "nameUpstream": "江淮南楚之間", "precision": "跨流域示意"},
+    "han-pass": {"name": "关东西", "nameUpstream": "自關東西", "precision": "范围待考", "unlocated": true},
+    "weijin-hebei": {"name": "河北", "nameUpstream": "河北", "precision": "流域方位示意"},
+    "weijin-jiangnan": {"name": "江南", "nameUpstream": "江南", "precision": "流域方位示意"},
+    "song-hang": {"name": "杭州一带", "nameUpstream": "錢塘、杭人", "precision": "地域示意"},
+    "song-wu": {"name": "吴地", "nameUpstream": "吳人", "precision": "区域示意"},
+    "song-guangxi": {"name": "广西", "nameUpstream": "廣西", "precision": "区域示意"},
+    "mingqing-yue": {"name": "广州与东莞", "nameUpstream": "廣州、東莞", "precision": "府县一带示意"},
+    "mingqing-jianghu": {"name": "江、湖、闽中", "nameUpstream": "江、湖、閩中", "precision": "范围待考", "unlocated": true},
+    "mingqing-min": {"name": "闽广（图示闽地）", "nameUpstream": "閩、廣之境", "precision": "区域示意"}
+  },
+  "passages": [
+    {
+      "source": "fangyan", "era": "汉代", "date": "西汉末前后",
+      "quote": "虎，陳魏宋楚之間或謂之李父，江淮南楚之間謂之李耳，或謂之於䖘。自關東西或謂之伯都。",
+      "words": [
+        {"id": "hist-fangyan-han-lifu", "concept": "老虎", "form": "李父", "historyId": "han-chen"},
+        {"id": "hist-fangyan-han-lier", "concept": "老虎", "form": "李耳", "historyId": "han-huai"},
+        {"id": "hist-fangyan-han-wutu", "concept": "老虎", "form": "於䖘", "historyId": "han-huai", "formAliases": ["於菟", "于菟", "wūtú", "wutu"], "note": "旧检索名“於菟”保留为异写。"},
+        {"id": "hist-fangyan-han-bodu", "concept": "老虎", "form": "伯都", "historyId": "han-pass"}
+      ]
+    },
+    {
+      "source": "yan-fengcao", "era": "魏晋南北朝", "date": "六世纪后期",
+      "quote": "河北士人，皆呼外祖父母爲家公家母；江南田里間亦言之。",
+      "anchor": "皆呼外祖父母",
+      "words": [
+        {"id": "hist-yan-hebei-jiagong", "concept": "外公", "aliases": ["外祖父", "姥爷"], "form": "家公", "historyId": "weijin-hebei", "scope": "河北士人"},
+        {"id": "hist-yan-hebei-jiamu", "concept": "外婆", "aliases": ["外祖母", "姥姥"], "form": "家母", "historyId": "weijin-hebei", "scope": "河北士人"},
+        {"id": "hist-yan-jiangnan-jiagong", "concept": "外公", "aliases": ["外祖父", "姥爷"], "form": "家公", "historyId": "weijin-jiangnan", "scope": "江南田里間"},
+        {"id": "hist-yan-jiangnan-jiamu", "concept": "外婆", "aliases": ["外祖母", "姥姥"], "form": "家母", "historyId": "weijin-jiangnan", "scope": "江南田里間"}
+      ]
+    },
+    {
+      "source": "yan-fengcao", "era": "魏晋南北朝", "date": "六世纪后期",
+      "quote": "河北士人全不辨之，名亦呼爲字，字固呼爲字。",
+      "anchor": "河北士人全不辨之",
+      "words": [
+        {"id": "hist-yan-hebei-zi-ming", "concept": "本名", "form": "字", "historyId": "weijin-hebei", "scope": "河北士人", "note": "对应“名亦呼爲字”，指人的名。"},
+        {"id": "hist-yan-hebei-zi-biaozi", "concept": "表字", "form": "字", "historyId": "weijin-hebei", "scope": "河北士人", "note": "对应“字固呼爲字”，指名以外的字。"}
+      ]
+    },
+    {
+      "source": "wang", "era": "宋代", "date": "北宋笔记追述五代",
+      "quote": "錢鏐之㨿錢塘也子跛鏐鍾愛之諺謂跛為瘸杭人為諱之乃稱茄為落蘇",
+      "words": [
+        {"id": "hist-mianshui-song-luosu", "concept": "茄子", "form": "落蘇", "historyId": "song-hang", "scope": "杭人", "note": "王辟之以避讳解释词源，陆游对此存疑。"}
+      ]
+    },
+    {
+      "source": "lu", "era": "宋代", "date": "南宋",
+      "quote": "《酉陽雜俎》云：“茄子一名落蘇”，今吳人正謂之落蘇。",
+      "words": [
+        {"id": "hist-laoxuean-song-luosu", "concept": "茄子", "form": "落蘇", "historyId": "song-wu", "note": "吴人的用词据陆游所记，前半句为所引唐人旧文。"}
+      ]
+    },
+    {
+      "source": "lingwai", "era": "宋代", "date": "南宋",
+      "quote": "至城郭居民語乃平易……早曰朝時晚曰晡時",
+      "words": [
+        {"id": "hist-lingwai-song-zhaoshi", "concept": "早晨", "form": "朝時", "historyId": "song-guangxi", "scope": "广西城郭居民"},
+        {"id": "hist-lingwai-song-bushi", "concept": "傍晚", "form": "晡時", "historyId": "song-guangxi", "scope": "广西城郭居民", "note": "据文中“晚”释义，不换算为具体钟点。"}
+      ]
+    },
+    {
+      "source": "guangdong", "era": "明清", "date": "清初",
+      "quote": "廣州茄，有兩年宿根者，名為茄樹。詠者云：「種茄成樹子，歲歲矮瓜多。」茄一名矮瓜，產東莞者特圓，名荷包茄。",
+      "words": [
+        {"id": "hist-guangdongxinyu-mingqing-aigua", "concept": "茄子", "form": "矮瓜", "historyId": "mingqing-yue", "scope": "广州茄的别称"},
+        {"id": "hist-guangdongxinyu-mingqing-hebaoqie", "concept": "茄子（东莞圆茄）", "form": "荷包茄", "historyId": "mingqing-yue", "scope": "东莞所产圆茄", "note": "东莞是文中所记产地，称谓使用范围待考。"}
+      ]
+    },
+    {
+      "source": "nongzheng", "era": "明清", "date": "明末转引《图经》",
+      "quote": "江、湖、閩中出甘藷，根如薑、芋之類，而皮紫。",
+      "anchor": "閩中出甘藷",
+      "words": [
+        {"id": "hist-nongzhengquanshu-mingqing-ganshu", "concept": "薯类（《图经》旧称）", "form": "甘藷", "formAliases": ["甘薯"], "historyId": "mingqing-jianghu", "note": "引文列产地，具体物种待考。与下文引种的番藷分列。"}
+      ]
+    },
+    {
+      "source": "nongzheng", "era": "明清", "date": "明末",
+      "quote": "其一名番藷，則土人傳云：近年有人在海外得此種，……因此分種移植，略通閩、廣之境也。",
+      "anchor": "一名番藷",
+      "words": [
+        {"id": "hist-nongzhengquanshu-mingqing-fanshu", "concept": "甘薯", "form": "番藷", "formAliases": ["番薯"], "historyId": "mingqing-min", "note": "元扈先生记引种传闻。闽、广为移植所及，图示闽地，不据此推断称谓分布。"}
+      ]
+    }
+  ]
+}

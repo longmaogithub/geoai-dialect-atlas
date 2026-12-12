@@ -15,7 +15,7 @@ function focusSearchRecord(record) {
   document.getElementById("atlas").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function populateSearchFilters(places) {
+function populateSearchFilters(places, sources) {
   const eraFilter = document.getElementById("eraFilter");
   lexiconIndex.eras.forEach(era => {
     const option = document.createElement("option");
@@ -32,6 +32,12 @@ function populateSearchFilters(places) {
   });
   const placeFilter = document.getElementById("placeFilter");
   places.forEach(place => placeFilter.add(new Option([place.province, place.name].filter(Boolean).join(" · "), place.id)));
+  const works = document.createElement("optgroup");
+  works.label = "历史文献";
+  for (const [key, source] of Object.entries(sources)) {
+    if (source.locator) works.append(new Option(source.name, key));
+  }
+  document.getElementById("sourceFilter").append(works);
   const quickWords = document.getElementById("quickWords");
   lexiconIndex.examples.forEach(word => {
     const button = document.createElement("button");
@@ -164,15 +170,21 @@ function createRecordCard(record, query) {
   if (record.sourceForm && record.sourceForm !== record.form) {
     lines.push(`<p class="record-variant">原书词形：${escapeHtml(record.sourceForm)}</p>`);
   }
-  if (record.note) lines.push(`<p class="record-variant">原书注：${escapeHtml(record.note)}</p>`);
+  const historical = record.type === "historical";
+  if (historical) {
+    lines.push(`<p>原称：${escapeHtml(record.placeNameUpstream)} · ${escapeHtml(record.precision)}</p>`,
+      `<p class="record-reading">原文：${escapeHtml(record.quote)}</p>`);
+  }
+  if (record.note) lines.push(`<p class="record-variant">${historical ? "释义" : "原书注"}：${escapeHtml(record.note)}</p>`);
   const page = record.page ? `，第 ${escapeHtml(record.page)} 页` : "";
   const source = record.type === "survey"
     ? `<p class="record-source">出处：${escapeHtml(record.sourceName)}${page}</p>` +
       `<p class="record-source-meta">调查年代：${escapeHtml(record.surveyPeriod)} · ${escapeHtml(record.publishedYear)} 年出版 · ${escapeHtml(record.precision)}</p>` +
       `<p class="record-source-meta">${escapeHtml(record.edition)} · ${escapeHtml(record.originalId)}</p>`
-    : `<p class="record-source">出处：${escapeHtml(record.sourceName)}</p>` +
-      `<p class="record-source-meta">${escapeHtml(record.sourceDetail)}；可信度：${escapeHtml(record.confidence)}</p>`;
-  const place = [...new Set([record.province, record.placeName, record.group, record.region])].filter(Boolean).map(escapeHtml).join("｜");
+    : `<p class="record-source">出处：${escapeHtml(record.sourceName)}${escapeHtml(record.locator)}</p>` +
+      `<p class="record-source-meta">${escapeHtml(record.edition)}</p>`;
+  const place = historical ? [record.scope || record.placeName, record.date].map(escapeHtml).join(" · ")
+    : [...new Set([record.province, record.placeName, record.group, record.region])].filter(Boolean).map(escapeHtml).join("｜");
   card.innerHTML = `
       <div class="record-form${record.written ? "" : " unwritten"}">${escapeHtml(record.written ? record.form : "无字形")}</div>
       <div>
@@ -185,17 +197,19 @@ function createRecordCard(record, query) {
   const actions = card.querySelector(".record-actions");
   const mapButton = document.createElement("button");
   mapButton.type = "button";
-  mapButton.textContent = "在地图中查看";
+  mapButton.textContent = record.unlocated ? "查看待考名录" : "在地图中查看";
   mapButton.addEventListener("click", () => focusSearchRecord(record));
   actions.appendChild(mapButton);
-  if (record.sourceUrl) {
+  function addSource(url, title) {
     const link = document.createElement("a");
-    link.href = record.sourceUrl;
+    link.href = url;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = "打开资料出处";
+    link.textContent = title;
     actions.appendChild(link);
   }
+  if (record.sourceUrl) addSource(record.sourceUrl, historical ? "打开原文" : "打开资料出处");
+  for (const {url, edition} of record.parallels || []) addSource(url, "对读 · " + edition);
   if (record.sourceLine) {
     const link = document.createElement("a");
     link.href = "data/upstream/liusinitic/cldf/forms.csv";
@@ -282,7 +296,7 @@ async function initializeLexicon() {
     const payload = await LexiconSearch.load();
     const places = payload.places.filter(p => p.kind === "survey").sort((a,b) => a.name.localeCompare(b.name, "zh-CN"));
     lexiconIndex = LexiconSearch.createIndex(payload);
-    populateSearchFilters(places);
+    populateSearchFilters(places, payload.sources);
     renderProvenance();
     renderSearchResults();
     observeSearchEnd();

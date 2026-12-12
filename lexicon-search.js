@@ -61,7 +61,7 @@
 
   function fieldTexts(record) {
     return {
-      form: joinFields([record.form, record.formKey, record.sourceForm]),
+      form: joinFields([record.form, record.formKey, record.sourceForm, record.formAliases?.join(" ")]),
       concept: joinFields([
         record.concept,
         record.conceptGloss,
@@ -70,9 +70,12 @@
         record.conceptPinyinKey,
         record.conceptEnglish
       ]),
-      place: joinFields([record.placeName, record.placeNameUpstream, record.group, record.region, record.province]),
+      place: joinFields([record.placeName, record.placeNameUpstream, record.placeKey, record.scope,
+        record.group, record.region, record.province]),
       reading: joinFields([record.ipa]),
-      reference: record.originalId
+      reference: record.type === "historical"
+        ? joinFields([record.id, record.sourceName, record.locator, record.date])
+        : record.originalId
     };
   }
 
@@ -134,6 +137,16 @@
       license: source.license || "",
       confidence: source.confidence || ""
     };
+    if (record.type === "historical") {
+      // 引文常在同一句列举多个地域、异名。只索引本条对应的词形和地域。
+      Object.assign(hydrated, {
+        historyId: record.historyId, date: record.date, quote: record.quote, scope: record.scope,
+        placeKey: place.placeKey, unlocated: place.unlocated, formAliases: record.formAliases,
+        locator: source.locator, parallels: source.parallels || [],
+        conceptAliases: [...hydrated.conceptAliases, ...(record.aliases || [])]
+      });
+      if (record.anchor) hydrated.sourceUrl += ":~:text=" + encodeURIComponent(record.anchor);
+    }
     const texts = fieldTexts(hydrated);
     hydrated.haystack = normalize(joinFields(FIELD_ORDER.map(field => texts[field])));
     return hydrated;

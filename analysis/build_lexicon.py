@@ -75,71 +75,7 @@ DIGITS = re.compile(r"\d+")
 # 有音无字的占位符：整理版写 囗，原始词表写 ! 或 □。
 PLACEHOLDERS = frozenset("囗□!")
 
-HISTORICAL_RECORDS = [
-    {
-        "id": "hist-fangyan-han-lifu",
-        "concept": "老虎", "form": "李父", "era": "汉代", "place": "陈、魏、宋、楚之间",
-        "region": "中原至荆楚", "group": "历史区域词", "longitude": 113.5, "latitude": 33.5,
-        "reading": "", "source": "扬雄《方言》第八", "sourceDetail": "虎，陈、魏、宋、楚之间或谓之李父。",
-        "sourceUrl": "https://ctext.org/fang-yan/di-ba/zh", "confidence": "高",
-    },
-    {
-        "id": "hist-fangyan-han-lier",
-        "concept": "老虎", "form": "李耳", "era": "汉代", "place": "江淮南楚之间",
-        "region": "江淮至南楚", "group": "历史区域词", "longitude": 116.5, "latitude": 30.8,
-        "reading": "", "source": "扬雄《方言》第八", "sourceDetail": "江、淮、南楚之间谓之李耳。",
-        "sourceUrl": "https://ctext.org/fang-yan/di-ba/zh", "confidence": "高",
-    },
-    {
-        "id": "hist-fangyan-han-wutu",
-        "concept": "老虎", "form": "於菟", "era": "汉代", "place": "江淮南楚之间",
-        "region": "江淮至南楚", "group": "历史区域词", "longitude": 112.5, "latitude": 29.5,
-        "reading": "wūtú", "source": "扬雄《方言》第八", "sourceDetail": "江、淮、南楚之间或谓之於菟。",
-        "sourceUrl": "https://ctext.org/fang-yan/di-ba/zh", "confidence": "高",
-    },
-    {
-        "id": "hist-fangyan-han-bodu",
-        "concept": "老虎", "form": "伯都", "era": "汉代", "place": "关东西",
-        "region": "关中及关东", "group": "历史区域词", "longitude": 109.0, "latitude": 34.5,
-        "reading": "", "source": "扬雄《方言》第八", "sourceDetail": "自关东西或谓之伯都。",
-        "sourceUrl": "https://ctext.org/fang-yan/di-ba/zh", "confidence": "高",
-    },
-    {
-        "id": "hist-mianshui-song-luosu",
-        "concept": "茄子", "form": "落苏", "era": "宋代", "place": "杭州一带",
-        "region": "吴地", "group": "吴语历史层", "longitude": 120.15, "latitude": 30.28,
-        "reading": "", "source": "王辟之《渑水燕谈录》", "sourceDetail": "记载杭州一带称茄为落苏。",
-        "sourceUrl": "https://sh.people.com.cn/BIG5/n2/2021/0817/c134819-34871208.html", "confidence": "中高",
-    },
-    {
-        "id": "hist-laoxuean-song-luosu",
-        "concept": "茄子", "form": "落苏", "era": "宋代", "place": "吴地",
-        "region": "吴地", "group": "吴语历史层", "longitude": 120.6, "latitude": 31.3,
-        "reading": "", "source": "陆游《老学庵笔记》", "sourceDetail": "今吴人正谓之落苏。",
-        "sourceUrl": "https://www.songjiang.gov.cn/sjsz/sjdfls/rnwysjh/files/basic-html/page471.html", "confidence": "高",
-    },
-    {
-        "id": "hist-guangdongxinyu-mingqing-aigua",
-        "concept": "茄子", "form": "矮瓜", "era": "明清", "place": "广州、东莞",
-        "region": "岭南", "group": "粤语历史层", "longitude": 113.4, "latitude": 23.1,
-        "reading": "", "source": "屈大均《广东新语》卷二十七", "sourceDetail": "茄一名矮瓜，产东莞者特圆，名荷包茄。",
-        "sourceUrl": "https://www.shidianguji.com/book/CADAL02086868/chapter/1lb0f1d6flana", "confidence": "高",
-    },
-    {
-        "id": "hist-nongzhengquanshu-mingqing-ganshu",
-        "concept": "番薯", "form": "甘薯", "era": "明清", "place": "江、湖、闽中",
-        "region": "东南地区", "group": "历史植物名", "longitude": 117.5, "latitude": 27.0,
-        "reading": "", "source": "徐光启《农政全书》卷二十七", "sourceDetail": "《图经》云：江、湖、闽中出甘薯。",
-        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%8D%89%E6%9C%A8%E5%85%B8/%E7%AC%AC054%E5%8D%B7", "confidence": "高",
-    },
-    {
-        "id": "hist-nongzhengquanshu-mingqing-fanshu",
-        "concept": "番薯", "form": "番薯", "era": "明清", "place": "福建",
-        "region": "闽地", "group": "闽语历史层", "longitude": 118.5, "latitude": 26.0,
-        "reading": "", "source": "徐光启《农政全书》卷二十七", "sourceDetail": "记述番薯由海外传入并在福建传播。",
-        "sourceUrl": "https://zh.wikisource.org/zh-hans/%E6%AC%BD%E5%AE%9A%E5%8F%A4%E4%BB%8A%E5%9C%96%E6%9B%B8%E9%9B%86%E6%88%90/%E5%8D%9A%E7%89%A9%E5%BD%99%E7%B7%A8/%E8%8D%89%E6%9C%A8%E5%85%B8/%E7%AC%AC054%E5%8D%B7", "confidence": "中高",
-    },
-]
+HISTORICAL_PATH = DATA / "historical-lexicon.json"
 
 
 class UpstreamError(RuntimeError):
@@ -329,7 +265,7 @@ def build(data_dir: Path = DATA) -> tuple[dict, dict]:
                 "survey": sum(1 for r in ledger.records.values() if r["type"] == SURVEY_TYPE),
                 "historical": sum(1 for r in ledger.records.values() if r["type"] == HISTORICAL_TYPE),
             },
-            "examples": [concept_by_id[cid]["name"] for cid in EXAMPLE_CONCEPTS],
+            "examples": [concept_by_id[cid]["name"] for cid in EXAMPLE_CONCEPTS] + ["家公"],
         },
         "eras": ERAS,
         "concepts": concepts,
@@ -482,57 +418,50 @@ def upstream_order(form_id: str) -> int:
 
 
 def add_historical_records(ledger, concepts, concept_by_name, places, sources, variants) -> list[str]:
-    historical_only: list[str] = []
-    for item in HISTORICAL_RECORDS:
-        concept = concept_by_name.get(item["concept"])
-        if concept is None:
-            concept = {
-                "id": f"hist-{item['id']}",
-                "number": 0,
-                "name": item["concept"],
-                "gloss": item["concept"],
-                "english": "",
-                "pinyin": "",
-                "pinyinKey": "",
-            }
-            concepts.append(concept)
-            concept_by_name[concept["name"]] = concept
-            historical_only.append(concept["name"])
+    """按底本段落录入，参校本不另计。historyId 指向文献区域或待考名录。"""
+    data = json.loads(HISTORICAL_PATH.read_text(encoding="utf8"))
+    for key, source in data["sources"].items():
+        if key in sources or not all(source.get(k) for k in ("name", "locator", "edition", "url")):
+            raise UpstreamError(f"历史出处缺漏或标识冲突：{key}")
+        for edition in [source, *source.get("parallels", [])]:
+            if not edition.get("edition") or not edition.get("url", "").startswith("https://"):
+                raise UpstreamError(f"缺少整理本或回查网址：{key}")
+        sources[key] = source
+    for key, place in data["places"].items():
+        if not all(place.get(k) for k in ("name", "nameUpstream", "precision")) or (
+            {"longitude", "latitude", "coordinates"} & place.keys()
+        ):
+            raise UpstreamError(f"历史区域须有原称和精度，不赋中心点：{key}")
+        places.append(dict(place, id=key, kind=HISTORICAL_TYPE, group="历史区域词",
+                           placeKey=to_simplified(place["nameUpstream"], variants)))
 
-        if not any(place["id"] == item["place"] for place in places):
-            places.append(
-                {
-                    "id": item["place"],
-                    "name": item["place"],
-                    "nameUpstream": item["place"],
-                    "group": item["group"],
-                    "region": item["region"],
-                    "longitude": item["longitude"],
-                    "latitude": item["latitude"],
-                    "kind": HISTORICAL_TYPE,
-                }
-            )
-
-        sources[item["id"]] = {
-            "name": item["source"],
-            "detail": item["sourceDetail"],
-            "url": item["sourceUrl"],
-            "confidence": item["confidence"],
-        }
-
-        record = {
-            "id": item["id"],
-            "type": HISTORICAL_TYPE,
-            "concept": concept["name"],
-            "form": item["form"],
-            "formKey": to_simplified(item["form"], variants),
-            "place": item["place"],
-            "era": item["era"],
-            "source": item["id"],
-        }
-        if item["reading"]:
-            record["ipa"] = item["reading"]
-        ledger.add(record, "historical_duplicate")
+    historical_only = []
+    attested = set()
+    for passage in data["passages"]:
+        source = passage["source"]
+        quote = passage["quote"]
+        if (source not in data["sources"] or passage["era"] not in ERAS[:-1]
+                or not passage["date"] or not quote or passage.get("anchor", "") not in quote):
+            raise UpstreamError(f"历史引文的时期、出处或定位词有误：{source}")
+        for word in passage["words"]:
+            name, form, area = word["concept"], word["form"], word["historyId"]
+            if not name or not form or form not in quote or area not in data["places"]:
+                raise UpstreamError(f"词形未见于引文或缺概念、区域：{word['id']}")
+            concept = concept_by_name.get(name)
+            if concept is None:
+                concept = {"id": "hist:" + name, "number": 0, "name": name, "gloss": name}
+                concepts.append(concept)
+                concept_by_name[name] = concept
+                historical_only.append(name)
+            key = (source, quote, area, form, name)
+            record = dict(word, type=HISTORICAL_TYPE, conceptId=concept["id"],
+                          formKey=to_simplified(form, variants), place=area,
+                          era=passage["era"], date=passage["date"], quote=quote, source=source)
+            if "anchor" in passage:
+                record["anchor"] = passage["anchor"]
+            if key in attested or not ledger.add(record, "historical_duplicate"):
+                raise UpstreamError(f"历史词例重复：{word['id']}")
+            attested.add(key)
     return historical_only
 
 
@@ -555,6 +484,7 @@ def build_report(*, manifest, parameters, languages, forms, payload, merged, cle
             "records": len(records),
             "survey": len(survey),
             "historical": len(records) - len(survey),
+            "byEra": dict(Counter(r["era"] for r in records if r["type"] == HISTORICAL_TYPE)),
             "legacyRowsRead": len(legacy_rows),
         },
         "merged": {
@@ -640,10 +570,10 @@ def render_report_markdown(payload: dict, report: dict) -> str:
         "",
         "| 项目 | 上游 | 导入结果 | 说明 |",
         "| --- | --- | --- | --- |",
-        f"| 概念 | {upstream['concepts']} | {report['concepts']['imported']} | 全部导入，概念名用上游释义 |",
+        f"| 北大词表概念 | {upstream['concepts']} | {len(payload['concepts']) - len(report['concepts']['historicalOnly'])} | 全部导入，概念名用上游释义 |",
         f"| 词形 | {upstream['forms']} | {imported['survey']} | 每条词形一条记录，同地异称、同形异义都保留 |",
         f"| 调查点 | {upstream['places']} | {report['places']['survey']} | 全部导入，附坐标与方言分区；显示名用简体，上游写法保留在 `nameUpstream` |",
-        f"| 历史记录 | — | {imported['historical']} | 沿用仓库已有记录 |",
+        f"| 历史记录 | — | {imported['historical']} | 按时期复核，见[历史词例与缺口](adr/0008-historical-lexicon.md) |",
         f"| 记录合计 | — | {imported['records']} | 检索数据 `data/lexicon-records.json` |",
         "",
         "## 合并",
@@ -685,7 +615,9 @@ def render_report_markdown(payload: dict, report: dict) -> str:
         concept = next(item for item in payload["concepts"] if item["id"] == concept_id)
         lines.append(f"- `{concept_id}`：上游释义“{concept['gloss']}”，旧称 {'、'.join(aliases)} 作为同义词保留")
     if report["concepts"]["historicalOnly"]:
-        lines.append("- 仅见于历史记录的概念：" + "、".join(report["concepts"]["historicalOnly"]))
+        lines.append("- 历史词例另列的概念包括" + "、".join(report["concepts"]["historicalOnly"]) + "。")
+    lines.append("- 历史词例按时期分列为" + "、".join(
+        f"{era} {count} 条" for era, count in imported["byEra"].items()) + "。")
     lines += [
         "",
         "## 双向查回示例",

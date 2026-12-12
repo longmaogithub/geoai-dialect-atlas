@@ -12,13 +12,15 @@ window.ATLAS_DATA = {
     hanshu: ["班固《汉书》卷二十八下·地理志下「秦地」", "https://zh.wikisource.org/wiki/漢書/卷028下"],
     changan: ["西安市文物局·国家重点文物保护单位第 6 项", "https://wwj.xa.gov.cn/xxgk/wbxx/5fbb551ff8fd1c59664b3711.html"],
     changling: ["《咸阳市渭城区志》建置沿革", "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/xys_16200/201405/P020240923609330993780.pdf#page=139"],
+    fengcao: ["颜之推《颜氏家训》卷二·风操", "https://zh.wikisource.org/wiki/顏氏家訓/卷第2#風操第六"],
     yan: ["颜之推《颜氏家训》卷七·音辞", "https://zh.wikisource.org/wiki/顏氏家訓/卷第7"],
     songshu: ["沈约《宋书》卷三十五·州郡志一「南徐州」", "https://zh.wikisource.org/wiki/宋書/卷35"],
     jiankang: ["南京市政府·建康城西街遗址考古报道", "https://www.nanjing.gov.cn/zzb/ywdt/njxx/202402/t20240227_4174368.html"],
     luoyang: ["《洛阳市汉魏故城保护管理条例》保护范围", "https://lysrd.henanrd.gov.cn/2019/01-10/173791.html"],
     wang: ["王辟之《渑水燕谈录》卷九「钱镠」", "https://zh.wikisource.org/wiki/澠水燕談錄/卷九"],
-    lu: ["陆游《老学庵笔记》茄子条，见《五代史记注》卷六十七上引文", "https://www.shidianguji.com/book/CADAL02078141/chapter/1lcjmo5hqp7hm"],
-    lingwai: ["周去非《岭外代答》「方言」", "https://zh.wikisource.org/wiki/嶺外代答_(四庫全書本)/全覽"],
+    wangSiku: ["王辟之《渑水燕谈录》四库本卷十「钱镠」", "https://zh.wikisource.org/wiki/澠水燕談録_(四庫全書本)/卷10#:~:text=杭人為諱之乃稱茄為落蘇"],
+    lu: ["陆游《老学庵笔记》卷二茄子条", "https://zh.wikisource.org/wiki/老學庵筆記/卷二#:~:text=今吳人正謂之落蘇"],
+    lingwai: ["周去非《岭外代答》卷四「方言」", "https://zh.wikisource.org/wiki/嶺外代答_(四庫全書本)/卷04#:~:text=早曰朝時晚曰晡時"],
     hangzhou: ["徐越《杭州方言是宋韵文化的主要载体和历史坐标》2022 年第 9 期，摘要及注 4–5", "https://zjsh.cbpt.cnki.net/portal/journal/portal/client/paper/75ff36c424eed39bb9cfebdecc7b839b"],
     south: ["吴中杰《客语分布格局的形成年代管论》靖康之难段", "https://hakka.ncu.edu.tw/HAKKA_Periodical/upload/2021/05/11-2-2-吳中杰-客語分布格局的形成年代管論_抽印本電子檔.pdf#page=9"],
     guangdong: ["屈大均《广东新语》卷二十七「广州茄」", "https://zh.wikisource.org/wiki/廣東新語/卷27"],
@@ -70,18 +72,18 @@ window.ATLAS_DATA = {
     },
     {
       id: "weijin", name: "魏晋南北朝", years: "220年至589年",
-      summary: "永嘉年间，北方流民越淮渡江。到六世纪，颜之推以金陵、洛下比较南北语音，还记下江南与河北对“焉”的不同读法。",
+      summary: "永嘉年间，北方流民越淮渡江。到六世纪，颜之推以金陵、洛下比较南北语音，还记下河北士人和江南乡间对外祖父母的称呼“家公”“家母”。",
       records: [
         {
           id: "weijin-hebei", kind: "region", name: "河北", original: "河北",
-          date: "六世纪后期", precision: "流域方位示意", sources: ["yan"],
-          basis: "颜之推说河北读“焉”混同一音。按黄河以北、邺城一带概示，不能套用今天的河北省界。",
+          date: "六世纪后期", precision: "流域方位示意", sources: ["yan","fengcao"],
+          basis: "《风操》记河北士人的称谓，《音辞》另记河北读“焉”混同一音。按黄河以北、邺城一带概示，不能套用今天的河北省界。",
           coordinates: [[39.5,114],[39.2,117],[37.2,117.6],[35.6,115],[35.8,113],[37.5,112.8]]
         },
         {
           id: "weijin-jiangnan", kind: "region", name: "江南", original: "江南",
-          date: "六世纪后期", precision: "流域方位示意", sources: ["yan"],
-          basis: "“焉”字条记江南保留两种读法。依书中所谈南朝都邑与吴越，概示长江下游南岸一带。",
+          date: "六世纪后期", precision: "流域方位示意", sources: ["yan","fengcao"],
+          basis: "《风操》记江南田里间的称谓，《音辞》另记江南保留“焉”的两种读法。依书中所谈南朝都邑与吴越，概示长江下游南岸一带。",
           coordinates: [[31.7,117.3],[32.1,119.3],[31.8,121.5],[30.4,121],[29,119.4],[29.3,116.1],[30.7,116]]
         },
         {
@@ -122,7 +124,7 @@ window.ATLAS_DATA = {
         },
         {
           id: "song-hang", kind: "region", name: "钱塘一带", original: "錢塘、杭人", placeId: "杭州一带",
-          date: "北宋笔记追述五代", precision: "地域示意", sources: ["wang","lu"],
+          date: "北宋笔记追述五代", precision: "地域示意", sources: ["wangSiku","wang","lu"],
           basis: "王辟之以钱塘旧事解释杭人称“落苏”，陆游对避讳说存疑。按杭州一带标示人群所系地域。",
           coordinates: [[30.5,119.9],[30.52,120.36],[30.25,120.48],[30.03,120.1],[30.22,119.8]]
         },
