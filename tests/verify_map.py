@@ -251,8 +251,10 @@ def open_page(context, base, state, marks, json_mode="file", block_leaflet=False
     page = context.new_page()
     log = attach_error_log(page)
     code = (REPO / "amap-base.js").read_text(encoding="utf8")
-    code = code.replace('webKey: "", serviceHost: ""',
-                        'webKey: "unit-test", serviceHost: "https://proxy.example.org/_AMapService"')
+    # 仓库里的 amap-base.js 可能已指向正式代理，测试一律改写成本地模拟的代理与 Key。
+    code = re.sub(r"window\.ATLAS_AMAP = \{[^}]*\};",
+                  'window.ATLAS_AMAP = { webKey: "unit-test", serviceHost: "https://proxy.example.org/_AMapService" };',
+                  code)
     page.route("**/amap-base.js*", lambda route: route.fulfill(content_type="text/javascript",body=code))
     page.expose_function("reportCamera", lambda z,x,y:state["requests"].append(("webapi.amap.com",z,x,y)))
     page.route(VIEW_RE, make_view_handler(state, marks))

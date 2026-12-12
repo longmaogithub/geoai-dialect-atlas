@@ -1,4 +1,6 @@
 """高德 JS API 单图、内存输入、刷新清除、代理注入和无凭据行为。全部请求由本地响应模拟。"""
+import re
+
 from playwright.sync_api import sync_playwright
 from verify_map import REPO, start_server, wait_points, wait_idle, SDK, VIEW_RE
 
@@ -13,14 +15,19 @@ def exercise(browser, base, width, shared=False, automatic=False):
     errors, requests = [], []
     page.on("pageerror", lambda e:errors.append(str(e)))
     page.on("request",lambda r:requests.append(r.url))
+    # 仓库里的 amap-base.js 可能已指向正式代理；测试一律改写成本地模拟的代理，无凭据时保持为空。
+    src=(REPO / "amap-base.js").read_text(encoding="utf8")
     if shared:
-        src=(REPO / "amap-base.js").read_text(encoding="utf8")
-        src=src.replace('webKey: "", serviceHost: ""',f'webKey: "{KEY}", serviceHost: "{PROXY}"')
+        src=re.sub(r"window\.ATLAS_AMAP = \{[^}]*\};",
+                   f'window.ATLAS_AMAP = {{ webKey: "{KEY}", serviceHost: "{PROXY}" }};', src)
         if automatic:
-            src=src.replace(f'webKey: "{KEY}"','webKey: ""')
+            src=re.sub(r'webKey: "[^"]*"', 'webKey: ""', src, count=1)
             page.route("https://proxy.example.org/atlas-config.json",lambda r:r.fulfill(
                 json={"webKey":KEY},headers={"access-control-allow-origin":"*"}))
-        page.route("**/amap-base.js*", lambda r:r.fulfill(content_type="text/javascript",body=src))
+    else:
+        src=re.sub(r"window\.ATLAS_AMAP = \{[^}]*\};",
+                   'window.ATLAS_AMAP = { webKey: "", serviceHost: "" };', src)
+    page.route("**/amap-base.js*", lambda r:r.fulfill(content_type="text/javascript",body=src))
     def fake(route):
         assert "v=2.0&key="+KEY in route.request.url
         expected = "serviceHost" if shared else "securityJsCode"
