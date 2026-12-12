@@ -122,6 +122,31 @@ def to_simplified(text: str, variants: dict[str, str]) -> str:
     return "".join(variants.get(char, char) for char in text)
 
 
+def quote_span(form: str, quote: str, variants: dict[str, str]) -> str:
+    """返回词形在引文里对应的原串片段；引文里查不到时返回空串。
+
+    先按原串严格比对。原串对不上时，再对词形和引文同时做 OpenCC 繁简归一
+    后比对：引文照录繁体或异体原刻，词形为了检索按简体录入，这层差异是
+    正字法差异，不是编造，所以不该判为「词形未见于引文」。
+
+    归一只做逐字替换，不删字、不换序、不改字数，因此归一后命中的位置可以
+    直接换算回引文原串——返回的就是引文里的那一段原刻，读者仍能逐字回查，
+    「词形必须真的出现在所引原文里」这条护栏没有被放松。归一后若字数发生
+    变化（对照表出现多字映射），无法回查原串，一律判为未见于引文。
+    """
+    index = quote.find(form)
+    if index >= 0:
+        return form
+    simple_form = to_simplified(form, variants)
+    simple_quote = to_simplified(quote, variants)
+    if len(simple_form) != len(form) or len(simple_quote) != len(quote):
+        return ""
+    index = simple_quote.find(simple_form)
+    if index < 0:
+        return ""
+    return quote[index:index + len(form)]
+
+
 def toneless_pinyin(value: str) -> str:
     decomposed = unicodedata.normalize("NFD", value)
     stripped = "".join(char for char in decomposed if unicodedata.category(char) != "Mn")
@@ -440,12 +465,14 @@ def add_historical_records(ledger, concepts, concept_by_name, places, sources, v
     for passage in data["passages"]:
         source = passage["source"]
         quote = passage["quote"]
+        # anchor 用于生成原文网页的文本片段高亮，必须是引文的逐字原串，不做归一。
         if (source not in data["sources"] or passage["era"] not in ERAS[:-1]
                 or not passage["date"] or not quote or passage.get("anchor", "") not in quote):
             raise UpstreamError(f"历史引文的时期、出处或定位词有误：{source}")
         for word in passage["words"]:
             name, form, area = word["concept"], word["form"], word["historyId"]
-            if not name or not form or form not in quote or area not in data["places"]:
+            # 词形必须能回查到引文原串；括注、概括式写法不算词形。
+            if not name or not form or not quote_span(form, quote, variants) or area not in data["places"]:
                 raise UpstreamError(f"词形未见于引文或缺概念、区域：{word['id']}")
             concept = concept_by_name.get(name)
             if concept is None:
