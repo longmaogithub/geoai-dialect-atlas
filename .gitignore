@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 debug.log
+
+# 分析缓存（可重新生成）
+output/geoai-cache/
