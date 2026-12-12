@@ -18,7 +18,10 @@
    unlocated 不带坐标；contact / migration 必带 direction。
 6. id 不与 data/atlas-data.js、data/historical-lexicon.json 已有条目冲突，
    文件内部不重复。
-7. 每个时期的要素数、精确可定位数、词条数是否达到工单指标。
+7. 词形必须能回查到引文原串（与 analysis/build_lexicon.py 同一条规则：
+   先按原串比对，繁简差异按 OpenCC 归一后再比对）；anchor 必须是引文的
+   逐字片段，因为它用于原文网页的文本片段高亮。
+8. 每个时期的要素数、精确可定位数、词条数是否达到工单指标。
 
 退出码 0 表示通过，1 表示有错误。
 """
@@ -32,6 +35,9 @@ from collections import Counter
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "analysis"))
+import build_lexicon  # noqa: E402  与导入脚本共用同一条「词形见于引文」规则
+
 DEFAULT = os.path.join(ROOT, "data", "historical-ext-han-weijin.json")
 ATLAS = os.path.join(ROOT, "data", "atlas-data.js")
 LEXICON = os.path.join(ROOT, "data", "historical-lexicon.json")
@@ -192,6 +198,7 @@ def main():
                     % (rid, r.get("placeId"), rid, places[rid]["name"]))
 
     # ---- passages / words
+    variants = build_lexicon.load_variant_map()
     wseen = Counter()
     for i, p in enumerate(lex["passages"]):
         tag = "passages[%d]" % i
@@ -204,6 +211,9 @@ def main():
             err("%s: 未知 era %r" % (tag, p.get("era")))
         if not p.get("words"):
             err("%s: words 为空" % tag)
+        anchor = p.get("anchor", "")
+        if anchor and anchor not in p.get("quote", ""):
+            err("%s: anchor 不是引文的逐字片段" % tag)
         for w in p.get("words", []):
             wid = w.get("id", "<无 id>")
             wseen[wid] += 1
@@ -213,6 +223,8 @@ def main():
             hid = w.get("historyId")
             if hid not in places and hid not in lex_places:
                 err("%s / %s: historyId %s 无法解析" % (tag, wid, hid))
+            if not build_lexicon.quote_span(w.get("form", ""), p.get("quote", ""), variants):
+                err("%s / %s: 词形 %r 未见于引文" % (tag, wid, w.get("form")))
     for wid, n in wseen.items():
         if n > 1:
             err("word id 重复：%s（%d 次）" % (wid, n))

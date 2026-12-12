@@ -14,7 +14,10 @@
   4. id、词例 id 不与 data/atlas-data.js、data/historical-lexicon.json 冲突，
      也不在本文件内重复。
   5. words[].historyId 必须指向本文件 records 或既有历史要素。
-  6. 数量目标：每期要素 >= 12、其中可定位到县级或更精确的城址/聚落 >= 5、
+  6. 词形必须能回查到引文原串（与 analysis/build_lexicon.py 同一条规则：
+     先按原串比对，繁简差异按 OpenCC 归一后再比对）；anchor 必须是引文的
+     逐字片段，因为它用于原文网页的文本片段高亮。
+  7. 数量目标：每期要素 >= 12、其中可定位到县级或更精确的城址/聚落 >= 5、
      文献词例 >= 15。
 """
 import json
@@ -23,6 +26,9 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "analysis"))
+import build_lexicon  # noqa: E402  与导入脚本共用同一条「词形见于引文」规则
+
 EXT = os.path.join(ROOT, "data", "historical-ext-song-mingqing.json")
 ATLAS = os.path.join(ROOT, "data", "atlas-data.js")
 LEX = os.path.join(ROOT, "data", "historical-lexicon.json")
@@ -170,6 +176,7 @@ def main():
             counts[r["era"]]["precise"] += 1
 
     places = lex.get("places", {})
+    variants = build_lexicon.load_variant_map()
     seen_word = set()
     for pi, p in enumerate(lex.get("passages", [])):
         where = "passages[%d](%s)" % (pi, p.get("source"))
@@ -184,6 +191,9 @@ def main():
             err("%s: era 取值非法 %r" % (where, p.get("era")))
         else:
             counts[{"宋代": "song", "明清": "mingqing"}[p["era"]]]["words"] += len(p.get("words", []))
+        anchor = p.get("anchor", "")
+        if anchor and anchor not in p.get("quote", ""):
+            err("%s: anchor 不是引文的逐字片段" % where)
         for w in p.get("words", []):
             ww = "%s.word(%s)" % (where, w.get("id"))
             for k in ("id", "concept", "form", "historyId"):
@@ -199,6 +209,8 @@ def main():
                 err("%s: historyId %s 既不在本文件 records 中，也不是既有历史要素" % (ww, hid))
             if hid in places and hid in old_rec_ids:
                 err("%s: lexicon.places 不应重写既有要素 %s" % (ww, hid))
+            if not build_lexicon.quote_span(w.get("form", ""), p.get("quote", ""), variants):
+                err("%s: 词形 %r 未见于引文" % (ww, w.get("form")))
     for hid, obj in places.items():
         if hid not in seen_rec:
             err("lexicon.places[%s] 没有对应的本文件记录" % hid)
