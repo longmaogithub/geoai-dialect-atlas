@@ -1,0 +1,65 @@
+{
+  "name": "lexibank/beidasinitic",
+  "title": "CLDF dataset derived from Beijing University's \"Chinese Dialect Vocabularies\" from 1964",
+  "version": "v5.1",
+  "commit": "6bb8f57330f3b28c126a633f2c2adc6d01d0f555",
+  "releaseUrl": "https://github.com/lexibank/beidasinitic/releases/tag/v5.1",
+  "doi": "10.5281/zenodo.13149151",
+  "doiUrl": "https://doi.org/10.5281/zenodo.13149151",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "original": {
+    "citation": "Běijīng Dàxué 北京大学 (1964): Hànyǔ fāngyán cíhuì 汉语方言词汇 [Chinese dialect vocabularies]. Beijing: Wenzi Gaige 文字改革.",
+    "citationZh": "北京大学语言学教研室编. 汉语方言词汇. 北京: 文字改革出版社, 1964.",
+    "sourceKey": "Cihui",
+    "publishedYear": 1964,
+    "surveyPeriod": "1950年代",
+    "surveyNote": "上游 NOTES.md：18 dialect varieties, collected during the 1950s, digitized during 2012 and 2016"
+  },
+  "retrieved": "2026-12-12",
+  "retrievedFrom": "https://raw.githubusercontent.com/lexibank/beidasinitic/v5.1/",
+  "recordIdentifier": "cldf/forms.csv 的 ID 字段，例如 Beijing-48_chinesenewyearseve-1；原始词表以 (DOCULECT, BEIDA_ID, 该组在 raw/words.tsv 内的出现顺序) 对应同一记录，CLDF 一侧取 ID 末尾 -N 的序号",
+  "upstreamCounts": {
+    "concepts": 905,
+    "forms": 18059,
+    "places": 18
+  },
+  "previousVersion": {
+    "version": "v5.0.1",
+    "doi": "10.5281/zenodo.5119295",
+    "note": "本仓库此前引用的版本；cldf/forms.csv 与 v5.1 逐字节相同，parameters.csv 仅 3 个概念的 Concepticon 链接不同",
+    "formsSha256": "1e7e56677076da4936e2247fc08b5dc905f24030a115b87c0dbdde894481ca68"
+  },
+  "files": [
+    {
+      "path": "cldf/forms.csv",
+      "bytes": 2252433,
+      "sha256": "1e7e56677076da4936e2247fc08b5dc905f24030a115b87c0dbdde894481ca68",
+      "role": "CLDF 词形表（主数据源）：每个调查点每个概念的一条词形，含音标 Value 与本字 Benzi"
+    },
+    {
+      "path": "cldf/parameters.csv",
+      "bytes": 44075,
+      "sha256": "e08c90929466b1a2f0b8c9af035887719e9c8f2418c70d47a0557f0d4c57d6f9",
+      "role": "CLDF 概念表：905 个概念的编号、英文名、中文释义与 Concepticon 链接"
+    },
+    {
+      "path": "cldf/languages.csv",
+      "bytes": 1915,
+      "sha256": "b6410c7d5038605a99576d5efb9ae8285efab4dcef5eac7c3e08f6d4a816bf6c",
+      "role": "CLDF 调查点表：18 个调查点的坐标与方言分区"
+    },
+    {
+      "path": "raw/words.tsv",
+      "bytes": 3888082,
+      "sha256": "b725514a98076a55abbba52e54d08e7e849b1d66b44a9434c383f88bba53c318",
+      "role": "上游原始词表：提供页码 PAGE、原书字形 BENZI_IN_SOURCE、概念拼音 PINYIN 与整理注记 NOTE"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 18652,
+      "sha256": "945fbcb37deca05bccd7c3ca0e261679f1f5373515504fdbad68f6f3cf6f49b9",
+      "role": "上游 CC-BY-4.0 许可全文"
+    }
+  ]
+}

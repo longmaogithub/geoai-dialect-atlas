@@ -1,0 +1,36 @@
+{
+  "name": "sinitic-map",
+  "title": "Map of sinitic languages full-en",
+  "author": "Wyunhe",
+  "published": "2011-05-10",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_sinitic_languages_full-en.svg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Map_of_sinitic_languages_full-en.svg",
+  "license": "CC-BY-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "licenseNote": "Wikimedia Commons 页面同时标注 GFDL；本仓库按 CC BY 3.0 使用并署名。",
+  "retrieved": "2026-12-12",
+  "usage": "解析 SVG 的方言色块，按 22 个城市标签/圆点做薄板样条配准到 WGS84，再简化为示意范围。派生范围与截图不复制原图图幅。",
+  "registration": {
+    "method": "thin-plate-spline",
+    "controlCities": 22,
+    "residualMeanDegrees": 0.767,
+    "looMeanDegrees": 0.77,
+    "looMaxDegrees": 3.82,
+    "worstControl": "Urumqi",
+    "rangeToleranceDegrees": 0.02
+  },
+  "files": [
+    {
+      "path": "map-of-sinitic-languages-full-en.svg",
+      "bytes": 185065,
+      "sha256": "d5b66b53b5f4f8a545915c12268885e83f6c45611647440398f38c912f817ef3",
+      "role": "原始英文示意图：色块标出官话、晋语、吴语、徽语、赣语、湘语、闽语、粤语、客家话、平话和土话"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 19467,
+      "sha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76",
+      "role": "CC BY 3.0 许可全文"
+    }
+  ]
+}

@@ -5,11 +5,13 @@
 ## 项目内容
 
 - 五个时期：汉代、魏晋南北朝、宋代、明清、近现代
-- 三级缩放：主要方言区域、接触带与迁徙、历史文献与调查点
-- 词语时空检索：按概念、称谓、时代和方言区查询，并打开资料出处
+- 三级缩放：全国（方言区域、接触带与迁徙）、城区（调查点、道路与水系）、街巷（街道名、地标与坐标）
+- 近现代分区核对：16 个方言大区、10 个示意范围、2,957 个县/市边界；范围与县级归属分开表达，可回到原始 TSV 行号
+- 词语时空检索：全量导入北大《汉语方言词汇》18,068 条记录，按概念、方言词、时代和方言区双向查询，并打开资料出处
 - GeoAI分析：空间约束层次聚类、随机森林、Moran's I、邻域加权表面
 - 研究论文：Word与PDF版本，正文使用宋体
-- 中国标准地图：审图号GS(2022)4307号，底图边界未作改动
+- 交互底图：OpenStreetMap 标准图层，可切换 OpenTopoMap 地形图层，按服务商要求保留署名
+- 中国标准地图：审图号GS(2022)4307号，作为静态对照图保留，底图边界未作改动
 
 ## 本地运行
 
@@ -21,25 +23,77 @@ python -m http.server 8000
 
 浏览器访问 `http://localhost:8000`。
 
+## 交互地图
+
+- 引擎：Leaflet 1.9.4，随仓库放在 `vendor/leaflet/`，没有构建步骤。
+- 底图：默认 OpenStreetMap 标准图层，可切换 OpenTopoMap 地形图层；署名按服务商要求显示在地图右下角。底图显示的是现代地名。
+- 三个尺度：缩放级别低于 9 为全国（方言区域、接触带、迁徙方向和资料点），9 到 13 为城区（资料点名称，底图为道路与水系），14 及以上为街巷（街道名、地标和资料点坐标）。
+- 坐标系：调查点和历史资料点是 WGS84 经纬度（EPSG:4326），底图瓦片和引擎是 Web 墨卡托（EPSG:3857），两者一致，不做偏移校正；记录在 `data/atlas-data.js` 的 `crs` 字段。
+- 资料点：点击调查点显示地名、时期和来源，历史资料点在气泡里标明位置示意；切换五个时期不改变地图中心和比例尺。
+- 断网或底图服务加载失败时，地图上方显示可识别的状态并提供“重试”，调查点和历史资料仍可查看。
+
+## 近现代分区核对
+
+近现代层有两类不能互相替代的证据：
+
+- **示意范围**：2011 年 Wikimedia 英文示意图，经 22 个城市薄板样条配准，10 个方言大区各一块。它只说明大致格局，不是调查边界；留一法平均误差约 0.771°。
+- **县级归属**：2012 年《中国语言地图集（第2版）·汉语方言卷》的县级属性，使用 2025 年 Zenodo 整理表（DOI 10.5281/zenodo.15897647）。共 3,615 条去重路径、2,982 个单位，其中 2,957 个有行政边界。
+
+缩放低于 7 级显示全国示意范围和 18 个资料点；达到 7 级后隐藏范围色块，改按县界填色。两种尺度共用同一个选区，切换后名称、年代和来源保持不变。同一县有多条记录时并列保留，地图不按县名把县内村镇分配给某一种方言；只有 18 个调查点是点证据。台湾 22 个县市、香港、新疆新星市/白杨市没有 DataV 边界，保留为无几何名录。数据口径和算法选择见 `docs/adr/0003-dialect-evidence-layers.md`，数量与质量标记见 `docs/language-atlas-import-report.md`。
+
 ## 复现GeoAI分析
 
 安装依赖后运行：
 
 ```bash
-pip install numpy matplotlib scikit-learn
+pip install -r requirements.txt
 python analysis/run_analysis.py
 python analysis/build_lexicon.py
 ```
 
-结果写入 `output/analysis-results.json`，空间分布图写入 `output/sweet-potato-spatial-pattern.png`。
+结果写入 `output/analysis-results.json`，空间分布图写入 `output/sweet-potato-spatial-pattern.png`；词语检索数据写入 `data/lexicon-records.json`，导入报告写入 `docs/beidasinitic-import-report.md`。
+
+近现代分区由固定源表与示意图重建：
+
+```bash
+# 首次重建需要本地 ChinaGeoJson 归档（约 25 MB）；省略 --datav-zip 时按固定 commit 下载
+python analysis/build_dialect_regions.py --datav-zip /path/ChinaGeoJson.zip
+python analysis/build_dialect_regions.py --check   # 离线核对已提交产物，不读取归档
+```
+
+## 测试
+
+```bash
+python -m unittest discover -s tests
+node --test tests/lexicon-search.test.js
+python analysis/build_lexicon.py --check
+python analysis/build_dialect_regions.py --check
+```
+
+第一项核对导入结果、县级分区与已提交产物，第二项核对浏览器端检索模块；两个 `--check` 只核对已提交数据与固定源表是否一致，不访问网络。
+
+地图功能用 Playwright 核对，瓦片请求全部由脚本生成的 SVG 瓦片应答，不访问在线底图服务：
+
+```bash
+pip install playwright
+python -m playwright install chromium
+python tests/verify_map.py
+python tests/verify_dialect.py
+```
+
+`verify_map.py` 覆盖滚轮缩放与拖动、双指缩放与平移、三个尺度、点位与瓦片的叠加位置、资料点气泡、五个时期切换、底图署名与切换、断网与加载失败状态，共 40 项检查，截图写入 `output/map-verify/`；`--skip-slow` 跳过需要等待 12 秒的超时测试。`verify_dialect.py` 覆盖范围与县级归属分离、两种尺度同一选区、一县六种方言并列、无边界县市、只有县级记录的方言群和案例回跳，共 14 项检查，截图写入 `output/dialect-verify/`。
 
 ## 数据来源
 
 1. 北京大学. 汉语方言词汇. 文字改革出版社, 1964.
-2. CLDF整理版：<https://doi.org/10.5281/zenodo.5119295>
-3. 孙光旭, 张义. 基于时态GIS的中国历史方言地理信息系统构建. 淮北师范大学学报, 2022.
-4. Yang C, et al. Large-scale lexical and genetic alignment supports a hybrid model of Han Chinese demic and cultural diffusions. Nature Human Behaviour, 2024. <https://doi.org/10.1038/s41562-024-01886-9>
+2. CLDF整理版 v5.1：<https://doi.org/10.5281/zenodo.13149151>（CC-BY-4.0，固定副本与校验值见 `data/upstream/beidasinitic/SOURCE.md`；此前引用的 v5.0.1 <https://doi.org/10.5281/zenodo.5119295> 与 v5.1 的 `cldf/forms.csv` 逐字节相同）
+3. OpenCC TSCharacters ver.1.4.2（Apache-2.0），用于生成简体检索键，固定副本与校验值见 `data/upstream/opencc/manifest.json`
+4. 孙光旭, 张义. 基于时态GIS的中国历史方言地理信息系统构建. 淮北师范大学学报, 2022.
+5. Yang C, et al. Large-scale lexical and genetic alignment supports a hybrid model of Han Chinese demic and cultural diffusions. Nature Human Behaviour, 2024. <https://doi.org/10.1038/s41562-024-01886-9>
+6. Wyunhe. Map of sinitic languages full-en. Wikimedia Commons, 2011. CC BY 3.0. <https://commons.wikimedia.org/wiki/File:Map_of_sinitic_languages_full-en.svg>（固定副本与配准参数见 `data/upstream/sinitic-map/`）
+7. 中国社会科学院语言研究所等. 中国语言地图集（第2版）·汉语方言卷. 商务印书馆, 2012；县级整理表：Jing Liwen, 2025, CC BY 4.0, <https://doi.org/10.5281/zenodo.15897647>（固定副本见 `data/upstream/language-atlas-county/`）
+8. ChinaGeoJson（DataV.GeoAtlas 转发）. 县级行政边界, commit `7aa2c5f`, 转发仓库 MIT；上游数据条款需另行核对。构建时由 GCJ-02 转为 WGS84，仅用于显示轮廓（说明见 `data/upstream/datav-counties/`）
 
 ## 地图使用说明
 
-网页中的标准地图底图保持原图状态，方言区域、迁徙线和证据点以网页叠加层呈现。课程展示和进一步公开使用时应遵守地图审核与审图号标注要求。
+网页中的交互地图以 OpenStreetMap 瓦片为底图，没有审图号；课程展示和进一步公开使用时应遵守地图审核与审图号标注要求。标准地图（审图号 GS(2022)4307）保持原图状态，作为页面下方的静态对照图，方言区域、迁徙线和证据点不再叠在它上面。

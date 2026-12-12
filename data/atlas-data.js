@@ -1,4 +1,11 @@
 window.ATLAS_DATA = {
+  // 坐标系：资料点是 WGS84 经纬度，底图瓦片和地图引擎是 Web 墨卡托，两者一致，不做偏移校正。
+  crs: {
+    surveyPoints: "EPSG:4326",
+    historicalPoints: "EPSG:4326",
+    display: "EPSG:3857",
+    offsetCorrection: "none"
+  },
   eras: [
     {
       id: "han",

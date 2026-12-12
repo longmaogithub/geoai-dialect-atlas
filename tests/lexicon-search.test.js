@@ -1,0 +1,189 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const lexiconSearch = require("../lexicon-search.js");
+const payload = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "..", "data", "lexicon-records.json"), "utf8")
+);
+const index = lexiconSearch.createIndex(payload);
+
+test("输入概念可以查到各地的说法", () => {
+  const results = lexiconSearch.search(index, { query: "茄子" });
+  const conceptRecords = results.filter(record => record.concept === "茄子");
+  assert.equal(conceptRecords.length, 22);
+  assert.equal(new Set(conceptRecords.map(record => record.placeId)).size, 21);
+  const guangzhou = results.find(record => record.id === "Guangzhou-159_eggplant-1");
+  assert.equal(guangzhou.form, "矮瓜");
+  assert.equal(guangzhou.placeName, "广州");
+  assert.equal(guangzhou.group, "粤语");
+  assert.equal(lexiconSearch.matchField(guangzhou, "茄子"), "concept");
+});
+
+test("词形里含有检索词的记录也会返回", () => {
+  const results = lexiconSearch.search(index, { query: "茄子" });
+  const tomato = results.find(record => record.id === "Changsha-160_tomato-2");
+  assert.equal(tomato.concept, "番茄");
+  assert.equal(tomato.form, "洋茄子");
+  assert.equal(lexiconSearch.matchField(tomato, "茄子"), "form");
+});
+
+test("输入方言词可以反查概念、调查地和出处", () => {
+  const results = lexiconSearch.search(index, { query: "矮瓜" });
+  const record = results.find(item => item.id === "Guangzhou-159_eggplant-1");
+  assert.equal(record.concept, "茄子");
+  assert.equal(record.placeName, "广州");
+  assert.equal(record.page, 80);
+  assert.equal(record.sourceName, "北京大学《汉语方言词汇》");
+  assert.equal(record.surveyPeriod, "1950年代");
+  assert.equal(record.publishedYear, 1964);
+  assert.equal(lexiconSearch.matchField(record, "矮瓜"), "form");
+});
+
+test("同一条词例用概念和方言词都能查回", () => {
+  const byConcept = lexiconSearch.search(index, { query: "茄子" });
+  const byForm = lexiconSearch.search(index, { query: "矮瓜" });
+  const ids = new Set(byForm.map(record => record.id));
+  const shared = byConcept.filter(record => ids.has(record.id));
+  assert.deepEqual(shared.map(record => record.id).sort(), [
+    "Guangzhou-159_eggplant-1",
+    "hist-guangdongxinyu-mingqing-aigua"
+  ]);
+  assert.ok(shared.every(record => record.concept === "茄子" && record.form === "矮瓜"));
+});
+
+test("同地异称全部保留", () => {
+  const results = lexiconSearch.search(index, { query: "茄子", group: "吴语" });
+  assert.deepEqual(
+    results.map(record => `${record.placeName}:${record.form}`),
+    ["苏州:綠素", "苏州:茄子", "温州:茄如"]
+  );
+});
+
+test("同形异义按概念分别保留", () => {
+  const results = lexiconSearch.search(index, { query: "俺" });
+  const concepts = [...new Set(results.map(record => record.concept))].sort();
+  assert.deepEqual(concepts, ["咱们", "我", "我们"]);
+});
+
+test("简体和繁体都能命中同一批记录", () => {
+  const simplified = lexiconSearch.search(index, { query: "绿素" });
+  const traditional = lexiconSearch.search(index, { query: "綠素" });
+  assert.deepEqual(simplified.map(record => record.id), traditional.map(record => record.id));
+  assert.deepEqual(simplified.map(record => record.id), ["Suzhou-159_eggplant-1"]);
+
+  const sunSimplified = lexiconSearch.search(index, { query: "太阳" });
+  const sunTraditional = lexiconSearch.search(index, { query: "太陽" });
+  assert.equal(sunSimplified.length, sunTraditional.length);
+  assert.ok(sunSimplified.length > 0);
+});
+
+test("概念拼音可以检索", () => {
+  const results = lexiconSearch.search(index, { query: "jiazi" });
+  assert.equal(results.length, 22);
+});
+
+test("多个词同时出现时取交集", () => {
+  const results = lexiconSearch.search(index, { query: "苏州 茄子" });
+  assert.deepEqual(results.map(record => record.id), [
+    "Suzhou-159_eggplant-1",
+    "Suzhou-159_eggplant-2"
+  ]);
+});
+
+test("时期筛选只返回该时期的记录", () => {
+  const han = lexiconSearch.search(index, { query: "", era: "汉代" });
+  assert.equal(han.length, 4);
+  assert.ok(han.every(record => record.era === "汉代" && record.type === "historical"));
+
+  const modern = lexiconSearch.search(index, { query: "茄子", era: "近现代" });
+  assert.equal(modern.length, 20);
+  assert.ok(modern.every(record => record.type === "survey"));
+  assert.equal(modern.filter(record => record.concept === "茄子").length, 19);
+});
+
+test("方言区筛选只返回该分区的记录", () => {
+  const wu = lexiconSearch.search(index, { query: "茄子", group: "吴语" });
+  assert.equal(wu.length, 3);
+  assert.ok(wu.every(record => record.group === "吴语"));
+});
+
+test("筛选后总数与实际记录一致", () => {
+  const results = lexiconSearch.search(index, { query: "茄子", group: "吴语", era: "近现代" });
+  const expected = payload.records.filter(record => {
+    const place = payload.places.find(item => item.id === record.place);
+    return record.concept === "茄子" && record.era === "近现代" && place.group === "吴语";
+  });
+  assert.equal(results.length, expected.length);
+  assert.deepEqual(
+    results.map(record => record.id).sort(),
+    expected.map(record => record.id).sort()
+  );
+});
+
+test("没有字形的记录仍可按音标和概念检索", () => {
+  const results = lexiconSearch.search(index, { query: "kʰu³¹" });
+  const record = results.find(item => item.id === "Chengdu-573_benddown-1");
+  assert.equal(record.form, "");
+  assert.equal(record.written, false);
+  assert.equal(record.concept, "蹲");
+});
+
+test("调查地的简体和繁体写法都能命中", () => {
+  const simplified = lexiconSearch.search(index, { query: "扬州" });
+  const traditional = lexiconSearch.search(index, { query: "揚州" });
+  assert.equal(simplified.length, 1028);
+  assert.deepEqual(simplified.map(record => record.id), traditional.map(record => record.id));
+  assert.ok(simplified.every(record => record.placeId === "Yangzhou"));
+  assert.equal(simplified[0].placeName, "扬州");
+  assert.equal(simplified[0].placeNameUpstream, "揚州");
+  assert.equal(lexiconSearch.matchField(simplified[0], "扬州"), "place");
+});
+
+test("只有缺字占位符的记录不进入词形索引", () => {
+  const results = lexiconSearch.search(index, { query: "囗" });
+  assert.equal(results.length, 433);
+  assert.ok(results.every(record => /[\u4e00-\u9fff]/.test(record.form.replace(/[囗□!]/g, ""))));
+});
+
+test("结果超过 40 条时可以连续加载到最后", () => {
+  const results = lexiconSearch.search(index, { query: "苏州" });
+  assert.ok(results.length > 80);
+  assert.equal(lexiconSearch.PAGE_SIZE, 40);
+  assert.equal(lexiconSearch.page(results, 0).length, 40);
+  assert.equal(lexiconSearch.page(results, 40).length, 40);
+  assert.equal(lexiconSearch.page(results, results.length).length, 0);
+
+  const loaded = [];
+  for (let offset = 0; offset < results.length; offset += lexiconSearch.PAGE_SIZE) {
+    loaded.push(...lexiconSearch.page(results, offset));
+  }
+  assert.equal(loaded.length, results.length);
+  assert.deepEqual(loaded.map(record => record.id), results.map(record => record.id));
+});
+
+test("空查询返回全部记录并保持稳定排序", () => {
+  const all = lexiconSearch.search(index, {});
+  assert.equal(all.length, payload.records.length);
+  const again = lexiconSearch.search(index, { query: "" });
+  assert.deepEqual(again.map(record => record.id), all.map(record => record.id));
+});
+
+test("索引提供筛选选项和数据出处", () => {
+  assert.deepEqual(index.eras, payload.eras);
+  assert.ok(index.groups.includes("官话"));
+  assert.ok(index.groups.includes("吴语"));
+  assert.ok(index.groups.includes("历史区域词"));
+  assert.deepEqual(index.examples, ["茄子", "老虎", "甘薯", "太阳", "月亮"]);
+  assert.equal(index.meta.upstream.version, "v5.1");
+});
+
+test("汇总给出概念数和调查地数", () => {
+  const eggplant = lexiconSearch.summarize(lexiconSearch.search(index, { query: "茄子" }));
+  assert.equal(eggplant.concepts, 2);
+  assert.equal(eggplant.places, 21);
+  const homograph = lexiconSearch.summarize(lexiconSearch.search(index, { query: "俺" }));
+  assert.equal(homograph.concepts, 3);
+  assert.equal(homograph.places, 2);
+});

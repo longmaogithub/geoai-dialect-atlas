@@ -1,0 +1,47 @@
+{
+  "name": "language-atlas-county",
+  "title": "《中国语言地图集（第2版）汉语方言卷》县级行政单位方言数据集",
+  "creator": "Jing, Liwen（中山大学）",
+  "published": "2025-07-15",
+  "doi": "10.5281/zenodo.15897647",
+  "doiUrl": "https://doi.org/10.5281/zenodo.15897647",
+  "recordUrl": "https://zenodo.org/records/15897647",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "original": {
+    "title": "中国语言地图集（第2版）·汉语方言卷",
+    "compiler": "中国社会科学院语言研究所、中国社会科学院民族学与人类学研究所、香港城市大学语言资讯科学研究中心",
+    "publisher": "商务印书馆",
+    "year": 2012,
+    "note": "数据集按 2023 年行政区划整理地图集图幅的县级方言归属；本仓库不复制地图集图幅，只使用县级属性表。"
+  },
+  "retrieved": "2026-12-12",
+  "retrievedFrom": "https://zenodo.org/records/15897647/files/county-records.csv",
+  "recordIdentifier": "原始 TSV 行号（含表头计为第 1 行）；网页和导入报告引用该行号追溯县级归属记录。",
+  "fields": [
+    "省编码（2023）",
+    "省（2023）",
+    "市编码（2023）",
+    "地级市（2023）",
+    "县编码",
+    "县",
+    "方言大区",
+    "方言区",
+    "方言片",
+    "方言小片"
+  ],
+  "files": [
+    {
+      "path": "county-records.csv",
+      "bytes": 338758,
+      "sha256": "96efa992fbf5ac435848270e84549ddffc109f8c446202d502a6706a7c449d8e",
+      "role": "县级方言归属表：3,666 行，含县、地级汇总两种精度；同一县可有多种方言记录"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "role": "CC BY 4.0 许可全文"
+    }
+  ]
+}

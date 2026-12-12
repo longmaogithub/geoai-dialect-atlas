@@ -1,0 +1,19 @@
+{
+  "name": "OpenCC TSCharacters",
+  "title": "Open Chinese Convert 繁体字到简体字的单字对照表",
+  "version": "ver.1.4.2",
+  "sourceUrl": "https://github.com/BYVoid/OpenCC/blob/ver.1.4.2/data/dictionary/TSCharacters.txt",
+  "retrievedFrom": "https://raw.githubusercontent.com/BYVoid/OpenCC/ver.1.4.2/data/dictionary/TSCharacters.txt",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "retrieved": "2026-12-12",
+  "usage": "只用于生成简体检索键；展示用字形保持上游原样",
+  "files": [
+    {
+      "path": "TSCharacters.txt",
+      "bytes": 104516,
+      "sha256": "737c21c66f55a419dd6956cb3089476cdefc5a36877452631617696df1e5d925",
+      "role": "每行一个繁体字和它的简体候选（制表符分隔、空格分隔多个候选），导入时取第一个候选"
+    }
+  ]
+}
