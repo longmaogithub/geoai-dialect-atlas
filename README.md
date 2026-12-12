@@ -96,9 +96,10 @@ python tests/verify_amap.py
 python tests/verify_history.py
 python tests/verify_surveys.py
 python tests/verify_distribution.py
+python tests/verify_extras.py
 ```
 
-截图写入 `output/map-verify/`；`--skip-slow` 跳过需要等待 12 秒的超时测试。`verify_map.py` 覆盖滚轮缩放与拖动、双指缩放与平移、三个尺度、点位与高德视野的叠加位置、资料点气泡、五个时期切换、底图署名与唯一性、断网与加载失败状态，共 43 项检查。`verify_amap.py` 用模拟 SDK 核对首次连接、空值、清除、重载、代理注入、运行时下发及唯一实例。`verify_history.py`、`verify_surveys.py`、`verify_distribution.py` 分别核对历史分期与词例、调查点覆盖清单、检索结果与地图分布，它们的期望值都由 `tests/expected.py` 从 `data/` 推出，不写死数字。
+截图写入 `output/map-verify/`；`--skip-slow` 跳过需要等待 12 秒的超时测试。`verify_map.py` 覆盖滚轮缩放与拖动、双指缩放与平移、三个尺度、点位与高德视野的叠加位置、资料点气泡、五个时期切换、底图署名与唯一性、断网与加载失败状态，共 43 项检查。`verify_amap.py` 用模拟 SDK 核对首次连接、空值、清除、重载、代理注入、运行时下发及唯一实例。`verify_history.py`、`verify_surveys.py`、`verify_distribution.py` 分别核对历史分期与词例、调查点覆盖清单、检索结果与地图分布，它们的期望值都由 `tests/expected.py` 从 `data/` 推出，不写死数字。`verify_extras.py` 核对深链接还原、CSV 导出与纠错反馈入口，说明见 [docs/deeplink-and-export.md](docs/deeplink-and-export.md)。
 
 ## 后台
 
