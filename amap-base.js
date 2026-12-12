@@ -1,5 +1,6 @@
 // 公开部署可填写受域名限制的 Web 端 Key 与已配置好的 HTTPS 代理。禁止在此填写安全密钥。
-window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
+// serviceHost 指向 Netlify 代理；Web 端 Key 由代理的 /atlas-config.json 运行时下发，无需写在此处。
+window.ATLAS_AMAP = { webKey: "", serviceHost: "https://serene-halva-e40c03.netlify.app/_AMapService" };
 
 (() => {
   "use strict";
