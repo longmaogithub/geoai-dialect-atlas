@@ -1,0 +1,468 @@
+"""从 data/ 推导浏览器校验脚本的期望值。
+
+浏览器脚本不再写死记录数、调查点数和分布数量。这里按 lexicon-search.js 的
+合并、检索和分布规则直接读 data/ 里的 JSON 算出期望值，页面与数据不一致时
+校验就会失败。规则本身（哪些字段进检索域、字音何时出现）在这里独立实现一份，
+不调用页面里的脚本。
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from urllib.parse import quote
+
+REPO = Path(__file__).resolve().parents[1]
+DATA = REPO / "data"
+MODERN_ERA = "近现代"
+# 每页条数是界面常量（lexicon-search.js 的 PAGE_SIZE），不是数据。
+PAGE_SIZE = 40
+FIELD_ORDER = ("form", "concept", "place", "reading", "reference")
+# 源数据用 IDS 描述没有统一码位的字形，这些记录按「有音无字」处理。
+IDS_PATTERN = re.compile(r"[\u2FF0-\u2FFF]")
+URL_PATTERN = re.compile(r"https?://\S+")
+
+
+def load_json(name: str):
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def load_js_object(name: str):
+    """data/*.js 是 `window.X = {...};` 形式，取出其中的 JSON。"""
+    text = (DATA / name).read_text(encoding="utf-8")
+    return json.loads(text.split("=", 1)[1].strip().rstrip(";"))
+
+
+def atlas_data() -> dict:
+    return load_js_object("atlas-data.js")
+
+
+def dialect_atlas() -> dict:
+    return load_js_object("dialect-atlas.js")
+
+
+def site_copy() -> dict:
+    return load_json("site-copy.json")
+
+
+def _text(value) -> str:
+    return value.strip() if isinstance(value, str) else ""
+
+
+def _join(values) -> str:
+    return " ".join(value for value in values if value not in ("", None))
+
+
+def _normalize(value) -> str:
+    return str("" if value is None else value).lower()
+
+
+def _normalize_source(key: str, source: dict) -> dict:
+    publisher = source.get("publisher") or ""
+    return {
+        "id": source.get("id") or key,
+        "name": source.get("name") or key,
+        "short": source.get("short") or source.get("id") or key,
+        "detail": "，".join(part for part in (source.get("authors"), publisher) if part),
+        "url": source.get("url") or ("https://doi.org/" + source["doi"] if source.get("doi") else ""),
+        "surveyPeriod": source.get("surveyPeriod") or "",
+        "publishedYear": "" if source.get("year") is None else source.get("year"),
+        "edition": publisher or source.get("locator") or "",
+        "license": source.get("license") or "",
+        "confidence": source.get("confidence") or "",
+        "locator": source.get("locator") or "",
+        "kind": source.get("kind") or "",
+        "modern": True,
+    }
+
+
+def _adapt_record(record: dict, index: int, era: str, entries: dict) -> dict:
+    word = _text(record.get("word"))
+    locator = _text(record.get("locator"))
+    source = record.get("source") or record.get("sourceId") or ""
+    url = URL_PATTERN.search(locator)
+    return {
+        **record,
+        "id": record.get("id") or f"ext-{index}",
+        "place": record.get("place") or record.get("placeId") or "",
+        "source": source,
+        "type": record.get("type") or "survey",
+        "era": record.get("era") or era,
+        "entry": "character" if entries.get(source) == "character" else "word",
+        "form": word,
+        "ipa": _text(record.get("phonetic")),
+        "concept": _text(record.get("concept")),
+        "written": not IDS_PATTERN.search(word),
+        "glossText": _text(record.get("gloss")),
+        "locatorText": locator,
+        "extUrl": url.group(0) if url else "",
+        "confidenceText": _text(record.get("confidence")),
+        "ext": True,
+    }
+
+
+def adapt_extension(payload, entries: dict):
+    if not isinstance(payload, dict):
+        return None
+    records = payload.get("records") if isinstance(payload.get("records"), list) else []
+    places = payload.get("places") if isinstance(payload.get("places"), list) else []
+    concepts = payload.get("concepts") if isinstance(payload.get("concepts"), list) else []
+    eras = payload.get("eras") if isinstance(payload.get("eras"), list) else []
+    raw_sources = payload.get("sources") if isinstance(payload.get("sources"), dict) else {}
+    if not records or not places:
+        return None
+    sources = {key: _normalize_source(key, value) for key, value in raw_sources.items() if isinstance(value, dict)}
+    entry_map = entries if isinstance(entries, dict) else {}
+    era = eras[0] if eras else MODERN_ERA
+    rows = [record for record in records if isinstance(record, dict)]
+    adapted = [_adapt_record(record, index, era, entry_map) for index, record in enumerate(rows)]
+    return {
+        "places": [
+            {**place, "name": place.get("name") or place.get("nameUpstream") or place["id"], "kind": place.get("kind") or "survey"}
+            for place in places if isinstance(place, dict) and place.get("id")
+        ],
+        "concepts": [concept if isinstance(concept, dict) else {"name": concept} for concept in concepts],
+        "sources": sources,
+        "eras": eras,
+        "meta": {"ext": {
+            "records": len(adapted),
+            "places": len(places),
+            "sources": list(sources),
+            "characters": sum(1 for record in adapted if record["entry"] == "character"),
+        }},
+        "records": adapted,
+    }
+
+
+def combine(base: dict, extra: dict) -> dict:
+    places = {place["id"]: place for place in base["places"]}
+    for place in extra["places"]:
+        places[place["id"]] = place
+    base_meta = base.get("meta") or {}
+    extra_meta = extra.get("meta") or {}
+    concepts = list(base.get("concepts") or []) + list(extra.get("concepts") or [])
+    extra_sources = extra.get("sources") or {}
+    liu = extra_sources.get("liu2007")
+    # 与 lexicon-search.js 的 combine 相同：计数按合并后的记录重算，补充词表只记一次。
+    meta = {
+        **base_meta,
+        "supplement": liu or base_meta.get("supplement"),
+        "counts": {
+            "records": len(base["records"]) + len(extra["records"]),
+            "places": len(places),
+            "concepts": len({concept["name"] for concept in concepts}),
+            "survey": base_meta["counts"]["survey"] + len(extra["records"]),
+            "historical": base_meta["counts"]["historical"],
+        },
+        "examples": list(dict.fromkeys([
+            *(base_meta.get("examples") or []), *(["波罗盖"] if liu else [])
+        ])),
+    }
+    if extra_meta.get("ext"):
+        meta["ext"] = {**(base_meta.get("ext") or {}), **extra_meta["ext"]}
+    return {
+        "places": list(places.values()),
+        "sources": {**(base.get("sources") or {}), **extra_sources},
+        "records": list(base["records"]) + list(extra["records"]),
+        "concepts": concepts,
+        "eras": list(base.get("eras") or []),
+        "meta": meta,
+    }
+
+
+def load_payload(with_extensions: bool = True) -> dict:
+    """主词表 + 补充词表 + site-copy.json 里列出的扩展语料。"""
+    payload = load_json("lexicon-records.json")
+    supplement_path = DATA / "survey-supplement.json"
+    if supplement_path.exists():
+        payload = combine(payload, load_json("survey-supplement.json"))
+    if not with_extensions:
+        return payload
+    copy = site_copy()
+    entries = copy.get("extensionEntries") if isinstance(copy.get("extensionEntries"), dict) else {}
+    for name in copy.get("extensions") or []:
+        path = DATA / str(name)
+        if not path.exists():
+            continue
+        extension = adapt_extension(load_json(path.name), entries)
+        if extension:
+            payload = combine(payload, extension)
+    return payload
+
+
+def survey_place_ids(payload: dict) -> set:
+    return {
+        place["id"] for place in payload["places"]
+        if place.get("kind", "survey") == "survey"
+        and place.get("longitude") is not None and place.get("latitude") is not None
+    }
+
+
+class Index:
+    """lexicon-search.js 的 createIndex/search/distribution 的等价实现。"""
+
+    def __init__(self, payload: dict):
+        self.payload = payload
+        self.concepts_by_name = {c["name"]: c for c in payload.get("concepts", []) if not c.get("parameterId")}
+        self.concepts_by_id = {c["id"]: c for c in payload.get("concepts", [])}
+        self.places_by_id = {place["id"]: place for place in payload["places"]}
+        self.sources = payload.get("sources") or {}
+        self.records = [self._hydrate(record, seq) for seq, record in enumerate(payload["records"])]
+
+    def _hydrate(self, record: dict, seq: int) -> dict:
+        concept = (
+            self.concepts_by_id.get(record.get("conceptId")) if record.get("conceptId")
+            else self.concepts_by_name.get(record.get("concept"))
+        ) or {}
+        place = self.places_by_id.get(record.get("place")) or {}
+        source = self.sources.get(record.get("source")) or {}
+        historical = record.get("type") == "historical"
+        hydrated = {
+            "id": record.get("id"),
+            "originalId": record.get("originalId") or (record.get("id") if record.get("type") == "survey" else ""),
+            "sourceId": record.get("source"),
+            "type": record.get("type"),
+            "era": record.get("era"),
+            "seq": seq,
+            "concept": record.get("concept"),
+            "conceptId": concept.get("id") or "",
+            "conceptNumber": concept.get("number") if isinstance(concept.get("number"), (int, float)) else 0,
+            "conceptGloss": concept.get("gloss") or "",
+            "conceptPinyin": concept.get("pinyin") or "",
+            "conceptPinyinKey": concept.get("pinyinKey") or "",
+            "conceptEnglish": concept.get("english") or "",
+            "conceptAliases": list(concept.get("aliases") or []),
+            "form": record.get("form") or "",
+            "formKey": record.get("formKey") or "",
+            "sourceForm": record.get("sourceForm") or "",
+            "written": record.get("written") is not False,
+            "ipa": record.get("ipa") or "",
+            "page": "" if record.get("page") is None else record.get("page"),
+            "placeId": record.get("place"),
+            "placeName": place.get("name") or record.get("place"),
+            "placeNameUpstream": place.get("nameUpstream") or "",
+            "group": place.get("group") or "",
+            "region": place.get("region") or "",
+            "province": place.get("province") or "",
+            "precision": place.get("precision") or "",
+            "longitude": place.get("longitude"),
+            "latitude": place.get("latitude"),
+            "sourceName": source.get("name") or "",
+            "sourceUrl": record.get("extUrl") or source.get("url") or "",
+            "surveyPeriod": source.get("surveyPeriod") or "",
+            "publishedYear": "" if source.get("publishedYear") is None else source.get("publishedYear"),
+            "edition": source.get("edition") or "",
+            "entry": record.get("entry") or "word",
+            "ext": bool(record.get("ext")),
+            "glossText": record.get("glossText") or "",
+            "locatorText": record.get("locatorText") or "",
+            "confidenceText": record.get("confidenceText") or "",
+            "historyId": record.get("historyId"),
+            "date": record.get("date"),
+            "scope": record.get("scope"),
+            "placeKey": place.get("placeKey"),
+            "unlocated": place.get("unlocated"),
+            "formAliases": record.get("formAliases"),
+            "locator": source.get("locator"),
+            "sourceLine": record.get("sourceLine"),
+            # 对读链接来自来源，不是单条记录；只有历史词例会用到。
+            "parallels": (source.get("parallels") or []) if historical else [],
+            "note": record.get("note") or "",
+            "quote": record.get("quote") or "",
+        }
+        if historical:
+            hydrated["conceptAliases"] = hydrated["conceptAliases"] + list(record.get("aliases") or [])
+            if record.get("anchor"):
+                # 原文链接带上文本片段高亮，规则与 encodeURIComponent 一致。
+                hydrated["sourceUrl"] += ":~:text=" + quote(record["anchor"], safe="!'()*")
+        hydrated["haystack"] = _normalize(_join([self._field_texts(hydrated)[field] for field in FIELD_ORDER]))
+        return hydrated
+
+    @staticmethod
+    def _field_texts(record: dict) -> dict:
+        character = record["entry"] == "character"
+        aliases = record.get("conceptAliases") or []
+        form_aliases = record.get("formAliases") or []
+        return {
+            "form": _join([record["form"], record["formKey"], record["sourceForm"], " ".join(form_aliases)]),
+            "concept": "" if character else _join([
+                record["concept"], record["conceptGloss"], " ".join(aliases),
+                record["conceptPinyin"], record["conceptPinyinKey"], record["conceptEnglish"], record["glossText"],
+            ]),
+            "place": _join([
+                record["placeName"], record["placeNameUpstream"], record["placeKey"], record["scope"],
+                record["group"], record["region"], record["province"],
+            ]),
+            "reading": _join([record["ipa"], record["glossText"] if character else ""]),
+            "reference": _join([record["id"], record["sourceName"], record["locator"], record["date"]])
+            if record["type"] == "historical" else record["originalId"],
+        }
+
+    def search(self, query: str = "", era: str = "", group: str = "", area: str = "",
+               place_id: str = "", source_id: str = "") -> list:
+        terms = [term for term in _normalize(query).split() if term]
+        filtered = bool(era or group or area or place_id or source_id)
+        results = []
+        for record in self.records:
+            if era and record["era"] != era:
+                continue
+            if group and record["group"] != group:
+                continue
+            if area and record["region"] != area:
+                continue
+            if place_id and record["placeId"] != place_id:
+                continue
+            if source_id and record["sourceId"] != source_id:
+                continue
+            if record["entry"] == "character":
+                # 字音只在检索词等于字形、或读者已经筛过一遍时出现。
+                if terms:
+                    if not any(term == _normalize(record["form"]) for term in terms):
+                        continue
+                elif not filtered:
+                    continue
+            if all(term in record["haystack"] for term in terms):
+                results.append(record)
+        return results
+
+
+def distribution(records: list, eras: list) -> dict:
+    """按证据归集整次命中：历史词例只认同一时期的文献区域。"""
+    history = {item["id"]: (era["name"], item) for era in eras for item in era.get("records", [])}
+    groups: dict = {}
+    unmapped = []
+    points = 0
+    for record in records:
+        source = history.get(record.get("historyId"))
+        region = None
+        if record["type"] == "historical" and source and source[0] == record["era"] \
+                and source[1].get("kind") == "region" and len(source[1].get("coordinates") or []) >= 3:
+            region = source[1]
+        latitude, longitude = record.get("latitude"), record.get("longitude")
+        survey = (
+            record["type"] == "survey" and record.get("placeId")
+            and isinstance(latitude, (int, float)) and abs(latitude) <= 90
+            and isinstance(longitude, (int, float)) and abs(longitude) <= 180
+        )
+        if record.get("unlocated") or (not region and not survey):
+            unmapped.append(record)
+            continue
+        key = f"region:{record.get('historyId')}" if region else f"survey:{record.get('placeId')}"
+        if key not in groups:
+            groups[key] = {"key": key, "region": region, "records": []}
+            if survey:
+                points += 1
+        groups[key]["records"].append(record)
+    return {"groups": groups, "unmapped": unmapped, "points": points,
+            "regions": len(groups) - points, "total": len(records)}
+
+
+def summarize(records: list) -> dict:
+    concepts = set()
+    places = set()
+    characters = 0
+    for record in records:
+        if record["entry"] == "character":
+            characters += 1
+        elif record["concept"]:
+            concepts.add(record["concept"])
+        if record.get("placeId"):
+            places.add(record["placeId"])
+    return {"concepts": len(concepts), "places": len(places), "characters": characters}
+
+
+def era_expectations() -> list:
+    """每个时期的图例条目、区域图形和当期资料点数量。"""
+    data = atlas_data()
+    atlas = dialect_atlas()
+    rows = []
+    for era in data["eras"]:
+        records = era.get("records") or []
+        regions = [record for record in records if record.get("kind") == "region"]
+        sites = [record for record in records if record.get("kind") == "site"]
+        rows.append({
+            "id": era["id"],
+            "name": era["name"],
+            "legend": len(regions),
+            "regions": sum(1 for record in regions if record.get("coordinates")),
+            "sites": sum(1 for record in sites if record.get("coordinates")),
+            "migrations": sum(1 for record in records if record.get("kind") == "migration" and record.get("coordinates")),
+            "belts": sum(1 for record in records if record.get("kind") == "contact" and record.get("coordinates")),
+            "dialectRanges": len(atlas["ranges"]["features"]) if not records else 0,
+        })
+    return rows
+
+
+def fill(template: str, values: dict) -> str:
+    """与 app.js 的 fill 相同：把 {name} 换成值。"""
+    for key, value in values.items():
+        template = template.replace("{" + key + "}", str(value))
+    return template
+
+
+def copy_text(path: str, fallback: str = "") -> str:
+    """site-copy.json 里的一条文案，脚本用它拼出页面应当显示的句子。"""
+    node = site_copy()
+    for key in path.split("."):
+        if not isinstance(node, dict) or key not in node:
+            return fallback
+        node = node[key]
+    return node if isinstance(node, str) else fallback
+
+
+def layer_label(layer_id: str) -> str:
+    for layer in site_copy().get("layers") or []:
+        if layer.get("id") == layer_id:
+            return layer.get("label") or ""
+    return ""
+
+
+def result_counts_label(total: int, points: int, regions: int, unmapped: int) -> str:
+    return fill(copy_text("search.resultCounts"), {
+        "total": total, "points": points, "regions": regions, "unmapped": unmapped,
+    })
+
+
+def first_in_group(group: dict) -> dict:
+    """同一地点、同一时期的分组内，顺序只由概念序号和记录序号决定。
+
+    跨地点的排序依赖中文排序规则，这里不猜；只对调查点分组使用。
+    """
+    return min(group["records"], key=lambda record: (record["conceptNumber"], record["seq"]))
+
+
+def history_items() -> dict:
+    """atlas-data.js 里按 id 索引的历史资料条目。"""
+    return {item["id"]: item for era in atlas_data()["eras"] for item in era.get("records") or []}
+
+
+def coverage_report() -> dict:
+    return load_json("survey-coverage.json")
+
+
+def coverage_line(node: dict, payload: dict) -> str:
+    """覆盖清单里一条说明文字，与 app.js 的 renderCoverage 拼法一致。"""
+    report = coverage_report()
+    before = node["before"] if node else report["total"]["before"]
+    after = node["after"] if node else report["total"]["after"]
+    names = "、".join(
+        payload["sources"][key].get("short") or key for key in after["sourceIds"]
+    ) or copy_text("search.coverageNone", "无")
+    values = {
+        "name": node["name"] if node else "",
+        "points": after["points"], "beforePoints": before["points"],
+        "concepts": after["concepts"], "beforeConcepts": before["concepts"],
+        "sources": after["sources"], "names": names,
+    }
+    template = copy_text("search.coverageNode") if node else copy_text("search.coverageTotal")
+    return fill(template, values)
+
+
+def added_places(node: dict, payload: dict) -> list:
+    """覆盖清单里标 ＋ 的调查地。"""
+    report = coverage_report()
+    before = node["before"] if node else report["total"]["before"]
+    after = node["after"] if node else report["total"]["after"]
+    places = {place["id"]: place for place in payload["places"]}
+    return [places[key] for key in after["places"] if key not in before["places"] and key in places]
+
