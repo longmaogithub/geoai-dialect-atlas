@@ -361,6 +361,62 @@
       "edition": "维基文库 · 修订 2313204",
       "url": "https://zh.wikisource.org/wiki/東京夢華錄/卷三",
       "parallels": []
+    },
+    "mingqing-kezuo-1": {
+      "name": "顾起元《客座赘语》",
+      "locator": "卷一「方言」「辨訛」「父母稱謂」「鳥獸呼音」「市井」",
+      "edition": "维基文库 · 修订 2652021",
+      "url": "https://zh.wikisource.org/wiki/客座贅語/01",
+      "parallels": []
+    },
+    "mingqing-guangdongxinyu-11": {
+      "name": "屈大均《广东新语》",
+      "locator": "卷十一「土言」",
+      "edition": "维基文库 · 修订 2571195",
+      "url": "https://zh.wikisource.org/wiki/廣東新語/卷11",
+      "parallels": []
+    },
+    "mingqing-xihu-25": {
+      "name": "田汝成《西湖游览志余》",
+      "locator": "卷二十五「委巷丛谈」",
+      "edition": "维基文库 · 修订 2630135（该页含卷十四至卷二十六，底本无句读，引文照录）",
+      "url": "https://zh.wikisource.org/wiki/西湖遊覽志餘/下",
+      "parallels": []
+    },
+    "mingqing-wuzazu-3": {
+      "name": "谢肇淛《五杂俎》",
+      "locator": "卷三「地部一」",
+      "edition": "维基文库 · 修订 2630110",
+      "url": "https://zh.wikisource.org/wiki/五雜俎/卷03",
+      "parallels": []
+    },
+    "mingqing-taiwanfu-5": {
+      "name": "蒋毓英《台湾府志》",
+      "locator": "卷五「风俗」",
+      "edition": "维基文库 · 修订 2393238",
+      "url": "https://zh.wikisource.org/wiki/臺灣府志_(蔣志)/卷05",
+      "parallels": []
+    },
+    "mingqing-taiwanfu-6": {
+      "name": "蒋毓英《台湾府志》",
+      "locator": "卷六「岁时」",
+      "edition": "维基文库 · 修订 2393239",
+      "url": "https://zh.wikisource.org/wiki/臺灣府志_(蔣志)/卷06",
+      "parallels": []
+    },
+    "mingqing-minxiaoji": {
+      "name": "周亮工《闽小记》",
+      "locator": "卷一「唱龍眼」「土筍」「線蟲」「沒子」「莆田宋去損祖謙閩酒曲」",
+      "edition": "维基文库 · 修订 2631953",
+      "url": "https://zh.wikisource.org/wiki/閩小記",
+      "parallels": []
+    },
+    "mingqing-qixiu-26": {
+      "name": "郎瑛《七修类稿》",
+      "locator": "卷二十六「杭音」",
+      "edition": "维基文库 · 修订 617610",
+      "url": "https://zh.wikisource.org/wiki/七修類稿/卷26",
+      "parallels": []
     }
   },
   "places": {
@@ -893,6 +949,156 @@
       "nameUpstream": "廣西之蔞語",
       "precision": "范围待考",
       "unlocated": true
+    },
+    "mingqing-nanjing": {
+      "name": "南京",
+      "nameUpstream": "留都、南都",
+      "precision": "城址级"
+    },
+    "mingqing-guangzhou": {
+      "name": "广州",
+      "nameUpstream": "廣州、番愚",
+      "precision": "城址级"
+    },
+    "mingqing-dongguan": {
+      "name": "东莞",
+      "nameUpstream": "東莞",
+      "precision": "县级"
+    },
+    "mingqing-yangchun": {
+      "name": "阳春",
+      "nameUpstream": "陽春",
+      "precision": "县级"
+    },
+    "mingqing-gaoming": {
+      "name": "高明",
+      "nameUpstream": "高明",
+      "precision": "县级"
+    },
+    "mingqing-xinhui": {
+      "name": "新会",
+      "nameUpstream": "新會",
+      "precision": "县级"
+    },
+    "mingqing-huizhou": {
+      "name": "惠州",
+      "nameUpstream": "惠州",
+      "precision": "县级"
+    },
+    "mingqing-xiangshan": {
+      "name": "香山",
+      "nameUpstream": "香山",
+      "precision": "县级"
+    },
+    "mingqing-shunde": {
+      "name": "顺德",
+      "nameUpstream": "順德",
+      "precision": "县级"
+    },
+    "mingqing-xingning": {
+      "name": "兴宁",
+      "nameUpstream": "興寧",
+      "precision": "县级"
+    },
+    "mingqing-changle": {
+      "name": "长乐",
+      "nameUpstream": "長樂",
+      "precision": "县级"
+    },
+    "mingqing-zengcheng": {
+      "name": "增城",
+      "nameUpstream": "增城",
+      "precision": "县级"
+    },
+    "mingqing-longmen": {
+      "name": "龙门",
+      "nameUpstream": "龍門",
+      "precision": "县级"
+    },
+    "mingqing-gaoyao": {
+      "name": "高要",
+      "nameUpstream": "高要",
+      "precision": "县级"
+    },
+    "mingqing-haifeng": {
+      "name": "海丰",
+      "nameUpstream": "海豐",
+      "precision": "县级"
+    },
+    "mingqing-xining": {
+      "name": "西宁",
+      "nameUpstream": "西寧",
+      "precision": "县级"
+    },
+    "mingqing-qiongzhou": {
+      "name": "琼州",
+      "nameUpstream": "瓊",
+      "precision": "县级"
+    },
+    "mingqing-nantou": {
+      "name": "南头",
+      "nameUpstream": "東莞之南頭",
+      "precision": "县级"
+    },
+    "mingqing-hangzhou": {
+      "name": "杭州",
+      "nameUpstream": "杭人",
+      "precision": "城址级"
+    },
+    "mingqing-fuzhou": {
+      "name": "福州",
+      "nameUpstream": "閩中、吾郡",
+      "precision": "城址级"
+    },
+    "mingqing-taiwan": {
+      "name": "台湾府",
+      "nameUpstream": "臺灣、郡治",
+      "precision": "城址级"
+    },
+    "mingqing-wu": {
+      "name": "吴人",
+      "nameUpstream": "吳人",
+      "precision": "跨地域示意"
+    },
+    "mingqing-minren": {
+      "name": "闽人",
+      "nameUpstream": "閩人",
+      "precision": "跨地域示意"
+    },
+    "mingqing-qi": {
+      "name": "齐人",
+      "nameUpstream": "齊人",
+      "precision": "跨地域示意"
+    },
+    "mingqing-zhangquan-contact": {
+      "name": "漳、泉言语入台湾",
+      "nameUpstream": "彰、泉言語",
+      "precision": "起讫城市示意"
+    },
+    "mingqing-leqing": {
+      "name": "乐清",
+      "nameUpstream": "樂清人",
+      "precision": "县级"
+    },
+    "mingqing-yanping": {
+      "name": "延平府",
+      "nameUpstream": "延平一郡、延人",
+      "precision": "县级"
+    },
+    "mingqing-jingshi": {
+      "name": "京师",
+      "nameUpstream": "京師",
+      "precision": "城址级"
+    },
+    "mingqing-jiangnan": {
+      "name": "江南",
+      "nameUpstream": "江南人",
+      "precision": "跨地域示意"
+    },
+    "mingqing-hangzhou-bianyin": {
+      "name": "汴音入杭州城",
+      "nameUpstream": "汴人、汴音",
+      "precision": "起讫城市示意"
     }
   },
   "passages": [
@@ -3217,6 +3423,1622 @@
           "historyId": "song-bianjing",
           "scope": "东京都人",
           "note": "孟元老记州桥以北夜市之盛，都人称其地为“里头”。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "廣州謂平人曰佬，亦曰獠，賤稱也。《北史》：周文帝討諸獠，以其生口為賤隸，謂之壓獠，威壓之也。謂平人之妻曰夫娘，夫娘之稱頗古，劉宋、蕭齊，崇尚佛法，閣內夫娘令持戒，夫娘謂夫人娘子也，廣州則以為有夫之娘也。",
+      "anchor": "廣州謂平人曰佬",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-lao",
+          "concept": "普通人（贱称）",
+          "form": "佬",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州",
+          "note": "屈大均记广州称平人为“佬”，并自注为贱称。"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-liao",
+          "concept": "普通人（贱称）",
+          "form": "獠",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州",
+          "note": "同条并举“亦曰獠”，并引《北史》释其来源。"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-funiang",
+          "concept": "有夫之妇",
+          "form": "夫娘",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州",
+          "note": "屈大均指出广州以“夫娘”称有夫之娘，与六朝“夫人娘子”之义不同。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "東莞女子，未字者稱曰大娘，已字稱小娘，眾中有已字、未字，則合稱曰大小娘。",
+      "anchor": "東莞女子",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-daniang",
+          "concept": "未出嫁女子",
+          "form": "大娘",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-xiaoniang",
+          "concept": "已出嫁女子",
+          "form": "小娘",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-daxiaoniang",
+          "concept": "已嫁未嫁女子合称",
+          "form": "大小娘",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "廣州謂新婦曰心抱，謂婦人娠者曰有歡喜，免㑗而未彌月曰坐月，亦曰受月，謂子曰崽。《水經注》：「弱年崽子。」是也。",
+      "anchor": "廣州謂新婦曰心抱",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-xinbao",
+          "concept": "新妇",
+          "form": "心抱",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-youhuanxi",
+          "concept": "怀孕",
+          "form": "有歡喜",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-zuoyue",
+          "concept": "产后未满月",
+          "form": "坐月",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-shouyue",
+          "concept": "产后未满月",
+          "form": "受月",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-zai",
+          "concept": "儿子",
+          "form": "崽",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州",
+          "note": "屈大均引《水经注》“弱年崽子”为证。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "陽春謂外祖父曰翁爹，外祖母曰婆爹，自稱則曰儂。高明謂外祖父曰公低，外祖母曰婆低。",
+      "anchor": "陽春謂外祖父曰翁爹",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-wengdie",
+          "concept": "外祖父",
+          "form": "翁爹",
+          "historyId": "mingqing-yangchun",
+          "scope": "阳春"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-podie",
+          "concept": "外祖母",
+          "form": "婆爹",
+          "historyId": "mingqing-yangchun",
+          "scope": "阳春"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-nong",
+          "concept": "自称（我）",
+          "form": "儂",
+          "historyId": "mingqing-yangchun",
+          "scope": "阳春"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-gongdi",
+          "concept": "外祖父",
+          "form": "公低",
+          "historyId": "mingqing-gaoming",
+          "scope": "高明"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-podi",
+          "concept": "外祖母",
+          "form": "婆低",
+          "historyId": "mingqing-gaoming",
+          "scope": "高明"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "東莞謂曾祖曰白公，曾祖母曰白婆，或止稱曰阿白。",
+      "anchor": "東莞謂曾祖曰白公",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-baigong",
+          "concept": "曾祖父",
+          "form": "白公",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-baipo",
+          "concept": "曾祖母",
+          "form": "白婆",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-abai",
+          "concept": "曾祖父母",
+          "form": "阿白",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "新會則曰長仔，或曰屘。奴仆曰種仔，惠州曰賴子，言主人所賴者也。",
+      "anchor": "新會則曰長仔",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-changzai",
+          "concept": "末生子女",
+          "form": "長仔",
+          "historyId": "mingqing-xinhui",
+          "scope": "新会"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-man",
+          "concept": "末生子女",
+          "form": "屘",
+          "historyId": "mingqing-xinhui",
+          "scope": "新会"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-zhongzai",
+          "concept": "奴仆",
+          "form": "種仔",
+          "historyId": "mingqing-xinhui",
+          "scope": "新会",
+          "note": "此条紧接“新會則曰長仔”，所记奴仆称谓未另标地名，暂系于新会。"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-laizi",
+          "concept": "奴仆",
+          "form": "賴子",
+          "historyId": "mingqing-huizhou",
+          "scope": "惠州"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "廣州凡物小者皆曰仔，良家子曰亞官仔，耕庸曰耕仔，小販曰販仔，遊手者曰散仔，船中司爨者曰火仔，無賴曰打仔，大奴曰大獠，嶺北人曰外江獠。",
+      "anchor": "廣州凡物小者皆曰仔",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-xiaozai",
+          "concept": "小（词尾）",
+          "form": "仔",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-yaguanzai",
+          "concept": "良家子",
+          "form": "亞官仔",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-gengzai",
+          "concept": "雇工",
+          "form": "耕仔",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-fanzai",
+          "concept": "小贩",
+          "form": "販仔",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-sanzai",
+          "concept": "游手好闲者",
+          "form": "散仔",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-huozai",
+          "concept": "船中厨役",
+          "form": "火仔",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-dazai",
+          "concept": "无赖",
+          "form": "打仔",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-waijiangliao",
+          "concept": "岭北人",
+          "form": "外江獠",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "香山謂佃而服役者曰入倩，謂田主曰使頭，其後反以佃戶之首為使頭。",
+      "anchor": "香山謂佃而服役者曰入倩",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-ruqian",
+          "concept": "佃户而服役者",
+          "form": "入倩",
+          "historyId": "mingqing-xiangshan",
+          "scope": "香山"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-shitou",
+          "concept": "田主",
+          "form": "使頭",
+          "historyId": "mingqing-xiangshan",
+          "scope": "香山",
+          "note": "屈大均记其词义后来转为指佃户之首。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "東莞謂事訖曰效，遊戲曰瞭。順德曰仙，曰欣。新會曰流，指何處曰蓬蓬。順德謂欺曰到，《史記》：「張儀曰：不如出兵以到之。」《索隱》曰：「到，欺也。」",
+      "anchor": "東莞謂事訖曰效",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-xiao",
+          "concept": "事毕",
+          "form": "效",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-liao-dongguan",
+          "concept": "游戏",
+          "form": "瞭",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-xian",
+          "concept": "游戏",
+          "form": "仙",
+          "historyId": "mingqing-shunde",
+          "scope": "顺德"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-xin",
+          "concept": "游戏",
+          "form": "欣",
+          "historyId": "mingqing-shunde",
+          "scope": "顺德"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-liu",
+          "concept": "游戏",
+          "form": "流",
+          "historyId": "mingqing-xinhui",
+          "scope": "新会"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-pengpeng",
+          "concept": "何处",
+          "form": "蓬蓬",
+          "historyId": "mingqing-xinhui",
+          "scope": "新会"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-dao",
+          "concept": "欺骗",
+          "form": "到",
+          "historyId": "mingqing-shunde",
+          "scope": "顺德",
+          "note": "屈大均引《史记·张仪传》及《索隐》“到，欺也”为证。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "東莞謂光曰皎，皎音效，美好曰灑，持物曰的，肥曰凹，肉熟曰肣。",
+      "anchor": "東莞謂光曰皎",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-jiao",
+          "concept": "光亮",
+          "form": "皎",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞",
+          "note": "原注“皎音效”。"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-sa",
+          "concept": "美好",
+          "form": "灑",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-de",
+          "concept": "持物",
+          "form": "的",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-ao",
+          "concept": "肥",
+          "form": "凹",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-qin",
+          "concept": "肉熟",
+          "form": "肣",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "廣州謂美曰靚，顛者曰廢，鯁直曰硬頸，迂腐曰古氣，壯健曰筋節，輕捷曰轆力，言其力如車之轆也。",
+      "anchor": "廣州謂美曰靚",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-jing",
+          "concept": "美",
+          "form": "靚",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-fei",
+          "concept": "颠（疯）",
+          "form": "廢",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-yingjing",
+          "concept": "耿直",
+          "form": "硬頸",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-guqi",
+          "concept": "迂腐",
+          "form": "古氣",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-jinjie",
+          "concept": "壮健",
+          "form": "筋節",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-luli",
+          "concept": "轻捷",
+          "form": "轆力",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "廣州謂卵曰春，曰魚春，曰蝦春，曰鵝春，曰雞春、鴨春。",
+      "anchor": "廣州謂卵曰春",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-chun",
+          "concept": "卵",
+          "form": "春",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-yuchun",
+          "concept": "鱼卵",
+          "form": "魚春",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-xiachun",
+          "concept": "虾卵",
+          "form": "蝦春",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-echun",
+          "concept": "鹅卵",
+          "form": "鵝春",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-jichun",
+          "concept": "鸡蛋",
+          "form": "雞春",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-yachun",
+          "concept": "鸭蛋",
+          "form": "鴨春",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "廣州語多與吳趨相近，如須同蘇，逃同徒，豪同塗，酒同走，毛同無，早同祖，皆有字有音。潮州或無字有音，德慶亦然。新會音多以平仄相易，如通作痛，痛作通。東莞則謂東曰凍，以平為去，謂莞曰官，以上為平。香山謂人曰能，番愚謂人曰寅，東莞之南頭謂刀曰多，增城謂屋曰竄",
+      "anchor": "廣州語多與吳趨相近",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-xu",
+          "concept": "须（读音）",
+          "form": "蘇",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-tao",
+          "concept": "逃（读音）",
+          "form": "徒",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-hao",
+          "concept": "豪（读音）",
+          "form": "塗",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-jiu",
+          "concept": "酒（读音）",
+          "form": "走",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-mao",
+          "concept": "毛（读音）",
+          "form": "無",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-zao",
+          "concept": "早（读音）",
+          "form": "祖",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-tong1",
+          "concept": "通（读音）",
+          "form": "痛",
+          "historyId": "mingqing-xinhui",
+          "scope": "新会"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-tong2",
+          "concept": "痛（读音）",
+          "form": "通",
+          "historyId": "mingqing-xinhui",
+          "scope": "新会"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-dong",
+          "concept": "东（读音）",
+          "form": "凍",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-guan",
+          "concept": "莞（读音）",
+          "form": "官",
+          "historyId": "mingqing-dongguan",
+          "scope": "东莞"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-neng",
+          "concept": "人（读音）",
+          "form": "能",
+          "historyId": "mingqing-xiangshan",
+          "scope": "香山"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-yin",
+          "concept": "人（读音）",
+          "form": "寅",
+          "historyId": "mingqing-guangzhou",
+          "scope": "番禺",
+          "note": "原文作“番愚”，即番禺，广州附郭首县之一。"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-duo",
+          "concept": "刀（读音）",
+          "form": "多",
+          "historyId": "mingqing-nantou",
+          "scope": "东莞南头"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-cuan",
+          "concept": "屋",
+          "form": "竄",
+          "historyId": "mingqing-zengcheng",
+          "scope": "增城"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "謂外省人曰蠻果，興寧、長樂人曰哎子，海外諸夷曰番鬼",
+      "anchor": "興寧、長樂人曰哎子",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-manguo",
+          "concept": "外省人",
+          "form": "蠻果",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州",
+          "note": "此条承接上文“廣州謂橫恣者曰蠻”，所记为广州的说法。"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-aizi-xingning",
+          "concept": "兴宁人",
+          "form": "哎子",
+          "historyId": "mingqing-xingning",
+          "scope": "兴宁"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-aizi-changle",
+          "concept": "长乐人",
+          "form": "哎子",
+          "historyId": "mingqing-changle",
+          "scope": "长乐"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-fangui",
+          "concept": "海外诸夷",
+          "form": "番鬼",
+          "historyId": "mingqing-guangzhou",
+          "scope": "广州"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "海豐方言，其濱海者，大約與潮相近，如髻曰莊，鼻曰鄙，耳曰係，須曰秋，鴨曰啞，牛曰悟之類。其屬於山者，語又不同，謂無曰冒，我曰礙，溪曰階，嶺曰諒。",
+      "anchor": "海豐方言",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-zhuang",
+          "concept": "发髻",
+          "form": "莊",
+          "historyId": "mingqing-haifeng",
+          "scope": "海丰滨海"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-bi",
+          "concept": "鼻",
+          "form": "鄙",
+          "historyId": "mingqing-haifeng",
+          "scope": "海丰滨海"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-xi",
+          "concept": "耳",
+          "form": "係",
+          "historyId": "mingqing-haifeng",
+          "scope": "海丰滨海"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-qiu",
+          "concept": "须",
+          "form": "秋",
+          "historyId": "mingqing-haifeng",
+          "scope": "海丰滨海"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-ya",
+          "concept": "鸭",
+          "form": "啞",
+          "historyId": "mingqing-haifeng",
+          "scope": "海丰滨海"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-wu",
+          "concept": "牛",
+          "form": "悟",
+          "historyId": "mingqing-haifeng",
+          "scope": "海丰滨海"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-mao-haifeng",
+          "concept": "无",
+          "form": "冒",
+          "historyId": "mingqing-haifeng",
+          "scope": "海丰山地"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-ai",
+          "concept": "我",
+          "form": "礙",
+          "historyId": "mingqing-haifeng",
+          "scope": "海丰山地"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-jie",
+          "concept": "溪",
+          "form": "階",
+          "historyId": "mingqing-haifeng",
+          "scope": "海丰山地"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-liang",
+          "concept": "岭",
+          "form": "諒",
+          "historyId": "mingqing-haifeng",
+          "scope": "海丰山地"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "西寧謂魚種曰魚口，小豬曰豬口。",
+      "anchor": "西寧謂魚種曰魚口",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-yukou",
+          "concept": "鱼苗",
+          "form": "魚口",
+          "historyId": "mingqing-xining",
+          "scope": "西宁"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-zhukou",
+          "concept": "小猪",
+          "form": "豬口",
+          "historyId": "mingqing-xining",
+          "scope": "西宁"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "瓊語有數種，曰東語，又曰客語，似閩音。有西江黎語，有士軍語，地黎語。",
+      "anchor": "瓊語有數種",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-dongyu",
+          "concept": "琼州汉语方言（东语）",
+          "form": "東語",
+          "historyId": "mingqing-qiongzhou",
+          "scope": "琼州"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-keyu",
+          "concept": "琼州汉语方言（客语）",
+          "form": "客語",
+          "historyId": "mingqing-qiongzhou",
+          "scope": "琼州",
+          "note": "屈大均称此“客语”似闽音，与今客家话之“客语”不同，合并时勿混。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "高要人謂婿曰郎家",
+      "anchor": "高要人謂婿曰郎家",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-langjia",
+          "concept": "女婿",
+          "form": "郎家",
+          "historyId": "mingqing-gaoyao",
+          "scope": "高要"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "龍門謂娶婦時置酒延賓以迎之，曰接路",
+      "anchor": "龍門謂娶婦時置酒延賓以迎之",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-jielu",
+          "concept": "娶妇时迎亲设宴",
+          "form": "接路",
+          "historyId": "mingqing-longmen",
+          "scope": "龙门"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-guangdongxinyu-11",
+      "era": "明清",
+      "date": "清康熙年间",
+      "quote": "香山中秋夕，劇飲月下曰餖中秋，發引之日，役夫蹋路歌以娛屍，曰踏鷓鴣。",
+      "anchor": "香山中秋夕",
+      "words": [
+        {
+          "id": "hist-guangdongxinyu-mingqing-douzhongqiu",
+          "concept": "中秋夜聚饮",
+          "form": "餖中秋",
+          "historyId": "mingqing-xiangshan",
+          "scope": "香山"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-tazhegu",
+          "concept": "出殡时役夫踏路歌",
+          "form": "踏鷓鴣",
+          "historyId": "mingqing-xiangshan",
+          "scope": "香山"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-kezuo-1",
+      "era": "明清",
+      "date": "明万历（1617 年前后）",
+      "quote": "留都呼父曰「爹」，或曰「爺」。吳人呼父曰「爸」。爹字又作「㸙」，唐小說「皇后阿㸙」，或又為「爸」。《北史》稱父曰「兄兄」，或又曰「哥哥」。閩人曰「郎罷」。留都呼母曰「𡣥𡣥」，字或作「𡡉」，又作「𡢜」。俗又呼曰「媽」，或曰「娘」，吳人呼母曰「㜆」。齊人曰「阿㜷」，字又作「𡝠」，又曰「嬭」，字又作「㛋」。六朝人稱母曰「姊姊」，或曰「家家」。宋人曰「姐姐」，字或作「媎」，又羌人呼母曰「毑」，音與「姐」同，字又或作「她」。閩人曰「郎奶」。",
+      "anchor": "留都呼父曰",
+      "words": [
+        {
+          "id": "hist-kezuo-mingqing-nanjing-die",
+          "concept": "父亲",
+          "form": "爹",
+          "historyId": "mingqing-nanjing",
+          "scope": "留都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-nanjing-ye",
+          "concept": "父亲",
+          "form": "爺",
+          "historyId": "mingqing-nanjing",
+          "scope": "留都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-wu-ba",
+          "concept": "父亲",
+          "form": "爸",
+          "historyId": "mingqing-wu",
+          "scope": "吴人"
+        },
+        {
+          "id": "hist-kezuo-mingqing-min-langba",
+          "concept": "父亲",
+          "form": "郎罷",
+          "historyId": "mingqing-minren",
+          "scope": "闽人"
+        },
+        {
+          "id": "hist-kezuo-mingqing-nanjing-ma",
+          "concept": "母亲",
+          "form": "媽",
+          "historyId": "mingqing-nanjing",
+          "scope": "留都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-nanjing-niang",
+          "concept": "母亲",
+          "form": "娘",
+          "historyId": "mingqing-nanjing",
+          "scope": "留都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-wu-mei",
+          "concept": "母亲",
+          "form": "㜆",
+          "historyId": "mingqing-wu",
+          "scope": "吴人"
+        },
+        {
+          "id": "hist-kezuo-mingqing-qi-ani",
+          "concept": "母亲",
+          "form": "阿㜷",
+          "historyId": "mingqing-qi",
+          "scope": "齐人"
+        },
+        {
+          "id": "hist-kezuo-mingqing-qi-nai",
+          "concept": "母亲",
+          "form": "嬭",
+          "historyId": "mingqing-qi",
+          "scope": "齐人"
+        },
+        {
+          "id": "hist-kezuo-mingqing-min-langnai",
+          "concept": "母亲",
+          "form": "郎奶",
+          "historyId": "mingqing-minren",
+          "scope": "闽人"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-kezuo-1",
+      "era": "明清",
+      "date": "明万历（1617 年前后）",
+      "quote": "如惹之音人者切，野之音羊者切，寫之音悉姐切，且之音七也切，姐之音子野切，在二十一馬韻中，音宜與鮓葉。而南都惹作熱之上聲，野作曳之上聲，寫作屑之上聲，且作切之上聲，姐作接之上聲，未有作馬韻呼者。",
+      "anchor": "而南都惹作熱之上聲",
+      "words": [
+        {
+          "id": "hist-kezuo-mingqing-re",
+          "concept": "惹（读音）",
+          "form": "熱",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）",
+          "note": "上声"
+        },
+        {
+          "id": "hist-kezuo-mingqing-ye2",
+          "concept": "野（读音）",
+          "form": "曳",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）",
+          "note": "上声"
+        },
+        {
+          "id": "hist-kezuo-mingqing-xie",
+          "concept": "写（读音）",
+          "form": "屑",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）",
+          "note": "上声"
+        },
+        {
+          "id": "hist-kezuo-mingqing-qie",
+          "concept": "且（读音）",
+          "form": "切",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）",
+          "note": "上声"
+        },
+        {
+          "id": "hist-kezuo-mingqing-jie",
+          "concept": "姐（读音）",
+          "form": "接",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）",
+          "note": "上声"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-kezuo-1",
+      "era": "明清",
+      "date": "明万历（1617 年前后）",
+      "quote": "士之音鉏裏切，是與氏之音承紙切，視之音承豕切，在四紙韻中，上聲也，而作去聲，呼皆如肆。跪之音去委切，兄弟之弟徒禮切，上聲也，而音作貴與第，呼屬去聲。皂隸之皂，造作之造，音與早同，而讀作去聲，如躁字。大之音，不作徒蓋切，亦不作口個切，而別音打之去聲。入之音本與日同也，而作肉音。",
+      "anchor": "入之音本與日同也",
+      "words": [
+        {
+          "id": "hist-kezuo-mingqing-shi",
+          "concept": "士（读音）",
+          "form": "肆",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-shi2",
+          "concept": "氏（读音）",
+          "form": "肆",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-shi3",
+          "concept": "视（读音）",
+          "form": "肆",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-gui",
+          "concept": "跪（读音）",
+          "form": "貴",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-di",
+          "concept": "弟（读音）",
+          "form": "第",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-zao",
+          "concept": "皂（读音）",
+          "form": "躁",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-zao2",
+          "concept": "造（读音）",
+          "form": "躁",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-da",
+          "concept": "大（读音）",
+          "form": "打",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）",
+          "note": "去声"
+        },
+        {
+          "id": "hist-kezuo-mingqing-ru",
+          "concept": "入（读音）",
+          "form": "肉",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-kezuo-1",
+      "era": "明清",
+      "date": "明万历（1617 年前后）",
+      "quote": "打，作都冷切，今作丁把切，本取擊為義也，而今預事曰「打疊」，探事探人曰「打聽」，先計較曰「打量」，臥曰「打睡」，買物曰「打米」、曰「打肉」，治食具曰「打餅」，張蓋曰「打傘」，屬文起草曰「打稿」。",
+      "anchor": "而今預事曰",
+      "words": [
+        {
+          "id": "hist-kezuo-mingqing-dadie",
+          "concept": "预备事情",
+          "form": "打疊",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-dating",
+          "concept": "探听",
+          "form": "打聽",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-daliang",
+          "concept": "事先计较",
+          "form": "打量",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-dashui",
+          "concept": "睡卧",
+          "form": "打睡",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-dami",
+          "concept": "买米",
+          "form": "打米",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-darou",
+          "concept": "买肉",
+          "form": "打肉",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-dabing",
+          "concept": "整治面食",
+          "form": "打餅",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-dasan",
+          "concept": "张伞",
+          "form": "打傘",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-dagao",
+          "concept": "起草文稿",
+          "form": "打稿",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-kezuo-1",
+      "era": "明清",
+      "date": "明万历（1617 年前后）",
+      "quote": "南都方言，言人物之長曰「媌條」，美曰「標致」。蠲曰「乾淨」，其不蠲曰「齷齪」，曰「邋遢」",
+      "anchor": "南都方言",
+      "words": [
+        {
+          "id": "hist-kezuo-mingqing-maotiao",
+          "concept": "人物身材修长",
+          "form": "媌條",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-biaozhi",
+          "concept": "美",
+          "form": "標致",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-ganjing",
+          "concept": "洁净",
+          "form": "乾淨",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-wocuo",
+          "concept": "不洁",
+          "form": "齷齪",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-lata",
+          "concept": "不洁",
+          "form": "邋遢",
+          "historyId": "mingqing-nanjing",
+          "scope": "南都（南京）"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-kezuo-1",
+      "era": "明清",
+      "date": "明万历（1617 年前后）",
+      "quote": "留都呼馬裸驢曰「咄咄」，呼犬曰「啊啊」，呼豕曰「𠿛𠿛」，呼羊曰「哶哶」，呼貓曰「𠺗𠺗」，呼鵝鴨曰「咿咿」，呼雞曰「喌喌」，呼鴿曰「嘟嘟」。",
+      "anchor": "留都呼馬裸驢曰",
+      "words": [
+        {
+          "id": "hist-kezuo-mingqing-duoduo",
+          "concept": "呼马驴声",
+          "form": "咄咄",
+          "historyId": "mingqing-nanjing",
+          "scope": "留都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-aa",
+          "concept": "呼犬声",
+          "form": "啊啊",
+          "historyId": "mingqing-nanjing",
+          "scope": "留都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-miemie",
+          "concept": "呼羊声",
+          "form": "哶哶",
+          "historyId": "mingqing-nanjing",
+          "scope": "留都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-yiyi",
+          "concept": "呼鹅鸭声",
+          "form": "咿咿",
+          "historyId": "mingqing-nanjing",
+          "scope": "留都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-zhouzhou",
+          "concept": "呼鸡声",
+          "form": "喌喌",
+          "historyId": "mingqing-nanjing",
+          "scope": "留都（南京）"
+        },
+        {
+          "id": "hist-kezuo-mingqing-dudu",
+          "concept": "呼鸽声",
+          "form": "嘟嘟",
+          "historyId": "mingqing-nanjing",
+          "scope": "留都（南京）"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-xihu-25",
+      "era": "明清",
+      "date": "明嘉靖（1547 年前后）",
+      "quote": "木楔者翣卓之具杭人市語謂之恰好",
+      "anchor": "杭人市語謂之恰好",
+      "words": [
+        {
+          "id": "hist-xihu-mingqing-qiahao",
+          "concept": "木楔",
+          "form": "恰好",
+          "historyId": "mingqing-hangzhou",
+          "scope": "杭州",
+          "note": "底本无句读，引文照录；原文以“木楔者翣卓之具”释其物。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-xihu-25",
+      "era": "明清",
+      "date": "明嘉靖（1547 年前后）",
+      "quote": "其薄如紙鎔硫黄塗其鋭名曰發燭亦曰焠兒",
+      "anchor": "名曰發燭亦曰焠兒",
+      "words": [
+        {
+          "id": "hist-xihu-mingqing-fazhu",
+          "concept": "引火用的硫黄木片",
+          "form": "發燭",
+          "historyId": "mingqing-hangzhou",
+          "scope": "杭州",
+          "note": "底本无句读，引文照录；上文作“杭人削松朩為小片”。"
+        },
+        {
+          "id": "hist-xihu-mingqing-cuier",
+          "concept": "引火用的硫黄木片",
+          "form": "焠兒",
+          "historyId": "mingqing-hangzhou",
+          "scope": "杭州"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-xihu-25",
+      "era": "明清",
+      "date": "明嘉靖（1547 年前后）",
+      "quote": "故諺云杭州風會撮空好和歹立一宗又云杭州風一把葱花簇簇裏頭空",
+      "anchor": "故諺云杭州風會撮空",
+      "words": [
+        {
+          "id": "hist-xihu-mingqing-hangzhoufeng",
+          "concept": "杭州人夸诞好事的风气",
+          "form": "杭州風",
+          "historyId": "mingqing-hangzhou",
+          "scope": "杭州",
+          "note": "底本无句读，引文照录；原文称“外方人嘲杭人則曰杭州風”。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-xihu-25",
+      "era": "明清",
+      "date": "明嘉靖（1547 年前后）",
+      "quote": "杭諺言社師讀論語郁郁乎文哉訛為都都平丈我",
+      "anchor": "杭諺言社師讀論語",
+      "words": [
+        {
+          "id": "hist-xihu-mingqing-duduping",
+          "concept": "《论语》“郁郁乎文哉”的讹读",
+          "form": "都都平丈我",
+          "historyId": "mingqing-hangzhou",
+          "scope": "杭州",
+          "note": "底本无句读，引文照录；原文并记学童因宿儒正讹而骇散。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-wuzazu-3",
+      "era": "明清",
+      "date": "明万历至天启年间",
+      "quote": "閩中方言：「家中小巷謂之弄。」《南史》：「東昏侯遇弒於西弄。」弄即巷也。元《經世大典》謂之火衖，今京師訛為胡同。",
+      "anchor": "閩中方言",
+      "words": [
+        {
+          "id": "hist-wuzazu-mingqing-long",
+          "concept": "家中小巷",
+          "form": "弄",
+          "historyId": "mingqing-fuzhou",
+          "scope": "闽中",
+          "note": "谢肇淛为福建长乐人，书中“吾闽”“吾郡”指福建、福州府。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-wuzazu-3",
+      "era": "明清",
+      "date": "明万历至天启年间",
+      "quote": "今閩中量田尚用弓，云：「四步為一弓。」而它處人無知之者。",
+      "anchor": "今閩中量田尚用弓",
+      "words": [
+        {
+          "id": "hist-wuzazu-mingqing-gong",
+          "concept": "量田单位（四步）",
+          "form": "弓",
+          "historyId": "mingqing-fuzhou",
+          "scope": "闽中"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-wuzazu-3",
+      "era": "明清",
+      "date": "明万历至天启年间",
+      "quote": "吾郡城內外溫泉共十五處，而其一在湯門外，最小而極熱，土人呼為殺狗泉，蓋盜狗者常於此治之也。",
+      "anchor": "土人呼為殺狗泉",
+      "words": [
+        {
+          "id": "hist-wuzazu-mingqing-shagouquan",
+          "concept": "汤门外一处温泉",
+          "form": "殺狗泉",
+          "historyId": "mingqing-fuzhou",
+          "scope": "福州府城",
+          "note": "汤门为福州城东门；原注“盗狗者常于此治之”。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-taiwanfu-5",
+      "era": "明清",
+      "date": "清康熙二十四年（1685）",
+      "quote": "番中亦有聰慧能通彰、泉言語，間能作中州語者。若半線以上，則非使令之所能及也。",
+      "anchor": "番中亦有聰慧能通彰、泉言語",
+      "words": [
+        {
+          "id": "hist-taiwanfu-mingqing-zhangquan",
+          "concept": "漳州、泉州话",
+          "form": "彰、泉言語",
+          "historyId": "mingqing-zhangquan-contact",
+          "scope": "台湾府",
+          "note": "「彰」当为「漳」之形近讹字：彰化县雍正元年（1723）始置，蒋志成于康熙二十四年（1685），其时尚无「彰」名，「彰、泉」即漳州、泉州。"
+        },
+        {
+          "id": "hist-taiwanfu-mingqing-zhongzhou",
+          "concept": "中原官话",
+          "form": "中州語",
+          "historyId": "mingqing-zhangquan-contact",
+          "scope": "台湾府"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-taiwanfu-5",
+      "era": "明清",
+      "date": "清康熙二十四年（1685）",
+      "quote": "故郭外之鄉不曰鄉，而總名之曰「草地」。",
+      "anchor": "而總名之曰「草地」",
+      "words": [
+        {
+          "id": "hist-taiwanfu-mingqing-caodi",
+          "concept": "城外乡野",
+          "form": "草地",
+          "historyId": "mingqing-taiwan",
+          "scope": "台湾府"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-taiwanfu-5",
+      "era": "明清",
+      "date": "清康熙二十四年（1685）",
+      "quote": "自紅彛以來，習其字能書者，謂之「教冊」，凡出入之數，皆經其手，用鵝管削尖，濡墨橫寫，自左至右，非直行也。",
+      "anchor": "習其字能書者",
+      "words": [
+        {
+          "id": "hist-taiwanfu-mingqing-jiaoce",
+          "concept": "通晓红毛字能书写的番人",
+          "form": "教冊",
+          "historyId": "mingqing-taiwan",
+          "scope": "台湾府"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-taiwanfu-6",
+      "era": "明清",
+      "date": "清康熙二十四年（1685）",
+      "quote": "元日早起，少長咸集，禮神、祭先祖羹飯後，詣所親友朋友故舊賀歲；主人出辛盤相款洽，俗謂之賀正。次日起至元宵止，好事少年裝束仙鶴、獅馬之類，踵門呼舞，以博賚賞，俗謂之鬧廳。",
+      "anchor": "俗謂之賀正",
+      "words": [
+        {
+          "id": "hist-taiwanfu-mingqing-hezheng",
+          "concept": "元旦贺岁",
+          "form": "賀正",
+          "historyId": "mingqing-taiwan",
+          "scope": "台湾府"
+        },
+        {
+          "id": "hist-taiwanfu-mingqing-naoting",
+          "concept": "元宵前装束仙鹤狮马登门歌舞",
+          "form": "鬧廳",
+          "historyId": "mingqing-taiwan",
+          "scope": "台湾府"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-taiwanfu-6",
+      "era": "明清",
+      "date": "清康熙二十四年（1685）",
+      "quote": "有善歌吹者數輩為耦，制燈如飛蓋狀，或絲、或竹、或角，以次雜奏，謂以鬧傘。更有裝束道、巫、仙、佛及昭君、龍馬之屬，向人家歌舞作慶，謂之鬧元宵。二月二日，或十六日，各街社里逐戶歛錢，宰牲演戲，賽當境土神，名曰合福。",
+      "anchor": "謂之鬧元宵",
+      "words": [
+        {
+          "id": "hist-taiwanfu-mingqing-naosan",
+          "concept": "元夕杂奏灯乐",
+          "form": "鬧傘",
+          "historyId": "mingqing-taiwan",
+          "scope": "台湾府"
+        },
+        {
+          "id": "hist-taiwanfu-mingqing-naoyuanxiao",
+          "concept": "元夕装束仙佛歌舞",
+          "form": "鬧元宵",
+          "historyId": "mingqing-taiwan",
+          "scope": "台湾府"
+        },
+        {
+          "id": "hist-taiwanfu-mingqing-hefu",
+          "concept": "二月赛土神演戏",
+          "form": "合福",
+          "historyId": "mingqing-taiwan",
+          "scope": "台湾府"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-taiwanfu-6",
+      "era": "明清",
+      "date": "清康熙二十四年（1685）",
+      "quote": "三月清明，人家無論男婦老幼，謁拜墳墓，輿步壺漿，絡繹郊原。祭畢，藉草銜杯，遞爲勸酬，薄暮乃還，俗謂之上墳。四月八日，各院僧於閱月前，沿門索施，作龍華會，俗謂之洗佛。五月五日，家折松艾，懸之門首，以五色絲繫兒童臂上，呼爲長命縷",
+      "anchor": "俗謂之上墳",
+      "words": [
+        {
+          "id": "hist-taiwanfu-mingqing-shangfen",
+          "concept": "清明扫墓",
+          "form": "上墳",
+          "historyId": "mingqing-taiwan",
+          "scope": "台湾府"
+        },
+        {
+          "id": "hist-taiwanfu-mingqing-xifo",
+          "concept": "四月八日浴佛",
+          "form": "洗佛",
+          "historyId": "mingqing-taiwan",
+          "scope": "台湾府"
+        },
+        {
+          "id": "hist-taiwanfu-mingqing-changminglv",
+          "concept": "端午系儿童臂上的五色丝",
+          "form": "長命縷",
+          "historyId": "mingqing-taiwan",
+          "scope": "台湾府"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-minxiaoji",
+      "era": "明清",
+      "date": "清初（周亮工 1612—1672）",
+      "quote": "龍眼枝甚柔脆，熟時賃慣手登採，恐其恣啖，與約曰：「歌勿輟，輟則弗給值。」樹葉扶疏，人坐綠陰中，高低斷續，喁喁弗已，遠聽之，頗足娛耳，土人謂之唱龍眼。",
+      "anchor": "土人謂之唱龍眼",
+      "words": [
+        {
+          "id": "hist-minxiaoji-mingqing-changlongyan",
+          "concept": "采龙眼时边采边唱",
+          "form": "唱龍眼",
+          "historyId": "mingqing-minren",
+          "scope": "闽地",
+          "note": "周亮工记闽地采龙眼时雇人登树、令其歌勿辍，土人称此为「唱龍眼」，未限州县。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-minxiaoji",
+      "era": "明清",
+      "date": "清初（周亮工 1612—1672）",
+      "quote": "乃知餘所食者，即沙噀也，閩人誤呼為筍云，予因有肥而無骨者，予以沙噀呼之，眾初不解，後睹此咸為匿笑，沙噀性大寒，多食能令人暴下，謝在杭作泥筍，樂清人呼為沙蒜。",
+      "anchor": "閩人誤呼為筍",
+      "words": [
+        {
+          "id": "hist-minxiaoji-mingqing-sun",
+          "concept": "沙噀（海参一类）",
+          "form": "筍",
+          "historyId": "mingqing-minren",
+          "scope": "闽人",
+          "note": "周亮工据《宁波志》考定所食即沙噀，闽人误呼为「筍」；「謝在杭作泥筍」的谢在杭即谢肇淛。"
+        },
+        {
+          "id": "hist-minxiaoji-mingqing-shasuan",
+          "concept": "沙噀（海参一类）",
+          "form": "沙蒜",
+          "historyId": "mingqing-leqing",
+          "scope": "乐清",
+          "note": "同条并举「樂清人呼為沙蒜」，与闽人的「筍」「泥筍」异名。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-minxiaoji",
+      "era": "明清",
+      "date": "清初（周亮工 1612—1672）",
+      "quote": "延平一郡人皆接竹取水，分枝別派，高低遠近，互達於釜，其中往往有蟲細如髮，長可二尺許，土人呼線蟲。",
+      "anchor": "土人呼線蟲",
+      "words": [
+        {
+          "id": "hist-minxiaoji-mingqing-xianchong",
+          "concept": "水中细虫",
+          "form": "線蟲",
+          "historyId": "mingqing-yanping",
+          "scope": "延平府",
+          "note": "延平一郡人以竹引水，虫细如发，土人呼为「線蟲」。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-minxiaoji",
+      "era": "明清",
+      "date": "清初（周亮工 1612—1672）",
+      "quote": "閩地有小蟲若微塵，視之不見，能刺人，較蚊蚋尤甚密，帷亦不能閑之，名沒子，江南人謂之莫，（讀作平聲）京師卑濕處亦有之，俗名金剛鑽，相傳為此蟲所刺，愈抓搔則愈集，癢愈甚，但置之不見不聞，則自去，殊不然。",
+      "anchor": "名沒子",
+      "words": [
+        {
+          "id": "hist-minxiaoji-mingqing-meizi",
+          "concept": "蠓一类小虫",
+          "form": "沒子",
+          "historyId": "mingqing-minren",
+          "scope": "闽地",
+          "note": "闽地称此虫为「沒子」，与江南、京师异名。"
+        },
+        {
+          "id": "hist-minxiaoji-mingqing-mo",
+          "concept": "蠓一类小虫",
+          "form": "莫",
+          "historyId": "mingqing-jiangnan",
+          "scope": "江南",
+          "note": "同条记江南人称此虫为「莫」，并注读作平声。；讀作平聲"
+        },
+        {
+          "id": "hist-minxiaoji-mingqing-jingangzuan",
+          "concept": "蠓一类小虫",
+          "form": "金剛鑽",
+          "historyId": "mingqing-jingshi",
+          "scope": "京师",
+          "note": "同条记京师卑湿处亦有此虫，俗名「金剛鑽」。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-minxiaoji",
+      "era": "明清",
+      "date": "清初（周亮工 1612—1672）",
+      "quote": "處處風簾榜酒壚，白甜新醅及麻姑，花村穀米如泥賤，不見吏人問榷酤。（白甜即官白酒，麻姑、新醅皆酒名，閩人讀醅為妹，去音）短白鐔州淡似泉，飲多不醉腹便便，酒家未敢張高價，隻索幾文趙宋錢（短白即延之水酒，延人至今猶用宋錢相貿易，俗呼為老錢）。",
+      "anchor": "閩人讀醅為妹",
+      "words": [
+        {
+          "id": "hist-minxiaoji-mingqing-pei-mei",
+          "concept": "醅（读音）",
+          "form": "妹",
+          "historyId": "mingqing-minren",
+          "scope": "闽人",
+          "note": "《闽小记》引莆田宋祖谦《闽酒曲》注，闽人读「醅」为「妹」，去声。；去音"
+        },
+        {
+          "id": "hist-minxiaoji-mingqing-laoqian",
+          "concept": "宋代旧钱",
+          "form": "老錢",
+          "historyId": "mingqing-yanping",
+          "scope": "延平府",
+          "note": "同注记延平人至清初仍用宋钱相贸易，俗呼为「老錢」。"
+        }
+      ]
+    },
+    {
+      "source": "mingqing-qixiu-26",
+      "era": "明清",
+      "date": "明嘉靖（郎瑛 1487—1566）",
+      "quote": "城中語音，好於他郡，蓋初皆汴人，扈宋南渡，遂家焉。故至今與汴音頗相似，如呼玉為玉，呼一撒為一撒，呼百零香為百零香，茲皆汁音也。唯江幹人言語躁動，為杭人之舊音。",
+      "anchor": "城中語音，好於他郡",
+      "words": [
+        {
+          "id": "hist-qixiu-mingqing-zhiyin",
+          "concept": "与汴音相近的杭城读音",
+          "form": "汁音",
+          "historyId": "mingqing-hangzhou-bianyin",
+          "scope": "杭州城中",
+          "note": "郎瑛谓杭州城中语音与汴音相似，并把「呼玉為玉」等读法称为「汁音」。"
+        },
+        {
+          "id": "hist-qixiu-mingqing-jianggan",
+          "concept": "持杭州旧音的江边居民",
+          "form": "江幹人",
+          "historyId": "mingqing-hangzhou",
+          "scope": "杭州江干",
+          "note": "同条记「唯江幹人言語躁動，為杭人之舊音」，与城中汴音相对。"
         }
       ]
     }

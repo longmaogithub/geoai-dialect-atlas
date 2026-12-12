@@ -37,7 +37,7 @@ class UpstreamImportTests(unittest.TestCase):
 
     def test_concepts_and_places_match_upstream(self) -> None:
         self.assertEqual(len([c for c in self.payload["concepts"] if not c["id"].startswith("hist:")]), 905)
-        self.assertEqual(len(self.payload["concepts"]), 1041)
+        self.assertEqual(len(self.payload["concepts"]), 1176)
         survey_places = [place for place in self.payload["places"] if place["kind"] == "survey"]
         self.assertEqual(len(survey_places), 18)
 
@@ -126,9 +126,9 @@ class UpstreamImportTests(unittest.TestCase):
         historical = [
             record for record in self.payload["records"] if record["type"] == "historical"
         ]
-        self.assertEqual(len(historical), 212)
+        self.assertEqual(len(historical), 380)
         self.assertEqual(self.report["imported"]["byEra"],
-                         {"汉代": 77, "魏晋南北朝": 65, "宋代": 66, "明清": 4})
+                         {"汉代": 77, "魏晋南北朝": 65, "宋代": 66, "明清": 172})
         self.assertEqual(self.records["hist-fangyan-han-lifu"]["form"], "李父")
         tiger = self.records["hist-fangyan-han-wutu"]
         self.assertEqual(tiger["form"], "於䖘")
@@ -173,8 +173,8 @@ class UpstreamImportTests(unittest.TestCase):
         self.assertEqual(
             self.report["merged"]["byReason"], {"legacy_subset_duplicate": 60}
         )
-        self.assertEqual(len(self.payload["records"]), 18271)
-        self.assertEqual(len(self.records), 18271)
+        self.assertEqual(len(self.payload["records"]), 18439)
+        self.assertEqual(len(self.records), 18439)
 
     def test_build_is_idempotent(self) -> None:
         first_payload, first_report = build_lexicon.build()
