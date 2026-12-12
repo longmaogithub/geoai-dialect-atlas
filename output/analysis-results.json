@@ -1,330 +1,2032 @@
 {
+  "meta": {
+    "title": "中国汉语方言演变地图 GeoAI 分析结果",
+    "generated_by": "analysis/run_analysis.py",
+    "seed": 20261213,
+    "permutations": 999,
+    "cjk_font": "Noto Sans SC"
+  },
   "dataset": {
-    "sites": 18,
-    "concepts_used_for_demo": 3,
-    "source": "Beijing University 1964, CLDF version 5.0.1",
-    "doi": "10.5281/zenodo.5119295"
+    "counties_analysed": 2654,
+    "dialect_groups": 16,
+    "single_group_counties": 2406,
+    "multi_group_counties": 248,
+    "multi_group_share": 0.0934,
+    "adjacency_edges": 7539,
+    "mean_degree": 5.681,
+    "adjacency_tolerance_deg": 0.01,
+    "total_area_km2": 7043727.0,
+    "median_county_area_km2": 1520.0,
+    "county_resolution_km": 39.0,
+    "excluded": {
+      "atlas_units": 2982,
+      "geometry_features": 2957,
+      "city_level_units_skipped": 303,
+      "units_without_geometry": 25,
+      "districts_used": 2654
+    },
+    "adjacency_patches": [
+      {
+        "unit": "d:辽宁省:大连市:长海县",
+        "nearest": "d:辽宁省:大连市:普兰店区",
+        "km": 58.3
+      },
+      {
+        "unit": "d:浙江省:舟山市:岱山县",
+        "nearest": "d:浙江省:舟山市:定海区",
+        "km": 32.8
+      },
+      {
+        "unit": "d:福建省:泉州市:金门县",
+        "nearest": "d:福建省:厦门市:思明区",
+        "km": 23.9
+      },
+      {
+        "unit": "d:广东省:汕头市:南澳县",
+        "nearest": "d:广东省:汕头市:澄海区",
+        "km": 27.1
+      },
+      {
+        "unit": "d:浙江省:舟山市:定海区",
+        "nearest": "d:浙江省:宁波市:北仑区",
+        "km": 28.0,
+        "reason": "island-component"
+      },
+      {
+        "unit": "d:海南省:海口市:秀英区",
+        "nearest": "d:广东省:湛江市:徐闻县",
+        "km": 56.9,
+        "reason": "island-component"
+      },
+      {
+        "unit": "d:海南省:三亚市:海棠区",
+        "nearest": "d:海南省:海口市:琼山区",
+        "km": 172.2,
+        "reason": "island-component"
+      }
+    ],
+    "lexicon": {
+      "survey_points": 25,
+      "records_by_source": {
+        "beida1964": 17574,
+        "liu2007": 4286
+      },
+      "concepts": 1022,
+      "ext_corpus_used": false,
+      "ext_places": 0,
+      "ext_records": 0
+    },
+    "sources": {
+      "county_attribution": "《中国语言地图集（第2版）·汉语方言卷》2012；整理数据集 DOI 10.5281/zenodo.15897647",
+      "geometry": "ChinaGeoJson 转发的 DataV.GeoAtlas 县界，GCJ-02 转 WGS84，0.008° 简化",
+      "lexicon": "北京大学《汉语方言词汇》1964（CLDF v5.1）；刘俐李等《现代汉语方言核心词·特征词集》2007",
+      "terrain": "Natural Earth 1:10m 河流中心线与地理区域面（公有领域）"
+    }
+  },
+  "spatial_autocorrelation": {
+    "permutation": 999,
+    "weights": "Queen 邻接，行标准化，不含自身",
+    "by_group": [
+      {
+        "group": "gan",
+        "name": "赣语",
+        "counties": 122,
+        "moran_i": 0.7738,
+        "expected": -0.0004,
+        "z_score": 65.71,
+        "p_value": 0.001
+      },
+      {
+        "group": "hakka",
+        "name": "客家话",
+        "counties": 185,
+        "moran_i": 0.7549,
+        "expected": -0.0004,
+        "z_score": 61.51,
+        "p_value": 0.001
+      },
+      {
+        "group": "hui",
+        "name": "徽语",
+        "counties": 21,
+        "moran_i": 0.7239,
+        "expected": -0.0004,
+        "z_score": 61.6,
+        "p_value": 0.001
+      },
+      {
+        "group": "jin",
+        "name": "晋语",
+        "counties": 227,
+        "moran_i": 0.9109,
+        "expected": -0.0004,
+        "z_score": 80.0,
+        "p_value": 0.001
+      },
+      {
+        "group": "mandarin",
+        "name": "官话",
+        "counties": 1863,
+        "moran_i": 0.9001,
+        "expected": -0.0004,
+        "z_score": 75.78,
+        "p_value": 0.001
+      },
+      {
+        "group": "min",
+        "name": "闽语",
+        "counties": 141,
+        "moran_i": 0.8158,
+        "expected": -0.0004,
+        "z_score": 69.66,
+        "p_value": 0.001
+      },
+      {
+        "group": "ping",
+        "name": "平话和土话",
+        "counties": 88,
+        "moran_i": 0.7383,
+        "expected": -0.0004,
+        "z_score": 61.93,
+        "p_value": 0.001
+      },
+      {
+        "group": "wu",
+        "name": "吴语",
+        "counties": 154,
+        "moran_i": 0.8918,
+        "expected": -0.0004,
+        "z_score": 75.9,
+        "p_value": 0.001
+      },
+      {
+        "group": "xiang",
+        "name": "湘语",
+        "counties": 90,
+        "moran_i": 0.809,
+        "expected": -0.0004,
+        "z_score": 65.26,
+        "p_value": 0.001
+      },
+      {
+        "group": "yue",
+        "name": "粤语",
+        "counties": 158,
+        "moran_i": 0.8442,
+        "expected": -0.0004,
+        "z_score": 70.75,
+        "p_value": 0.001
+      }
+    ],
+    "by_field": [
+      {
+        "field": "邻域异质性",
+        "moran_i": 0.8606,
+        "z_score": 72.95,
+        "p_value": 0.001
+      },
+      {
+        "field": "县界中方言边界占比",
+        "moran_i": 0.7474,
+        "z_score": 64.33,
+        "p_value": 0.001
+      },
+      {
+        "field": "多方言县标记",
+        "moran_i": 0.6334,
+        "z_score": 53.41,
+        "p_value": 0.001
+      }
+    ],
+    "note": "Moran's I 对二元变量的取值受边际比例影响，跨大区比较时同时看 group_fragmentation 里的富集比。"
+  },
+  "hotspots": {
+    "mandarin": {
+      "name": "官话",
+      "counties": 1863,
+      "hot_counties": 177,
+      "hot_counties_in_group": 177,
+      "hot_share_of_group": 0.095,
+      "hot_counties_outside_group": 0,
+      "cold_counties": 748,
+      "hot_area_km2": 761511.0,
+      "group_area_km2": 5724253.0
+    },
+    "jin": {
+      "name": "晋语",
+      "counties": 227,
+      "hot_counties": 241,
+      "hot_counties_in_group": 226,
+      "hot_share_of_group": 0.9956,
+      "hot_counties_outside_group": 15,
+      "cold_counties": 0,
+      "hot_area_km2": 538085.0,
+      "group_area_km2": 509172.0
+    },
+    "wu": {
+      "name": "吴语",
+      "counties": 154,
+      "hot_counties": 174,
+      "hot_counties_in_group": 153,
+      "hot_share_of_group": 0.9935,
+      "hot_counties_outside_group": 21,
+      "cold_counties": 0,
+      "hot_area_km2": 202821.0,
+      "group_area_km2": 173109.0
+    },
+    "gan": {
+      "name": "赣语",
+      "counties": 122,
+      "hot_counties": 170,
+      "hot_counties_in_group": 122,
+      "hot_share_of_group": 1.0,
+      "hot_counties_outside_group": 48,
+      "cold_counties": 0,
+      "hot_area_km2": 306750.0,
+      "group_area_km2": 216588.0
+    },
+    "xiang": {
+      "name": "湘语",
+      "counties": 90,
+      "hot_counties": 117,
+      "hot_counties_in_group": 89,
+      "hot_share_of_group": 0.9889,
+      "hot_counties_outside_group": 28,
+      "cold_counties": 0,
+      "hot_area_km2": 207557.0,
+      "group_area_km2": 152681.0
+    },
+    "min": {
+      "name": "闽语",
+      "counties": 141,
+      "hot_counties": 164,
+      "hot_counties_in_group": 133,
+      "hot_share_of_group": 0.9433,
+      "hot_counties_outside_group": 31,
+      "cold_counties": 0,
+      "hot_area_km2": 238921.0,
+      "group_area_km2": 195680.0
+    },
+    "yue": {
+      "name": "粤语",
+      "counties": 158,
+      "hot_counties": 182,
+      "hot_counties_in_group": 155,
+      "hot_share_of_group": 0.981,
+      "hot_counties_outside_group": 27,
+      "cold_counties": 0,
+      "hot_area_km2": 331582.0,
+      "group_area_km2": 274393.0
+    },
+    "hakka": {
+      "name": "客家话",
+      "counties": 185,
+      "hot_counties": 207,
+      "hot_counties_in_group": 177,
+      "hot_share_of_group": 0.9568,
+      "hot_counties_outside_group": 30,
+      "cold_counties": 0,
+      "hot_area_km2": 444839.0,
+      "group_area_km2": 402252.0
+    },
+    "ping": {
+      "name": "平话和土话",
+      "counties": 88,
+      "hot_counties": 139,
+      "hot_counties_in_group": 88,
+      "hot_share_of_group": 1.0,
+      "hot_counties_outside_group": 51,
+      "cold_counties": 0,
+      "hot_area_km2": 305807.0,
+      "group_area_km2": 188030.0
+    },
+    "hui": {
+      "name": "徽语",
+      "counties": 21,
+      "hot_counties": 45,
+      "hot_counties_in_group": 21,
+      "hot_share_of_group": 1.0,
+      "hot_counties_outside_group": 24,
+      "cold_counties": 0,
+      "hot_area_km2": 78313.0,
+      "group_area_km2": 39328.0
+    }
+  },
+  "boundary_structure": {
+    "boundary_edges": 998,
+    "boundary_km": 38118.0,
+    "hard_boundary_km": 6608.0,
+    "soft_boundary_share": 0.8266,
+    "county_perimeter_km": 301017.0,
+    "boundary_share_of_county_borders": 0.1266,
+    "mean_boundary_share_per_county": 0.1226,
+    "pairs": [
+      {
+        "group_a": "jin",
+        "group_b": "mandarin",
+        "name_a": "晋语",
+        "name_b": "官话",
+        "boundary_km": 3951.8,
+        "hard_km": 3081.2,
+        "softness": 0.2203,
+        "mixed_counties": 6,
+        "mixed_counties_near_boundary": 6,
+        "belt_width_km": 1.7
+      },
+      {
+        "group_a": "hakka",
+        "group_b": "yue",
+        "name_a": "客家话",
+        "name_b": "粤语",
+        "boundary_km": 3283.4,
+        "hard_km": 176.5,
+        "softness": 0.9462,
+        "mixed_counties": 74,
+        "mixed_counties_near_boundary": 74,
+        "belt_width_km": 46.4
+      },
+      {
+        "group_a": "gan",
+        "group_b": "mandarin",
+        "name_a": "赣语",
+        "name_b": "官话",
+        "boundary_km": 3089.5,
+        "hard_km": 1205.0,
+        "softness": 0.61,
+        "mixed_counties": 11,
+        "mixed_counties_near_boundary": 11,
+        "belt_width_km": 8.7
+      },
+      {
+        "group_a": "gan",
+        "group_b": "hakka",
+        "name_a": "赣语",
+        "name_b": "客家话",
+        "boundary_km": 2851.6,
+        "hard_km": 126.6,
+        "softness": 0.9556,
+        "mixed_counties": 27,
+        "mixed_counties_near_boundary": 27,
+        "belt_width_km": 22.8
+      },
+      {
+        "group_a": "hakka",
+        "group_b": "mandarin",
+        "name_a": "客家话",
+        "name_b": "官话",
+        "boundary_km": 2539.2,
+        "hard_km": 125.8,
+        "softness": 0.9505,
+        "mixed_counties": 55,
+        "mixed_counties_near_boundary": 55,
+        "belt_width_km": 49.9
+      },
+      {
+        "group_a": "hakka",
+        "group_b": "min",
+        "name_a": "客家话",
+        "name_b": "闽语",
+        "boundary_km": 2157.9,
+        "hard_km": 477.3,
+        "softness": 0.7788,
+        "mixed_counties": 20,
+        "mixed_counties_near_boundary": 20,
+        "belt_width_km": 21.5
+      },
+      {
+        "group_a": "mandarin",
+        "group_b": "ping",
+        "name_a": "官话",
+        "name_b": "平话和土话",
+        "boundary_km": 1950.5,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 73,
+        "mixed_counties_near_boundary": 73,
+        "belt_width_km": 80.9
+      },
+      {
+        "group_a": "hakka",
+        "group_b": "ping",
+        "name_a": "客家话",
+        "name_b": "平话和土话",
+        "boundary_km": 1876.6,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 54,
+        "mixed_counties_near_boundary": 54,
+        "belt_width_km": 63.4
+      },
+      {
+        "group_a": "mandarin",
+        "group_b": "wu",
+        "name_a": "官话",
+        "name_b": "吴语",
+        "boundary_km": 1858.8,
+        "hard_km": 264.1,
+        "softness": 0.8579,
+        "mixed_counties": 18,
+        "mixed_counties_near_boundary": 18,
+        "belt_width_km": 13.5
+      },
+      {
+        "group_a": "mandarin",
+        "group_b": "xiang",
+        "name_a": "官话",
+        "name_b": "湘语",
+        "boundary_km": 1837.3,
+        "hard_km": 528.4,
+        "softness": 0.7124,
+        "mixed_counties": 25,
+        "mixed_counties_near_boundary": 25,
+        "belt_width_km": 26.7
+      },
+      {
+        "group_a": "mandarin",
+        "group_b": "yue",
+        "name_a": "官话",
+        "name_b": "粤语",
+        "boundary_km": 1811.7,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 59,
+        "mixed_counties_near_boundary": 59,
+        "belt_width_km": 71.3
+      },
+      {
+        "group_a": "min",
+        "group_b": "wu",
+        "name_a": "闽语",
+        "name_b": "吴语",
+        "boundary_km": 1486.0,
+        "hard_km": 55.6,
+        "softness": 0.9626,
+        "mixed_counties": 15,
+        "mixed_counties_near_boundary": 15,
+        "belt_width_km": 16.3
+      },
+      {
+        "group_a": "gan",
+        "group_b": "xiang",
+        "name_a": "赣语",
+        "name_b": "湘语",
+        "boundary_km": 1339.1,
+        "hard_km": 211.7,
+        "softness": 0.8419,
+        "mixed_counties": 6,
+        "mixed_counties_near_boundary": 6,
+        "belt_width_km": 14.9
+      },
+      {
+        "group_a": "ping",
+        "group_b": "yue",
+        "name_a": "平话和土话",
+        "name_b": "粤语",
+        "boundary_km": 1232.0,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 61,
+        "mixed_counties_near_boundary": 61,
+        "belt_width_km": 104.7
+      },
+      {
+        "group_a": "min",
+        "group_b": "yue",
+        "name_a": "闽语",
+        "name_b": "粤语",
+        "boundary_km": 1151.9,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 17,
+        "mixed_counties_near_boundary": 17,
+        "belt_width_km": 31.2
+      },
+      {
+        "group_a": "hui",
+        "group_b": "wu",
+        "name_a": "徽语",
+        "name_b": "吴语",
+        "boundary_km": 969.9,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 8,
+        "mixed_counties_near_boundary": 8,
+        "belt_width_km": 20.5
+      },
+      {
+        "group_a": "hakka",
+        "group_b": "xiang",
+        "name_a": "客家话",
+        "name_b": "湘语",
+        "boundary_km": 651.0,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 15,
+        "mixed_counties_near_boundary": 15,
+        "belt_width_km": 55.8
+      },
+      {
+        "group_a": "ping",
+        "group_b": "xiang",
+        "name_a": "平话和土话",
+        "name_b": "湘语",
+        "boundary_km": 616.6,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 23,
+        "mixed_counties_near_boundary": 23,
+        "belt_width_km": 76.8
+      },
+      {
+        "group_a": "gan",
+        "group_b": "hui",
+        "name_a": "赣语",
+        "name_b": "徽语",
+        "boundary_km": 585.9,
+        "hard_km": 30.9,
+        "softness": 0.9472,
+        "mixed_counties": 4,
+        "mixed_counties_near_boundary": 4,
+        "belt_width_km": 13.5
+      },
+      {
+        "group_a": "mandarin",
+        "group_b": "xianghua",
+        "name_a": "官话",
+        "name_b": "乡话",
+        "boundary_km": 577.9,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 3,
+        "mixed_counties_near_boundary": 3,
+        "belt_width_km": 15.0
+      },
+      {
+        "group_a": "gan",
+        "group_b": "min",
+        "name_a": "赣语",
+        "name_b": "闽语",
+        "boundary_km": 511.2,
+        "hard_km": 324.7,
+        "softness": 0.3649,
+        "mixed_counties": 3,
+        "mixed_counties_near_boundary": 3,
+        "belt_width_km": 8.7
+      },
+      {
+        "group_a": "hui",
+        "group_b": "mandarin",
+        "name_a": "徽语",
+        "name_b": "官话",
+        "boundary_km": 348.6,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 5,
+        "mixed_counties_near_boundary": 5,
+        "belt_width_km": 32.0
+      },
+      {
+        "group_a": "mandarin",
+        "group_b": "min",
+        "name_a": "官话",
+        "name_b": "闽语",
+        "boundary_km": 300.4,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 12,
+        "mixed_counties_near_boundary": 12,
+        "belt_width_km": 91.4
+      },
+      {
+        "group_a": "xiang",
+        "group_b": "xianghua",
+        "name_a": "湘语",
+        "name_b": "乡话",
+        "boundary_km": 236.1,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 3,
+        "mixed_counties_near_boundary": 3,
+        "belt_width_km": 29.7
+      },
+      {
+        "group_a": "changliu",
+        "group_b": "min",
+        "name_a": "长流土话",
+        "name_b": "闽语",
+        "boundary_km": 226.2,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 2,
+        "mixed_counties_near_boundary": 0,
+        "belt_width_km": null
+      },
+      {
+        "group_a": "min",
+        "group_b": "ping",
+        "name_a": "闽语",
+        "name_b": "平话和土话",
+        "boundary_km": 220.2,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 12,
+        "mixed_counties_near_boundary": 12,
+        "belt_width_km": 124.7
+      },
+      {
+        "group_a": "gan",
+        "group_b": "wu",
+        "name_a": "赣语",
+        "name_b": "吴语",
+        "boundary_km": 185.2,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 3,
+        "mixed_counties_near_boundary": 3,
+        "belt_width_km": 26.1
+      },
+      {
+        "group_a": "xiang",
+        "group_b": "yue",
+        "name_a": "湘语",
+        "name_b": "粤语",
+        "boundary_km": 168.6,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 7,
+        "mixed_counties_near_boundary": 7,
+        "belt_width_km": 94.5
+      },
+      {
+        "group_a": "hui",
+        "group_b": "min",
+        "name_a": "徽语",
+        "name_b": "闽语",
+        "boundary_km": 102.6,
+        "hard_km": 0.0,
+        "softness": 1.0,
+        "mixed_counties": 1,
+        "mixed_counties_near_boundary": 0,
+        "belt_width_km": null
+      }
+    ],
+    "fragmentation": [
+      {
+        "group": "gan",
+        "name": "赣语",
+        "counties": 122,
+        "prevalence": 0.046,
+        "same_group_adjacency": 0.6396,
+        "enrichment": 13.913
+      },
+      {
+        "group": "hakka",
+        "name": "客家话",
+        "counties": 185,
+        "prevalence": 0.0697,
+        "same_group_adjacency": 0.6196,
+        "enrichment": 8.889
+      },
+      {
+        "group": "hui",
+        "name": "徽语",
+        "counties": 21,
+        "prevalence": 0.0079,
+        "same_group_adjacency": 0.5301,
+        "enrichment": 66.997
+      },
+      {
+        "group": "jin",
+        "name": "晋语",
+        "counties": 227,
+        "prevalence": 0.0855,
+        "same_group_adjacency": 0.8343,
+        "enrichment": 9.754
+      },
+      {
+        "group": "mandarin",
+        "name": "官话",
+        "counties": 1863,
+        "prevalence": 0.702,
+        "same_group_adjacency": 0.9382,
+        "enrichment": 1.336
+      },
+      {
+        "group": "min",
+        "name": "闽语",
+        "counties": 141,
+        "prevalence": 0.0531,
+        "same_group_adjacency": 0.6565,
+        "enrichment": 12.358
+      },
+      {
+        "group": "ping",
+        "name": "平话和土话",
+        "counties": 88,
+        "prevalence": 0.0332,
+        "same_group_adjacency": 0.5939,
+        "enrichment": 17.913
+      },
+      {
+        "group": "wu",
+        "name": "吴语",
+        "counties": 154,
+        "prevalence": 0.058,
+        "same_group_adjacency": 0.7979,
+        "enrichment": 13.751
+      },
+      {
+        "group": "xiang",
+        "name": "湘语",
+        "counties": 90,
+        "prevalence": 0.0339,
+        "same_group_adjacency": 0.6608,
+        "enrichment": 19.485
+      },
+      {
+        "group": "yue",
+        "name": "粤语",
+        "counties": 158,
+        "prevalence": 0.0595,
+        "same_group_adjacency": 0.7316,
+        "enrichment": 12.288
+      }
+    ],
+    "definitions": {
+      "硬边界": "邻接边两端都是单一方言县且大区不同",
+      "软边界": "邻接边至少一端是多方言县",
+      "软化度": "软边界长度 / 该大区对的边界总长度",
+      "交界带宽度": "同时含两种大区且距边界 150 km 以内的县面积之和 / 边界长度"
+    }
+  },
+  "fragmentation_vs_belt": {
+    "n_pairs": 27,
+    "spearman_softness_vs_belt_width": {
+      "rho": 0.714,
+      "p_value": 2.9e-05
+    },
+    "spearman_log_boundary_km_vs_belt_width": {
+      "rho": -0.2889,
+      "p_value": 0.143941
+    },
+    "weighted_mean_belt_width_km": 35.2,
+    "per_group": [
+      {
+        "group": "jin",
+        "name": "晋语",
+        "enrichment": 9.754,
+        "boundary_km": 3952.0,
+        "weighted_belt_width_km": 1.7
+      },
+      {
+        "group": "mandarin",
+        "name": "官话",
+        "enrichment": 1.336,
+        "boundary_km": 18266.0,
+        "weighted_belt_width_km": 31.1
+      },
+      {
+        "group": "hakka",
+        "name": "客家话",
+        "enrichment": 8.889,
+        "boundary_km": 13360.0,
+        "weighted_belt_width_km": 40.9
+      },
+      {
+        "group": "yue",
+        "name": "粤语",
+        "enrichment": 12.288,
+        "boundary_km": 7648.0,
+        "weighted_belt_width_km": 60.5
+      },
+      {
+        "group": "gan",
+        "name": "赣语",
+        "enrichment": 13.913,
+        "boundary_km": 8563.0,
+        "weighted_belt_width_km": 15.1
+      },
+      {
+        "group": "min",
+        "name": "闽语",
+        "enrichment": 12.358,
+        "boundary_km": 5828.0,
+        "weighted_belt_width_km": 28.5
+      },
+      {
+        "group": "ping",
+        "name": "平话和土话",
+        "enrichment": 17.913,
+        "boundary_km": 5896.0,
+        "weighted_belt_width_km": 81.5
+      },
+      {
+        "group": "wu",
+        "name": "吴语",
+        "enrichment": 13.751,
+        "boundary_km": 4500.0,
+        "weighted_belt_width_km": 16.5
+      },
+      {
+        "group": "xiang",
+        "name": "湘语",
+        "enrichment": 19.485,
+        "boundary_km": 4849.0,
+        "weighted_belt_width_km": 36.2
+      },
+      {
+        "group": "hui",
+        "name": "徽语",
+        "enrichment": 66.997,
+        "boundary_km": 1904.0,
+        "weighted_belt_width_km": 20.5
+      }
+    ],
+    "spearman_enrichment_vs_weighted_belt_width": {
+      "rho": -0.0182,
+      "p_value": 0.96024,
+      "n_groups": 10
+    },
+    "interpretation": "带宽由边界软化度决定（软化度与带宽强正相关）；大区紧凑度对带宽没有显著影响，说明「边界软硬」是边界自身的属性，而不是大区大小的副产品。"
+  },
+  "terrain": {
+    "source": "Natural Earth 1:10m (public domain), clipped to China bbox",
+    "rivers": 190,
+    "ranges": 46,
+    "threshold_km": 25.0,
+    "by_edge_type": {
+      "全部县界": {
+        "edges": 7539,
+        "river_median_km": 35.2,
+        "river_within_25km": 0.3725,
+        "range_median_km": 102.7,
+        "range_within_25km": 0.2679
+      },
+      "方言边界": {
+        "edges": 998,
+        "river_median_km": 36.2,
+        "river_within_25km": 0.3627,
+        "range_median_km": 80.2,
+        "range_within_25km": 0.3126
+      },
+      "硬边界": {
+        "edges": 217,
+        "river_median_km": 31.6,
+        "river_within_25km": 0.4194,
+        "range_median_km": 38.7,
+        "range_within_25km": 0.4286
+      },
+      "软边界": {
+        "edges": 781,
+        "river_median_km": 37.0,
+        "river_within_25km": 0.347,
+        "range_median_km": 91.3,
+        "range_within_25km": 0.2804
+      },
+      "非方言边界": {
+        "edges": 6541,
+        "river_median_km": 35.0,
+        "river_within_25km": 0.3739,
+        "range_median_km": 106.4,
+        "range_within_25km": 0.2611
+      }
+    },
+    "hard_minus_soft": {
+      "range_within_25km": 0.1482,
+      "range_p_value": 0.001,
+      "river_within_25km": 0.0724,
+      "river_p_value": 0.026
+    },
+    "hard_boundary_nearest_range": [
+      {
+        "name": "太行山",
+        "km": 1726.0
+      },
+      {
+        "name": "大别山",
+        "km": 1533.0
+      },
+      {
+        "name": "武夷山脉",
+        "km": 1096.0
+      },
+      {
+        "name": "南岭",
+        "km": 898.0
+      },
+      {
+        "name": "秦岭",
+        "km": 582.0
+      },
+      {
+        "name": "吕梁山",
+        "km": 517.0
+      },
+      {
+        "name": "阴山",
+        "km": 256.0
+      }
+    ],
+    "hard_boundary_nearest_river": [
+      {
+        "name": "长江",
+        "km": 1437.0
+      },
+      {
+        "name": "黄河",
+        "km": 644.0
+      },
+      {
+        "name": "桑干河",
+        "km": 642.0
+      },
+      {
+        "name": "Zhang",
+        "km": 575.0
+      },
+      {
+        "name": "沅江",
+        "km": 512.0
+      },
+      {
+        "name": "Min",
+        "km": 360.0
+      },
+      {
+        "name": "Dali",
+        "km": 333.0
+      },
+      {
+        "name": "东江",
+        "km": 289.0
+      }
+    ],
+    "soft_boundary_nearest_range": [
+      {
+        "name": "南岭",
+        "km": 15695.0
+      },
+      {
+        "name": "武夷山脉",
+        "km": 5987.0
+      },
+      {
+        "name": "大别山",
+        "km": 4352.0
+      },
+      {
+        "name": "大娄山",
+        "km": 2381.0
+      },
+      {
+        "name": "安南山脉",
+        "km": 1496.0
+      },
+      {
+        "name": "秦岭",
+        "km": 1002.0
+      },
+      {
+        "name": "太行山",
+        "km": 561.0
+      },
+      {
+        "name": "吕梁山",
+        "km": 309.0
+      }
+    ],
+    "soft_boundary_nearest_river": [
+      {
+        "name": "北江",
+        "km": 3019.0
+      },
+      {
+        "name": "湘江",
+        "km": 3004.0
+      },
+      {
+        "name": "长江",
+        "km": 2999.0
+      },
+      {
+        "name": "郁江",
+        "km": 2416.0
+      },
+      {
+        "name": "红水河",
+        "km": 2154.0
+      },
+      {
+        "name": "富春江",
+        "km": 1967.0
+      },
+      {
+        "name": "赣江",
+        "km": 1845.0
+      },
+      {
+        "name": "沅江",
+        "km": 1745.0
+      }
+    ],
+    "caveats": [
+      "Natural Earth 1:10m 河流中心线在长江下游（镇江以东）缺失，河流结论只覆盖有数据的河段。",
+      "地理区域面只收录主要山脉，罗霄山、雪峰山、幕阜山、武陵山等未收录，相关边界会被判为「远离山脉」。",
+      "裁剪框是矩形，包含国界外的河流与山脉，边界县的距离可能受此影响。"
+    ]
+  },
+  "lexical": {
+    "survey_points": 25,
+    "concepts": 1022,
+    "shared_concepts": {
+      "min": 77,
+      "median": 825,
+      "max": 1019
+    },
+    "lexical_distance": {
+      "mean": 0.4219,
+      "min": 0.0591,
+      "max": 0.7329
+    },
+    "same_group_mean": 0.2659,
+    "cross_group_mean": 0.4617,
+    "same_group_pairs": 61,
+    "cross_group_pairs": 239,
+    "mantel_geography": {
+      "r": 0.0577,
+      "p_value": 0.315,
+      "pairs": 300
+    },
+    "barrier_regression": {
+      "intercept": 0.4432,
+      "slope_per_1000km": 0.0169,
+      "same_group_effect": -0.1957,
+      "p_value": 0.001,
+      "pairs": 300
+    },
+    "ibd_curve": {
+      "distance_km": [
+        150.0,
+        250.0,
+        400.0,
+        625.0,
+        875.0,
+        1250.0,
+        1750.0,
+        2500.0
+      ],
+      "mean_lexical_distance": [
+        0.3559,
+        0.4002,
+        0.3937,
+        0.4421,
+        0.4077,
+        0.4257,
+        0.4495,
+        0.4196
+      ],
+      "pairs": [
+        8,
+        8,
+        25,
+        55,
+        52,
+        82,
+        46,
+        22
+      ]
+    },
+    "uniform_concept_check": {
+      "concepts": 86,
+      "shared_min": 75,
+      "same_group_mean": 0.1628,
+      "cross_group_mean": 0.388,
+      "mantel_geography": {
+        "r": 0.0503,
+        "p_value": 0.339,
+        "pairs": 300
+      }
+    },
+    "within_官话": {
+      "points": 11,
+      "mantel_geography": {
+        "r": 0.1443,
+        "p_value": 0.303,
+        "pairs": 55
+      },
+      "ibd_curve": {
+        "distance_km": [
+          625.0,
+          875.0,
+          1250.0,
+          1750.0,
+          2500.0
+        ],
+        "mean_lexical_distance": [
+          0.2274,
+          0.2662,
+          0.2551,
+          0.2463,
+          0.3065
+        ],
+        "pairs": [
+          11,
+          10,
+          13,
+          10,
+          5
+        ]
+      }
+    }
   },
   "spatial_clustering": {
-    "selected_k": 3,
+    "features": "调查点词汇距离的 PCoA 前 6 轴，反距离加权（幂 2）插值到县级质心",
+    "method": "带 Queen 邻接连通性约束的 Ward 层次聚类",
+    "support_threshold_km": 300.0,
+    "counties_used": 1822,
+    "counties_beyond_support": 620,
+    "median_support_km": 191.1,
     "candidates": [
       {
         "k": 2,
-        "silhouette": 0.3888
+        "adjusted_rand": 0.5125,
+        "silhouette": 0.5065,
+        "clusters_used": 2
       },
       {
         "k": 3,
-        "silhouette": 0.4197
+        "adjusted_rand": 0.5577,
+        "silhouette": 0.4397,
+        "clusters_used": 3
       },
       {
         "k": 4,
-        "silhouette": 0.3773
+        "adjusted_rand": 0.5634,
+        "silhouette": 0.4617,
+        "clusters_used": 4
       },
       {
         "k": 5,
-        "silhouette": 0.3335
+        "adjusted_rand": 0.2877,
+        "silhouette": 0.3131,
+        "clusters_used": 5
       },
       {
         "k": 6,
-        "silhouette": 0.2601
+        "adjusted_rand": 0.3072,
+        "silhouette": 0.3146,
+        "clusters_used": 6
       },
       {
         "k": 7,
-        "silhouette": 0.3517
+        "adjusted_rand": 0.3076,
+        "silhouette": 0.3246,
+        "clusters_used": 7
+      },
+      {
+        "k": 8,
+        "adjusted_rand": 0.2657,
+        "silhouette": 0.2575,
+        "clusters_used": 8
+      },
+      {
+        "k": 9,
+        "adjusted_rand": 0.2641,
+        "silhouette": 0.265,
+        "clusters_used": 9
+      },
+      {
+        "k": 10,
+        "adjusted_rand": 0.2644,
+        "silhouette": 0.2692,
+        "clusters_used": 10
+      },
+      {
+        "k": 11,
+        "adjusted_rand": 0.2295,
+        "silhouette": 0.2495,
+        "clusters_used": 11
+      },
+      {
+        "k": 12,
+        "adjusted_rand": 0.2327,
+        "silhouette": 0.2381,
+        "clusters_used": 12
+      },
+      {
+        "k": 13,
+        "adjusted_rand": 0.2005,
+        "silhouette": 0.2441,
+        "clusters_used": 13
+      },
+      {
+        "k": 14,
+        "adjusted_rand": 0.1973,
+        "silhouette": 0.242,
+        "clusters_used": 14
+      },
+      {
+        "k": 15,
+        "adjusted_rand": 0.1949,
+        "silhouette": 0.2493,
+        "clusters_used": 15
+      },
+      {
+        "k": 16,
+        "adjusted_rand": 0.1559,
+        "silhouette": 0.2437,
+        "clusters_used": 16
+      },
+      {
+        "k": 17,
+        "adjusted_rand": 0.1225,
+        "silhouette": 0.2729,
+        "clusters_used": 17
+      },
+      {
+        "k": 18,
+        "adjusted_rand": 0.106,
+        "silhouette": 0.2919,
+        "clusters_used": 18
+      },
+      {
+        "k": 19,
+        "adjusted_rand": 0.0871,
+        "silhouette": 0.3154,
+        "clusters_used": 19
+      },
+      {
+        "k": 20,
+        "adjusted_rand": 0.0865,
+        "silhouette": 0.3117,
+        "clusters_used": 20
       }
     ],
-    "adjusted_rand_vs_reference_groups": 0.5038
+    "selected_k": 2,
+    "selected_silhouette": 0.5065,
+    "selected_adjusted_rand": 0.5125,
+    "adjusted_rand_vs_reference_groups": 0.1559,
+    "k16_silhouette": 0.2437,
+    "control_pure_spatial_k16_ari": 0.1094,
+    "lexical_gain_over_pure_spatial": 0.0465
+  },
+  "predictability": {
+    "target": "单一方言县的方言大区（16 类）",
+    "training_counties": 2406,
+    "blocks": 8,
+    "block_sizes": [
+      97,
+      319,
+      317,
+      270,
+      356,
+      243,
+      432,
+      372
+    ],
+    "models": {
+      "coords": {
+        "spatial_block_cv": {
+          "accuracy": 0.7594,
+          "balanced_accuracy": 0.2709,
+          "macro_f1": 0.2654,
+          "recall_by_class": {
+            "3": 0.5921,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.2941,
+            "9": 0.9585,
+            "10": 0.5934,
+            "12": 0.0,
+            "13": 0.0,
+            "15": 0.0
+          },
+          "precision_by_class": {
+            "3": 0.283,
+            "4": null,
+            "5": null,
+            "6": 0.625,
+            "9": 0.8065,
+            "10": 0.9474,
+            "12": null,
+            "13": null,
+            "15": 0.0
+          },
+          "n": 2406
+        },
+        "random_cv": {
+          "accuracy": 0.968,
+          "balanced_accuracy": 0.9175,
+          "macro_f1": 0.9164,
+          "recall_by_class": {
+            "3": 0.8816,
+            "4": 0.8776,
+            "5": 0.7778,
+            "6": 0.9231,
+            "9": 0.9833,
+            "10": 0.967,
+            "12": 0.9573,
+            "13": 0.9091,
+            "15": 0.9811
+          },
+          "precision_by_class": {
+            "3": 0.8816,
+            "4": 0.9348,
+            "5": 0.7,
+            "6": 0.9231,
+            "9": 0.9822,
+            "10": 0.967,
+            "12": 0.9492,
+            "13": 0.9615,
+            "15": 0.9455
+          },
+          "n": 2406
+        },
+        "optimism_gap_accuracy": 0.2086,
+        "optimism_gap_balanced_accuracy": 0.6466
+      },
+      "neighbour_composition": {
+        "spatial_block_cv": {
+          "accuracy": 0.8658,
+          "balanced_accuracy": 0.433,
+          "macro_f1": 0.4123,
+          "recall_by_class": {
+            "3": 0.9737,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.9729,
+            "9": 0.9833,
+            "10": 0.967,
+            "12": 0.0,
+            "13": 0.0,
+            "15": 0.0
+          },
+          "precision_by_class": {
+            "3": 0.8706,
+            "4": 0.0,
+            "5": null,
+            "6": 0.9034,
+            "9": 0.8621,
+            "10": 0.9072,
+            "12": null,
+            "13": null,
+            "15": null
+          },
+          "n": 2406
+        },
+        "random_cv": {
+          "accuracy": 0.9722,
+          "balanced_accuracy": 0.9605,
+          "macro_f1": 0.9471,
+          "recall_by_class": {
+            "3": 0.9211,
+            "4": 0.9388,
+            "5": 1.0,
+            "6": 0.9683,
+            "9": 0.9775,
+            "10": 0.956,
+            "12": 0.9744,
+            "13": 0.9273,
+            "15": 0.9811
+          },
+          "precision_by_class": {
+            "3": 0.9091,
+            "4": 0.9388,
+            "5": 0.9,
+            "6": 0.9068,
+            "9": 0.9907,
+            "10": 0.9775,
+            "12": 0.9344,
+            "13": 0.9107,
+            "15": 0.9455
+          },
+          "n": 2406
+        },
+        "optimism_gap_accuracy": 0.1064,
+        "optimism_gap_balanced_accuracy": 0.5275
+      },
+      "coords_and_neighbours": {
+        "spatial_block_cv": {
+          "accuracy": 0.8678,
+          "balanced_accuracy": 0.4279,
+          "macro_f1": 0.415,
+          "recall_by_class": {
+            "3": 0.9474,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.9457,
+            "9": 0.9908,
+            "10": 0.967,
+            "12": 0.0,
+            "13": 0.0,
+            "15": 0.0
+          },
+          "precision_by_class": {
+            "3": 0.878,
+            "4": null,
+            "5": null,
+            "6": 0.9543,
+            "9": 0.8544,
+            "10": 0.9462,
+            "12": null,
+            "13": null,
+            "15": null
+          },
+          "n": 2406
+        },
+        "random_cv": {
+          "accuracy": 0.9767,
+          "balanced_accuracy": 0.9628,
+          "macro_f1": 0.9526,
+          "recall_by_class": {
+            "3": 0.9079,
+            "4": 0.9388,
+            "5": 1.0,
+            "6": 0.9502,
+            "9": 0.985,
+            "10": 0.956,
+            "12": 0.9829,
+            "13": 0.9636,
+            "15": 0.9811
+          },
+          "precision_by_class": {
+            "3": 0.9079,
+            "4": 0.9388,
+            "5": 0.9,
+            "6": 0.9417,
+            "9": 0.9896,
+            "10": 0.9775,
+            "12": 0.9583,
+            "13": 0.9298,
+            "15": 0.9455
+          },
+          "n": 2406
+        },
+        "optimism_gap_accuracy": 0.1089,
+        "optimism_gap_balanced_accuracy": 0.5349
+      }
+    },
+    "per_group_recall": [
+      {
+        "group": "gan",
+        "name": "赣语",
+        "counties": 76,
+        "recall": 0.9474,
+        "precision": 0.878,
+        "blocks_spanned": 2,
+        "dominant_block_share": 0.5132
+      },
+      {
+        "group": "hakka",
+        "name": "客家话",
+        "counties": 49,
+        "recall": 0.0,
+        "precision": null,
+        "blocks_spanned": 1,
+        "dominant_block_share": 1.0
+      },
+      {
+        "group": "jin",
+        "name": "晋语",
+        "counties": 221,
+        "recall": 0.9457,
+        "precision": 0.9543,
+        "blocks_spanned": 3,
+        "dominant_block_share": 0.8552
+      },
+      {
+        "group": "mandarin",
+        "name": "官话",
+        "counties": 1735,
+        "recall": 0.9908,
+        "precision": 0.8544,
+        "blocks_spanned": 8,
+        "dominant_block_share": 0.2052
+      },
+      {
+        "group": "min",
+        "name": "闽语",
+        "counties": 91,
+        "recall": 0.967,
+        "precision": 0.9462,
+        "blocks_spanned": 2,
+        "dominant_block_share": 0.6154
+      },
+      {
+        "group": "wu",
+        "name": "吴语",
+        "counties": 117,
+        "recall": 0.0,
+        "precision": null,
+        "blocks_spanned": 1,
+        "dominant_block_share": 1.0
+      },
+      {
+        "group": "xiang",
+        "name": "湘语",
+        "counties": 55,
+        "recall": 0.0,
+        "precision": null,
+        "blocks_spanned": 1,
+        "dominant_block_share": 1.0
+      },
+      {
+        "group": "yue",
+        "name": "粤语",
+        "counties": 53,
+        "recall": 0.0,
+        "precision": null,
+        "blocks_spanned": 1,
+        "dominant_block_share": 1.0
+      }
+    ],
+    "spearman_blocks_spanned_vs_recall": {
+      "rho": 0.9116,
+      "p_value": 0.001615
+    },
+    "per_group_note": "召回率为 0 表示该大区被整体划进同一个空间分块，训练集中完全没有同类样本，模型无法把它识别出来；这不是分类器本身失效，而是「方言大区在空间上高度聚集、一旦离开自己的地盘就无法靠位置推断」的直接体现。跨分块越多的大区召回率越高。",
+    "block_sensitivity": [
+      {
+        "blocks": 4,
+        "accuracy": 0.8687,
+        "balanced_accuracy": 0.4586,
+        "macro_f1": 0.4607
+      },
+      {
+        "blocks": 8,
+        "accuracy": 0.8678,
+        "balanced_accuracy": 0.4279,
+        "macro_f1": 0.415
+      },
+      {
+        "blocks": 16,
+        "accuracy": 0.9472,
+        "balanced_accuracy": 0.7349,
+        "macro_f1": 0.7339
+      }
+    ],
+    "multi_group_counties": {
+      "n": 248,
+      "hit_rate": 0.9274
+    },
+    "majority_class_baseline": 0.7211
+  },
+  "feature_words": {
+    "features": [
+      {
+        "id": "fanshu",
+        "label": "番薯类（番薯/番葛/番荠）",
+        "concept": "甘薯",
+        "positive_points": 8,
+        "positive_names": [
+          "潮州",
+          "福州",
+          "广州",
+          "梅县",
+          "南昌",
+          "温州",
+          "厦门",
+          "阳江"
+        ],
+        "adjusted_rand_vs_group": 0.4235,
+        "word_boundary_edges": 98,
+        "share_of_word_boundary_on_dialect_boundary": 0.5,
+        "enrichment_vs_base_rate": 3.78
+      },
+      {
+        "id": "digua",
+        "label": "地瓜",
+        "concept": "甘薯",
+        "positive_points": 2,
+        "positive_names": [
+          "济南",
+          "沈阳"
+        ],
+        "adjusted_rand_vs_group": -0.0903,
+        "word_boundary_edges": 102,
+        "share_of_word_boundary_on_dialect_boundary": 0.0,
+        "enrichment_vs_base_rate": 0.0
+      },
+      {
+        "id": "shanyu",
+        "label": "山芋",
+        "concept": "甘薯",
+        "positive_points": 3,
+        "positive_names": [
+          "合肥",
+          "苏州",
+          "扬州"
+        ],
+        "adjusted_rand_vs_group": 0.0428,
+        "word_boundary_edges": 96,
+        "share_of_word_boundary_on_dialect_boundary": 0.1771,
+        "enrichment_vs_base_rate": 1.34
+      },
+      {
+        "id": "hongtiao",
+        "label": "红苕",
+        "concept": "甘薯",
+        "positive_points": 2,
+        "positive_names": [
+          "成都",
+          "西安"
+        ],
+        "adjusted_rand_vs_group": -0.1132,
+        "word_boundary_edges": 119,
+        "share_of_word_boundary_on_dialect_boundary": 0.0672,
+        "enrichment_vs_base_rate": 0.51
+      },
+      {
+        "id": "baishu",
+        "label": "白薯",
+        "concept": "甘薯",
+        "positive_points": 2,
+        "positive_names": [
+          "北京",
+          "昆明"
+        ],
+        "adjusted_rand_vs_group": -0.0702,
+        "word_boundary_edges": 126,
+        "share_of_word_boundary_on_dialect_boundary": 0.0714,
+        "enrichment_vs_base_rate": 0.54
+      },
+      {
+        "id": "fan_potato",
+        "label": "番薯类（番仔薯/番人芋/洋番荠）",
+        "concept": "马铃薯",
+        "positive_points": 3,
+        "positive_names": [
+          "福州",
+          "温州",
+          "厦门"
+        ],
+        "adjusted_rand_vs_group": 0.1404,
+        "word_boundary_edges": 37,
+        "share_of_word_boundary_on_dialect_boundary": 0.2162,
+        "enrichment_vs_base_rate": 1.63
+      },
+      {
+        "id": "ritou",
+        "label": "日头",
+        "concept": "太阳",
+        "positive_points": 13,
+        "positive_names": [
+          "长沙",
+          "潮州",
+          "福州",
+          "桂林",
+          "哈尔滨",
+          "娄底",
+          "梅县",
+          "南昌",
+          "荣成",
+          "沈阳",
+          "苏州",
+          "西安",
+          "厦门"
+        ],
+        "adjusted_rand_vs_group": 0.0387,
+        "word_boundary_edges": 277,
+        "share_of_word_boundary_on_dialect_boundary": 0.3069,
+        "enrichment_vs_base_rate": 2.32
+      },
+      {
+        "id": "laoye",
+        "label": "老爷",
+        "concept": "外公",
+        "positive_points": 3,
+        "positive_names": [
+          "北京",
+          "济南",
+          "沈阳"
+        ],
+        "adjusted_rand_vs_group": -0.1192,
+        "word_boundary_edges": 107,
+        "share_of_word_boundary_on_dialect_boundary": 0.0935,
+        "enrichment_vs_base_rate": 0.71
+      }
+    ],
+    "skipped": [
+      {
+        "id": "luosu",
+        "label": "落苏",
+        "concept": "茄子",
+        "positive_points": 1,
+        "positive_names": [
+          "苏州"
+        ],
+        "reason": "阳性调查点少于 2 个（或全部为阳性），反距离加权插值没有意义"
+      },
+      {
+        "id": "aigua",
+        "label": "矮瓜",
+        "concept": "茄子",
+        "positive_points": 1,
+        "positive_names": [
+          "广州"
+        ],
+        "reason": "阳性调查点少于 2 个（或全部为阳性），反距离加权插值没有意义"
+      }
+    ],
+    "fanshu_diffusion": {
+      "origin_lat_lon": [
+        25.9,
+        117.857
+      ],
+      "origin_source": "data/atlas-data.js 明清层「闽地」（徐光启《农政全书》番藷条）",
+      "test": "点二列相关：某词形是否出现 vs 到闽地中心的距离",
+      "base_rate_of_dialect_boundary_edges": 0.1324,
+      "fanshu": {
+        "label": "番薯类（番薯/番葛/番荠）",
+        "concept": "甘薯",
+        "positive_points": 8,
+        "mean_distance_positive_km": 365.0,
+        "mean_distance_negative_km": 1125.0,
+        "point_biserial_r_with_distance": -0.6291,
+        "p_value": 0.0008
+      },
+      "fan_potato": {
+        "label": "番薯类（番仔薯/番人芋/洋番荠）",
+        "concept": "马铃薯",
+        "positive_points": 3,
+        "mean_distance_positive_km": 223.0,
+        "mean_distance_negative_km": 972.0,
+        "point_biserial_r_with_distance": -0.4312,
+        "p_value": 0.0314
+      }
+    },
+    "note": "「词形边界落在方言边界上的比例」的全国基准值是 0.1324（全部县界中方言边界所占比例）；enrichment_vs_base_rate 是该比例相对基准值的倍数。"
+  },
+  "historical_corridors": {
+    "corridors": [
+      {
+        "id": "han-move",
+        "era": "汉代",
+        "name": "齐人西迁",
+        "direction": "齐地 → 长陵",
+        "precision": "起讫地域示意",
+        "length_km": 881.0,
+        "boundary_crossings_per_1000km": 6.81,
+        "null_mean": 6.24,
+        "null_p_value": 0.3568,
+        "origin_distance_to_group_boundary_km": 271.4,
+        "destination_distance_to_group_boundary_km": 101.1,
+        "crosses_group_boundary": false,
+        "crosses_area_boundary": true,
+        "origin_county": {
+          "name": "临淄区",
+          "province": "山东省",
+          "multi_group": false,
+          "records": [
+            {
+              "group": "官话",
+              "area": "冀鲁官话",
+              "branch": "石济片",
+              "sub": "聊秦小片"
+            }
+          ]
+        },
+        "destination_county": {
+          "name": "渭城区",
+          "province": "陕西省",
+          "multi_group": false,
+          "records": [
+            {
+              "group": "官话",
+              "area": "中原官话",
+              "branch": "关中片",
+              "sub": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "weijin-move",
+        "era": "魏晋南北朝",
+        "name": "永嘉南渡",
+        "direction": "徐州淮北 → 晋陵郡境",
+        "precision": "起讫地域示意",
+        "length_km": 367.0,
+        "boundary_crossings_per_1000km": 5.45,
+        "null_mean": 7.14,
+        "null_p_value": 0.4171,
+        "origin_distance_to_group_boundary_km": 270.9,
+        "destination_distance_to_group_boundary_km": 4.7,
+        "crosses_group_boundary": false,
+        "crosses_area_boundary": true,
+        "origin_county": {
+          "name": "铜山区",
+          "province": "江苏省",
+          "multi_group": false,
+          "records": [
+            {
+              "group": "官话",
+              "area": "中原官话",
+              "branch": "徐淮片",
+              "sub": ""
+            }
+          ]
+        },
+        "destination_county": {
+          "name": "丹阳市",
+          "province": "江苏省",
+          "multi_group": false,
+          "records": [
+            {
+              "group": "官话",
+              "area": "江淮官话",
+              "branch": "洪巢片",
+              "sub": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "song-move",
+        "era": "宋代",
+        "name": "宋室南渡",
+        "direction": "汴梁 → 临安",
+        "precision": "起讫城市示意",
+        "length_km": 745.0,
+        "boundary_crossings_per_1000km": 10.73,
+        "null_mean": 5.75,
+        "null_p_value": 0.2362,
+        "origin_distance_to_group_boundary_km": 39.3,
+        "destination_distance_to_group_boundary_km": 50.7,
+        "crosses_group_boundary": true,
+        "crosses_area_boundary": true,
+        "origin_county": {
+          "name": "龙亭区",
+          "province": "河南省",
+          "multi_group": false,
+          "records": [
+            {
+              "group": "官话",
+              "area": "中原官话",
+              "branch": "郑开片",
+              "sub": ""
+            }
+          ]
+        },
+        "destination_county": {
+          "name": "上城区",
+          "province": "浙江省",
+          "multi_group": false,
+          "records": [
+            {
+              "group": "吴语",
+              "area": "吴语",
+              "branch": "太湖片",
+              "sub": "杭州小片"
+            }
+          ]
+        }
+      },
+      {
+        "id": "mingqing-move",
+        "era": "明清",
+        "name": "湖广填四川",
+        "direction": "湖广 → 四川盆地",
+        "precision": "起讫地域示意",
+        "length_km": 670.0,
+        "boundary_crossings_per_1000km": 0.0,
+        "null_mean": 6.16,
+        "null_p_value": 1.0,
+        "origin_distance_to_group_boundary_km": 71.7,
+        "destination_distance_to_group_boundary_km": 390.0,
+        "crosses_group_boundary": false,
+        "crosses_area_boundary": false,
+        "origin_county": {
+          "name": "沙洋县",
+          "province": "湖北省",
+          "multi_group": false,
+          "records": [
+            {
+              "group": "官话",
+              "area": "西南官话",
+              "branch": "湖广片",
+              "sub": "鄂中小片"
+            }
+          ]
+        },
+        "destination_county": {
+          "name": "大英县",
+          "province": "四川省",
+          "multi_group": false,
+          "records": [
+            {
+              "group": "官话",
+              "area": "西南官话",
+              "branch": "川黔片",
+              "sub": "成渝小片"
+            }
+          ]
+        }
+      }
+    ],
+    "note": "通道为示意线，起点与终点精度见各条 precision；随机对照为同长度、随机方向、起点落在有边界几何的县质心上的走廊（199 次）。",
+    "power_warning": "历史迁徙证据条数很少，随机走廊检验功效有限，四条通道的 p 值都没有达到 0.05；更可靠的是终点落点与今天分区界线的距离，以及终点所在县的方言归属。"
   },
   "sweet_potato_case": {
     "positive_sites": 8,
-    "negative_sites": 10,
-    "moran_i": 0.6417,
-    "exact_one_sided_p": 0.000206,
-    "exhaustive_arrangements": 43758,
+    "negative_sites": 17,
+    "moran_i": 0.6299,
+    "exact_one_sided_p": 0.001,
+    "p_method": "随机置换 999 次（调查点超过 18 个时不再做穷举）",
+    "exhaustive_arrangements": null,
     "random_forest": {
-      "accuracy": 0.7778,
-      "balanced_accuracy": 0.775,
-      "macro_f1": 0.775,
-      "confusion_matrix_0_1": [
-        [
-          8,
-          2
-        ],
-        [
-          2,
-          6
-        ]
-      ]
+      "accuracy": 0.76,
+      "balanced_accuracy": 0.6912,
+      "macro_f1": 0.7024
     },
-    "validation": {
-      "blocks": 4,
-      "block_sizes": [
-        6,
-        6,
-        3,
-        3
-      ],
-      "block_labels": [
-        3,
-        1,
-        1,
-        2,
-        0,
-        1,
-        0,
-        3,
-        2,
-        1,
-        0,
-        3,
-        0,
-        0,
-        2,
-        1,
-        1,
-        0
-      ]
-    }
-  },
-  "sites": [
-    {
-      "id": "Beijing",
-      "name": "北京",
-      "longitude": 116.1172766,
-      "latitude": 39.9385466,
-      "reference_group": "Mandarin",
-      "geoai_cluster": 3,
-      "sweet_potato_forms": [
+    "forms_by_place": {
+      "Beijing": [
         "白薯"
       ],
-      "contains_fan": 0,
-      "rf_prediction": 0
-    },
-    {
-      "id": "Changsha",
-      "name": "长沙",
-      "longitude": 112.943344,
-      "latitude": 28.85032,
-      "reference_group": "Xiang",
-      "geoai_cluster": 3,
-      "sweet_potato_forms": [
-        "紅薯"
+      "Changsha": [
+        "红薯"
       ],
-      "contains_fan": 0,
-      "rf_prediction": 1
-    },
-    {
-      "id": "Chaozhou",
-      "name": "潮州",
-      "longitude": 116.633333,
-      "latitude": 23.666667,
-      "reference_group": "Min",
-      "geoai_cluster": 1,
-      "sweet_potato_forms": [
+      "Chaozhou": [
         "番葛",
         "番薯"
       ],
-      "contains_fan": 1,
-      "rf_prediction": 1
-    },
-    {
-      "id": "Chengdu",
-      "name": "成都",
-      "longitude": 103.970947,
-      "latitude": 30.605768,
-      "reference_group": "Mandarin",
-      "geoai_cluster": 3,
-      "sweet_potato_forms": [
-        "紅苕"
+      "Chengdu": [
+        "红苕"
       ],
-      "contains_fan": 0,
-      "rf_prediction": 0
-    },
-    {
-      "id": "Fuzhou",
-      "name": "福州",
-      "longitude": 119.294243,
-      "latitude": 26.08904,
-      "reference_group": "Min",
-      "geoai_cluster": 1,
-      "sweet_potato_forms": [
+      "Fuzhou": [
         "番薯"
       ],
-      "contains_fan": 1,
-      "rf_prediction": 1
-    },
-    {
-      "id": "Guangzhou",
-      "name": "广州",
-      "longitude": 112.9476548,
-      "latitude": 23.1253503,
-      "reference_group": "Yue",
-      "geoai_cluster": 1,
-      "sweet_potato_forms": [
+      "Guangzhou": [
         "番薯"
       ],
-      "contains_fan": 1,
-      "rf_prediction": 1
-    },
-    {
-      "id": "Hefei",
-      "name": "合肥",
-      "longitude": 117.223663,
-      "latitude": 31.873593,
-      "reference_group": "Mandarin",
-      "geoai_cluster": 3,
-      "sweet_potato_forms": [
+      "Guilin": [],
+      "Haerbin": [],
+      "Hefei": [
         "山芋",
-        "芋頭"
+        "芋头"
       ],
-      "contains_fan": 0,
-      "rf_prediction": 0
-    },
-    {
-      "id": "Jinan",
-      "name": "济南",
-      "longitude": 116.997299,
-      "latitude": 36.690777,
-      "reference_group": "Mandarin",
-      "geoai_cluster": 3,
-      "sweet_potato_forms": [
+      "Jinan": [
         "地瓜"
       ],
-      "contains_fan": 0,
-      "rf_prediction": 0
-    },
-    {
-      "id": "Kunming",
-      "name": "昆明",
-      "longitude": 102.72274,
-      "latitude": 25.049711,
-      "reference_group": "Mandarin",
-      "geoai_cluster": 3,
-      "sweet_potato_forms": [
+      "Jixi": [],
+      "Kunming": [
         "白薯",
-        "紅薯"
+        "红薯"
       ],
-      "contains_fan": 0,
-      "rf_prediction": 1
-    },
-    {
-      "id": "Meixian",
-      "name": "梅县",
-      "longitude": 115.8903375,
-      "latitude": 24.3522958,
-      "reference_group": "Hakka",
-      "geoai_cluster": 1,
-      "sweet_potato_forms": [
+      "Loudi": [],
+      "Meixian": [
         "番薯"
       ],
-      "contains_fan": 1,
-      "rf_prediction": 1
-    },
-    {
-      "id": "Nanchang",
-      "name": "南昌",
-      "longitude": 115.857468,
-      "latitude": 28.706609,
-      "reference_group": "Gan",
-      "geoai_cluster": 1,
-      "sweet_potato_forms": [
+      "Nanchang": [
         "番薯",
-        "蘿蔔薯"
+        "萝卜薯"
       ],
-      "contains_fan": 1,
-      "rf_prediction": 0
-    },
-    {
-      "id": "Shenyang",
-      "name": "沈阳",
-      "longitude": 123.1563167,
-      "latitude": 41.8049906,
-      "reference_group": "Mandarin",
-      "geoai_cluster": 3,
-      "sweet_potato_forms": [
+      "Nanjing": [],
+      "Rongcheng": [],
+      "Shenyang": [
         "地瓜"
       ],
-      "contains_fan": 0,
-      "rf_prediction": 0
-    },
-    {
-      "id": "Suzhou",
-      "name": "苏州",
-      "longitude": 120.364116,
-      "latitude": 31.3280439,
-      "reference_group": "Wu",
-      "geoai_cluster": 3,
-      "sweet_potato_forms": [
+      "Suzhou": [
         "山芋",
         "山薯"
       ],
-      "contains_fan": 0,
-      "rf_prediction": 0
-    },
-    {
-      "id": "Wenzhou",
-      "name": "温州",
-      "longitude": 120.701179,
-      "latitude": 28.005496,
-      "reference_group": "Wu",
-      "geoai_cluster": 2,
-      "sweet_potato_forms": [
-        "番薺"
+      "Taiyuan": [],
+      "Wenzhou": [
+        "番荠"
       ],
-      "contains_fan": 1,
-      "rf_prediction": 0
-    },
-    {
-      "id": "XiAn",
-      "name": "西安",
-      "longitude": 108.960571,
-      "latitude": 34.228154,
-      "reference_group": "Mandarin",
-      "geoai_cluster": 3,
-      "sweet_potato_forms": [
-        "紅苕"
+      "XiAn": [
+        "红苕"
       ],
-      "contains_fan": 0,
-      "rf_prediction": 0
-    },
-    {
-      "id": "Xiamen",
-      "name": "厦门",
-      "longitude": 118.08918,
-      "latitude": 24.49421,
-      "reference_group": "Min",
-      "geoai_cluster": 1,
-      "sweet_potato_forms": [
+      "Xiamen": [
         "番薯"
       ],
-      "contains_fan": 1,
-      "rf_prediction": 1
-    },
-    {
-      "id": "Yangjiang",
-      "name": "阳江",
-      "longitude": 111.966667,
-      "latitude": 21.7895612,
-      "reference_group": "Yue",
-      "geoai_cluster": 1,
-      "sweet_potato_forms": [
+      "Yangjiang": [
         "番薯"
       ],
-      "contains_fan": 1,
-      "rf_prediction": 1
-    },
-    {
-      "id": "Yangzhou",
-      "name": "揚州",
-      "longitude": 119.209227,
-      "latitude": 32.4171449,
-      "reference_group": "Mandarin",
-      "geoai_cluster": 3,
-      "sweet_potato_forms": [
+      "Yangzhou": [
         "山芋"
-      ],
-      "contains_fan": 0,
-      "rf_prediction": 0
+      ]
     }
+  },
+  "pending": {
+    "survey_corpus_ext": "data/survey-corpus-ext.json 到位后，本脚本会自动合并并重跑；下列结论的数值会随之更新。",
+    "to_recheck": [
+      "全国尺度距离衰减：现有调查点仅 25 个，Mantel 检验功效不足。",
+      "特征词等语线与方言边界的重合度：县级插值支撑度中位数约 190 km。",
+      "空间约束聚类的 ARI：k=16 时词汇证据相对纯空间聚类的增益有限。",
+      "历史迁徙通道检验：走廊条数少，随机对照功效有限。"
+    ]
+  },
+  "figures": [
+    "dialect-group-map.png",
+    "spatial-autocorrelation.png",
+    "boundary-structure.png",
+    "terrain-barriers.png",
+    "isolation-by-distance.png",
+    "predictability.png",
+    "cluster-agreement.png",
+    "feature-word-surfaces.png",
+    "historical-corridors.png",
+    "sweet-potato-spatial-pattern.png"
   ]
 }
