@@ -3,267 +3,162 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="基于GeoAI的可互动中国汉语方言演变动态地图" />
-    <title>中国汉语方言演变动态地图</title>
+    <meta name="description" content="中国方言地图：查一个词在各地怎么说，从什么时候开始这么说" />
+    <title>中国方言地图</title>
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=camera3" />
+    <link rel="stylesheet" href="styles.css?v=public1" />
   </head>
   <body>
-    <header class="topbar">
-      <a class="brand" href="#atlas" aria-label="返回地图">
-        <span class="brand-mark">方</span>
-        <span>
-          <strong>汉语方言演变地图</strong>
-          <small>GeoAI course project</small>
-        </span>
-      </a>
-      <nav aria-label="主导航">
-        <a href="#atlas">动态地图</a>
-        <a href="#dialect">分区核对</a>
-        <a href="#lexicon">词语检索</a>
-        <a href="#method">GeoAI方法</a>
-        <a href="#about">研究说明</a>
-        <a href="paper/geoai-dialect-atlas-paper.pdf">研究论文</a>
-      </nav>
-    </header>
-
     <main>
-      <section class="hero" id="atlas">
-        <div class="intro-panel">
-          <p class="eyebrow">五个历史时期，一张可缩放地图</p>
-          <h1>基于GeoAI的可互动中国汉语方言演变动态地图</h1>
-          <p class="lead">
-            地图以方言区域的历史变化为主线。滚轮或双指缩放，可以从全国一直放大到街巷；点击调查点即可查看现有资料。
-          </p>
-          <div class="era-summary" aria-live="polite">
-            <span id="eraYears"></span>
-            <h2 id="eraTitle"></h2>
-            <p id="eraSummary"></p>
-          </div>
-          <div class="legend" id="legend"></div>
-          <div class="legend legend-points" id="legendPoints"></div>
-          <div id="historyList" aria-live="polite"></div>
-          <section id="contactStudy" aria-label="近现代交界调查" hidden>
-            <button type="button" id="contactFocus">江淮官话与吴语 · 看丹徒—丹阳交界 →</button>
-            <div id="contactLegend" aria-label="交界调查图例，点选可查看依据"></div>
-            <p id="contactNotice"></p>
-          </section>
-          <div class="level-guide">
-            <span><b>全国</b> 区域、接触带与迁徙</span>
-            <span><b>城区</b> 调查点、道路与水系</span>
-            <span><b>街巷</b> 街道名、地标与坐标</span>
-          </div>
-        </div>
-
+      <!-- 地图占满整个视口，控件都叠在地图上 -->
+      <section class="map-stage" id="atlas">
         <div class="map-shell" id="mapShell">
           <div class="map-viewport" id="mapViewport">
             <div id="geoBase" aria-hidden="true"></div>
             <div class="atlas-map" id="atlasMap" role="application" aria-label="可缩放的中国方言地图"></div>
-            <div class="zoom-state" id="zoomState">全国</div>
-            <a class="map-search-shortcut" href="#lexicon">检索一个词语</a>
-            <div class="map-toolbar" aria-label="地图控制">
-              <button id="zoomIn" type="button" aria-label="放大地图">+</button>
-              <button id="zoomOut" type="button" aria-label="缩小地图">−</button>
-              <button id="resetMap" type="button" class="text-button">复位</button>
+
+            <div class="hud hud-left">
+              <h1 class="brand-chip" data-copy="site.title">中国方言地图</h1>
+              <form class="zoom-control" id="zoomControl" autocomplete="off" novalidate>
+                <label class="zoom-label" for="zoomTimes" data-copy="map.zoomLabel">放大</label>
+                <input id="zoomTimes" name="zoomTimes" type="number" min="1" max="100000" step="1"
+                       inputmode="decimal" value="1" aria-describedby="zoomHint" />
+                <span class="zoom-unit" data-copy="map.zoomUnit">倍</span>
+                <button type="submit" id="zoomApply" data-copy="map.zoomApply">定位</button>
+                <span class="zoom-buttons">
+                  <button type="button" id="zoomIn" data-copy-aria="map.zoomInLabel" aria-label="放大地图">+</button>
+                  <button type="button" id="zoomOut" data-copy-aria="map.zoomOutLabel" aria-label="缩小地图">−</button>
+                  <button type="button" id="resetMap" class="text-button" data-copy="map.resetLabel">复位</button>
+                </span>
+                <p class="zoom-hint" id="zoomHint" data-copy="map.zoomHint" role="status" aria-live="polite">可输入 1 到 100000 之间的倍数，1 倍为全国视图</p>
+              </form>
             </div>
-            <div class="basemap-status" id="basemapStatus" role="status" aria-live="polite" hidden></div>
-            <aside class="dialect-dock" id="dialectDock" aria-label="近现代分区选择" hidden>
-              <span class="dialect-dock-level" id="dialectDockLevel">近现代 · 分区核对</span>
-              <strong id="dialectDockTitle">选择一个方言区</strong>
-              <span class="dialect-dock-meta" id="dialectDockMeta">点选示意范围，或放大显示县级归属</span>
-              <div class="dialect-dock-actions">
-                <button type="button" data-dialect-scale="range">全国范围</button>
-                <button type="button" data-dialect-scale="county">县级归属</button>
-                <a href="#dialect">查看依据</a>
+
+            <aside class="layer-panel" id="layerPanel" aria-label="图层与图例">
+              <button type="button" class="layer-panel-toggle" id="layerPanelToggle" aria-expanded="true" aria-controls="layerPanelBody">
+                <span data-copy="map.layersTitle">图层与图例</span>
+                <i class="layer-panel-caret" aria-hidden="true"></i>
+              </button>
+              <div class="layer-panel-body" id="layerPanelBody">
+                <p class="layer-panel-hint" data-copy="map.layersHint">勾选决定地图上是否显示，点名称可以定位到对应内容</p>
+                <h2 class="layer-group-title" id="eraGroupTitle" data-copy="map.eraGroupLabel">本期内容</h2>
+                <ul class="layer-list" id="legend"></ul>
+                <ul class="layer-list" id="legendPoints"></ul>
+                <p class="layer-note" id="legendNote"></p>
+                <div class="layer-detail" id="historyList"></div>
+                <h2 class="layer-group-title" id="baseGroupTitle" data-copy="map.baseGroupLabel">常驻图层</h2>
+                <ul class="layer-list" id="legendBase"></ul>
               </div>
-              <span class="dialect-dock-status" id="dialectDockStatus" role="status" aria-live="polite"></span>
             </aside>
-          </div>
-          <div class="map-caption">
-            <span id="basemapCaption">底图载入中</span>
-            <span id="precisionText">当前显示主要方言区域</span>
-          </div>
-          <div id="resultBar" hidden>
-            <div aria-live="polite"><strong id="resultQuery"></strong><span id="resultCounts"></span></div>
-            <button id="allResultEras" type="button">全部时代</button>
-            <button id="backToResults" type="button">返回检索</button>
-            <button id="exitResults" type="button">清除检索</button>
-          </div>
-          <div class="timeline" id="timeline" aria-label="历史时期选择"></div>
-        </div>
-      </section>
 
-      <section class="dialect-section" id="dialect" aria-labelledby="dialectHeading">
-        <div class="dialect-heading">
-          <div>
-            <p class="eyebrow">近现代 · 分区资料核对</p>
-            <h2 id="dialectHeading">哪些是范围，哪些只是县级归属</h2>
+            <div class="basemap-status" id="basemapStatus" role="status" aria-live="polite" hidden></div>
+            <div class="map-caption"><span id="basemapCaption" data-copy="map.basemapLoading">底图载入中</span></div>
+            <span id="zoomState" class="sr-only" aria-live="polite"></span>
+            <span id="precisionText" class="sr-only"></span>
           </div>
-          <p>
-            全国图显示 2011 年英文示意图配准后的 10 个方言大区范围；放大到 7 级后，改按 2012 年《中国语言地图集》的县级归属上色。
-            两种尺度共用同一个选区，名称、年代和来源保持一致。<a href="#surveyCoverage">25 个词表调查点</a>与丹徒—丹阳交界调查分列，县级记录不会转成点。
-          </p>
-        </div>
-        <p class="dialect-era-note" id="dialectEraNote"></p>
-        <div class="dialect-workspace">
-          <aside class="dialect-browser" aria-label="方言层级浏览">
-            <label for="dialectSearch">搜索方言大区、方言区、片或县名</label>
-            <div class="dialect-search-wrap">
-              <input id="dialectSearch" type="search" placeholder="例如：官话、西南官话、八步区" autocomplete="off" />
-              <button id="dialectSearchClear" type="button">清除</button>
+
+          <div class="map-bottom">
+            <div class="era-card" id="eraCard" aria-live="polite">
+              <span class="era-years" id="eraYears"></span>
+              <strong class="era-title" id="eraTitle"></strong>
+              <p class="era-summary" id="eraSummary"></p>
             </div>
-            <div class="dialect-tree" id="dialectTree"></div>
-          </aside>
-          <div class="dialect-detail" id="dialectDetail" aria-live="polite"></div>
-          <aside class="dialect-side">
-            <div class="dialect-cases" id="dialectCases"></div>
-            <div class="dialect-quality" id="dialectQuality"></div>
-          </aside>
+            <div id="resultBar" hidden>
+              <div aria-live="polite"><strong id="resultQuery"></strong><span id="resultCounts"></span></div>
+              <button id="allResultEras" type="button" data-copy="search.allEras">全部时代</button>
+              <button id="backToResults" type="button" data-copy="search.backToResults">返回检索</button>
+              <button id="exitResults" type="button" data-copy="search.exitResults">清除检索</button>
+            </div>
+            <div class="timeline" id="timeline" aria-label="历史时期选择"></div>
+          </div>
         </div>
-        <p class="dialect-provenance" id="dialectProvenance"></p>
       </section>
 
-      <section class="lexicon-section" id="lexicon">
+      <!-- 地图正下方就是搜索 -->
+      <section class="lexicon-section" id="lexicon" aria-labelledby="lexiconHeading">
         <div class="lexicon-heading">
-          <div>
-            <p class="eyebrow">词语时空检索</p>
-            <h2>同一个词语，在不同时间和地区怎样称呼</h2>
-          </div>
-          <p>选择魏晋南北朝，搜“外公”查古称，搜“家公”查今义。历史词例可核对原文、年代、地名与篇卷，现代调查可查音标和调查地。</p>
+          <h2 id="lexiconHeading" data-copy="search.title">查一个词</h2>
+          <p data-copy="search.intro">输入一个概念或说法，可以查它在哪些地方这样说，也可以查它在古代怎样称呼。每条记录都写明出处。</p>
         </div>
-        <section id="surveyCoverage" aria-labelledby="coverageTitle">
-          <div class="coverage-head">
-            <h3 id="coverageTitle">词表调查点覆盖</h3>
-            <select aria-label="核对方言大区或方言区" id="coverageSelect" disabled><option value="">全部调查地</option></select>
-            <a href="docs/survey-coverage.md">完整清单</a>
-          </div>
-          <div id="coverageDetail" aria-live="polite">正在读取调查点清单…</div>
-        </section>
+
         <div class="lexicon-workspace" id="lexiconWorkspace">
           <aside class="search-controls">
-            <label for="wordSearch">搜索概念、称谓或地区</label>
+            <label for="wordSearch" data-copy="search.queryLabel">搜索概念、称谓或地区</label>
             <div class="search-input-wrap">
-              <input id="wordSearch" type="search" placeholder="例如：茄子、矮瓜、番薯" autocomplete="off" />
-              <button id="clearSearch" type="button">清除</button>
+              <input id="wordSearch" type="search" data-copy-placeholder="search.placeholder" placeholder="例如：茄子、落苏、番薯" autocomplete="off" />
+              <button id="clearSearch" type="button" data-copy="search.clearLabel">清除</button>
             </div>
             <div class="quick-words" id="quickWords" aria-label="常用词语"></div>
-            <label for="eraFilter">时代</label>
-            <select id="eraFilter"><option value="">全部时代</option></select>
-            <label for="dialectFilter">方言或历史区域</label>
-            <select id="dialectFilter"><option value="">全部区域</option></select>
-            <label for="placeFilter">词表调查地</label>
-            <select id="placeFilter"><option value="">全部地点</option></select>
-            <label for="sourceFilter">词表或文献来源</label>
+            <label for="eraFilter" data-copy="search.eraLabel">时代</label>
+            <select id="eraFilter"><option value="" data-copy="search.eraAllLabel">全部时代</option></select>
+            <label for="dialectFilter" data-copy="search.dialectLabel">方言或历史区域</label>
+            <select id="dialectFilter"><option value="" data-copy="search.dialectAllLabel">全部区域</option></select>
+            <label for="placeFilter" data-copy="search.placeLabel">调查地</label>
+            <select id="placeFilter"><option value="" data-copy="search.placeAllLabel">全部地点</option></select>
+            <label for="sourceFilter" data-copy="search.sourceLabel">来源</label>
             <select id="sourceFilter">
-              <option value="">全部来源</option>
+              <option value="" data-copy="search.sourceAllLabel">全部来源</option>
               <option value="beida1964">北大（1964 年出版）</option>
               <option value="liu2007">刘俐李等（2007 年出版）</option>
             </select>
             <div class="search-stat">
               <strong id="searchCount">0</strong>
-              <span>条可追溯记录</span>
+              <span data-copy="search.countLabel">条可追溯记录</span>
             </div>
           </aside>
           <div class="search-results-wrap">
             <div class="search-results-head">
-              <h3 id="searchTitle">全部词语记录</h3>
-              <span id="searchMeta" aria-live="polite">历史文献与现代调查分别标识</span>
+              <h3 id="searchTitle" data-copy="search.allTitle">全部词语记录</h3>
+              <span id="searchMeta" aria-live="polite"></span>
             </div>
             <div id="resultLink" hidden>
               <span id="resultSummary"></span>
-              <button type="button" id="showDistribution">查看全部分布</button>
+              <button type="button" id="showDistribution" data-copy="search.showDistribution">查看全部分布</button>
             </div>
             <div class="search-results" id="searchResults">
               <div class="search-more" id="searchEarlier" hidden>
-                <button type="button" id="loadEarlier">加载上页</button>
+                <button type="button" id="loadEarlier" data-copy="search.loadEarlier">加载上页</button>
               </div>
               <div class="search-more" id="searchMore" hidden>
-                <button type="button" id="loadMore">加载更多</button>
+                <button type="button" id="loadMore" data-copy="search.loadMore">加载更多</button>
               </div>
             </div>
           </div>
         </div>
+
+        <section id="surveyCoverage" aria-labelledby="coverageTitle">
+          <div class="coverage-head">
+            <h3 id="coverageTitle" data-copy="search.coverageTitle">词表调查点覆盖</h3>
+            <select aria-label="选择方言大区或方言区" id="coverageSelect" disabled><option value="" data-copy="search.coverageAllLabel">全部调查地</option></select>
+            <a href="docs/survey-coverage.md" data-copy="search.coverageListLink">完整清单</a>
+          </div>
+          <div id="coverageDetail" aria-live="polite" data-copy="search.coverageLoading">正在读取调查点清单…</div>
+        </section>
+
         <p class="lexicon-provenance" id="lexiconProvenance"></p>
       </section>
 
-      <section class="method-section" id="method">
-        <div class="section-heading">
-          <p class="eyebrow">算法进入研究过程</p>
-          <h2>GeoAI负责整理证据、识别空间结构和估计区域连续性</h2>
-          <p>历史方言区由文献证据和研究成果确定骨架，算法用于批量处理材料、发现相似区域并量化空间聚集。</p>
-        </div>
-        <div class="method-grid">
-          <article>
-            <span>01</span>
-            <h3>历史文本区域识别</h3>
-            <p>使用结构化感知机从《方言》、韵书和地方志材料中识别地名、区域名及其对应语言特征。</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>空间约束聚类</h3>
-            <p>用词汇差异构建距离矩阵，再加入地理距离约束，通过层次聚类寻找内部相近的调查点组合。</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>空间分类与检验</h3>
-            <p>随机森林使用空间分块交叉验证，Moran's I 检验词汇特征是否形成显著空间聚集。</p>
-          </article>
-          <article>
-            <span>04</span>
-            <h3>连续表面与可信度</h3>
-            <p>邻域加权生成方言特征连续表面，证据密度、年代可靠度和模型一致性共同形成可信度。</p>
-          </article>
-        </div>
-        <div class="result-strip">
-          <div><strong>18</strong><span>北大词表分析样点</span></div>
-          <div><strong>0.642</strong><span>“番薯”词形 Moran's I</span></div>
-          <div><strong>0.000206</strong><span>精确单侧检验 p 值</span></div>
-          <div><strong>77.8%</strong><span>空间分块随机森林准确率</span></div>
-        </div>
-      </section>
-
-      <section class="about-section" id="about">
+      <section class="about-section" id="about" aria-labelledby="aboutHeading">
         <div class="about-copy">
-          <p class="eyebrow">研究设计</p>
-          <h2>区域演变是主问题，具体词语是可以追溯的证据</h2>
-          <p>
-            本项目把汉代、魏晋南北朝、宋代、明清和近现代作为五个观察时期。在同一视野切换时期，点选图例可核对当期地名、年代和出处。
-          </p>
-          <p>
-            近现代层单独区分两类材料：全国图显示 2011 年英文示意图配准后的 10 个方言大区范围；放大后改用 2012 年《中国语言地图集》的县级归属。范围不能替代县级记录，县级记录也不会被转换成点；同一县的多条方言记录并列保留，并注明原始行号。
-          </p>
-          <p>
-            历史层用色块概示文献所及地域，用虚线圆点表示可考城址。接触带提示人群或语言接触的背景，迁徙箭头表示起讫方向。位置待考的原称收在图例名录中。
-          </p>
-          <h3 class="about-subhead">底图、坐标系与地名</h3>
-          <p>
-            高德地图提供现代地名、道路和水系。地图下方标出高德实际返回的缩放级别。方言分区、资料点与迁徙方向都叠加在同一张地图上。调查点和历史资料保留 WGS84 经纬度，显示时统一换算到高德地图的 GCJ-02 坐标。切换时期只更新专题资料，底图始终表示今天的地理环境。
-          </p>
+          <h2 id="aboutHeading" data-copy="about.title">关于这张地图</h2>
+          <div id="aboutParagraphs"></div>
+          <h3 class="about-subhead" data-copy="about.sourcesTitle">资料来源</h3>
+          <ul class="source-list" id="sourceList"></ul>
         </div>
-        <aside class="paper-card">
-          <span>课程研究论文</span>
-          <h3>地图、数据、算法和结果已经写入完整论文</h3>
-          <p>正文采用宋体和简洁排版，包含研究背景、数据、GeoAI方法、实验结果、讨论与参考文献。</p>
-          <a class="primary-link" href="paper/geoai-dialect-atlas-paper.pdf">查看论文 PDF</a>
-          <a class="secondary-link" href="paper/geoai-dialect-atlas-paper.docx">下载 Word 文档</a>
-        </aside>
       </section>
     </main>
 
     <footer>
-      <span>南京大学地理科学专业 GeoAI 课程大作业</span>
-      <a href="https://github.com/longmaogithub/geoai-dialect-atlas">GitHub 仓库</a>
+      <span id="footerNote" data-copy="footer.note">中国方言地图</span>
+      <span id="footerLinks"></span>
     </footer>
 
     <script src="vendor/leaflet/leaflet.js"></script>
     <script src="data/atlas-data.js"></script>
     <script src="data/dialect-atlas.js"></script>
-    <script src="lexicon-search.js?v=camera3"></script>
-    <script src="amap-base.js?v=camera3"></script>
-    <script src="map.js?v=camera3"></script>
-    <script src="data/contact-study.js"></script>
-    <script src="contact-study.js?v=camera3"></script>
-    <script src="app.js?v=camera3"></script>
-    <script src="dialect-panel.js?v=camera3"></script>
+    <script src="lexicon-search.js?v=public1"></script>
+    <script src="amap-base.js?v=public1"></script>
+    <script src="map.js?v=public1"></script>
+    <script src="app.js?v=public1"></script>
   </body>
 </html>

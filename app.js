@@ -4,12 +4,79 @@ let currentSearchResults = [];
 let renderedCount = 0;
 let firstResult = 0;
 let distribution = null;
+let copyQuickWords = [];
 const MATCH_LABELS = { form: "词形", concept: "概念", place: "地点", reading: "音标", reference: "原记录" };
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>'"]/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
   })[char]);
+}
+
+function renderQuickWords(words) {
+  const quickWords = document.getElementById("quickWords");
+  if (!quickWords || !Array.isArray(words) || !words.length) return;
+  quickWords.replaceChildren();
+  words.forEach(word => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = word;
+    button.addEventListener("click", () => {
+      const input = document.getElementById("wordSearch");
+      input.value = input.value === word ? "" : word;
+      renderSearchResults();
+    });
+    quickWords.appendChild(button);
+  });
+}
+
+/* 说明、出处和页脚链接都来自 data/site-copy.json，缺失时保留 HTML 里的默认值。 */
+function renderSiteCopy() {
+  const copy = window.SiteCopy && window.SiteCopy.get();
+  if (!copy) return;
+  const about = document.getElementById("aboutParagraphs");
+  const paragraphs = copy.about && Array.isArray(copy.about.paragraphs) ? copy.about.paragraphs : [];
+  if (about && paragraphs.length) {
+    about.replaceChildren(...paragraphs.map(text => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      return p;
+    }));
+  }
+  const list = document.getElementById("sourceList");
+  if (list && Array.isArray(copy.sources)) {
+    list.replaceChildren(...copy.sources.map(item => {
+      const li = document.createElement("li");
+      if (item && item.url) {
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = item.name || item.url;
+        li.append(link);
+      } else {
+        li.textContent = (item && item.name) || "";
+      }
+      return li;
+    }));
+  }
+  const links = document.getElementById("footerLinks");
+  const footerLinks = copy.footer && Array.isArray(copy.footer.links) ? copy.footer.links : [];
+  if (links && footerLinks.length) {
+    links.replaceChildren(...footerLinks.map(item => {
+      const link = document.createElement("a");
+      link.href = item.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = item.label;
+      return link;
+    }));
+  }
+  const quick = copy.search && Array.isArray(copy.search.quickWords) ? copy.search.quickWords : [];
+  if (quick.length) {
+    copyQuickWords = quick;
+    renderQuickWords(quick);
+  }
 }
 
 function focusSearchRecord(record) {
@@ -62,18 +129,7 @@ function populateSearchFilters(places, sources) {
     if (source.locator) works.append(new Option(source.name, key));
   }
   document.getElementById("sourceFilter").append(works);
-  const quickWords = document.getElementById("quickWords");
-  lexiconIndex.examples.forEach(word => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = word;
-    button.addEventListener("click", () => {
-      const input = document.getElementById("wordSearch");
-      input.value = input.value === word ? "" : word;
-      renderSearchResults();
-    });
-    quickWords.appendChild(button);
-  });
+  renderQuickWords(copyQuickWords.length ? copyQuickWords : lexiconIndex.examples);
 }
 
 function renderProvenance() {
@@ -389,3 +445,4 @@ document.getElementById("allResultEras").addEventListener("click", () => {
 });
 
 initializeLexicon();
+if (window.SiteCopy) window.SiteCopy.load().then(renderSiteCopy);
