@@ -1,0 +1,214 @@
+{
+  "version": "1",
+  "site": {
+    "title": "中国方言地图",
+    "tagline": "同一个词，各地怎么说，从什么时候开始这么说"
+  },
+  "map": {
+    "zoomLabel": "放大",
+    "zoomUnit": "倍",
+    "zoomApply": "定位",
+    "zoomHint": "可输入 1 到 100000 之间的倍数，1 倍为全国视图",
+    "zoomInvalid": "请输入 1 到 100000 之间的数字",
+    "zoomInLabel": "放大地图",
+    "zoomOutLabel": "缩小地图",
+    "resetLabel": "复位",
+    "allLabel": "全部",
+    "layersTitle": "图层与图例",
+    "layersHint": "勾选决定地图上是否显示，点名称可以定位到对应内容",
+    "collapseLabel": "收起",
+    "expandLabel": "展开",
+    "eraGroupLabel": "本期内容",
+    "baseGroupLabel": "常驻图层",
+    "countyOnlyNote": "{names}这 {count} 种方言没有整片的范围，要放大到县级才看得到它们分布在哪些县",
+    "unlocatedHint": "文献有记载，位置无法确定，不在地图上标出",
+    "levelNotes": {
+      "nation": "显示方言分区和资料点",
+      "city": "显示资料点名称",
+      "street": "显示资料点名称和定位精度圈"
+    },
+    "basemapLoading": "底图载入中",
+    "basemapName": "高德地图（现代地名）",
+    "reloadBase": "刷新底图",
+    "connectAmap": "连接高德",
+    "precisionRing": "圈的大小表示这个地点的定位精度"
+  },
+  "layers": [
+    {
+      "id": "dialect-range",
+      "label": "方言分区",
+      "hint": "各主要方言的大致范围"
+    },
+    {
+      "id": "county",
+      "label": "县级归属",
+      "hint": "放大到城区后按县显示方言归属"
+    },
+    {
+      "id": "survey-points",
+      "label": "现代调查点",
+      "hint": "有词表记录的现代调查地点"
+    },
+    {
+      "id": "history-region",
+      "label": "文献区域",
+      "hint": "文献提到的地域，位置为示意"
+    },
+    {
+      "id": "history-site",
+      "label": "城址",
+      "hint": "可以定位到具体城址的地点"
+    },
+    {
+      "id": "history-contact",
+      "label": "接触带",
+      "hint": "人群或语言接触的地带"
+    },
+    {
+      "id": "history-migration",
+      "label": "迁徙方向",
+      "hint": "人群迁徙的起讫方向"
+    },
+    {
+      "id": "history-unlocated",
+      "label": "位置待考",
+      "hint": "文献有记载，位置无法确定"
+    },
+    {
+      "id": "search-results",
+      "label": "检索结果",
+      "hint": "当前检索命中的地点和区域"
+    }
+  ],
+  "search": {
+    "title": "查一个词",
+    "intro": "输入一个概念或说法，可以查它在哪些地方这样说，也可以查它在古代怎样称呼。每条记录都写明出处。",
+    "placeholder": "例如：茄子、落苏、番薯",
+    "quickWords": [
+      "茄子",
+      "番薯",
+      "外公",
+      "波罗盖"
+    ],
+    "queryLabel": "搜索概念、称谓或地区",
+    "clearLabel": "清除",
+    "eraLabel": "时代",
+    "eraAllLabel": "全部时代",
+    "dialectLabel": "方言或历史区域",
+    "dialectAllLabel": "全部区域",
+    "placeLabel": "调查地",
+    "placeAllLabel": "全部地点",
+    "sourceLabel": "来源",
+    "sourceAllLabel": "全部来源",
+    "historicalWorksLabel": "历史文献",
+    "noResults": "没有符合条件的记录",
+    "countLabel": "条可追溯记录",
+    "allTitle": "全部词语记录",
+    "resultTitle": "“{query}”的记录",
+    "metaLine": "{concepts} 个概念，已显示 {shown} 条，每页 {page} 条",
+    "emptyText": "换一个概念、称谓或地区继续查找",
+    "loadError": "词语数据载入失败，请确认 data/lexicon-records.json 可以读取",
+    "loadMore": "加载更多（剩余 {count} 条）",
+    "loadEarlier": "加载上页",
+    "showOnMap": "在地图中查看",
+    "showUnlocated": "查看待考名录",
+    "showDistribution": "查看全部分布",
+    "resultBarQuery": "检索",
+    "allEras": "全部时代",
+    "backToResults": "返回检索",
+    "exitResults": "清除检索",
+    "resultCounts": "{total} 条 · {points} 个调查点 · {regions} 个文献区域 · {unmapped} 条位置待考",
+    "resultCountsNote": "同一个地点的多条记录合在一起显示。",
+    "coverageTitle": "词表调查点覆盖",
+    "coverageSelectLabel": "选择方言大区或方言区",
+    "coverageAllLabel": "全部调查地",
+    "coverageGroupLabel": "方言大区",
+    "coverageAreaLabel": "方言区",
+    "coverageListLink": "完整清单",
+    "coverageLoading": "正在读取调查点清单…",
+    "coverageMissing": "补充词表未载入。当前地图和检索使用北大词表，请刷新重试。",
+    "coverageFailed": "清单未载入，可打开完整清单核对。",
+    "coverageTotal": "一共 {points} 个调查点（{beforePoints} → {points}），{concepts} 个概念（{beforeConcepts} → {concepts}），资料来自 {names}。",
+    "coverageNode": "「{name}」有 {points} 个调查点（{beforePoints} → {points}），{concepts} 个概念，资料来自 {names}。",
+    "coverageEmpty": "这个方言区尚无词表调查点。",
+    "coverageAdded": "标 ＋ 的是新加的调查地，点一下可以看这个地方的词例。",
+    "coveragePendingAreas": "还没有调查点的方言区：{names}。",
+    "coveragePendingProvinces": "还没有调查点的省区：{names}。",
+    "coverageGuilin": "桂林的调查点按 Pinghua 归入平话。",
+    "coverageMandarin": "官话按通行范围细分，完整清单里列出了参考行号。",
+    "coverageSearchArea": "检索全区",
+    "coverageNone": "无",
+    "coverageFootnote": "同一个地点的多个词、多个来源合在一起算一个调查点。调查点只代表这个地点，不代表整个省区。",
+    "provenancePrefix": "共 {records} 条记录（现代调查 {survey} 条，历史文献 {historical} 条）。",
+    "placeOption": "{name}（{province}）",
+    "coverageOption": "{name}（{points} 处）",
+    "record": {
+      "conceptChip": "概念：{concept}",
+      "surveyChip": "现代调查",
+      "historicalChip": "历史文献",
+      "matchChip": "按{field}命中",
+      "unmappedChip": "位置待考，未上图",
+      "readingLabel": "音标：",
+      "sourceFormLabel": "原书词形：",
+      "originalNameLabel": "原称：{name}（{precision}）",
+      "quoteLabel": "原文：",
+      "glossLabel": "释义：",
+      "noteLabel": "原书注：",
+      "sourceLabel": "出处：",
+      "pageLabel": "，第 {page} 页",
+      "surveyPeriodLabel": "调查年代：{period}，{year} 年出版，{precision}",
+      "editionLabel": "{edition}（{id}）",
+      "historicalPlace": "{place}（{date}）",
+      "noWrittenForm": "无字形",
+      "openSource": "打开资料出处",
+      "openOriginal": "打开原文",
+      "parallelLabel": "对读：{edition}",
+      "sourceLineLabel": "原表第 {line} 行",
+      "matchLabels": {
+        "form": "词形",
+        "concept": "概念",
+        "place": "地点",
+        "reading": "音标",
+        "reference": "原记录"
+      }
+    }
+  },
+  "about": {
+    "title": "关于这张地图",
+    "paragraphs": [
+      "这张地图把汉代、魏晋南北朝、宋代、明清和近现代五个时期放在一起看。切换时期时，底图始终是今天的地理环境，变化的只是叠加在上面的方言资料。",
+      "近现代这一期，方言分区来自公开的示意图，调查点来自两部词表。放大到城区之后，地图会改按县显示各地方言的归属。",
+      "历史各期用色块表示文献提到的地域，用圆点表示可以定位的城址，用线带表示接触地带和迁徙方向。位置无法确定的条目只保留原称和出处，不在地图上标出。",
+      "底图是高德地图，显示的是现代地名和道路。资料本身的经纬度按 WGS84 保存，显示时统一换算到高德的坐标。"
+    ],
+    "sourcesTitle": "资料来源"
+  },
+  "sources": [
+    {
+      "name": "北京大学《汉语方言词汇》（1964）",
+      "url": "https://doi.org/10.5281/zenodo.13149151"
+    },
+    {
+      "name": "刘俐李等《现代汉语方言核心词·特征词集》（2007）",
+      "url": "https://doi.org/10.5281/zenodo.13254682"
+    },
+    {
+      "name": "《中国语言地图集》第 2 版汉语方言卷",
+      "url": "https://doi.org/10.5281/zenodo.15897647"
+    },
+    {
+      "name": "Map of sinitic languages（2011）",
+      "url": "https://commons.wikimedia.org/wiki/File:Map_of_sinitic_languages_full-en.svg"
+    }
+  ],
+  "footer": {
+    "note": "中国方言地图",
+    "links": [
+      {
+        "label": "GitHub 仓库",
+        "href": "https://github.com/longmaogithub/geoai-dialect-atlas"
+      }
+    ]
+  },
+  "extensions": []
+}

@@ -2,9 +2,92 @@
  * 高德地图提供地理底图，Leaflet 管理视野、分期资料和专题图层。
  * 研究数据使用 WGS84，经统一的显示投影叠加到 GCJ-02 地图上。
  * 词语检索在 app.js。现代调查点来自词表，历史地理资料按 data/atlas-data.js 分期。
+ * 页面文案来自 data/site-copy.json，缺失时使用内置默认值，站点照常工作。
  */
 (() => {
   "use strict";
+
+  /* ---------- 站点文案 ---------- */
+
+  const COPY_FALLBACK = {
+    site: { title: "中国方言地图", tagline: "" },
+    map: {
+      zoomLabel: "放大", zoomUnit: "倍", zoomApply: "定位",
+      zoomHint: "可输入 1 到 100000 之间的倍数，1 倍为全国视图",
+      zoomInvalid: "请输入 1 到 100000 之间的数字",
+      zoomInLabel: "放大地图", zoomOutLabel: "缩小地图", resetLabel: "复位", allLabel: "全部",
+      layersTitle: "图层与图例", layersHint: "勾选决定地图上是否显示，点名称可以定位到对应内容",
+      collapseLabel: "收起", expandLabel: "展开",
+      eraGroupLabel: "本期内容", baseGroupLabel: "常驻图层",
+      countyOnlyNote: "{names}这 {count} 种方言没有整片的范围，要放大到县级才看得到它们分布在哪些县",
+      unlocatedHint: "文献有记载，位置无法确定，不在地图上标出",
+      levelNotes: {
+        nation: "显示方言分区和资料点",
+        city: "显示资料点名称",
+        street: "显示资料点名称和定位精度圈"
+      },
+      basemapLoading: "底图载入中", basemapName: "高德地图（现代地名）",
+      reloadBase: "刷新底图", connectAmap: "连接高德",
+      precisionRing: "圈的大小表示这个地点的定位精度"
+    },
+    layers: [
+      { id: "dialect-range", label: "方言分区", hint: "各主要方言的大致范围" },
+      { id: "county", label: "县级归属", hint: "放大到城区后按县显示方言归属" },
+      { id: "survey-points", label: "现代调查点", hint: "有词表记录的调查地点" },
+      { id: "history-region", label: "文献区域", hint: "文献提到的地域，位置为示意" },
+      { id: "history-site", label: "城址", hint: "可以定位到具体城址的地点" },
+      { id: "history-contact", label: "接触带", hint: "人群或语言接触的地带" },
+      { id: "history-migration", label: "迁徙方向", hint: "人群迁徙的起讫方向" },
+      { id: "history-unlocated", label: "位置待考", hint: "文献有记载，位置无法确定" },
+      { id: "search-results", label: "检索结果", hint: "当前检索命中的地点和区域" }
+    ]
+  };
+
+  let copy = COPY_FALLBACK;
+  let copyPromise = null;
+
+  function copyPath(path) {
+    return String(path).split(".").reduce((node, key) => (node == null ? node : node[key]), copy);
+  }
+
+  function copyText(path, fallback = "") {
+    const value = copyPath(path);
+    return typeof value === "string" && value !== "" ? value : fallback;
+  }
+
+  function copyLayer(id) {
+    const list = Array.isArray(copy.layers) ? copy.layers : COPY_FALLBACK.layers;
+    return list.find(item => item && item.id === id) || COPY_FALLBACK.layers.find(item => item.id === id) ||
+      { id, label: id, hint: "" };
+  }
+
+  function loadCopy() {
+    if (copyPromise) return copyPromise;
+    const request = window.__atlasSiteCopy ||
+      fetch("data/site-copy.json", { cache: "no-cache" }).then(response => {
+        if (!response.ok) throw new Error("site-copy HTTP " + response.status);
+        return response.json();
+      });
+    copyPromise = request
+      .then(payload => {
+        if (payload && typeof payload === "object") {
+          copy = { ...COPY_FALLBACK, ...payload, map: { ...COPY_FALLBACK.map, ...(payload.map || {}) } };
+        }
+        return copy;
+      })
+      .catch(() => COPY_FALLBACK);
+    return copyPromise;
+  }
+
+  window.SiteCopy = {
+    load: loadCopy,
+    get: () => copy,
+    text: copyText,
+    layer: copyLayer,
+    path: copyPath
+  };
+
+  /* ---------- 常量与元素 ---------- */
 
   const data = window.ATLAS_DATA;
   const shell = document.getElementById("mapShell");
@@ -16,11 +99,23 @@
   const timeline = document.getElementById("timeline");
   const legend = document.getElementById("legend");
   const legendPoints = document.getElementById("legendPoints");
+  const legendBase = document.getElementById("legendBase");
+  const legendNote = document.getElementById("legendNote");
+  const eraGroupTitle = document.getElementById("eraGroupTitle");
+  const baseGroupTitle = document.getElementById("baseGroupTitle");
+  const historyList = document.getElementById("historyList");
+  const zoomForm = document.getElementById("zoomControl");
+  const zoomInput = document.getElementById("zoomTimes");
+  const zoomHint = document.getElementById("zoomHint");
+  const layerPanelToggle = document.getElementById("layerPanelToggle");
+  const layerPanelBody = document.getElementById("layerPanelBody");
 
   const HOME_BOUNDS = [[17.5, 72], [54, 136]];
   const HOME_MAX_ZOOM = 6;
   const NOTE_MIN_ZOOM = 5;
   const FOCUS_ZOOM = 13;
+  const TIMES_MIN = 1;
+  const TIMES_MAX = 100000;
   const LEVELS = [
     { id: "nation", min: 0, label: "全国" },
     { id: "city", min: 9, label: "城区" },
@@ -31,6 +126,24 @@
   const MODERN_ERA = "近现代";
   const DIALECT_LOCAL_ZOOM = 7;
   const COUNTY_GEOJSON_URL = "data/county-geometry.json";
+  const PRECISION_MIN_ZOOM = 9;
+  const CLUSTER_MIN_POINTS = 60;
+  const CLUSTER_MAX_ZOOM = 10;
+  const CLUSTER_CELL = 46;
+
+  // Okabe-Ito 与 Paul Tol 的色盲友好色，按大区固定分配，图例与地图共用同一份。
+  const DIALECT_COLORS = {
+    mandarin: "#E69F00", jin: "#8C510A", wu: "#0072B2", hui: "#56B4E9",
+    gan: "#009E73", xiang: "#CC79A7", min: "#F0E442", yue: "#D55E00",
+    hakka: "#117733", ping: "#882255", danzhou: "#332288", xianghua: "#44AA99",
+    junhua: "#999933", changliu: "#DDCC77", danjia: "#88CCEE", mai: "#AA4499"
+  };
+
+  // 定位精度圈半径（米）。放大后用它说明这个点只能精确到多大范围。
+  const PRECISION_RADIUS_M = {
+    "村": 800, "乡镇": 4000, "县级": 20000, "市县级概位": 25000,
+    "市级": 60000, "省级": 200000, "跨地域示意": 60000
+  };
 
   let map = null;
   let retryBasemap = () => {};
@@ -44,7 +157,6 @@
   let declutterTimer = 0;
   const problems = { engine: false, offline: !navigator.onLine, tiles: "", data: false };
   const layers = {};
-  const dialectSubscribers = new Set();
   let dialectIndex = null;
   let dialectRangeLayers = new Map();
   let dialectScale = "range";
@@ -53,6 +165,12 @@
   let countyLayer = null;
   let countyLoadPromise = null;
   let countyLoadError = "";
+  let countyEnabled = true;
+  let pointsVisible = true;
+  let resultsVisible = true;
+  const features = new Map();
+  const hiddenFeatures = new Set();
+  let selectedFeatureId = "";
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -83,6 +201,10 @@
     return link;
   }
 
+  function dialectColor(id, fallback) {
+    return DIALECT_COLORS[id] || fallback || "#8c8375";
+  }
+
   /* ---------- 底图状态 ---------- */
 
   function refreshStatus() {
@@ -108,12 +230,51 @@
 
   /* ---------- 地图与三个尺度 ---------- */
 
+  function homePadding() {
+    const narrow = viewport.clientWidth < 520;
+    return {
+      topLeft: L.point(narrow ? 10 : 24, topInset() + 6),
+      bottomRight: L.point(narrow ? 10 : 300, bottomInset() + 6)
+    };
+  }
+
+  // 全国默认视图的缩放级别。倍数 = 2^(zoom − baseZoom)，1 倍即回到这个级别。
+  function homeZoom() {
+    if (!map) return HOME_MAX_ZOOM;
+    const pad = homePadding();
+    return Math.min(HOME_MAX_ZOOM, map.getBoundsZoom(HOME_BOUNDS, false, pad.topLeft.add(pad.bottomRight)));
+  }
+
+  // Leaflet 的 fitBounds 只按内边距缩小级别，不会按内边距偏移中心。
+  // 这里把中心挪到没有被控件占住的空区中央，全国视图才落在可视区域的正中。
+  function goHome() {
+    if (!map) return;
+    const pad = homePadding();
+    const zoom = homeZoom();
+    const shift = L.point(
+      (pad.bottomRight.x - pad.topLeft.x) / 2,
+      (pad.bottomRight.y - pad.topLeft.y) / 2
+    );
+    const center = map.unproject(
+      map.project(L.latLngBounds(HOME_BOUNDS).getCenter(), zoom).add(shift), zoom
+    );
+    map.setView(center, zoom, { animate: false });
+  }
+
+  function currentTimes() {
+    return map ? Math.pow(2, map.getZoom() - homeZoom()) : 1;
+  }
+
+  function formatTimes(value) {
+    if (value < 10) return String(Math.round(value * 10) / 10);
+    return String(Math.round(value));
+  }
+
   function initMap() {
     if (!window.L || !window.AtlasBase) {
       problems.engine = true;
       return;
     }
-    const padding = viewport.clientWidth < 520 ? [8, 8] : [28, 28];
     map = L.map("atlasMap", {
       crs: AtlasBase.crs(),
       zoomAnimation: false,
@@ -127,23 +288,25 @@
       maxBounds: [[-30, 10], [80, 180]],
       maxBoundsViscosity: 0.6
     });
-    ["regions", "counties", "context", "points", "labels", "pin"].forEach((name, index) => {
+    ["regions", "counties", "context", "precision", "points", "labels", "pin"].forEach((name, index) => {
       map.createPane(`${name}Pane`).style.zIndex = String(410 + index * 10);
     });
     layers.regions = L.layerGroup().addTo(map);
     layers.context = L.layerGroup().addTo(map);
+    layers.precision = L.layerGroup().addTo(map);
     layers.points = L.layerGroup().addTo(map);
     layers.pin = L.layerGroup().addTo(map);
     layers.results = L.featureGroup().addTo(map);
     L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
     map.on("zoom", applyLevel).on("zoomend", onZoomEnd);
-    map.fitBounds(HOME_BOUNDS, { padding, maxZoom: HOME_MAX_ZOOM, animate: false });
-    const refresh = el("button","reload-base","刷新底图");
+    map.setView([35, 105], 4, { animate: false });
+    goHome();
+    const refresh = el("button", "reload-base", copyText("map.reloadBase", "刷新底图"));
     refresh.type = "button";
     refresh.addEventListener("click", () => retryBasemap());
-    basemapCaption.replaceChildren("高德地图（现代地名）",refresh);
+    basemapCaption.replaceChildren(copyText("map.basemapName", "高德地图（现代地名）"), refresh);
     map.attributionControl.setPrefix(false);
-    map.attributionControl.addAttribution('<a href="https://www.amap.com/" target="_blank" rel="noopener">高德地图</a> · <a href="https://map.amap.com/doc/serviceitem.html" target="_blank" rel="noopener">服务条款</a> · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+    map.attributionControl.addAttribution('<a href="https://www.amap.com/" target="_blank" rel="noopener">高德地图</a> | <a href="https://map.amap.com/doc/serviceitem.html" target="_blank" rel="noopener">服务条款</a> | <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
     retryBasemap = AtlasBase.attach(map, document.getElementById("geoBase"), state => {
       problems.tiles = state;
       refreshStatus();
@@ -151,6 +314,8 @@
     if (window.ResizeObserver) {
       new ResizeObserver(() => {
         map.invalidateSize({ animate: false });
+        syncInsets();
+        applyLevel();
         scheduleDeclutter();
       }).observe(viewport);
     }
@@ -161,31 +326,21 @@
     const zoom = map.getZoom();
     const level = LEVELS.reduce((current, item) => (zoom >= item.min ? item : current), LEVELS[0]);
     const wasLocal = shell.classList.contains("dialect-local");
-    const local = isModernEra() && zoom >= DIALECT_LOCAL_ZOOM;
+    const local = countyEnabled && isModernEra() && zoom >= DIALECT_LOCAL_ZOOM;
     shell.dataset.level = level.id;
     shell.classList.toggle("hide-historical-sites", zoom >= 12);
     shell.classList.toggle("show-notes", zoom >= NOTE_MIN_ZOOM);
     shell.classList.toggle("dialect-local", local);
-    zoomState.textContent = `${level.label} · 缩放 ${zoom.toFixed(1)}`;
-    if (searchView) {
-      precisionText.textContent = !searchView.total ? "没有符合条件的词条"
-        : !searchView.groups.size ? "位置待考，见检索列表"
-        : zoom >= 9 && searchView.regions ? "文献区域在 9 级以下显示，点「全部」复位"
-        : "圆点为调查地，虚线为文献区域 · 同地多条合为一处";
-    } else if (local) {
-      dialectScale = "county";
-      ensureCountyLayer();
-      precisionText.textContent = "县级归属 · 灰色为多大区，空心虚线为地级汇总 · 交界调查见图例";
-    } else if (isModernEra()) {
-      dialectScale = "range";
-      precisionText.textContent = "全国示意 · 10 个方言大区与词表资料点 · 7 级起显示县级归属";
-    } else {
-      precisionText.textContent = zoom >= 12 ? "已超出历史资料尺度，可点图例查看"
-        : zoom >= 9 ? "城址示意 · 区域与线带在 9 级以下显示"
-          : "历史示意 · 色块为文献区域，箭头表示方向";
-    }
+    const times = currentTimes();
+    const timesText = formatTimes(times);
+    if (document.activeElement !== zoomInput) zoomInput.value = timesText;
+    // 读屏播报：先说尺度，再说倍数；precisionText 说明这一级在地图上画了什么。
+    zoomState.textContent = `${level.label}，${copyText("map.zoomLabel", "放大")} ${timesText} ${copyText("map.zoomUnit", "倍")}`;
+    precisionText.textContent = `${level.label}：${copyText(`map.levelNotes.${level.id}`, "")}`;
+    if (local) dialectScale = "county";
+    else if (isModernEra()) dialectScale = "range";
     setCountyVisible(local && Boolean(countyLayer));
-    if (local !== wasLocal) notifyDialect();
+    if (local !== wasLocal) updateDialectRangeStyles();
   }
 
   function onZoomEnd() {
@@ -194,12 +349,33 @@
       const site = historyPopup.getContent().dataset.geometry === "site";
       if (map.getZoom() >= (site ? 12 : 9)) historyPopup.remove();
     }
-    updatePointStyles();
+    updatePointLayers();
     scheduleDeclutter();
-    notifyDialect();
   }
 
-  /* ---------- 近现代：范围、县级归属与核对状态 ---------- */
+  function applyTimes(raw) {
+    if (!map) return false;
+    const value = Number(raw);
+    if (!Number.isFinite(value) || value < TIMES_MIN || value > TIMES_MAX) {
+      setZoomHint(copyText("map.zoomInvalid", "请输入 1 到 100000 之间的数字"), true);
+      return false;
+    }
+    const target = homeZoom() + Math.log2(value);
+    const zoom = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), target));
+    map.setZoom(zoom, { animate: false });
+    applyLevel();
+    zoomInput.value = formatTimes(currentTimes());
+    setZoomHint(copyText("map.zoomHint", ""), false);
+    return true;
+  }
+
+  function setZoomHint(text, invalid) {
+    if (!zoomHint) return;
+    if (text) zoomHint.textContent = text;
+    zoomHint.classList.toggle("is-invalid", Boolean(invalid));
+  }
+
+  /* ---------- 近现代：范围与县级归属 ---------- */
 
   function isModernEra() {
     return !searchView && data.eras[currentEra]?.name === MODERN_ERA;
@@ -227,7 +403,7 @@
       nodes,
       units,
       nodeUnits,
-      colors: new Map(atlas.meta.legend.map(item => [item.id, item.color]))
+      colors: new Map(atlas.meta.legend.map(item => [item.id, dialectColor(item.id, item.color)]))
     };
     return dialectIndex;
   }
@@ -255,37 +431,19 @@
       selectedNodeId: selectedDialectNodeId,
       selectedUnitId: selectedDialectUnitId,
       selectedNode: node && {
-        id: node.id,
-        name: node.name,
-        level: node.level,
-        levelLabel: node.levelLabel,
+        id: node.id, name: node.name, level: node.level, levelLabel: node.levelLabel,
         rangeOwnerId: node.rangeOwnerId || ""
       },
       selectedUnit: unit && {
-        id: unit.id,
-        name: unit.name,
-        precision: unit.precision,
-        multiGroup: Boolean(unit.multiGroup),
-        groupIds: unit.groupIds.slice(),
-        recordCount: unit.records.length
+        id: unit.id, name: unit.name, precision: unit.precision, multiGroup: Boolean(unit.multiGroup),
+        groupIds: unit.groupIds.slice(), recordCount: unit.records.length
       },
       countyStatus: countyLayer ? "ready" : countyLoadError ? "error" : countyLoadPromise ? "loading" : "idle",
       countyError: countyLoadError,
       countyFeatures: countyLayer ? countyLayer.getLayers().length : 0,
-      hasCountyGeometry: Boolean(countyLayer)
+      hasCountyGeometry: Boolean(countyLayer),
+      countyEnabled
     };
-  }
-
-  function notifyDialect() {
-    if (!dialectSubscribers.size) return;
-    const state = dialectState();
-    dialectSubscribers.forEach(callback => {
-      try {
-        callback(state);
-      } catch (error) {
-        console.error("[atlas] 分区核对面板更新失败", error);
-      }
-    });
   }
 
   function setCountyVisible(visible) {
@@ -317,20 +475,15 @@
     dialectRangeLayers = new Map();
     atlas.ranges.features.forEach(feature => {
       const properties = feature.properties;
+      const color = dialectColor(properties.id, properties.color);
       const layer = L.geoJSON(feature, {
         pane: "regionsPane",
         className: "region-shape dialect-range",
         interactive: true,
-        style: {
-          color: properties.color,
-          fillColor: properties.color,
-          weight: 1.6,
-          fillOpacity: 0.24
-        }
+        style: { color, fillColor: color, weight: 1.6, fillOpacity: 0.24 }
       });
       layer.on("click", () => selectDialectNode(`g:${properties.id}`, { fit: false }));
       layer.on("add", updateDialectRangeStyles);
-      layer.addTo(layers.regions);
       dialectRangeLayers.set(properties.id, layer);
       // 标签锚在资料给出的标注点，而不是 GeoJSON 外接框中心；不显示任何点符号。
       const anchor = L.marker([properties.labelLat, properties.labelLon], {
@@ -340,34 +493,27 @@
         icon: L.divIcon({ className: "range-label-anchor", html: "", iconSize: [0, 0] })
       });
       anchor.bindTooltip(properties.name, {
-        permanent: true,
-        direction: "center",
-        className: "region-label dialect-range-label",
-        pane: "labelsPane"
+        permanent: true, direction: "center", className: "region-label dialect-range-label", pane: "labelsPane"
       });
-      anchor.addTo(layers.regions);
-      regionLabels.push({
-        layer: anchor,
-        latlng: L.latLng(properties.labelLat, properties.labelLon),
-        base: [0, 0]
+      regionLabels.push({ layer: anchor, latlng: L.latLng(properties.labelLat, properties.labelLon), base: [0, 0] });
+      const id = `dialect:${properties.id}`;
+      addFeature({
+        id,
+        kind: "dialect-range",
+        group: "era",
+        list: "legend",
+        label: properties.name,
+        swatchColor: color,
+        extraClass: "legend-item",
+        layers: [{ layer, parent: layers.regions }, { layer: anchor, parent: layers.regions }],
+        onFocus: () => {
+          if (hiddenFeatures.has(id)) setFeatureVisible(id, true);
+          selectDialectNode(`g:${properties.id}`, { fit: true, scale: "range" });
+        }
       });
     });
+    applyFeatureVisibility();
     updateDialectRangeStyles();
-  }
-
-  function renderDialectLegend() {
-    legend.replaceChildren();
-    atlas.meta.legend.filter(item => item.hasRange).forEach(item => {
-      const entry = el("span", "legend-item");
-      const swatch = el("i", "legend-swatch");
-      swatch.style.background = item.color;
-      entry.append(swatch, document.createTextNode(item.name));
-      legend.append(entry);
-    });
-    const countyOnly = atlas.meta.legend.filter(item => !item.hasRange).map(item => item.name);
-    if (countyOnly.length) {
-      legend.append(el("p", "legend-note", `另有 ${countyOnly.length} 个方言群只有县级记录：${countyOnly.join("、")}。`));
-    }
   }
 
   function unitColor(unit) {
@@ -436,9 +582,8 @@
       const owner = dialectIndex.nodes.get(node.rangeOwnerId);
       if (owner && owner.bounds) {
         map.fitBounds([[owner.bounds[1], owner.bounds[0]], [owner.bounds[3], owner.bounds[2]]], {
-          padding: [30, 30],
-          maxZoom: Math.max(5, HOME_MAX_ZOOM - 1),
-          animate: false
+          paddingTopLeft: [30, topInset() + 10], paddingBottomRight: [30, bottomInset() + 10],
+          maxZoom: Math.max(5, HOME_MAX_ZOOM - 1), animate: false
         });
         return;
       }
@@ -458,7 +603,6 @@
     updateCountyStyles();
     if (options.fit) fitDialectNode(node, options.scale || dialectScale);
     applyLevel();
-    notifyDialect();
     return true;
   }
 
@@ -478,7 +622,6 @@
       );
     }
     applyLevel();
-    notifyDialect();
     return true;
   }
 
@@ -487,11 +630,8 @@
     dialectScale = scale;
     if (scale === "range") {
       const node = currentDialectNode();
-      if (node && node.rangeOwnerId) {
-        fitDialectNode(node, "range");
-      } else if (map && !options.keepView) {
-        map.fitBounds(HOME_BOUNDS, { padding: viewport.clientWidth < 520 ? [8, 8] : [28, 28], maxZoom: HOME_MAX_ZOOM, animate: false });
-      }
+      if (node && node.rangeOwnerId) fitDialectNode(node, "range");
+      else if (map && !options.keepView) goHome();
       applyLevel();
     } else {
       ensureCountyLayer();
@@ -508,7 +648,6 @@
       }
       applyLevel();
     }
-    notifyDialect();
     return true;
   }
 
@@ -522,7 +661,7 @@
         return response.json();
       })
       .then(payload => {
-        const renderer = L.canvas({ pane: "countiesPane", padding: 0.35 });
+        const renderer = crispCanvas("countiesPane", 0.35);
         countyLayer = L.geoJSON(payload, {
           pane: "countiesPane",
           renderer,
@@ -532,7 +671,7 @@
             const unit = dialectIndex.units.get(feature.properties.unitId);
             if (!unit) return;
             layer.bindTooltip(
-              `${unit.name} · ${unit.groupNames.join("、")}${unit.precision === "地级" ? "（地级汇总）" : ""}`,
+              `${unit.name}，${unit.groupNames.join("、")}${unit.precision === "地级" ? "（地级汇总）" : ""}`,
               { sticky: true, className: "county-tooltip" }
             );
             layer.on("click", () => selectDialectUnit(unit.id));
@@ -543,7 +682,7 @@
           }
         });
         countyLayer.addTo(map);
-        setCountyVisible(isModernEra() && map.getZoom() >= DIALECT_LOCAL_ZOOM);
+        setCountyVisible(countyEnabled && isModernEra() && map.getZoom() >= DIALECT_LOCAL_ZOOM);
       })
       .catch(error => {
         countyLoadError = String(error && error.message ? error.message : error);
@@ -552,9 +691,7 @@
       .finally(() => {
         countyLoadPromise = null;
         updateCountyStyles();
-        notifyDialect();
       });
-    notifyDialect();
   }
 
   function retryCountyLayer() {
@@ -562,6 +699,35 @@
     countyLoadError = "";
     ensureCountyLayer(true);
     return true;
+  }
+
+  // Leaflet 的 Canvas 渲染器只在 retina 时取 2 倍，高分屏（1.5 倍、3 倍）会发虚。
+  // 这里按实际设备像素比取整后重写 _update，县级边界在高分屏上保持锐利。
+  function crispCanvas(pane, padding) {
+    const renderer = L.canvas({ pane, padding });
+    const ratio = Math.max(1, Math.min(3, Math.round(window.devicePixelRatio || 1)));
+    if (ratio === 1 || !renderer._update || !L.Renderer) return renderer;
+    try {
+      renderer._update = function () {
+        if (this._map._animatingZoom && this._bounds) return;
+        L.Renderer.prototype._update.call(this);
+        const bounds = this._bounds;
+        const container = this._container;
+        const size = bounds.getSize();
+        L.DomUtil.setPosition(container, bounds.min);
+        container.width = ratio * size.x;
+        container.height = ratio * size.y;
+        container.style.width = size.x + "px";
+        container.style.height = size.y + "px";
+        this._ctx.setTransform(1, 0, 0, 1, 0, 0);
+        this._ctx.scale(ratio, ratio);
+        this._ctx.translate(-bounds.min.x, -bounds.min.y);
+        this.fire("update");
+      };
+    } catch (error) {
+      console.warn("[atlas] 高分屏渲染器回退到默认实现", error);
+    }
+    return renderer;
   }
 
   /* ---------- 标签避让：区域名称和线注记在屏幕上互相错开 ---------- */
@@ -576,7 +742,7 @@
   }
 
   function declutterLabels() {
-    if (!map || (!searchView && shell.dataset.level !== "nation")) return;
+    if (!map) return;
     const placed = [];
     if (searchView) {
       // 标签可以省略，邻近调查点的点心要留给读者点选。
@@ -586,41 +752,182 @@
         placed.push({left: x - 10, top: y - 10, right: x + 10, bottom: y + 10});
       }
     }
-    regionLabels.concat(contextLabels).forEach(item => {
-      const tooltip = item.layer.getTooltip();
+    const nation = shell.dataset.level === "nation";
+    if (nation || searchView) {
+      regionLabels.concat(contextLabels).forEach(item => {
+        const tooltip = item.layer.getTooltip();
+        const node = tooltip && tooltip._container;
+        if (!node || !node.offsetWidth) return;
+        const anchor = map.latLngToContainerPoint(item.latlng);
+        const width = node.offsetWidth;
+        const height = node.offsetHeight;
+        const step = height + 4;
+        const half = width / 2 + 12;
+        const candidates = [
+          [0, 0], [0, -step], [0, step], [0, -2 * step], [0, 2 * step],
+          [-half, 0], [half, 0], [-half, -step], [half, -step], [-half, step], [half, step]
+        ];
+        // 找不到不打架的位置就隐藏标签。默认取第一个候选会让互相压住的标签全部留在屏幕上。
+        let chosen = null;
+        const offsets = item.layer.getLatLng ? [[0, 0], [0, 42]] : [[0, 0]];
+        for (const candidate of searchView ? offsets : candidates) {
+          const left = anchor.x + item.base[0] + candidate[0] - width / 2;
+          const top = anchor.y + item.base[1] + candidate[1] - height / 2;
+          const clash = placed.some(other => left < other.right && left + width > other.left && top < other.bottom && top + height > other.top);
+          if (!clash) {
+            chosen = candidate;
+            break;
+          }
+        }
+        node.style.visibility = chosen ? "" : "hidden";
+        if (!chosen) return;
+        const left = anchor.x + item.base[0] + chosen[0] - width / 2;
+        const top = anchor.y + item.base[1] + chosen[1] - height / 2;
+        tooltip.options.offset = [item.base[0] + chosen[0], item.base[1] + chosen[1]];
+        tooltip.update();
+        placed.push({ left, top, right: left + width, bottom: top + height });
+      });
+    }
+    if (!nation) declutterPointLabels(placed);
+  }
+
+  function declutterPointLabels(placed) {
+    points.forEach(point => {
+      const tooltip = point.marker.getTooltip();
       const node = tooltip && tooltip._container;
-      if (!node || !node.offsetWidth) return;
-      const anchor = map.latLngToContainerPoint(item.latlng);
+      if (!node) return;
+      if (!node.offsetWidth) return;
+      const anchor = map.latLngToContainerPoint(point.marker.getLatLng());
       const width = node.offsetWidth;
       const height = node.offsetHeight;
-      const step = height + 4;
-      const candidates = [[0, 0], [0, -step], [0, step], [0, -2 * step], [0, 2 * step], [-(width / 2 + 12), 0], [width / 2 + 12, 0]];
-      let chosen = searchView ? null : candidates[0];
-      const offsets = item.layer.getLatLng ? [[0, 0], [0, 42]] : [[0, 0]];
-      for (const candidate of searchView ? offsets : candidates) {
-        const left = anchor.x + item.base[0] + candidate[0] - width / 2;
-        const top = anchor.y + item.base[1] + candidate[1] - height / 2;
-        const clash = placed.some(other => left < other.right && left + width > other.left && top < other.bottom && top + height > other.top);
-        if (!clash) {
-          chosen = candidate;
-          break;
-        }
-      }
-      node.style.visibility = chosen ? "" : "hidden";
-      if (!chosen) return;
-      const left = anchor.x + item.base[0] + chosen[0] - width / 2;
-      const top = anchor.y + item.base[1] + chosen[1] - height / 2;
-      tooltip.options.offset = [item.base[0] + chosen[0], item.base[1] + chosen[1]];
-      tooltip.update();
-      placed.push({ left, top, right: left + width, bottom: top + height });
+      const left = anchor.x + 10;
+      const top = anchor.y - height / 2;
+      const clash = placed.some(other => left < other.right && left + width > other.left && top < other.bottom && top + height > other.top);
+      node.style.visibility = clash ? "hidden" : "";
+      if (!clash) placed.push({ left, top, right: left + width, bottom: top + height });
     });
+  }
+
+  /* ---------- 图层面板：勾选决定显示，点名称定位并高亮 ---------- */
+
+  function addFeature(def) {
+    const item = { visible: true, layers: [], group: "era", list: "legend", ...def };
+    item.layers.forEach(({ layer, parent }) => {
+      if (parent && !parent.hasLayer(layer)) parent.addLayer(layer);
+    });
+    features.set(item.id, item);
+    return item;
+  }
+
+  function setFeatureVisible(id, visible) {
+    const item = features.get(id);
+    if (!item) return;
+    item.visible = visible;
+    if (visible) hiddenFeatures.delete(id);
+    else hiddenFeatures.add(id);
+    item.layers.forEach(({ layer, parent }) => {
+      if (!parent) return;
+      if (visible) parent.addLayer(layer);
+      else parent.removeLayer(layer);
+    });
+    if (typeof item.onVisibility === "function") item.onVisibility(visible);
+  }
+
+  function applyFeatureVisibility() {
+    features.forEach(item => {
+      if (hiddenFeatures.has(item.id)) setFeatureVisible(item.id, false);
+    });
+  }
+
+  function highlightFeature(id, on) {
+    const item = features.get(id);
+    shell.classList.toggle("has-hover", Boolean(on && item));
+    features.forEach(other => {
+      other.layers.forEach(({ layer }) => {
+        const node = layer.getElement && layer.getElement();
+        if (node) node.classList.toggle("is-hover", Boolean(on && other === item));
+      });
+    });
+  }
+
+  function selectFeature(id) {
+    selectedFeatureId = id;
+    [legend, legendPoints, legendBase].forEach(list => {
+      list.querySelectorAll(".layer-item.is-selected").forEach(node => node.classList.remove("is-selected"));
+    });
+    [legend, legendPoints, legendBase].forEach(list => {
+      list.querySelectorAll(`.layer-item[data-layer-id="${CSS.escape(id)}"]`).forEach(node => node.classList.add("is-selected"));
+    });
+  }
+
+  function swatchFor(item) {
+    const swatch = el("i", "legend-swatch");
+    if (item.swatchColor) swatch.style.background = item.swatchColor;
+    if (item.swatchClass) swatch.className += " " + item.swatchClass;
+    return swatch;
+  }
+
+  function buildLayerItem(item) {
+    const li = el("li", "layer-item" + (item.extraClass ? " " + item.extraClass : ""));
+    li.dataset.layerId = item.id;
+    if (item.id === selectedFeatureId) li.classList.add("is-selected");
+    const box = el("input", "layer-check");
+    box.type = "checkbox";
+    box.checked = item.visible;
+    box.disabled = Boolean(item.disabled);
+    box.setAttribute("aria-label", `显示${item.label}`);
+    box.addEventListener("change", () => setFeatureVisible(item.id, box.checked));
+    const name = el("button", "layer-name");
+    name.type = "button";
+    name.dataset.layerId = item.id;
+    if (item.dataset) Object.entries(item.dataset).forEach(([key, value]) => { name.dataset[key] = value; });
+    if (item.nameClass) name.className += " " + item.nameClass;
+    name.append(swatchFor(item), el("span", "layer-name-text", item.label));
+    const hint = item.hint || copyLayer(item.kind).hint;
+    if (hint) name.title = hint;
+    name.addEventListener("click", () => {
+      selectFeature(item.id);
+      item.onFocus();
+    });
+    li.addEventListener("mouseenter", () => highlightFeature(item.id, true));
+    li.addEventListener("mouseleave", () => highlightFeature(item.id, false));
+    li.append(box, name);
+    return li;
+  }
+
+  function renderPanel() {
+    legend.replaceChildren();
+    legendPoints.replaceChildren();
+    legendBase.replaceChildren();
+    legendNote.hidden = true;
+    legendNote.textContent = "";
+    const buckets = { legend: [], legendPoints: [], legendBase: [] };
+    features.forEach(item => buckets[item.list] ? buckets[item.list].push(item) : buckets.legend.push(item));
+    const fill = (node, list) => {
+      list.forEach(item => node.append(buildLayerItem(item)));
+      node.hidden = !list.length;
+    };
+    fill(legend, buckets.legend);
+    fill(legendPoints, buckets.legendPoints);
+    fill(legendBase, buckets.legendBase);
+    const hasEra = buckets.legend.length + buckets.legendPoints.length > 0;
+    eraGroupTitle.hidden = !hasEra;
+    baseGroupTitle.hidden = !buckets.legendBase.length;
+    if (isModernEra() && atlas) {
+      const countyOnly = atlas.meta.legend.filter(item => !item.hasRange).map(item => item.name);
+      if (countyOnly.length) {
+        legendNote.hidden = false;
+        legendNote.textContent = copyText("map.countyOnlyNote", COPY_FALLBACK.map.countyOnlyNote)
+          .replace("{count}", String(countyOnly.length))
+          .replace("{names}", countyOnly.join("、"));
+      }
+    }
   }
 
   /* ---------- 历史地理：按期重建，区域和名录不生成资料点 ---------- */
 
   const HISTORY_KIND = { region: "文献区域", site: "城址", contact: "接触带", migration: "迁徙方向", unlocated: "待考" };
   const HISTORY_COLORS = ["#397c77", "#b55b32", "#92618d"];
-  const historyList = document.getElementById("historyList");
   let historyPopup = null;
 
   function historyContent(record, word) {
@@ -629,9 +936,9 @@
     card.dataset.kind = "historical";
     card.dataset.history = record.id;
     card.dataset.geometry = record.kind;
-    card.append(el("p", "popup-kind", [word?.era || era.name, record.date, HISTORY_KIND[record.kind]].join(" · ")));
+    card.append(el("p", "popup-kind", [word?.era || era.name, record.date, HISTORY_KIND[record.kind]].join("，")));
     card.append(el("h4", "", record.name));
-    if (word) card.append(el("strong", "", [word.concept, word.form].filter(Boolean).join(" · ")));
+    if (word) card.append(el("strong", "", [word.concept, word.form].filter(Boolean).join("，")));
     const meta = el("dl", "popup-meta");
     const row = (key, value) => meta.append(el("dt", "", key), el("dd", "", value));
     row("原称", record.original);
@@ -668,30 +975,31 @@
     const content = historyContent(record, word);
     if (!map || !record.coordinates) {
       historyList.append(content);
-      historyList.scrollIntoView({ block: "nearest" });
+      historyList.hidden = false;
       return;
     }
+    historyList.hidden = true;
     const site = record.kind === "site";
     const inset = topInset();
+    const below = bottomInset();
     if (!location) {
       // 仅显式选择资料时定位。切换时期绝不调整视野。
       if (site) map.setView(record.coordinates, 9, { animate: false });
       else map.fitBounds(record.coordinates, {
-        paddingTopLeft: [28, inset], paddingBottomRight: [28, 44], maxZoom: 8, animate: false
+        paddingTopLeft: [28, inset], paddingBottomRight: [28, below], maxZoom: 8, animate: false
       });
       location = site ? record.coordinates : L.latLngBounds(record.coordinates).getCenter();
-      viewport.scrollIntoView({ block: "center", behavior: "instant" });
     }
     const width = Math.min(306, viewport.clientWidth - 72);
     historyPopup = L.popup({
-      minWidth: width, maxWidth: width, maxHeight: Math.max(115, viewport.clientHeight - inset - 104),
-      autoPanPaddingTopLeft: [12, inset], autoPanPaddingBottomRight: [12, 42], offset: [0, -6]
+      minWidth: width, maxWidth: width, maxHeight: Math.max(115, viewport.clientHeight - inset - below - 24),
+      autoPanPaddingTopLeft: [12, inset], autoPanPaddingBottomRight: [12, below], offset: [0, -6]
     }).setLatLng(location).setContent(content).openOn(map);
   }
 
   function drawHistory(record, color) {
     const { kind, name, coordinates } = record;
-    if (!map || !coordinates) return;
+    if (!map || !coordinates) return null;
     const site = kind === "site";
     const region = kind === "region";
     const move = kind === "migration";
@@ -714,65 +1022,141 @@
     const base = site ? [0, -17] : [0, -6];
     layer.bindTooltip(name, { permanent: true, direction: "center", className: tooltip, pane: "labelsPane", offset: base });
     layer.on("click", event => inspectHistory(record, event.latlng));
-    layer.addTo(region ? layers.regions : layers.context);
+    const parent = region ? layers.regions : layers.context;
+    parent.addLayer(layer);
     const node = layer.getElement();
-    node.dataset.history = record.id;
-    node.setAttribute("aria-label", [name, HISTORY_KIND[kind], record.date].join("，"));
+    if (node) {
+      node.dataset.history = record.id;
+      node.setAttribute("aria-label", [name, HISTORY_KIND[kind], record.date].join("，"));
+    }
     const latlng = site ? layer.getLatLng() : layer.getCenter();
     (site || region ? regionLabels : contextLabels).push({ layer, latlng, base });
-    if (!move) return;
-    const [start, end] = coordinates.map(point => map.project(point));
-    const head = el("i");
-    head.style.transform = "rotate(" + Math.atan2(end.y - start.y, end.x - start.x) + "rad)";
-    L.marker(coordinates[1], {
-      pane: "contextPane", interactive: false, keyboard: false,
-      icon: L.divIcon({ className: "migration-arrow", html: head, iconSize: [0, 0] })
-    }).addTo(layers.context);
+    const drawn = [{ layer, parent }];
+    if (move) {
+      const [start, end] = coordinates.map(point => map.project(point));
+      const head = el("i");
+      head.style.transform = "rotate(" + Math.atan2(end.y - start.y, end.x - start.x) + "rad)";
+      const arrow = L.marker(coordinates[1], {
+        pane: "contextPane", interactive: false, keyboard: false,
+        icon: L.divIcon({ className: "migration-arrow", html: head, iconSize: [0, 0] })
+      });
+      parent.addLayer(arrow);
+      drawn.push({ layer: arrow, parent });
+    }
+    return drawn;
+  }
+
+  function historySwatchClass(kind) {
+    return kind === "region" ? "history-region-swatch" : `history-${kind}`;
   }
 
   function renderEra(era) {
     historyList.replaceChildren();
-    legend.replaceChildren();
-    legendPoints.replaceChildren();
+    historyList.hidden = true;
     if (map) {
       layers.regions.clearLayers();
       layers.context.clearLayers();
+      layers.precision.clearLayers();
       regionLabels = [];
       contextLabels = [];
-      dialectRangeLayers.clear();
+      dialectRangeLayers = new Map();
       if (isModernEra()) layers.points.addTo(map);
       else layers.points.remove();
     }
+    features.clear();
+    selectedFeatureId = "";
     if (isModernEra()) {
-      if (atlas) {
-        if (map) renderDialectRanges();
-        renderDialectLegend();
-      }
-      renderPointLegend();
+      if (atlas && map) renderDialectRanges();
+      addSurveyFeature();
+      addCountyFeature();
+      renderPanel();
+      applyFeatureVisibility();
       return;
     }
-    legend.append(el("p", "history-guide", "点选图例或地图，核对年代、释地与出处。"));
     let index = 0;
     era.records.forEach(record => {
       const region = record.kind === "region";
       const color = region ? HISTORY_COLORS[index++ % HISTORY_COLORS.length] : "";
-      const button = el("button", "history-key history-" + record.kind);
-      button.type = "button";
-      button.dataset.history = record.id;
-      const symbol = el("i", "legend-swatch");
-      if (color) symbol.style.background = color;
-      button.append(symbol, document.createTextNode(HISTORY_KIND[record.kind] + " · " + record.name));
-      button.addEventListener("click", () => inspectHistory(record));
-      (region ? legend : legendPoints).append(button);
-      drawHistory(record, color);
+      const drawn = drawHistory(record, color);
+      const id = `history:${record.id}`;
+      addFeature({
+        id,
+        kind: `history-${record.kind}`,
+        group: "era",
+        list: region ? "legend" : "legendPoints",
+        label: `${HISTORY_KIND[record.kind]} ${record.name}`,
+        hint: record.kind === "unlocated" ? copyText("map.unlocatedHint", "") : "",
+        swatchColor: color,
+        swatchClass: historySwatchClass(record.kind),
+        extraClass: region ? "history-region" : "",
+        nameClass: "history-key",
+        dataset: { history: record.id },
+        disabled: !drawn,
+        layers: drawn || [],
+        onFocus: () => {
+          if (drawn && hiddenFeatures.has(id)) setFeatureVisible(id, true);
+          inspectHistory(record);
+        }
+      });
+    });
+    renderPanel();
+    applyFeatureVisibility();
+  }
+
+  function addSurveyFeature() {
+    addFeature({
+      id: "survey-points",
+      kind: "survey-points",
+      group: "era",
+      list: "legendPoints",
+      label: `${copyLayer("survey-points").label} ${points.length} 个`,
+      swatchClass: "point-survey",
+      extraClass: "legend-point",
+      layers: [],
+      onVisibility: visible => {
+        pointsVisible = visible;
+        if (!map) return;
+        if (visible && isModernEra()) {
+          layers.points.addTo(map);
+          layers.precision.addTo(map);
+        } else {
+          layers.points.remove();
+          layers.precision.remove();
+        }
+      },
+      onFocus: () => {
+        if (!map || !points.length) return;
+        if (hiddenFeatures.has("survey-points")) setFeatureVisible("survey-points", true);
+        const bounds = L.latLngBounds(points.map(point => [point.lat, point.lon]));
+        map.fitBounds(bounds, {
+          paddingTopLeft: [36, topInset() + 18], paddingBottomRight: [36, bottomInset() + 18], maxZoom: 9, animate: false
+        });
+      }
     });
   }
 
-  function renderPointLegend() {
-    if (!isModernEra()) return;
-    const item = el("span", "legend-item");
-    item.append(el("i", "legend-swatch point-survey"), document.createTextNode("现代调查点 " + points.length + " 个（词表）"));
-    legendPoints.replaceChildren(item);
+  function addCountyFeature() {
+    addFeature({
+      id: "county",
+      kind: "county",
+      group: "base",
+      list: "legendBase",
+      label: copyLayer("county").label,
+      swatchClass: "county-swatch",
+      layers: [],
+      onVisibility: visible => {
+        countyEnabled = visible;
+        if (visible) ensureCountyLayer();
+        applyLevel();
+      },
+      onFocus: () => {
+        if (!map) return;
+        if (hiddenFeatures.has("county")) setFeatureVisible("county", true);
+        ensureCountyLayer();
+        if (map.getZoom() < DIALECT_LOCAL_ZOOM) map.setZoom(DIALECT_LOCAL_ZOOM + 1, { animate: false });
+        applyLevel();
+      }
+    });
   }
 
   function focusHistory(id, word) {
@@ -782,7 +1166,6 @@
     inspectHistory(data.eras[index].records.find(record => record.id === id), null, word);
     return true;
   }
-
 
   function buildTimeline() {
     data.eras.forEach((era, index) => {
@@ -816,12 +1199,12 @@
       button.classList.toggle("active", i === index);
       button.setAttribute("aria-pressed", String(i === index));
     });
-    updatePointStyles();
+    updatePointLayers();
+    syncInsets();
     applyLevel();
-    if (isModernEra() && map && map.getZoom() >= DIALECT_LOCAL_ZOOM) ensureCountyLayer();
-    setCountyVisible(isModernEra() && Boolean(countyLayer) && map && map.getZoom() >= DIALECT_LOCAL_ZOOM);
+    if (isModernEra() && countyEnabled && map && map.getZoom() >= DIALECT_LOCAL_ZOOM) ensureCountyLayer();
+    setCountyVisible(countyEnabled && isModernEra() && Boolean(countyLayer) && map && map.getZoom() >= DIALECT_LOCAL_ZOOM);
     scheduleDeclutter();
-    notifyDialect();
   }
 
   function scheduleDeclutterAfterFonts() {
@@ -938,13 +1321,13 @@
       const payload = await LexiconSearch.load();
       if (!map) return;
       points = buildPoints(payload);
-      layers.points.clearLayers();
-      points.forEach(point => {
-        point.marker = createMarker(point);
-        layers.points.addLayer(point.marker);
-      });
-      renderPointLegend();
-      updatePointStyles();
+      points.forEach(point => { point.marker = createMarker(point); });
+      updatePointLayers();
+      const feature = features.get("survey-points");
+      if (feature) {
+        feature.label = `${copyLayer("survey-points").label} ${points.length} 个`;
+        renderPanel();
+      }
       problems.data = false;
     } catch (error) {
       problems.data = true;
@@ -952,18 +1335,40 @@
     refreshStatus();
   }
 
-  // 左上角的尺度标签和检索入口不应被气泡压住：打开前把安全边距设到这些控件的下沿。
+  // 左上角的控件不应被气泡压住：打开前把安全边距设到这些控件的下沿。
   function topInset() {
     if (!viewport) return 26;
     const top = viewport.getBoundingClientRect().top;
-    const bottom = [".zoom-state", ".map-search-shortcut"]
-      .map(selector => document.querySelector(selector))
+    const bottom = [".hud-left"]
+      .map(selector => viewport.querySelector(selector))
       .filter(node => node?.getClientRects().length)
       .reduce((max, node) => Math.max(max, node.getBoundingClientRect().bottom - top), 0);
-    return Math.max(26, Math.round(bottom + 12));
+    return Math.max(26, Math.min(Math.round(bottom + 12), Math.round(viewport.clientHeight * 0.4)));
+  }
+
+  // 底部时期条浮在地图上，地图控件、气泡和默认视野都要让开它。
+  function bottomInset() {
+    if (!viewport) return 42;
+    const bar = shell.querySelector(".map-bottom");
+    if (!bar) return 42;
+    const top = viewport.getBoundingClientRect().top;
+    const height = viewport.clientHeight - (bar.getBoundingClientRect().top - top);
+    return Math.max(42, Math.min(Math.round(height + 10), Math.round(viewport.clientHeight * 0.5)));
+  }
+
+  // 布局量出来的尺寸写回样式，窄屏的图层面板据此排到左上角控件的下方。
+  function syncInsets() {
+    if (!shell || !viewport) return;
+    const hud = viewport.querySelector(".hud-left");
+    const hudHeight = hud && hud.getClientRects().length
+      ? Math.round(hud.getBoundingClientRect().height) : 96;
+    shell.style.setProperty("--bar-h", bottomInset() + "px");
+    shell.style.setProperty("--hud-h", hudHeight + "px");
   }
 
   function openPopup(point) {
+    if (!map) return;
+    if (pointsVisible && isModernEra() && !layers.points.hasLayer(point.marker)) layers.points.addLayer(point.marker);
     const popup = point.marker.getPopup();
     if (popup) popup.options.autoPanPaddingTopLeft = L.point(26, topInset());
     point.marker.openPopup();
@@ -997,10 +1402,60 @@
     return marker;
   }
 
+  // 低级别时把相邻调查点聚成一个圆，放大后再展开并画出定位精度圈。
+  function updatePointLayers() {
+    if (!map) return;
+    layers.points.clearLayers();
+    layers.precision.clearLayers();
+    if (!points.length) return;
+    const zoom = map.getZoom();
+    if (points.length > CLUSTER_MIN_POINTS && zoom < CLUSTER_MAX_ZOOM) {
+      const cells = new Map();
+      points.forEach(point => {
+        const projected = map.project([point.lat, point.lon], Math.round(zoom));
+        const key = Math.floor(projected.x / CLUSTER_CELL) + ":" + Math.floor(projected.y / CLUSTER_CELL);
+        if (!cells.has(key)) cells.set(key, []);
+        cells.get(key).push(point);
+      });
+      cells.forEach(group => {
+        if (group.length < 2) {
+          group.forEach(point => layers.points.addLayer(point.marker));
+          return;
+        }
+        const lat = group.reduce((sum, point) => sum + point.lat, 0) / group.length;
+        const lon = group.reduce((sum, point) => sum + point.lon, 0) / group.length;
+        const cluster = L.circleMarker([lat, lon], {
+          pane: "pointsPane",
+          radius: 9 + Math.log2(group.length) * 3,
+          className: "evidence-dot point-cluster"
+        });
+        cluster.bindTooltip(`${group.length} 个调查点`, { direction: "top", className: "point-label", pane: "labelsPane" });
+        cluster.on("click", () => {
+          map.fitBounds(L.latLngBounds(group.map(point => [point.lat, point.lon])), {
+            paddingTopLeft: [36, topInset() + 18], paddingBottomRight: [36, bottomInset() + 18], maxZoom: CLUSTER_MAX_ZOOM + 2, animate: false
+          });
+        });
+        layers.points.addLayer(cluster);
+      });
+    } else {
+      points.forEach(point => layers.points.addLayer(point.marker));
+      if (zoom >= PRECISION_MIN_ZOOM) points.forEach(point => addPrecisionRing(point));
+    }
+    updatePointStyles();
+  }
+
+  function addPrecisionRing(point) {
+    const radius = PRECISION_RADIUS_M[point.precision];
+    if (!radius) return;
+    const ring = L.circle([point.lat, point.lon], {
+      pane: "precisionPane", radius, interactive: false, className: "precision-ring"
+    });
+    layers.precision.addLayer(ring);
+  }
+
   function updatePointStyles() {
     if (!map) return;
     const zoom = map.getZoom();
-    if (!isModernEra()) return;
     const base = zoom < 6 ? 5 : zoom < 10 ? 6 : 8;
     points.forEach(point => {
       point.marker.setRadius(base + 1.5);
@@ -1022,7 +1477,7 @@
     };
     row("时期", [...point.eras].join("、") || "近现代");
     row("方言", point.groupUpstream === "Pinghua" ? "平话（整理版 Pinghua）" :
-      [...new Set([point.group, point.region])].filter(Boolean).join(" · ") || "—");
+      [...new Set([point.group, point.region])].filter(Boolean).join("，") || "—");
     point.sources.forEach(source => {
       const period = source.surveyPeriod === "未注明" ? "，调查年代未注明"
         : source.surveyPeriod ? `，${source.surveyPeriod}调查` : "";
@@ -1041,7 +1496,7 @@
       entry.dataset.recordId = item.id;
       if (className && item.originalId) {
         const origin = point.sources.get(item.sourceId);
-        entry.append(el("small", "", [origin?.short, item.originalId].filter(Boolean).join(" · ")));
+        entry.append(el("small", "", [origin?.short, item.originalId].filter(Boolean).join("，")));
       }
       list.append(entry);
       shown.add(item.id);
@@ -1090,15 +1545,10 @@
   function addResult(group) {
     const {region, records, key} = group;
     const first = records[0];
-    const name = region ? first.era + " · " + region.name : first.placeName;
+    const name = region ? first.era + " " + region.name : first.placeName;
     const forms = [...new Set(records.map(resultForm))];
     const sample = forms.slice(0, 2).join("、") + (forms.length > 2 ? "…" : "");
-    const title = `${name} · ${sample}（${records.length} 条）`;
-    const button = el("button", "history-key result-key", title);
-    button.type = "button";
-    button.dataset.resultKey = key;
-    button.addEventListener("click", () => inspectResult(group, first, true));
-    legend.append(button);
+    const title = `${name}，${sample}（${records.length} 条）`;
     const coords = region ? region.coordinates : [first.latitude, first.longitude];
     const layer = region ? L.polygon(coords, {
       pane: "regionsPane", className: "result-region region-shape", color: "#885125",
@@ -1108,7 +1558,7 @@
     });
     searchView.layers.set(key, layer);
     const base = [0, region ? 0 : -21];
-    const label = el("span", "", `${name} · ${forms[0]}${forms.length > 1 ? "等" : ""}`);
+    const label = el("span", "", `${name}，${forms[0]}${forms.length > 1 ? "等" : ""}`);
     layer.bindTooltip(label, {
       permanent: true, direction: "center", offset: base, pane: "labelsPane",
       className: region ? "result-label region-label" : "result-label"
@@ -1128,14 +1578,27 @@
       inspectResult(group, first, true);
     });
     regionLabels.push({layer, latlng: region ? layer.getCenter() : layer.getLatLng(), base});
+    addFeature({
+      id: `result:${key}`,
+      kind: "search-results",
+      group: "base",
+      list: "legendBase",
+      label: title,
+      swatchClass: region ? "result-region-swatch" : "result-point-swatch",
+      layers: [{ layer, parent: layers.results }],
+      onFocus: () => {
+        if (hiddenFeatures.has(`result:${key}`)) setFeatureVisible(`result:${key}`, true);
+        inspectResult(group, first, true);
+      }
+    });
   }
 
   function clearResultSelection() {
-    map.closePopup();
+    if (map) map.closePopup();
     clearFocus();
     historyList.replaceChildren();
+    historyList.hidden = true;
     shell.querySelectorAll("[data-result-key].is-selected").forEach(node => node.classList.remove("is-selected"));
-    legend.querySelectorAll(".is-selected").forEach(node => node.classList.remove("is-selected"));
   }
 
   function fitResults(scroll = false) {
@@ -1144,10 +1607,10 @@
     const bounds = layers.results.getBounds();
     if (bounds.isValid()) {
       map.fitBounds(bounds, {
-        paddingTopLeft: [36, topInset() + 18], paddingBottomRight: [36, 78], maxZoom: 8, animate: false
+        paddingTopLeft: [36, topInset() + 18], paddingBottomRight: [36, bottomInset() + 18], maxZoom: 8, animate: false
       });
     }
-    if (scroll) shell.scrollIntoView({block: "center", behavior: "instant"});
+    if (scroll) shell.scrollIntoView({block: "start", behavior: "instant"});
   }
 
   function showResults(distribution, era, select) {
@@ -1160,24 +1623,32 @@
     contextLabels = [];
     document.getElementById("resultBar").hidden = !distribution;
     shell.classList.toggle("show-results", Boolean(distribution));
-    document.getElementById("resetMap").textContent = distribution ? "全部" : "复位";
+    document.getElementById("resetMap").textContent = distribution
+      ? copyText("map.allLabel", "全部") : copyText("map.resetLabel", "复位");
     map.invalidateSize({animate: false, pan: false});
     if (!distribution) {
       searchView = null;
       layers.regions.addTo(map);
       layers.context.addTo(map);
+      if (pointsVisible && isModernEra()) {
+        layers.points.addTo(map);
+        layers.precision.addTo(map);
+      }
       map.setView(originalView.center, originalView.zoom, {animate: false});
-      setEra(currentEra);
       originalView = null;
+      setEra(currentEra);
       return;
     }
     if (!searchView) {
       layers.regions.remove();
       layers.context.remove();
       layers.points.remove();
+      layers.precision.remove();
     }
     searchView = {...distribution, era, select, layers: new Map()};
-    document.getElementById("eraYears").textContent = "词语检索 · " + (era || "全部时代");
+    features.clear();
+    selectedFeatureId = "";
+    document.getElementById("eraYears").textContent = "词语检索 " + (era || "全部时代");
     document.getElementById("eraTitle").textContent = document.getElementById("resultQuery").textContent;
     document.getElementById("eraSummary").textContent = resultOverview();
     document.getElementById("allResultEras").setAttribute("aria-pressed", String(!era));
@@ -1186,29 +1657,37 @@
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     });
-    legend.replaceChildren();
-    legendPoints.replaceChildren();
     for (const group of searchView.groups.values()) addResult(group);
     for (const record of searchView.unmapped) {
       if (!record.unlocated) continue;
-      const button = el("button", "history-key", `待考 · ${record.placeNameUpstream} · ${resultForm(record)}`);
-      button.type = "button";
-      button.onclick = () => {
-        select(record);
-        focusRecord(record);
-      };
-      legendPoints.append(button);
+      const id = `result-unlocated:${record.id}`;
+      addFeature({
+        id,
+        kind: "history-unlocated",
+        group: "base",
+        list: "legendBase",
+        label: `待考 ${record.placeNameUpstream} ${resultForm(record)}`,
+        hint: copyText("map.unlocatedHint", ""),
+        disabled: true,
+        layers: [],
+        onFocus: () => {
+          select(record);
+          focusRecord(record);
+        }
+      });
     }
+    renderPanel();
+    applyFeatureVisibility();
+    syncInsets();
     fitResults();
     applyLevel();
     scheduleDeclutter();
-    notifyDialect();
   }
 
   function surveyResultContent(record) {
     const root = el("div", "point-popup");
     root.dataset.kind = "survey";
-    root.append(el("p", "popup-kind", [record.era, record.region || record.group, record.precision].join(" · ")));
+    root.append(el("p", "popup-kind", [record.era, record.region || record.group, record.precision].join("，")));
     root.append(el("h4", "", record.placeName));
     const list = el("ul", "popup-records");
     const entry = el("li", "is-focus");
@@ -1218,7 +1697,7 @@
     list.append(entry);
     const period = record.surveyPeriod === "未注明" ? "调查年代未注明" : record.surveyPeriod + "调查";
     const locator = record.sourceLine ? "原表第 " + record.sourceLine + " 行" : record.page ? "第 " + record.page + " 页" : "页码未载";
-    const citation = el("p", "result-source", `${record.sourceName} · ${locator} · ${period} · ${record.publishedYear} 年出版 `);
+    const citation = el("p", "result-source", `${record.sourceName}，${locator}，${period}，${record.publishedYear} 年出版 `);
     const link = sourceLink(record.sourceUrl);
     if (link) citation.append(link);
     const actions = el("div", "popup-actions");
@@ -1235,24 +1714,24 @@
     searchView.select(record);
     const {key, region, records} = group;
     const layer = searchView.layers.get(key);
-    layer.getElement().classList.add("is-selected");
-    layer.bringToFront();
-    for (const button of legend.children) {
-      if (button.dataset.resultKey === key) button.classList.add("is-selected");
+    if (layer) {
+      layer.getElement()?.classList.add("is-selected");
+      layer.bringToFront();
     }
+    selectFeature(`result:${key}`);
     const inset = topInset();
-    if (locate) {
+    const below = bottomInset();
+    if (locate && layer) {
       if (region) map.fitBounds(layer.getBounds(), {
-        paddingTopLeft: [28, inset], paddingBottomRight: [28, 56], maxZoom: 8, animate: false
+        paddingTopLeft: [28, inset], paddingBottomRight: [28, below], maxZoom: 8, animate: false
       });
       else map.setView(layer.getLatLng(), Math.max(map.getZoom(), FOCUS_ZOOM), {animate: false});
-      shell.scrollIntoView({block: "center", behavior: "instant"});
     }
     if (!region) {
       focusedItem = itemFrom(record);
       renderPin({name: record.placeName, lat: record.latitude, lon: record.longitude});
     }
-    const label = layer.getTooltip()?.getElement();
+    const label = layer && layer.getTooltip()?.getElement();
     if (label) label.hidden = true;
     const anchor = region ? location || layer.getCenter() : layer.getLatLng();
     const card = region ? historyContent(region, record) : surveyResultContent(record);
@@ -1263,15 +1742,15 @@
       selector.setAttribute("aria-label", `同地 ${records.length} 条，选择词形和出处`);
       for (const row of records) {
         const source = row.publishedYear ? row.publishedYear + "年版" : row.sourceName;
-        selector.add(new Option(`${resultForm(row)} · ${row.concept} · ${source}`, row.id, false, row === record));
+        selector.add(new Option(`${resultForm(row)}，${row.concept}，${source}`, row.id, false, row === record));
       }
       selector.onchange = () => inspectResult(group, records[selector.selectedIndex], false, anchor);
       card.prepend(selector);
     }
     const width = Math.min(306, viewport.clientWidth - 72);
     const popup = L.popup({
-      minWidth: width, maxWidth: width, maxHeight: Math.max(115, viewport.clientHeight - inset - 150),
-      autoPanPaddingTopLeft: [12, inset], autoPanPaddingBottomRight: [12, 84], offset: [0, -9]
+      minWidth: width, maxWidth: width, maxHeight: Math.max(115, viewport.clientHeight - inset - below - 24),
+      autoPanPaddingTopLeft: [12, inset], autoPanPaddingBottomRight: [12, below], offset: [0, -9]
     }).setLatLng(anchor).setContent(card).openOn(map);
     popup.on("remove", () => {
       clearFocus();
@@ -1344,26 +1823,31 @@
     return true;
   }
 
-  function init() {
-    ensureDialectIndex();
-    buildTimeline();
-    initMap();
-    setEra(currentEra);
-    applyLevel();
-    scheduleDeclutterAfterFonts();
-    updatePointStyles();
-    refreshStatus();
-    loadLexicon();
+  /* ---------- 启动 ---------- */
+
+  function bindControls() {
+    zoomForm.addEventListener("submit", event => {
+      event.preventDefault();
+      applyTimes(zoomInput.value);
+    });
+    zoomInput.addEventListener("change", () => applyTimes(zoomInput.value));
     document.getElementById("zoomIn").addEventListener("click", () => map && map.zoomIn());
     document.getElementById("zoomOut").addEventListener("click", () => map && map.zoomOut());
     document.getElementById("resetMap").addEventListener("click", () => {
       if (!map) return;
       if (searchView) return fitResults();
       dialectScale = "range";
-      map.fitBounds(HOME_BOUNDS, { padding: viewport.clientWidth < 520 ? [8, 8] : [28, 28], maxZoom: HOME_MAX_ZOOM });
+      selectedDialectNodeId = "";
+      selectedDialectUnitId = "";
+      updateDialectRangeStyles();
+      updateCountyStyles();
+      goHome();
       applyLevel();
-      notifyDialect();
     });
+    layerPanelToggle.addEventListener("click", () => {
+      setPanelOpen(layerPanelToggle.getAttribute("aria-expanded") !== "true");
+    });
+    window.addEventListener("resize", syncInsets);
     window.addEventListener("offline", () => {
       problems.offline = true;
       refreshStatus();
@@ -1375,10 +1859,60 @@
     });
   }
 
+  function setPanelOpen(open) {
+    layerPanelToggle.setAttribute("aria-expanded", String(open));
+    layerPanelBody.hidden = !open;
+    shell.classList.toggle("panel-collapsed", !open);
+  }
+
+  function init() {
+    ensureDialectIndex();
+    buildTimeline();
+    bindControls();
+    initMap();
+    syncInsets();
+    setEra(currentEra);
+    applyLevel();
+    scheduleDeclutterAfterFonts();
+    refreshStatus();
+    loadLexicon();
+    loadCopy().then(() => {
+      applyCopy();
+      renderPanel();
+      scheduleDeclutter();
+    });
+  }
+
+  // 这些节点由脚本随时改写，文案文件晚到时不能覆盖它们的内容。
+  const COPY_SKIP = new Set(["basemapCaption", "coverageDetail", "resetMap", "searchTitle", "searchMeta", "searchCount"]);
+
+  // 把 site-copy.json 里的文案写进带 data-copy 的节点。
+  function applyCopy() {
+    document.querySelectorAll("[data-copy]").forEach(node => {
+      if (COPY_SKIP.has(node.id)) return;
+      const value = copyPath(node.dataset.copy);
+      if (typeof value === "string" && value !== "") node.textContent = value;
+    });
+    document.querySelectorAll("[data-copy-placeholder]").forEach(node => {
+      const value = copyPath(node.dataset.copyPlaceholder);
+      if (typeof value === "string" && value !== "") node.setAttribute("placeholder", value);
+    });
+    document.querySelectorAll("[data-copy-aria]").forEach(node => {
+      const value = copyPath(node.dataset.copyAria);
+      if (typeof value === "string" && value !== "") node.setAttribute("aria-label", value);
+    });
+    const reset = document.getElementById("resetMap");
+    if (reset) reset.textContent = searchView ? copyText("map.allLabel", "全部") : copyText("map.resetLabel", "复位");
+    document.title = copyText("site.title", document.title);
+  }
+
   window.atlasMap = {
     get map() { return map; },
     get basemap() { return "amap"; },
     get level() { return shell.dataset.level || ""; },
+    get copy() { return copy; },
+    get times() { return currentTimes(); },
+    get baseZoom() { return homeZoom(); },
     get points() {
       if (searchView) return [...searchView.groups.values()].filter(group => !group.region).map(({records}) => {
         const [r] = records;
@@ -1405,15 +1939,22 @@
     focusHistory,
     showResults,
     fitResults,
+    setTimes: applyTimes,
+    goHome,
+    layers: {
+      get features() { return [...features.values()].map(item => ({id: item.id, kind: item.kind, label: item.label, visible: item.visible})); },
+      setVisible: setFeatureVisible,
+      focus(id) {
+        const item = features.get(id);
+        if (!item) return false;
+        selectFeature(id);
+        item.onFocus();
+        return true;
+      }
+    },
     dialect: {
       get state() { return dialectState(); },
       get atlas() { return atlas; },
-      subscribe(callback) {
-        if (typeof callback !== "function") return () => {};
-        dialectSubscribers.add(callback);
-        callback(dialectState());
-        return () => dialectSubscribers.delete(callback);
-      },
       selectNode: selectDialectNode,
       selectUnit: selectDialectUnit,
       setScale: setDialectScale,
@@ -1423,7 +1964,6 @@
         selectedDialectUnitId = "";
         updateDialectRangeStyles();
         updateCountyStyles();
-        notifyDialect();
         return true;
       }
     }

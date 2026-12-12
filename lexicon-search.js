@@ -32,17 +32,78 @@
   }
 
   let pending;
-  function load() {
-    async function read(filename) {
-      const response = await fetch("data/" + filename);
-      if (!response.ok) throw new Error(filename + " HTTP " + response.status);
-      return response.json();
+
+  async function read(filename) {
+    const response = await fetch("data/" + filename);
+    if (!response.ok) throw new Error(filename + " HTTP " + response.status);
+    return response.json();
+  }
+
+  // 站点文案里列出可选的扩展词表。清单为空或文件不存在时不做任何请求，站点照常工作。
+  function siteCopy() {
+    if (typeof window === "undefined" || typeof fetch !== "function") return Promise.resolve(null);
+    if (!window.__atlasSiteCopy) {
+      window.__atlasSiteCopy = fetch("data/site-copy.json", { cache: "no-cache" })
+        .then(response => (response.ok ? response.json() : null))
+        .catch(() => null);
     }
+    return window.__atlasSiteCopy;
+  }
+
+  // 扩展词表可能用另一套字段名，这里做一次防御式适配，坏数据整份丢弃而不是让页面报错。
+  function adaptExtension(payload) {
+    if (!payload || typeof payload !== "object") return null;
+    const records = Array.isArray(payload.records) ? payload.records : [];
+    const places = Array.isArray(payload.places) ? payload.places : [];
+    const concepts = Array.isArray(payload.concepts) ? payload.concepts : [];
+    const eras = Array.isArray(payload.eras) ? payload.eras : [];
+    const sources = payload.sources && typeof payload.sources === "object" ? payload.sources : {};
+    if (!records.length || !places.length) return null;
+    return {
+      places: places.filter(place => place && place.id).map(place => ({
+        ...place, name: place.name || place.nameUpstream || place.id, kind: place.kind || "survey"
+      })),
+      concepts: concepts.map(concept => (typeof concept === "string" ? { name: concept } : concept)),
+      sources,
+      eras,
+      records: records.filter(record => record && typeof record === "object").map((record, index) => ({
+        ...record,
+        id: record.id || `ext-${index}`,
+        place: record.place || record.placeId || "",
+        source: record.source || record.sourceId || "",
+        type: record.type || "survey",
+        era: record.era || (eras.length ? eras[0] : "")
+      }))
+    };
+  }
+
+  function loadExtensions() {
+    return siteCopy().then(copy => {
+      const files = copy && Array.isArray(copy.extensions) ? copy.extensions : [];
+      if (!files.length) return [];
+      return Promise.all(files.map(file => read(String(file)).then(adaptExtension).catch(() => null)))
+        .then(list => list.filter(Boolean));
+    });
+  }
+
+  function load() {
     if (!pending) pending = Promise.all([
-      read("lexicon-records.json"), read("survey-supplement.json").catch(() => null)
-    ]).then(([base, extra]) => {
+      read("lexicon-records.json"), read("survey-supplement.json").catch(() => null), loadExtensions()
+    ]).then(([base, extra, extensions]) => {
       if (!base.places) return base;
-      return extra ? combine(base, extra) : {...base, supplementMissing: true};
+      let payload = extra ? combine(base, extra) : {...base, supplementMissing: true};
+      const supplement = payload.meta && payload.meta.supplement;
+      for (const extension of extensions) {
+        try {
+          const merged = combine(payload, extension);
+          if (merged.meta) merged.meta.supplement = supplement;
+          if (merged.meta && Array.isArray(merged.meta.examples)) {
+            merged.meta.examples = [...new Set(merged.meta.examples)];
+          }
+          payload = merged;
+        } catch (error) { console.warn("[lexicon] 扩展词表未合并", error); }
+      }
+      return payload;
     });
     return pending;
   }

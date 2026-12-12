@@ -61,7 +61,7 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "https://serene-halva-e40c03.netl
     const access = document.createElement("button");
     access.id = "amapGate";
     access.type = "button";
-    access.textContent = "连接高德地图 · 输入 Web 端 Key";
+    access.textContent = "连接高德地图，输入 Web 端 Key";
     access.style.cssText = "position:absolute;z-index:38;left:50%;bottom:68px;transform:translateX(-50%);width:max-content;max-width:92%;padding:12px 18px;color:white;background:#215e57;border:2px solid white;box-shadow:0 3px 15px #18372f33;border-radius:9px;font-size:14px;cursor:pointer";
     host.parentElement.append(access);
     const dialog = document.createElement("dialog");
@@ -137,7 +137,7 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "https://serene-halva-e40c03.netl
     function reportZoom() {
       if (!layer?.getZoom) return true;
       const z = Number(layer.getZoom());
-      level.textContent = Number.isFinite(z) ? "底图 " + z.toFixed(1) + " 级 · " : "";
+      level.textContent = Number.isFinite(z) ? "底图 " + z.toFixed(1) + " 级，" : "";
       if (Math.abs(z - map.getZoom()) > .015) return false;
       if (layer.getCenter) {
         const actual = layer.getCenter();
