@@ -306,6 +306,130 @@ function locatorDisplay(record) {
   return cut > 0 ? text.slice(cut + 3) : text.replace(/^https?:\/\/\S+\s*/, "");
 }
 
+/* ---------- 导出 CSV 与资料反馈 ---------- */
+
+// 列顺序固定，历史词例和现代调查缺的字段留空，整行不会错位。
+const CSV_COLUMNS = ["id", "originalId", "type", "concept", "form", "sourceForm", "ipa", "place",
+  "placeUpstream", "era", "source", "locator", "url"];
+
+function csvCell(value) {
+  const text = String(value == null ? "" : value);
+  return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+}
+
+function recordTypeLabel(record) {
+  if (record.entry === "character") return copyText("search.record.characterChip", "");
+  return record.type === "historical"
+    ? copyText("search.record.historicalChip", "")
+    : copyText("search.record.surveyChip", "");
+}
+
+function csvLocator(record) {
+  const parts = [];
+  if (record.page !== "" && record.page != null) {
+    const page = fill(copyText("search.exportCsv.pageLabel", ""), { page: record.page });
+    if (page) parts.push(page);
+  }
+  if (record.sourceLine) {
+    const line = fill(copyText("search.record.sourceLineLabel", ""), { line: record.sourceLine });
+    if (line) parts.push(line);
+  }
+  if (record.locatorText) parts.push(record.locatorText);
+  else if (record.locator) parts.push(record.locator);
+  return parts.join(" / ");
+}
+
+const CSV_FIELDS = {
+  id: record => record.id,
+  originalId: record => record.originalId,
+  type: recordTypeLabel,
+  concept: record => record.concept,
+  form: record => record.form,
+  sourceForm: record => record.sourceForm,
+  ipa: record => record.ipa,
+  place: record => record.placeName,
+  placeUpstream: record => record.placeNameUpstream,
+  era: record => record.era,
+  source: record => record.sourceName,
+  locator: csvLocator,
+  url: record => record.sourceUrl
+};
+
+function exportFileName() {
+  const prefix = copyText("search.exportCsv.filenamePrefix", "");
+  const query = document.getElementById("wordSearch").value.trim();
+  const era = document.getElementById("eraFilter").value;
+  const subject = [query, era].filter(Boolean).join("_") || copyText("search.exportCsv.allLabel", "");
+  const now = new Date();
+  const pad = value => String(value).padStart(2, "0");
+  const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+  const clean = text => text.replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 40);
+  return [prefix, clean(subject), stamp].filter(Boolean).join("_") + ".csv";
+}
+
+/* 导出当前检索命中的全部记录，不是当前页。UTF-8 带 BOM，Excel 打开中文不乱码。 */
+function exportRecordsCsv() {
+  if (!lexiconIndex || !currentSearchResults.length) return false;
+  const headers = window.SiteCopy && window.SiteCopy.path("search.exportCsv.headers");
+  if (!headers || typeof headers !== "object") return false;
+  const rows = [CSV_COLUMNS.map(column => csvCell(headers[column] || column))];
+  for (const record of currentSearchResults) {
+    rows.push(CSV_COLUMNS.map(column => csvCell(CSV_FIELDS[column](record))));
+  }
+  const csv = "\uFEFF" + rows.map(row => row.join(",")).join("\r\n") + "\r\n";
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = exportFileName();
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+  return true;
+}
+
+function updateExportButton() {
+  const button = document.getElementById("exportCsv");
+  if (!button) return;
+  const label = copyText("search.exportCsv.label", "");
+  if (label) button.textContent = label;
+  button.hidden = !label || !currentSearchResults.length;
+}
+
+function feedbackValues(record) {
+  return {
+    id: record.id || "",
+    originalId: record.originalId || "",
+    place: record.placeName || "",
+    form: record.form || "",
+    concept: record.concept || "",
+    era: record.era || "",
+    source: record.sourceName || "",
+    locator: csvLocator(record),
+    url: record.sourceUrl || ""
+  };
+}
+
+/* 静态站没有可写的后端，纠错走 GitHub Issue 预填链接，仓库地址由文案文件给出。 */
+function feedbackLink(record) {
+  const repo = window.SiteCopy && window.SiteCopy.path("feedback.repo");
+  const label = copyText("feedback.label", "");
+  const title = copyText("feedback.title", "");
+  const body = copyText("feedback.body", "");
+  if (typeof repo !== "string" || !repo || !label || !title || !body) return null;
+  const base = /^https?:\/\//i.test(repo)
+    ? repo.replace(/\/+$/, "")
+    : `https://github.com/${repo.replace(/^\/+|\/+$/g, "")}`;
+  const values = feedbackValues(record);
+  const link = document.createElement("a");
+  link.className = "record-report";
+  link.href = `${base}/issues/new?title=${encodeURIComponent(fill(title, values))}&body=${encodeURIComponent(fill(body, values))}`;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = label;
+  return link;
+}
+
 function createRecordCard(record, query) {
   const card = document.createElement("article");
   card.className = "record-card";
@@ -408,6 +532,9 @@ function createRecordCard(record, query) {
     link.download = "liusinitic-forms.csv";
     actions.append(link);
   }
+  // 纠错入口放在卡片最末，只是一个小字链接，不挤占主要信息。
+  const report = feedbackLink(record);
+  if (report) actions.appendChild(report);
   return card;
 }
 
@@ -455,6 +582,7 @@ function updateSearchStatus() {
   const more = document.getElementById("searchMore");
   more.hidden = remaining <= 0;
   document.getElementById("loadMore").textContent = fill(copyText("search.loadMore", "加载更多（剩余 {count} 条）"), { count: remaining });
+  updateExportButton();
 }
 
 function renderSearchResults() {
@@ -579,6 +707,7 @@ document.getElementById("clearSearch").addEventListener("click", () => {
 });
 document.getElementById("loadMore").addEventListener("click", () => appendSearchResults());
 document.getElementById("loadEarlier").addEventListener("click", () => appendSearchResults(true));
+document.getElementById("exportCsv")?.addEventListener("click", exportRecordsCsv);
 document.getElementById("showDistribution").addEventListener("click", () => window.atlasMap.fitResults(true));
 document.getElementById("backToResults").addEventListener("click", backToResults);
 document.getElementById("exitResults").addEventListener("click", () => document.getElementById("clearSearch").click());
