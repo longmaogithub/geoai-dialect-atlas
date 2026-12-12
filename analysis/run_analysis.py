@@ -916,13 +916,13 @@ def make_figures(counties, lexicon, aux, context) -> tuple[list[str], str]:
     fig.suptitle(
         f"方言大区高度聚集；官话的 {cold['cold_counties']} 个冷点县里有 "
         f"{cold['cold_counties_in_group']} 个属于官话本身，冷点几乎就是非官话区",
-        fontsize=12,
+        fontsize=12, y=1.07,
     )
     written.append(gp.save(fig, "spatial-autocorrelation.png"))
 
     # ---- 图 3 边界结构 ------------------------------------------------------
     fig = plt.figure(figsize=(14.5, 4.8))
-    grid = fig.add_gridspec(1, 3, width_ratios=[1.25, 1, 0.95], wspace=0.18)
+    grid = fig.add_gridspec(1, 3, width_ratios=[1.25, 1, 0.95], wspace=0.34)
     ax = fig.add_subplot(grid[0, 0])
     share = context["intensity"]["boundary_share"]
     colors = plt.cm.YlOrRd(np.clip(share / max(share.max(), 1e-9), 0, 1))
@@ -936,6 +936,7 @@ def make_figures(counties, lexicon, aux, context) -> tuple[list[str], str]:
     for p in pairs:
         ax.annotate(f"{p['name_a']}/{p['name_b']}", (p["softness"], p["belt_width_km"]),
                     fontsize=6, xytext=(3, 3), textcoords="offset points")
+    ax.set_xlim(0.15, 1.22)
     fb = context["fragmentation"]
     rho = fb.get("spearman_softness_vs_belt_width", {})
     ax.set_xlabel("边界软化度（软边界长度占比）")
@@ -1121,7 +1122,10 @@ def make_figures(counties, lexicon, aux, context) -> tuple[list[str], str]:
         ax.annotate("", xy=(d_lon, d_lat), xytext=(o_lon, o_lat),
                     arrowprops=dict(arrowstyle="-|>", color=palette[k % 4], lw=2.0,
                                     shrinkA=2, shrinkB=2), zorder=6)
-        ax.text((o_lon + d_lon) / 2, (o_lat + d_lat) / 2, mig["name"],
+        # 标签沿箭头错开摆放，避免「永嘉南渡」与「宋室南渡」两条通道的标签叠在一起
+        along = 0.3 if k % 2 == 0 else 0.72
+        ax.text(o_lon + (d_lon - o_lon) * along, o_lat + (d_lat - o_lat) * along,
+                mig["name"],
                 fontsize=8, color=palette[k % 4], ha="center", zorder=7,
                 bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.8))
     ax.set_title("历史迁徙示意通道（箭头）与今天的方言大区边界（褐线）", fontsize=11)
