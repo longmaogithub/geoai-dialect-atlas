@@ -208,7 +208,60 @@
       "hot_counties_in_group": 177,
       "hot_share_of_group": 0.095,
       "hot_counties_outside_group": 0,
+      "hot_composition": [
+        {
+          "name": "官话",
+          "counties": 170
+        },
+        {
+          "name": "多方言县",
+          "counties": 7
+        }
+      ],
       "cold_counties": 748,
+      "cold_counties_in_group": 9,
+      "cold_composition": [
+        {
+          "name": "晋语",
+          "counties": 204
+        },
+        {
+          "name": "多方言县",
+          "counties": 113
+        },
+        {
+          "name": "吴语",
+          "counties": 109
+        },
+        {
+          "name": "闽语",
+          "counties": 87
+        },
+        {
+          "name": "赣语",
+          "counties": 70
+        },
+        {
+          "name": "粤语",
+          "counties": 53
+        },
+        {
+          "name": "湘语",
+          "counties": 52
+        },
+        {
+          "name": "客家话",
+          "counties": 49
+        },
+        {
+          "name": "徽语",
+          "counties": 7
+        },
+        {
+          "name": "官话",
+          "counties": 4
+        }
+      ],
       "hot_area_km2": 761511.0,
       "group_area_km2": 5724253.0
     },
@@ -219,7 +272,23 @@
       "hot_counties_in_group": 226,
       "hot_share_of_group": 0.9956,
       "hot_counties_outside_group": 15,
+      "hot_composition": [
+        {
+          "name": "晋语",
+          "counties": 220
+        },
+        {
+          "name": "官话",
+          "counties": 15
+        },
+        {
+          "name": "多方言县",
+          "counties": 6
+        }
+      ],
       "cold_counties": 0,
+      "cold_counties_in_group": 0,
+      "cold_composition": [],
       "hot_area_km2": 538085.0,
       "group_area_km2": 509172.0
     },
@@ -230,7 +299,31 @@
       "hot_counties_in_group": 153,
       "hot_share_of_group": 0.9935,
       "hot_counties_outside_group": 21,
+      "hot_composition": [
+        {
+          "name": "吴语",
+          "counties": 117
+        },
+        {
+          "name": "多方言县",
+          "counties": 39
+        },
+        {
+          "name": "官话",
+          "counties": 8
+        },
+        {
+          "name": "闽语",
+          "counties": 5
+        },
+        {
+          "name": "徽语",
+          "counties": 5
+        }
+      ],
       "cold_counties": 0,
+      "cold_counties_in_group": 0,
+      "cold_composition": [],
       "hot_area_km2": 202821.0,
       "group_area_km2": 173109.0
     },
@@ -241,7 +334,39 @@
       "hot_counties_in_group": 122,
       "hot_share_of_group": 1.0,
       "hot_counties_outside_group": 48,
+      "hot_composition": [
+        {
+          "name": "赣语",
+          "counties": 76
+        },
+        {
+          "name": "多方言县",
+          "counties": 52
+        },
+        {
+          "name": "官话",
+          "counties": 21
+        },
+        {
+          "name": "湘语",
+          "counties": 10
+        },
+        {
+          "name": "客家话",
+          "counties": 5
+        },
+        {
+          "name": "徽语",
+          "counties": 3
+        },
+        {
+          "name": "闽语",
+          "counties": 3
+        }
+      ],
       "cold_counties": 0,
+      "cold_counties_in_group": 0,
+      "cold_composition": [],
       "hot_area_km2": 306750.0,
       "group_area_km2": 216588.0
     },
@@ -252,7 +377,27 @@
       "hot_counties_in_group": 89,
       "hot_share_of_group": 0.9889,
       "hot_counties_outside_group": 28,
+      "hot_composition": [
+        {
+          "name": "湘语",
+          "counties": 55
+        },
+        {
+          "name": "多方言县",
+          "counties": 52
+        },
+        {
+          "name": "官话",
+          "counties": 8
+        },
+        {
+          "name": "赣语",
+          "counties": 2
+        }
+      ],
       "cold_counties": 0,
+      "cold_counties_in_group": 0,
+      "cold_composition": [],
       "hot_area_km2": 207557.0,
       "group_area_km2": 152681.0
     },
@@ -263,7 +408,35 @@
       "hot_counties_in_group": 133,
       "hot_share_of_group": 0.9433,
       "hot_counties_outside_group": 31,
+      "hot_composition": [
+        {
+          "name": "闽语",
+          "counties": 90
+        },
+        {
+          "name": "多方言县",
+          "counties": 58
+        },
+        {
+          "name": "客家话",
+          "counties": 7
+        },
+        {
+          "name": "吴语",
+          "counties": 5
+        },
+        {
+          "name": "粤语",
+          "counties": 3
+        },
+        {
+          "name": "赣语",
+          "counties": 1
+        }
+      ],
       "cold_counties": 0,
+      "cold_counties_in_group": 0,
+      "cold_composition": [],
       "hot_area_km2": 238921.0,
       "group_area_km2": 195680.0
     },
@@ -274,7 +447,31 @@
       "hot_counties_in_group": 155,
       "hot_share_of_group": 0.981,
       "hot_counties_outside_group": 27,
+      "hot_composition": [
+        {
+          "name": "多方言县",
+          "counties": 118
+        },
+        {
+          "name": "粤语",
+          "counties": 53
+        },
+        {
+          "name": "客家话",
+          "counties": 4
+        },
+        {
+          "name": "官话",
+          "counties": 4
+        },
+        {
+          "name": "闽语",
+          "counties": 3
+        }
+      ],
       "cold_counties": 0,
+      "cold_counties_in_group": 0,
+      "cold_composition": [],
       "hot_area_km2": 331582.0,
       "group_area_km2": 274393.0
     },
@@ -285,7 +482,35 @@
       "hot_counties_in_group": 177,
       "hot_share_of_group": 0.9568,
       "hot_counties_outside_group": 30,
+      "hot_composition": [
+        {
+          "name": "多方言县",
+          "counties": 138
+        },
+        {
+          "name": "客家话",
+          "counties": 49
+        },
+        {
+          "name": "粤语",
+          "counties": 7
+        },
+        {
+          "name": "闽语",
+          "counties": 5
+        },
+        {
+          "name": "赣语",
+          "counties": 5
+        },
+        {
+          "name": "官话",
+          "counties": 3
+        }
+      ],
       "cold_counties": 0,
+      "cold_counties_in_group": 0,
+      "cold_composition": [],
       "hot_area_km2": 444839.0,
       "group_area_km2": 402252.0
     },
@@ -296,7 +521,35 @@
       "hot_counties_in_group": 88,
       "hot_share_of_group": 1.0,
       "hot_counties_outside_group": 51,
+      "hot_composition": [
+        {
+          "name": "多方言县",
+          "counties": 113
+        },
+        {
+          "name": "官话",
+          "counties": 13
+        },
+        {
+          "name": "客家话",
+          "counties": 5
+        },
+        {
+          "name": "湘语",
+          "counties": 4
+        },
+        {
+          "name": "赣语",
+          "counties": 3
+        },
+        {
+          "name": "粤语",
+          "counties": 1
+        }
+      ],
       "cold_counties": 0,
+      "cold_counties_in_group": 0,
+      "cold_composition": [],
       "hot_area_km2": 305807.0,
       "group_area_km2": 188030.0
     },
@@ -307,7 +560,31 @@
       "hot_counties_in_group": 21,
       "hot_share_of_group": 1.0,
       "hot_counties_outside_group": 24,
+      "hot_composition": [
+        {
+          "name": "多方言县",
+          "counties": 21
+        },
+        {
+          "name": "徽语",
+          "counties": 9
+        },
+        {
+          "name": "吴语",
+          "counties": 8
+        },
+        {
+          "name": "赣语",
+          "counties": 4
+        },
+        {
+          "name": "官话",
+          "counties": 3
+        }
+      ],
       "cold_counties": 0,
+      "cold_counties_in_group": 0,
+      "cold_composition": [],
       "hot_area_km2": 78313.0,
       "group_area_km2": 39328.0
     }

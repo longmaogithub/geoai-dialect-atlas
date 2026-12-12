@@ -1215,6 +1215,7 @@ def main() -> None:
 
     context = {
         "autocorrelation": results["spatial_autocorrelation"],
+        "hotspots": hotspot_summary,
         "hotspot_maps": hotspot_maps,
         "structure": structure,
         "fragmentation": results["fragmentation_vs_belt"],
