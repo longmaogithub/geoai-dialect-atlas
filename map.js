@@ -306,7 +306,7 @@
     refresh.addEventListener("click", () => retryBasemap());
     basemapCaption.replaceChildren(copyText("map.basemapName", "高德地图（现代地名）"), refresh);
     map.attributionControl.setPrefix(false);
-    map.attributionControl.addAttribution('<a href="https://www.amap.com/" target="_blank" rel="noopener">高德地图</a> · <a href="https://map.amap.com/doc/serviceitem.html" target="_blank" rel="noopener">服务条款</a> · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+    map.attributionControl.addAttribution('<a href="https://www.amap.com/" target="_blank" rel="noopener">高德地图</a> | <a href="https://map.amap.com/doc/serviceitem.html" target="_blank" rel="noopener">服务条款</a> | <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
     retryBasemap = AtlasBase.attach(map, document.getElementById("geoBase"), state => {
       problems.tiles = state;
       refreshStatus();
