@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -183,6 +184,8 @@ def locator_kind(text: str) -> str:
         return "数据集记录 ID"
     if "fangyanzi.json 第" in text:
         return "数据集条目序号"
+    if "tools/tables/output" in text and re.search(r"第\s*\d+\s*行", text):
+        return "字表行号（固定提交）"
     if "p." in text or "页" in text:
         return "页码"
     if text.startswith("http"):
@@ -262,6 +265,12 @@ def check_schema(corpus: dict) -> tuple[list[str], list[str]]:
             errors.append(f"{where}：confidence 取值非法 {rec.get('confidence')!r}")
         if not rec.get("word"):
             errors.append(f"{where}：word 为空")
+        loc = str(rec.get("locator", ""))
+        if not loc:
+            errors.append(f"{where}：locator 为空")
+        elif rec.get("sourceId") == "mcpdict" and "tools/tables/output" in loc:
+            if "/master/" in loc or "/main/" in loc:
+                warnings.append(f"{where}：locator 指向会变动的分支，行号无法长期复现")
 
     return errors, warnings
 
