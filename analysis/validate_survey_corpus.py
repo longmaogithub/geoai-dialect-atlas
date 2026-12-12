@@ -280,10 +280,12 @@ def coord_source_bucket(text: str) -> str:
     return "其他"
 
 
-def check_geometry(corpus: dict, index: CountyIndex) -> tuple[list[dict], list[dict]]:
-    """返回 (落在声明范围外的调查点, 行政区划解析不到县界的调查点)。"""
+def check_geometry(corpus: dict, index: CountyIndex, tolerance_km: float = 1.0):
+    """返回 (界外点, 行政区划解析不到的点, 边界容差内的点, 无法校验的点)。"""
     outside: list[dict] = []
     unresolved: list[dict] = []
+    tolerance: list[dict] = []
+    unverifiable: list[dict] = []
     for place in corpus.get("places", []):
         lat, lon = place.get("latitude"), place.get("longitude")
         if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
@@ -291,7 +293,8 @@ def check_geometry(corpus: dict, index: CountyIndex) -> tuple[list[dict], list[d
         point = Point(lon, lat)
         geom, mode = index.resolve(place)
         county = place.get("county") or ""
-        if county and county != (place.get("city") or "") and not mode.startswith("县级"):
+        declared_county = bool(county) and county != (place.get("city") or "")
+        if declared_county and not mode.startswith("县级"):
             unresolved.append({
                 "id": place["id"], "name": place["name"],
                 "adminPath": place.get("adminPath", ""),
@@ -300,16 +303,10 @@ def check_geometry(corpus: dict, index: CountyIndex) -> tuple[list[dict], list[d
                 "notes": place.get("notes", ""),
             })
         if geom is None:
-            outside.append({
+            unverifiable.append({
                 "id": place["id"], "name": place["name"],
                 "adminPath": place.get("adminPath", ""),
-                "precision": place.get("precision"),
-                "coordSource": place.get("coordSource", ""),
-                "resolveMode": mode,
                 "reason": "行政区划在 county-geometry.json 中解析不到边界",
-                "distanceKm": None,
-                "actualUnit": None,
-                "notes": place.get("notes", ""),
             })
             continue
         if geom.contains(point) or geom.touches(point):
@@ -323,7 +320,20 @@ def check_geometry(corpus: dict, index: CountyIndex) -> tuple[list[dict], list[d
         else:
             nearest = index.nearest(point)
             actual = f"{index.name(nearest)}（最近要素）"
-        outside.append({
+
+        if declared_county and not mode.startswith("县级"):
+            # 所声明的县在边界数据里没有要素，点落在上级边界的空缺处，
+            # 属于边界数据不全，不是坐标错位。
+            unverifiable.append({
+                "id": place["id"], "name": place["name"],
+                "adminPath": place.get("adminPath", ""),
+                "reason": f"所声明的县在 county-geometry.json 中缺失，坐标落在上级边界空缺处（{mode}）",
+                "distanceKm": round(dist_km, 2),
+                "actualUnit": actual,
+            })
+            continue
+
+        item = {
             "id": place["id"], "name": place["name"],
             "adminPath": place.get("adminPath", ""),
             "precision": place.get("precision"),
@@ -333,17 +343,22 @@ def check_geometry(corpus: dict, index: CountyIndex) -> tuple[list[dict], list[d
             "distanceKm": round(dist_km, 2),
             "actualUnit": actual,
             "notes": place.get("notes", ""),
-        })
-    return outside, unresolved
+        }
+        if dist_km <= tolerance_km:
+            item["reason"] = f"坐标在声明边界外 {dist_km:.2f} km，未超简化容差"
+            tolerance.append(item)
+        else:
+            outside.append(item)
+    return outside, unresolved, tolerance, unverifiable
 
 
 # --------------------------------------------------------------------------
 # 报告
 # --------------------------------------------------------------------------
 
-def build_report(corpus: dict, index: CountyIndex) -> dict:
+def build_report(corpus: dict, index: CountyIndex, tolerance_km: float = 1.0) -> dict:
     errors, warnings = check_schema(corpus)
-    outside, unresolved = check_geometry(corpus, index)
+    outside, unresolved, tolerance, unverifiable = check_geometry(corpus, index, tolerance_km)
 
     places = corpus.get("places", [])
     records = corpus.get("records", [])
@@ -376,7 +391,10 @@ def build_report(corpus: dict, index: CountyIndex) -> dict:
         "schemaErrors": errors,
         "schemaWarnings": warnings,
         "outsidePoints": outside,
+        "withinTolerance": tolerance,
         "unresolvedAdmin": unresolved,
+        "unverifiablePoints": unverifiable,
+        "toleranceKm": tolerance_km,
     }
 
 
@@ -446,6 +464,24 @@ def print_report(report: dict) -> None:
             f"  {item['id']}  {item['name']:<10} [{item['precision']}] "
             f"{item['adminPath']}（退到 {item['fallback']}）"
         )
+
+    unverifiable = report["unverifiablePoints"]
+    print(f"\n因边界数据缺该县而无法做点面校验的调查点：{len(unverifiable)}")
+    for item in unverifiable:
+        extra = ""
+        if item.get("actualUnit"):
+            extra = f"；离上级边界 {item['distanceKm']:.2f} km，最近要素 {item['actualUnit']}"
+        print(f"  {item['id']}  {item['name']:<10} {item['adminPath']}：{item['reason']}{extra}")
+
+    tolerance = report["withinTolerance"]
+    print(
+        f"\n落在声明边界外但未超 {report['toleranceKm']} km 简化容差的调查点：{len(tolerance)}"
+    )
+    for item in tolerance:
+        print(
+            f"  {item['id']}  {item['name']:<10} [{item['precision']}] "
+            f"{item['adminPath']}：离边界 {item['distanceKm']:.2f} km；实际落在 {item['actualUnit']}"
+        )
     print()
 
 
@@ -453,11 +489,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="校验近现代方言补充语料")
     parser.add_argument("--json", dest="json_out", help="把报告另存为 JSON")
     parser.add_argument("--strict", action="store_true", help="有县界外的点时退出码为 1")
+    parser.add_argument(
+        "--tolerance-km", type=float, default=1.0,
+        help="边界简化容差：落在声明边界外但不超过该距离的点只提示（默认 1.0）",
+    )
     args = parser.parse_args()
 
     corpus = load_json(CORPUS_PATH)
     index = CountyIndex(load_json(GEOMETRY_PATH))
-    report = build_report(corpus, index)
+    report = build_report(corpus, index, args.tolerance_km)
     print_report(report)
 
     if args.json_out:
