@@ -213,4 +213,4 @@ python analysis/run_analysis.py
 - 读取的输入全部是仓库内只读数据文件；`data/survey-corpus-ext.json` 存在就合并，不存在就跳过。
 - 产出 `output/analysis-results.json` 与 10 张图表：`dialect-group-map.png`、`spatial-autocorrelation.png`、`boundary-structure.png`、`terrain-barriers.png`、`isolation-by-distance.png`、`predictability.png`、`cluster-agreement.png`、`feature-word-surfaces.png`、`historical-corridors.png`、`sweet-potato-spatial-pattern.png`。
 - 地形分析依赖 `output/geoai-cache/naturalearth-china.json`；缓存缺失且下载失败时整段地形分析跳过，不影响其他结果。
-- 本机实测：完整跑通用时约 1.5 分钟（87 秒），退出码 0，10 张图与结果文件全部重新生成。
+- 本机实测两次：完整跑通分别用时 87 秒与 107 秒，退出码均为 0，10 张图与结果文件全部重新生成，结果数值与提交版本一致。
