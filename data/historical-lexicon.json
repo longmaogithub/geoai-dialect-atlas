@@ -2451,9 +2451,10 @@
         {
           "id": "hist-yan7-wj-gong",
           "concept": "讀音（攻）",
-          "form": "攻（古琮切）",
+          "form": "攻",
           "historyId": "weijin-hebei",
-          "scope": "河北"
+          "scope": "河北",
+          "note": "词形取引文原串「攻」；原括注「古琮切」移入注记。"
         }
       ]
     },
@@ -2466,9 +2467,10 @@
         {
           "id": "hist-yan7-wj-bai",
           "concept": "讀音（敗）",
-          "form": "敗（兩讀）",
+          "form": "敗",
           "historyId": "weijin-jiangnan",
-          "scope": "江南學士"
+          "scope": "江南學士",
+          "note": "词形取引文原串「敗」；原括注「兩讀」移入注记，引文作「軍自敗曰敗，打破人軍曰敗」。"
         }
       ]
     },
@@ -2481,10 +2483,10 @@
         {
           "id": "hist-yan7-wj-sou",
           "concept": "搜尋",
-          "form": "搜（兄侯反）",
+          "form": "搜",
           "historyId": "weijin-beitu",
           "scope": "今北俗",
-          "note": "颜之推据《通俗文》谓当音「所榮反」，并记北俗通行「兄侯」之音。"
+          "note": "颜之推据《通俗文》谓当音「所榮反」，并记北俗通行「兄侯」之音；词形取引文原串「搜」，原括注「兄侯反」移入注记。"
         }
       ]
     },
@@ -2550,14 +2552,8 @@
           "concept": "取韻",
           "form": "江東取韻",
           "historyId": "weijin-jiangdong",
-          "scope": "江東"
-        },
-        {
-          "id": "hist-qy-wj-hebei",
-          "concept": "取韻",
-          "form": "河北取韻",
-          "historyId": "weijin-hebei",
-          "scope": "河北"
+          "scope": "江東",
+          "note": "引文只把「取韻」归于江东，河北一侧仅作「復殊」对照，没有可引的词形，故不另立河北词例。"
         }
       ]
     },
@@ -2603,18 +2599,18 @@
         {
           "id": "hist-laoxuean-song-shu-deng",
           "concept": "登（读音）",
-          "form": "登（合口）",
+          "form": "登",
           "historyId": "song-shu",
           "scope": "蜀人",
-          "note": "原文只说“一韻皆合口”，未举具体字形。"
+          "note": "原文只说“一韻皆合口”，未举具体字形；词形取引文原串「登」，原括注「合口」移入注记。"
         },
         {
           "id": "hist-laoxuean-song-wu-yu",
           "concept": "鱼（读音）",
-          "form": "鱼（开口）",
+          "form": "魚",
           "historyId": "song-wu",
           "scope": "吳人",
-          "note": "原文只说“一韻皆開口”，未举具体字形。"
+          "note": "原文只说“一韻皆開口”，未举具体字形；词形取引文原串「魚」，原括注「开口」移入注记。"
         },
         {
           "id": "hist-laoxuean-song-luoyang-xian",
@@ -2793,7 +2789,7 @@
       "era": "宋代",
       "date": "南宋",
       "quote": "俗謂南人入京師，效北語，過相藍，輒讀其榜曰大廝國寺，傳以為笑。",
-      "anchor": "過相藍輒讀其榜曰大廝國寺",
+      "anchor": "過相藍，輒讀其榜曰大廝國寺",
       "words": [
         {
           "id": "hist-laoxuean-song-jingshi-dasiguo",
@@ -2979,7 +2975,7 @@
       "era": "宋代",
       "date": "北宋",
       "quote": "其檣植定而帆側掛，以一頭就檣柱如門扇，帆席謂之「加突」，方言也。",
-      "anchor": "帆席謂之加突",
+      "anchor": "帆席謂之「加突」",
       "words": [
         {
           "id": "hist-pingzhou-song-jiatu",
@@ -2996,7 +2992,7 @@
       "era": "宋代",
       "date": "北宋",
       "quote": "北人過海外，是歲不還者，謂之「住蕃」；諸國人至廣州，是歲不歸者，謂之「住唐」。",
-      "anchor": "北人過海外是歲不還者",
+      "anchor": "北人過海外，是歲不還者",
       "words": [
         {
           "id": "hist-pingzhou-song-zhufan",
@@ -3036,7 +3032,7 @@
       "era": "宋代",
       "date": "南宋",
       "quote": "且以言為話，南人之方言，非北人語也。",
-      "anchor": "南人之方言非北人語也",
+      "anchor": "南人之方言，非北人語也",
       "words": [
         {
           "id": "hist-yunlu-song-nan-hua",
@@ -3154,7 +3150,7 @@
       "era": "宋代",
       "date": "北宋",
       "quote": "今黃州都十五里許有永安城，而俗謂之「女王城」，其說甚鄙野。",
-      "anchor": "而俗謂之女王城",
+      "anchor": "而俗謂之「女王城」",
       "words": [
         {
           "id": "hist-dongpo-song-huangzhou-nvwangcheng",
@@ -3197,10 +3193,13 @@
         {
           "id": "hist-dongjing-song-weizhoumen",
           "concept": "东京外城北门（俗呼）",
-          "form": "卫州门",
+          "form": "衞州門",
+          "formAliases": [
+            "卫州门"
+          ],
           "historyId": "song-bianjing",
           "scope": "东京城民",
-          "note": "孟元老并记正名，如西水门本作利泽、郑门本作顺天门、固子门本作金耀门。"
+          "note": "孟元老并记正名，如西水门本作利泽、郑门本作顺天门、固子门本作金耀门；引文作异体「衞」，词形照录原串，简体「卫州门」保留为检索别名。"
         }
       ]
     },
@@ -3209,7 +3208,7 @@
       "era": "宋代",
       "date": "北宋末（追述崇宁至宣和年间）",
       "quote": "夜市北州橋又盛百倍，車馬闐擁，不可駐足，都人謂之『裏頭』。",
-      "anchor": "都人謂之裏頭",
+      "anchor": "都人謂之『裏頭』",
       "words": [
         {
           "id": "hist-dongjing-song-litou",
