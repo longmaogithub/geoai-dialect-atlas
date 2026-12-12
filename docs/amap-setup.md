@@ -30,7 +30,7 @@
 
 ## 3　告诉网页使用哪个 Key 和服务器
 
-打开仓库中的 [amap-base.js](../amap-base.js)，点铅笔图标，修改开头的两个空字符串。下方网址是示例，需要换成已经配置成功的 HTTPS 代理地址。
+打开仓库中的 [amap-base.js](../amap-base.js)，点铅笔图标，修改开头 `window.ATLAS_AMAP` 这一行。下方网址是示例，需要换成已经配置成功的 HTTPS 代理地址。
 
 ```js
 window.ATLAS_AMAP = {
@@ -39,7 +39,9 @@ window.ATLAS_AMAP = {
 };
 ```
 
-`serviceHost` 的末尾是 `/_AMapService`，最后没有斜杠。此处永远不填写安全密钥。保存到 main，等 [Actions](https://github.com/longmaogithub/geoai-dialect-atlas/actions) 中对应的 Deploy static atlas 成功。
+`serviceHost` 的末尾是 `/_AMapService`，最后没有斜杠。此处永远不填写安全密钥。`webKey` 可以留空：网页会从代理的 `/atlas-config.json` 运行时读取，换 Key 时只需改代理的环境变量。保存到 main，等 [Actions](https://github.com/longmaogithub/geoai-dialect-atlas/actions) 中对应的 Deploy static atlas 成功。
+
+本项目当前部署：`serviceHost` 为 `https://serene-halva-e40c03.netlify.app/_AMapService`，`webKey` 留空。代理项目需在 Netlify 的 Project configuration › General › Visitor access 中把 Production visibility 设为 Public，否则访客拿不到 Key，页面会停在“连接高德”的输入框。
 
 ## 4　确认已启用
 
