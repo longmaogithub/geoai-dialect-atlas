@@ -910,9 +910,10 @@ def historical_corridors(counties: gd.Counties, dissimilarity: np.ndarray,
         "corridors": rows,
         "note": "通道为示意线，起点与终点精度见各条 precision；随机对照为同长度、"
                 "随机方向、起点落在有边界几何的县质心上的走廊（199 次）。",
-        "power_warning": "历史迁徙证据条数很少，随机走廊检验功效有限，"
-                         "四条通道的 p 值都没有达到 0.05；更可靠的是终点落点"
-                         "与今天分区界线的距离，以及终点所在县的方言归属。",
+        "power_warning": f"历史迁徙证据条数很少（{len(rows)} 条），随机走廊检验功效有限，"
+                         f"{sum(1 for r in rows if r['null_p_value'] >= 0.05)} 条通道的 p 值"
+                         "都没有达到 0.05；更可靠的是终点落点与今天分区界线的距离，"
+                         "以及终点所在县的方言归属。",
     }
 
 
