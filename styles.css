@@ -538,6 +538,13 @@ button { font: inherit; }
 .popup-records li.is-focus { margin: 0 -6px; padding: 3px 6px; background: #f4e5da; border-radius: 6px; }
 .popup-records b { color: var(--muted); font-weight: 400; }
 .popup-records i { color: var(--muted); font-size: 11px; font-style: normal; }
+/* 字音的释义在气泡里只留一行，完整文字在 title 里。 */
+.popup-records i.popup-meaning {
+  flex-basis: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .popup-more { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
 .popup-actions { margin-top: 10px; }
 .popup-actions button { width: 100%; padding: 8px 10px; color: #fff; background: var(--green); border: 0; border-radius: 8px; font-size: 12px; cursor: pointer; }
@@ -660,11 +667,20 @@ button { font: inherit; }
 .record-meta { display: flex; flex-wrap: wrap; gap: 6px; }
 .record-meta span { padding: 4px 7px; color: #51625f; background: #ede8dd; border-radius: 5px; font-size: 10px; }
 .record-meta .chip-concept { color: var(--ink); background: #f4e5da; }
+.record-meta .chip-char { color: #17312e; background: #d9e6ef; }
 .record-meta .chip-match { color: #17312e; background: #dfe9e4; }
 .record-meta .chip-unmapped { color: #884023; background: #fae6d8; }
 .record-card h4 { margin: 10px 0 5px; font-size: 14px; }
 .record-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
 .record-card .record-reading { color: var(--ink); font-family: "Segoe UI", "Noto Sans", sans-serif; }
+/* 字音的释义常有几十字，卡片里最多三行，完整文字在 title 里。 */
+.record-gloss {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  color: var(--ink) !important;
+}
 .record-variant { margin: 0 0 3px; color: #51625f; font-size: 11px; line-height: 1.6; }
 .record-source { margin-top: 10px !important; padding-top: 9px; border-top: 1px solid var(--line); }
 .record-source-meta { margin-top: 3px !important; font-size: 10px; }

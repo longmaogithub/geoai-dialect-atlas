@@ -1223,6 +1223,8 @@
       form: record.form || "",
       ipa: record.ipa || record.reading || "",
       era: record.era || "",
+      entry: record.entry || "word",
+      gloss: record.glossText || "",
       sourceName: record.sourceName || record.source || "",
       sourceDetail: record.sourceDetail || "",
       sourceUrl: record.sourceUrl || ""
@@ -1269,14 +1271,19 @@
         kind: "survey",
         group: place.group || "",
         region: place.region || "",
+        subregion: place.subregion || "",
+        adminPath: place.adminPath || "",
+        coordSource: place.coordSource || "",
         lon: longitude,
         lat: latitude,
         eras: new Set(),
         items: [],
         sources: new Map(),
+        declaredSources: Array.isArray(place.sourceIds) ? place.sourceIds : [],
         precision: place.precision,
         groupUpstream: place.groupUpstream,
         total: 0,
+        characters: 0,
         conceptCount: 0,
         unwritten: 0,
         samples: [],
@@ -1296,11 +1303,21 @@
       }
       if (record.era) point.eras.add(record.era);
       point.total += 1;
+      if (item.entry === "character") point.characters += 1;
       if (record.written === false) point.unwritten += 1;
       point.items.push(item);
     });
+    // 字表出处记在调查点上，没有词条的调查点只有这些来源可看。
     list.forEach(point => {
-      point.conceptCount = new Set(point.items.map(item => item.concept)).size;
+      point.declaredSources.forEach(id => {
+        if (point.sources.has(id) || !sources[id]) return;
+        point.sources.set(id, {...sources[id], declaredOnly: true});
+      });
+    });
+    list.forEach(point => {
+      // 字音的 concept 是释义，不算概念。
+      point.conceptCount = new Set(point.items
+        .filter(item => item.entry !== "character" && item.concept).map(item => item.concept)).size;
       point.samples = examples.map(name => point.items.find(item => item.concept === name)).filter(Boolean);
       if (point.id === "Nanjing") {
         const knee = point.items.find(item => item.originalId === "Nanjing-153_knee-2");
@@ -1316,18 +1333,33 @@
     return list;
   }
 
+  let pointsPayload = null;
+
+  function applyPoints(payload) {
+    if (!map) return;
+    // 扩展语料到达后重画调查点。检索视图里的定位标记属于检索结果，不动它。
+    const openId = !searchView && focusedPoint ? focusedPoint.id : "";
+    if (!searchView) clearFocus();
+    points = buildPoints(payload);
+    pointsPayload = payload;
+    points.forEach(point => { point.marker = createMarker(point); });
+    updatePointLayers();
+    const feature = features.get("survey-points");
+    if (feature) {
+      feature.label = `${copyLayer("survey-points").label} ${points.length} 个`;
+      renderPanel();
+    }
+    const reopened = openId ? points.find(point => point.id === openId) : null;
+    if (reopened && pointsVisible && isModernEra()) openPopup(reopened);
+  }
+
   async function loadLexicon() {
     try {
       const payload = await LexiconSearch.load();
       if (!map) return;
-      points = buildPoints(payload);
-      points.forEach(point => { point.marker = createMarker(point); });
-      updatePointLayers();
-      const feature = features.get("survey-points");
-      if (feature) {
-        feature.label = `${copyLayer("survey-points").label} ${points.length} 个`;
-        renderPanel();
-      }
+      // 扩展语料先到时已经重画过一次，这里不再用旧数据覆盖。
+      if (pointsPayload && pointsPayload !== payload) return;
+      applyPoints(payload);
       problems.data = false;
     } catch (error) {
       problems.data = true;
@@ -1390,6 +1422,8 @@
     marker.on("add", () => {
       const node = marker.getElement();
       if (!node) return;
+      // 同名调查点靠 ID 区分，自动化检查和调试都按 ID 定位。
+      node.dataset.placeId = point.id;
       if (node.hasAttribute("tabindex")) return;
       node.setAttribute("tabindex", "0");
       node.setAttribute("role", "button");
@@ -1466,6 +1500,7 @@
   function popupContent(point) {
     const root = el("div", "point-popup");
     root.dataset.kind = point.kind;
+    root.dataset.placeId = point.id;
     root.append(el("p", "popup-kind", "现代调查点"));
     root.append(el("h4", "", point.name));
     const meta = el("dl", "popup-meta");
@@ -1476,23 +1511,33 @@
       meta.append(el("dt", "", label), cell);
     };
     row("时期", [...point.eras].join("、") || "近现代");
+    if (point.adminPath) row("行政路径", point.adminPath);
     row("方言", point.groupUpstream === "Pinghua" ? "平话（整理版 Pinghua）" :
-      [...new Set([point.group, point.region])].filter(Boolean).join("，") || "—");
+      [...new Set([point.group, point.region, point.subregion])].filter(Boolean).join("，") || "—");
     point.sources.forEach(source => {
       const period = source.surveyPeriod === "未注明" ? "，调查年代未注明"
         : source.surveyPeriod ? `，${source.surveyPeriod}调查` : "";
       const published = source.publishedYear ? `，${source.publishedYear}年出版` : "";
-      row("来源", source.name + period + published, sourceLink(source.url));
+      row(source.declaredOnly ? "字表出处" : "来源", source.name + period + published, sourceLink(source.url));
     });
     row("坐标", [formatCoord(point.lat, point.lon), "WGS84", point.precision].filter(Boolean).join("，"));
+    if (point.coordSource) row("坐标来源", point.coordSource);
     root.append(meta);
 
     const list = el("ul", "popup-records");
     const shown = new Set();
     const addItem = (item, className) => {
       const entry = el("li", className);
-      entry.append(el("b", "", item.concept), el("span", "", item.form || "有音无字"));
-      if (item.ipa) entry.append(el("i", "", item.ipa));
+      if (item.entry === "character") {
+        // 字音按「字 · 读音 · 释义」排，释义只留一行，完整文字在 title 里。
+        entry.append(el("b", "", item.form || "□"), el("span", "", item.ipa || "读音未载"));
+        const meaning = el("i", "popup-meaning", item.concept || "");
+        meaning.title = item.concept || "";
+        entry.append(meaning);
+      } else {
+        entry.append(el("b", "", item.concept), el("span", "", item.form || "有音无字"));
+        if (item.ipa) entry.append(el("i", "", item.ipa));
+      }
       entry.dataset.recordId = item.id;
       if (className && item.originalId) {
         const origin = point.sources.get(item.sourceId);
@@ -1508,7 +1553,8 @@
     if (list.childElementCount) root.append(list);
     if (point.total) {
       const unwritten = point.unwritten ? `，其中 ${point.unwritten} 条有音无字` : "";
-      root.append(el("p", "popup-more", `共 ${point.total} 条记录，覆盖 ${point.conceptCount} 个概念${unwritten}。`));
+      const characters = point.characters ? `，其中 ${point.characters} 条字音` : "";
+      root.append(el("p", "popup-more", `共 ${point.total} 条记录，覆盖 ${point.conceptCount} 个概念${characters}${unwritten}。`));
     }
 
     const actions = el("div", "popup-actions");
@@ -1692,12 +1738,23 @@
     const list = el("ul", "popup-records");
     const entry = el("li", "is-focus");
     entry.dataset.recordId = record.id;
-    entry.append(el("b", "", record.concept), el("span", "", record.form || "有音无字"));
-    if (record.ipa) entry.append(el("i", "", record.ipa));
+    if (record.entry === "character") {
+      // 字音：字 · 读音 · 释义。
+      entry.append(el("b", "", record.form || "□"), el("span", "", record.ipa || "读音未载"));
+      const meaning = el("i", "popup-meaning", record.concept || "");
+      meaning.title = record.concept || "";
+      entry.append(meaning);
+    } else {
+      entry.append(el("b", "", record.concept), el("span", "", record.form || "有音无字"));
+      if (record.ipa) entry.append(el("i", "", record.ipa));
+    }
     list.append(entry);
     const period = record.surveyPeriod === "未注明" ? "调查年代未注明" : record.surveyPeriod + "调查";
-    const locator = record.sourceLine ? "原表第 " + record.sourceLine + " 行" : record.page ? "第 " + record.page + " 页" : "页码未载";
-    const citation = el("p", "result-source", `${record.sourceName}，${locator}，${period}，${record.publishedYear} 年出版 `);
+    const locator = record.locatorText
+      ? record.locatorText.replace(/^https?:\/\/\S+\s*—?\s*/, "").slice(0, 60)
+      : record.sourceLine ? "原表第 " + record.sourceLine + " 行" : record.page ? "第 " + record.page + " 页" : "页码未载";
+    const year = record.publishedYear ? `，${record.publishedYear} 年出版` : "";
+    const citation = el("p", "result-source", `${record.sourceName}，${locator}，${period}${year} `);
     const link = sourceLink(record.sourceUrl);
     if (link) citation.append(link);
     const actions = el("div", "popup-actions");
@@ -1742,7 +1799,9 @@
       selector.setAttribute("aria-label", `同地 ${records.length} 条，选择词形和出处`);
       for (const row of records) {
         const source = row.publishedYear ? row.publishedYear + "年版" : row.sourceName;
-        selector.add(new Option(`${resultForm(row)}，${row.concept}，${source}`, row.id, false, row === record));
+        // 字音的 concept 是释义，选单里只留开头，完整文字在气泡里。
+        const concept = row.concept.length > 16 ? row.concept.slice(0, 16) + "…" : row.concept;
+        selector.add(new Option(`${resultForm(row)}，${concept}，${source}`, row.id, false, row === record));
       }
       selector.onchange = () => inspectResult(group, records[selector.selectedIndex], false, anchor);
       card.prepend(selector);
@@ -1939,6 +1998,8 @@
     focusHistory,
     showResults,
     fitResults,
+    // 扩展语料到达后由 app.js 调用，重画调查点。
+    reloadPoints: applyPoints,
     setTimes: applyTimes,
     goHome,
     layers: {
