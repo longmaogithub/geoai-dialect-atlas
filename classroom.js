@@ -19,6 +19,44 @@
     a.href = url;
     parent.append(a);
   }
+  // 与建库时的县界变换相对应。只换算大陆调查地的视窗中心，不改动源坐标。
+  // 不在外部 iframe 上叠图。调查地精度由原文决定。
+  function viewCenter(lng, lat) {
+    const x = lng-105, y = lat-35, rad = Math.PI, sin = t => Math.sin(t*rad);
+    const wave = (20*sin(6*x) + 20*sin(2*x))*2/3;
+    const root = Math.sqrt(Math.abs(x));
+    let dy = -100+2*x+3*y+.2*y*y+.1*x*y+.2*root+wave
+      +(20*sin(y)+40*sin(y/3)+160*sin(y/12)+320*sin(y/30))*2/3;
+    let dx = 300+x+2*y+.1*x*x+.1*x*y+.1*root+wave
+      +(20*sin(x)+40*sin(x/3)+150*sin(x/12)+300*sin(x/30))*2/3;
+    const e = .006693421622965943, a = 6378245, r = lat*rad/180;
+    const m = 1-e*Math.sin(r)**2;
+    return [(lng+dx*180*Math.sqrt(m)/(a*Math.cos(r)*rad)).toFixed(5),
+            (lat+dy*180*m**1.5/(a*(1-e)*rad)).toFixed(5)];
+  }
+  const originalHint = $("hint").textContent;
+  function showBase(amap, row, selected) {
+    const frame = $("amap");
+    const [lng,lat] = row ? viewCenter(row.longitude,row.latitude) : ["105.5","34.5"];
+    document.querySelector("figure img").hidden = amap;
+    $("originalNote").hidden = amap;
+    $("amapNote").hidden = $("homeAmap").hidden = frame.hidden = !amap;
+    $("showAmap").setAttribute("aria-pressed",String(amap));
+    $("showOriginal").setAttribute("aria-pressed",String(!amap));
+    results.querySelectorAll(".active").forEach(a => a.classList.remove("active"));
+    $("amapName").textContent = row ? row.placeName+" · "+(row.form||row.concept) : "";
+    if (selected) selected.classList.add("active");
+    $("hint").textContent = amap ? "选词例中的“在图中查看”可切换到调查地附近。高德视窗供位置参照，调查地不定位到门牌。若网络不通，可切回中国标准地图。" : originalHint;
+    if (amap) {
+      const params = new URLSearchParams({lng,lat,zoom:row?"9":"3",maptype:"roadmap",platform:"pc",src:"geoai-dialect-atlas"});
+      frame.src = "https://www.amap.com/ssr/embed/view?" + params;
+      if (selected) document.querySelector(".basepick").scrollIntoView({block:"nearest"});
+    } else frame.removeAttribute("src");
+  }
+  $("showAmap").onclick = $("homeAmap").onclick = () => showBase(true);
+  $("showOriginal").onclick = () => showBase(false);
+  if (new URLSearchParams(location.search).get("map") === "amap") showBase(true);
+
   function card(row) {
     const article = document.createElement("article");
     if (mode === "word") {
@@ -31,7 +69,12 @@
         const url = new URL("https://uri.amap.com/marker");
         url.search = new URLSearchParams({position:row.longitude + "," + row.latitude,
           name:row.placeName + "（调查地概位）",coordinate:"wgs84",src:"geoai-dialect-atlas",callnative:"0"});
-        link(article, "高德查看调查地", url.href);
+        const locate = el("button", "在图中查看");
+        locate.className = "where";
+        locate.type = "button";
+        locate.onclick = () => showBase(true,row,article);
+        article.append(document.createElement("br"),locate);
+        link(article,"打开高德",url.href);
       }
     } else {
       article.append(el("strong", row.province + "　" + row.name));
@@ -45,6 +88,7 @@
   }
   function render() {
     const q = query.value.trim();
+    if ($("amapName").textContent) showBase(true);
     results.replaceChildren();
     results.scrollTop = 0;
     if (mode === "word" && !index) {

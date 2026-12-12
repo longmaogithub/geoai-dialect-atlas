@@ -10,8 +10,14 @@
     .classnav{height:auto;min-height:62px;position:static;gap:12px;padding:10px 3vw;flex-wrap:wrap}
     .classnav nav{display:flex;gap:18px;align-items:center;font-size:14px;flex-wrap:wrap}
     .classroom{padding:20px 3vw;display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,29vw,455px);gap:24px;align-items:start}
+    .classroom [hidden]{display:none!important}
+    .basepick{margin-bottom:10px;align-items:center}
+    #amap{display:block;width:100%;height:clamp(365px,calc(100dvh - 240px),820px);border:0;background:#fff}
+    #amapName{font-size:14px;color:var(--green)}
+    #evidence button.where{font-size:14px;background:var(--green);color:white;border:none;margin:4px 10px 4px 0;padding:6px 10px}
+    #evidence article.active{border-left:3px solid var(--green);padding-left:10px;background:#fffdf7}
     .classroom figure{min-width:0;margin:0}
-    .classroom img{width:100%;display:block;object-fit:contain;max-height:calc(100dvh - 171px);background:white}
+    .classroom img{width:100%;display:block;object-fit:contain;max-height:calc(100dvh - 235px);background:white}
     .classroom figcaption{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;color:#495c59;font-size:13px;line-height:1.7;padding:10px 0}
     .classroom h1{font:700 30px/1.3 SimSun,serif;letter-spacing:0}
     .classroom button,.classnav button,.classroom input{border:1px solid #9baea9;border-radius:6px;background:#fffdf7;color:var(--ink);padding:7px 12px;min-height:36px;cursor:pointer}
@@ -47,8 +53,16 @@
   </header>
   <main class="classroom">
     <figure>
+      <div class="choices basepick" aria-label="课堂地图选择">
+        <button id="showOriginal" type="button" aria-pressed="true">中国标准地图</button>
+        <button id="showAmap" type="button" aria-pressed="false">高德地图</button>
+        <button id="homeAmap" type="button" hidden>回到全国</button>
+        <span id="amapName" aria-live="polite"></span>
+      </div>
+      <iframe hidden id="amap" title="高德地图 · 可交互视窗" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <img src="assets/china-standard-map-gs2022-4307.jpg" alt="中国地图原图，含南海诸岛附图与地图图例">
-      <figcaption><span>自然资源部 · 中国地图　审图号 GS(2022)4307 号</span><a href="assets/china-standard-map-gs2022-4307.jpg" target="_blank" rel="noopener">打开原图 ↗</a></figcaption>
+      <figcaption id="originalNote"><span>自然资源部 · 中国地图　审图号 GS(2022)4307 号</span><a href="assets/china-standard-map-gs2022-4307.jpg" target="_blank" rel="noopener">打开原图 ↗</a></figcaption>
+      <figcaption id="amapNote" hidden><span>高德地图 · 拖动平移，按住 Ctrl 或 ⌘ 滚轮缩放</span><a href="https://map.amap.com/doc/serviceitem.html" target="_blank" rel="noopener">高德服务条款 ↗</a></figcaption>
       <p id="hint">全国图保留原图和审图号。图旁可查词形和县级资料，选择“进入交互地图”可浏览独立的专题图层。</p>
     </figure>
     <aside aria-label="方言资料">

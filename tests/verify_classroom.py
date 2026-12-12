@@ -38,6 +38,18 @@ def main():
                 page.get_by_role("button", name="继续显示").click()
                 assert page.locator("#evidence article").count() == 80
                 assert not errors and not external, (errors, external)
+                page.get_by_role("button", name="甘薯", exact=True).click()
+                page.get_by_role("button", name="在图中查看").first.click()
+                frame = page.locator("#amap")
+                url = frame.get_attribute("src")
+                assert frame.is_visible() and "https://www.amap.com/ssr/embed/view?" in url
+                assert "zoom=9" in url and "platform=pc" in url and "key=" not in url
+                assert page.locator("#amapName").inner_text()
+                page.click("#homeAmap")
+                assert "zoom=3" in frame.get_attribute("src")
+                page.click("#showOriginal")
+                assert not frame.is_visible() and not frame.get_attribute("src")
+                assert page.locator("figure img").is_visible() and not errors
                 print(width, "OK")
                 page.close()
             browser.close()
