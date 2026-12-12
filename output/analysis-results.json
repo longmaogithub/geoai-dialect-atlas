@@ -66,18 +66,18 @@
       }
     ],
     "lexicon": {
-      "survey_points": 284,
+      "survey_points": 440,
       "records_by_source": {
         "beida1964": 17574,
         "liu2007": 4286,
         "hou2004": 2789,
         "yongziguifan2017": 6020,
-        "mcpdict": 1215
+        "mcpdict": 2330
       },
-      "concepts": 4426,
+      "concepts": 4706,
       "ext_corpus_used": true,
-      "ext_places": 280,
-      "ext_records": 10024,
+      "ext_places": 436,
+      "ext_records": 11139,
       "comparative_filter": {
         "rule": "跨点比较只用受控概念表（两部原词表概念名并集）里的概念，且只用受控概念记录数与受控概念个数都 ≥ 20 的调查点；与原词表调查点同名的扩充调查点并入原词表调查点。",
         "controlled_concepts": 1022,
@@ -88,49 +88,119 @@
         },
         "min_controlled_records": 20,
         "min_controlled_concepts": 20,
-        "places_before_filter": 284,
+        "places_before_filter": 440,
         "places_after_filter": 29,
         "places_with_base_records": 25,
         "places_ext_only": 4,
-        "ext_places": 280,
-        "ext_places_with_records": 246,
+        "ext_places": 436,
+        "ext_places_with_records": 345,
+        "ext_places_with_controlled_records": 126,
         "ext_places_passing_coverage": 15,
         "ext_places_passing_coverage_merged_into_base": 11,
         "ext_places_new_comparative": 4,
-        "ext_records_controlled": 1935,
-        "ext_records_uncontrolled": 8089,
-        "ext_concepts_raw": 3527,
-        "ext_concepts_controlled": 143,
-        "ext_sources_declared": 26,
+        "ext_records_controlled": 2017,
+        "ext_records_controlled_on_comparative_places": 1818,
+        "ext_records_uncontrolled": 9122,
+        "ext_concepts_raw": 3834,
+        "ext_concepts_controlled": 168,
+        "ext_sources_declared": 36,
         "ext_sources_with_records": 3,
         "ext_records_by_source": {
           "hou2004": 2789,
           "yongziguifan2017": 6020,
-          "mcpdict": 1215
+          "mcpdict": 2330
         },
         "ext_concepts_by_source": {
           "hou2004": 140,
-          "mcpdict": 295,
+          "mcpdict": 614,
           "yongziguifan2017": 3109
         },
         "ext_places_by_source": {
           "hou2004": 15,
-          "mcpdict": 137,
+          "mcpdict": 236,
           "yongziguifan2017": 94
         },
         "ext_records_controlled_by_source": {
           "hou2004": 1789,
-          "mcpdict": 69,
+          "mcpdict": 151,
           "yongziguifan2017": 77
+        },
+        "ext_top_controlled_concepts_by_source": {
+          "hou2004": [
+            {
+              "concept": "妻子",
+              "records": 40
+            },
+            {
+              "concept": "死",
+              "records": 40
+            },
+            {
+              "concept": "丈夫",
+              "records": 38
+            },
+            {
+              "concept": "父亲",
+              "records": 37
+            },
+            {
+              "concept": "著凉",
+              "records": 32
+            }
+          ],
+          "mcpdict": [
+            {
+              "concept": "白",
+              "records": 51
+            },
+            {
+              "concept": "扔",
+              "records": 10
+            },
+            {
+              "concept": "托",
+              "records": 8
+            },
+            {
+              "concept": "一定",
+              "records": 6
+            },
+            {
+              "concept": "举",
+              "records": 4
+            }
+          ],
+          "yongziguifan2017": [
+            {
+              "concept": "窗子",
+              "records": 7
+            },
+            {
+              "concept": "休息",
+              "records": 4
+            },
+            {
+              "concept": "嚼",
+              "records": 4
+            },
+            {
+              "concept": "妻子",
+              "records": 3
+            },
+            {
+              "concept": "跑",
+              "records": 3
+            }
+          ]
         },
         "ext_concepts_overlapping_base": {
           "raw": {
-            "beida1964": 97,
-            "liu2007": 61
+            "beida1964": 120,
+            "liu2007": 70
           },
           "after_alias": {
-            "beida1964": 117,
-            "liu2007": 61
+            "beida1964": 138,
+            "liu2007": 70
           }
         },
         "ext_concepts_per_place": {
@@ -2105,7 +2175,7 @@
         "concept": "甘薯",
         "positive_points": 9,
         "attested_sites": 24,
-        "missing_sites": 260,
+        "missing_sites": 416,
         "attested_sites_below_coverage": 1,
         "positive_names": [
           "潮州",
@@ -2129,7 +2199,7 @@
         "concept": "甘薯",
         "positive_points": 2,
         "attested_sites": 24,
-        "missing_sites": 260,
+        "missing_sites": 416,
         "attested_sites_below_coverage": 1,
         "positive_names": [
           "济南",
@@ -2146,7 +2216,7 @@
         "concept": "甘薯",
         "positive_points": 5,
         "attested_sites": 24,
-        "missing_sites": 260,
+        "missing_sites": 416,
         "attested_sites_below_coverage": 1,
         "positive_names": [
           "合肥",
@@ -2166,7 +2236,7 @@
         "concept": "甘薯",
         "positive_points": 2,
         "attested_sites": 24,
-        "missing_sites": 260,
+        "missing_sites": 416,
         "attested_sites_below_coverage": 1,
         "positive_names": [
           "成都",
@@ -2183,7 +2253,7 @@
         "concept": "甘薯",
         "positive_points": 2,
         "attested_sites": 24,
-        "missing_sites": 260,
+        "missing_sites": 416,
         "attested_sites_below_coverage": 1,
         "positive_names": [
           "北京",
@@ -2200,7 +2270,7 @@
         "concept": "马铃薯",
         "positive_points": 3,
         "attested_sites": 18,
-        "missing_sites": 266,
+        "missing_sites": 422,
         "attested_sites_below_coverage": 0,
         "positive_names": [
           "福州",
@@ -2218,7 +2288,7 @@
         "concept": "太阳",
         "positive_points": 18,
         "attested_sites": 31,
-        "missing_sites": 253,
+        "missing_sites": 409,
         "attested_sites_below_coverage": 2,
         "positive_names": [
           "北京",
@@ -2251,7 +2321,7 @@
         "concept": "外公",
         "positive_points": 3,
         "attested_sites": 18,
-        "missing_sites": 266,
+        "missing_sites": 422,
         "attested_sites_below_coverage": 0,
         "positive_names": [
           "北京",
@@ -2271,7 +2341,7 @@
         "concept": "茄子",
         "positive_points": 1,
         "attested_sites": 18,
-        "missing_sites": 266,
+        "missing_sites": 422,
         "attested_sites_below_coverage": 0,
         "positive_names": [
           "苏州"
@@ -2284,7 +2354,7 @@
         "concept": "茄子",
         "positive_points": 1,
         "attested_sites": 18,
-        "missing_sites": 266,
+        "missing_sites": 422,
         "attested_sites_below_coverage": 0,
         "positive_names": [
           "广州"
@@ -2305,7 +2375,7 @@
         "concept": "甘薯",
         "positive_points": 9,
         "attested_sites": 24,
-        "missing_sites": 260,
+        "missing_sites": 416,
         "mean_distance_positive_km": 383.0,
         "mean_distance_negative_km": 1077.0,
         "point_biserial_r_with_distance": -0.6933,
@@ -2316,7 +2386,7 @@
         "concept": "马铃薯",
         "positive_points": 3,
         "attested_sites": 18,
-        "missing_sites": 266,
+        "missing_sites": 422,
         "mean_distance_positive_km": 223.0,
         "mean_distance_negative_km": 915.0,
         "point_biserial_r_with_distance": -0.4944,
@@ -2786,7 +2856,7 @@
     "positive_sites": 9,
     "negative_sites": 15,
     "attested_sites": 24,
-    "missing_sites": 260,
+    "missing_sites": 416,
     "attested_names": [
       "北京",
       "长沙",
@@ -2933,12 +3003,13 @@
     }
   },
   "pending": {
-    "survey_corpus_ext": "已合并 data/survey-corpus-ext.json：280 个扩充调查点里只有 15 个达到跨点比较的覆盖度门槛，合并同名调查点后新增 4 个比较源点。",
+    "survey_corpus_ext": "已合并 data/survey-corpus-ext.json：436 个扩充调查点里 345 个带记录、126 个带受控概念记录，只有 15 个达到跨点比较的覆盖度门槛，合并同名调查点后新增 4 个比较源点。",
     "to_recheck": [
       "全国尺度距离衰减：比较源点只有 29 个，Mantel 检验功效仍然不足。",
       "特征词等语线与方言边界的重合度：只用了记录该概念的调查点，阳性点只有 2–3 个的词形仍是方向性证据。",
       "空间约束聚类的 ARI：k=16 时词汇证据相对纯空间聚类的增益有限。",
-      "历史迁徙通道检验：走廊条数少，随机对照功效有限。"
+      "历史迁徙通道检验：走廊条数少，随机对照功效有限。",
+      "字音类来源（mcpdict）的 concept 字段是字表栏目名，栏目名与受控概念名重名时会被算进受控记录（见 ext_top_controlled_concepts_by_source）；这些记录是单字读音而不是词形，需要逐条判断。"
     ]
   },
   "figures": [
