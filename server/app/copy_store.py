@@ -178,7 +178,8 @@ def replace_document(conn: sqlite3.Connection, document: dict[str, Any], *, acto
 def merge_document(conn: sqlite3.Connection, document: dict[str, Any], *, actor: str = "") -> int:
     count = 0
     for key, value in flatten(document):
-        upsert_entry(conn, key, value, actor=actor)
+        # 只有站点读取的键需要校验类型；其余键（例如 version）原样保留
+        upsert_entry(conn, key, value, actor=actor, validate=copy_schema.is_site_key(key))
         count += 1
     return count
 
