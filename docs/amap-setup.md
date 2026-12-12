@@ -1,6 +1,12 @@
 # 为方言地图启用高德 JS API
 
-[现在打开地图](https://longmaogithub.github.io/geoai-dialect-atlas/)。默认使用高德官方[嵌入地图视野](https://lbs.amap.com/api/uri-api/guide/embedded-map/map-view)，无需注册或填写任何密钥。方言图层和检索可直接使用。切换到 JS API 后，拖动时由高德引擎连续更新底图，页面入口和操作保持一致。
+[打开主站并连接高德地图](https://longmaogithub.github.io/geoai-dialect-atlas/?configure=1#atlas)。主站通过高德 JS API 2.0 载入一张底图。地图、时间轴、检索和分区共用同一视野。
+
+## 已经有 Web 端 Key 和安全密钥
+
+在自己的电脑上点击上方链接，将同一应用的 Web 端 Key 和安全密钥分别填入两个输入框，再点「连接地图」。也可在首页地图下方点「连接高德」。如果输入错误，点「断开 / 重连」重新填写。
+
+临时调试时参数随当前页面供高德 SDK 使用。项目不将参数写入链接、本地存储、仓库或站点文件。刷新网页后需要重新填写。避免在别人的设备上输入，不要投屏展示控制台或密钥。浏览器端配置可以被当前页面的脚本或调试工具读取。面向所有访客的部署请使用第 2 步的安全代理。
 
 ## 1　申请 Web 端 Key
 
@@ -16,7 +22,7 @@
 
 [GitHub Pages 是静态托管](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)，无法替网页安全保存运行时的私密参数。通过构建脚本把 GitHub Secret 写入公开 JS 也会使它可见。
 
-如果已有学校或自己的 HTTPS 服务器，可以按[高德官方的代理配置示例](https://lbs.amap.com/api/javascript-api-v2/guide/abc/jscode)配置 Nginx。没有可用服务器时，保持第 3 步的两个参数为空就能继续使用免密钥地图。
+如果已有学校或自己的 HTTPS 服务器，可以按[高德官方的代理配置示例](https://lbs.amap.com/api/javascript-api-v2/guide/abc/jscode)配置 Nginx。个人在浏览器临时调试时，跳过第 2、3 步。
 
 - 在自己管理的 HTTPS 域名下设置路径 `/_AMapService/`。按官方示例去掉这个前缀，转发给固定的 `https://restapi.amap.com/`。安全密钥由服务端加入转发参数 `jscode`，从服务器私有配置读取。不要记录带密钥的请求地址。
 - 限定接受本项目的 Web Key、允许的请求路径及请求速率。代理和网页分属两个域名时，在代理端允许来源 `https://longmaogithub.github.io`，并按需处理跨域预检。避免将该服务开放为任意 URL 代理。
@@ -41,5 +47,4 @@ window.ATLAS_AMAP = {
 
 - 如果提示 `INVALID_USER_DOMAIN`，核对 Web 端 Key 的域名白名单和实际访问域名。
 - 如果出现鉴权或跨域错误，先检查平台类型、Key 与密钥是否成对，再核对代理路径、证书与允许来源。
-- 如果要恢复免密钥方式，把两个参数都改回空字符串并保存。地图数据、词汇检索和时间轴不受影响。
-
+- 如果要改回本人临时连接，把两个参数都改回空字符串，刷新后在网页中填写。未连接时保留专题资料与检索，不从其他服务加载底图。

@@ -8,7 +8,7 @@
 点位与高德视野的叠加位置、点击资料点的气泡、五个时期切换、底图署名和唯一性、
 断网和加载失败时的状态、从词语检索定位到地图。
 
-以本地 HTML 模拟高德视野，核对视野参数与独立投影结果，不访问在线服务。
+以本地 JS API 测试替身模拟高德视野，核对视野参数与独立投影结果，不访问在线服务。
 截图写入 output/map-verify/。
 """
 import argparse
@@ -32,7 +32,24 @@ if hasattr(sys.stdout, "reconfigure"):
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "output" / "map-verify"
-VIEW_RE = re.compile(r"https://www\.amap\.com/ssr/embed/view\?")
+VIEW_RE = re.compile(r"https://webapi\.amap\.com/maps\?")
+SDK = """
+window.AMap={Map:class {
+  constructor(host,cfg) {
+    this.host=host;
+    this.events={};
+    this.setZoomAndCenter(cfg.zoom,cfg.center);
+    setTimeout(()=>this.events.complete?.(),0);
+  }
+  on(name, fn) {this.events[name]=fn;}
+  destroy() {delete this.host.dataset.ready;this.events={};}
+  setZoomAndCenter(z,[lng,lat]) {
+    Object.assign(this.host.dataset,{z,lng,lat,ready:"yes"});
+    this.host.addEventListener("mockerror",()=>this.events.error?.(),{once:true});
+    window.reportCamera?.(z,lng,lat);
+  }
+}};
+"""
 
 
 # 分散在不同区域的已知地点，用来核对投影和叠加位置。
@@ -134,15 +151,11 @@ def load_marks():
 
 def make_view_handler(state, marks):
     def handler(route):
-        parsed = urlparse(route.request.url)
-        query = parse_qs(parsed.query)
-        z = int(query["zoom"][0])
-        x, y = float(query["lng"][0]), float(query["lat"][0])
-        state["requests"].append((parsed.hostname, z, x, y))
-        if state["mode"] in ("hang", "fail"):
+        assert parse_qs(urlparse(route.request.url).query)["key"] == ["unit-test"]
+        if state["mode"] == "hang":
             state.setdefault("pending", []).append(route)
             return
-        route.fulfill(status=200, content_type="text/html", body="<title>模拟视野</title><body style='background:#f4f1e8'>")
+        route.fulfill(status=200, content_type="text/javascript", body=SDK)
     return handler
 
 
@@ -194,8 +207,8 @@ def point_selector(name):
 
 def views(page):
     return page.evaluate(
-        """() => [...document.querySelectorAll('#geoBase iframe.ready')].map(frame => ({
-            z: Number(new URL(frame.src).searchParams.get('zoom')), host: new URL(frame.src).hostname
+        """() => [...document.querySelectorAll('#geoBase[data-ready]')].map(el=>({
+            z:Number(el.dataset.z),host:"webapi.amap.com"
         }))"""
     )
 
@@ -230,6 +243,11 @@ def click_point(page, name):
 def open_page(context, base, state, marks, json_mode="file", block_leaflet=False):
     page = context.new_page()
     log = attach_error_log(page)
+    code = (REPO / "amap-base.js").read_text(encoding="utf8")
+    code = code.replace('webKey: "", serviceHost: ""',
+                        'webKey: "unit-test", serviceHost: "https://proxy.example.org/_AMapService"')
+    page.route("**/amap-base.js", lambda route: route.fulfill(content_type="text/javascript",body=code))
+    page.expose_function("reportCamera", lambda z,x,y:state["requests"].append(("webapi.amap.com",z,x,y)))
     page.route(VIEW_RE, make_view_handler(state, marks))
     if json_mode == "fail":
         page.route("**/data/lexicon-records.json", lambda route: route.fulfill(status=500, body="fail"))
@@ -258,7 +276,7 @@ def test_desktop(context, base, state, marks, report):
             const rect = attr.getBoundingClientRect();
             return {
                 hasL: !!window.L, version: window.L && window.L.version,
-                tiles: document.querySelectorAll('#geoBase iframe.ready').length,
+                tiles: document.querySelectorAll('#geoBase[data-ready]').length,
                 regions: document.querySelectorAll('.region-shape').length,
                 transitions: document.querySelectorAll('.contact-shape.contact-band').length,
                 lines: document.querySelectorAll('.contact-shape.contact-line').length,
@@ -409,7 +427,7 @@ def test_desktop(context, base, state, marks, report):
         level_rows.append(f"z{zoom} {detail['level']} 区域{detail['regions']} 线{detail['lines']} 点名{detail['labels']} 视野{zs}")
         page.screenshot(path=str(OUT / f"desktop-{level}.png"))
     report.check("桌面：全国/城区/街巷三个尺度按需加载不同细节", level_ok, "；".join(level_rows))
-    requested = sorted({z for host, z, _, _ in state["requests"] if host == "www.amap.com"})
+    requested = sorted({z for host, z, _, _ in state["requests"] if host == "webapi.amap.com"})
     report.check("桌面：不同尺度请求不同级别的视野", {5, 11, 16}.issubset(set(requested)), f"已请求级别 {requested}")
 
     # 点击调查点
@@ -513,10 +531,10 @@ def test_desktop(context, base, state, marks, report):
             page.evaluate("([lat,lon,z])=>atlasMap.map.setView([lat+.0002,lon+.0003],z,{animate:false}) && true", [lat,lon,zoom])
             wait_idle(page)
             measured = page.evaluate("""selector => {
-                const frame = document.querySelector('#geoBase iframe.ready');
-                const params = new URL(frame.src).searchParams, r = frame.getBoundingClientRect();
+                const frame = document.querySelector('#geoBase[data-ready]');
+                const params = frame.dataset, r = frame.getBoundingClientRect();
                 const dot = document.querySelector(selector).getBoundingClientRect();
-                return [+params.get('lng'),+params.get('lat'),+params.get('zoom'),
+                return [+params.lng,+params.lat,+params.z,
                         dot.left+dot.width/2-r.left-r.width/2, dot.top+dot.height/2-r.top-r.height/2];
             }""", point_selector(name))
             cx,cy,z,dx,dy=measured
@@ -553,16 +571,14 @@ def test_desktop(context, base, state, marks, report):
     pin_after = page.evaluate("() => document.querySelectorAll('.leaflet-tooltip.search-pin-label').length")
     report.check("桌面：关闭气泡后定位标记消失", pin_after == 0)
 
-    report.check("桌面：单图、单来源、无其他地图入口",
-                 page.locator("iframe").count()==1 and not page.locator("#basemapSwitcher,.standard-map").count()
-                 and all(h=="www.amap.com" for h, *_ in state["requests"]))
+    page.click("#clearSearch")
+    report.check("桌面：单个 JS API 底图，无嵌入页或其他底图入口",
+                 not page.locator("iframe,#basemapSwitcher,.standard-map").count()
+                 and page.locator("#geoBase[data-ready]").count()==1
+                 and page.locator('script[src^="https://webapi.amap.com/maps"]').count()==1)
     page.evaluate("() => { atlasMap.map.setZoom(18.4,{animate:false}); }")
     wait_idle(page)
-    scale = page.evaluate("""() => {
-        const f=document.querySelector("#geoBase iframe");
-        return f.getBoundingClientRect().width/f.width;
-    }""")
-    report.check("桌面：高德视野按小数缩放级别同步",abs(scale-2**.4)<1e-5)
+    report.check("桌面：高德视野按小数缩放级别同步",abs(views(page)[0]["z"]-18.4)<1e-5)
 
     # 加载失败与重试
     log["errors"].clear()
@@ -570,7 +586,7 @@ def test_desktop(context, base, state, marks, report):
     beijing = next(point for point in info["points"] if point["name"] == "北京")
     page.evaluate("([lat, lng]) => { window.atlasMap.map.setView([lat, lng], 13, { animate: false }); }", [beijing["latitude"], beijing["longitude"]])
     page.wait_for_timeout(380)
-    page.locator("#geoBase iframe").dispatch_event("error")
+    page.locator("#geoBase").dispatch_event("mockerror")
     page.wait_for_function("() => !document.getElementById('basemapStatus').hidden", timeout=10000)
     failed = page.evaluate(
         """() => ({
@@ -595,7 +611,7 @@ def test_desktop(context, base, state, marks, report):
     wait_idle(page)
     page.wait_for_timeout(300)
     recovered = page.evaluate(
-        """() => ({ hidden: document.getElementById('basemapStatus').hidden, tiles: document.querySelectorAll('#geoBase iframe.ready').length })"""
+        """() => ({ hidden: document.getElementById('basemapStatus').hidden, tiles: document.querySelectorAll('#geoBase[data-ready]').length })"""
     )
     report.check("桌面：重试后底图恢复", recovered["hidden"] and recovered["tiles"] > 0, f"{recovered['tiles']} 张视野")
     log["errors"].clear()
@@ -632,11 +648,11 @@ def test_timeout(context, base, state, marks, report):
         report.check("桌面：底图迟迟不返回时显示超时状态", "底图加载超时" in text, text.replace("\n", "｜"))
         # 补发挂起的视野：超时提示应当随视野载入自动消失。
         for route in state.pop("pending", []):
-            route.fulfill(status=200, content_type="text/html", body="<title>模拟视野</title>")
+            route.fulfill(status=200, content_type="text/javascript", body=SDK)
         recovered = page.wait_for_function("() => document.getElementById('basemapStatus').hidden", timeout=8000)
         report.check(
             "桌面：超时后视野返回时提示自动消失",
-            bool(recovered) and page.evaluate("() => document.querySelectorAll('#geoBase iframe.ready').length") > 0,
+            bool(recovered) and page.evaluate("() => document.querySelectorAll('#geoBase[data-ready]').length") > 0,
         )
         report.check("桌面：超时状态下没有脚本错误", not log["pageerrors"], "；".join(log["pageerrors"])[:200])
     finally:

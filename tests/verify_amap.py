@@ -1,55 +1,78 @@
-"""单一高德底图。使用模拟响应，不在自动测试中发送真实 Key。"""
+"""高德 JS API 单图、内存输入、刷新清除、代理注入和无凭据行为。全部请求由本地响应模拟。"""
 from playwright.sync_api import sync_playwright
-from verify_map import REPO, start_server, open_page, load_marks, wait_points, wait_idle
+from verify_map import REPO, start_server, wait_points, wait_idle, SDK, VIEW_RE
+
+KEY, DEMO = "demo-user-public-key", "session-only-example"
+PROXY = "https://proxy.example.org/_AMapService"
 
 
-def exercise(browser, base):
-    context = browser.new_context(viewport={"width": 1200, "height": 840})
-    raw = (REPO / "amap-base.js").read_text(encoding="utf8")
-    i = raw.index("window.ATLAS_AMAP = ")
-    configured = raw[:i] + 'window.ATLAS_AMAP = {webKey:"test", serviceHost:"https://proxy.example.org/_AMapService"};' + raw[raw.index(";", i)+1:]
-    context.route("**/amap-base.js", lambda route: route.fulfill(content_type="text/javascript",body=configured))
+def exercise(browser, base, width, shared=False):
+    ctx = browser.new_context(viewport={"width":width, "height":840})
+    page=ctx.new_page()
+    page.set_default_timeout(6000)
+    errors, requests = [], []
+    page.on("pageerror", lambda e:errors.append(str(e)))
+    page.on("request",lambda r:requests.append(r.url))
+    if shared:
+        src=(REPO / "amap-base.js").read_text(encoding="utf8")
+        src=src.replace('webKey: "", serviceHost: ""',f'webKey: "{KEY}", serviceHost: "{PROXY}"')
+        page.route("**/amap-base.js", lambda r:r.fulfill(content_type="text/javascript",body=src))
     def fake(route):
-        assert "key=test" in route.request.url and "jscode" not in route.request.url
-        route.fulfill(content_type="text/javascript",body="""
-        if(window._AMapSecurityConfig.serviceHost !== 'https://proxy.example.org/_AMapService') throw Error('serviceHost');
-        window.AMap = { Map: class {
-          constructor(host, config) { this.host=host; this.setZoomAndCenter(config.zoom,config.center); }
-          on(type,fn) { if (type==='complete') fn(); }
-          setZoomAndCenter(zoom, center) {
-            this.host.dataset.level=String(zoom);
-            this.host.dataset.position=center.join(',');
-          }
-        }};
-        """)
-    context.route("https://webapi.amap.com/maps?*", fake)
-    state = {"mode":"ok","requests":[]}
-    page, log = open_page(context, base + "classroom.html?map=amap", state, load_marks())
+        assert "v=2.0&key="+KEY in route.request.url
+        expected = "serviceHost" if shared else "securityJsCode"
+        header = f"if(window._AMapSecurityConfig.{expected} !== '{PROXY if shared else DEMO}') throw Error('credentials');"
+        route.fulfill(content_type="text/javascript",body=header+SDK)
+    page.route(VIEW_RE,fake)
+    page.goto(base+("/classroom.html?map=amap" if shared else "/?configure=1#atlas"))
     wait_points(page)
-    assert page.url.endswith("/#atlas")
-    assert page.locator("#geoBase iframe,.standard-map,#basemapSwitcher").count() == 0
-    assert not state["requests"]
+    assert page.url.endswith("/#atlas"),page.url
+    assert not page.locator("iframe,.standard-map,#basemapSwitcher").count()
+    if not shared:
+        assert not [url for url in requests if url.startswith("https:")]
+        form = page.locator("#amapSetup")
+        assert form.is_visible()
+        assert form.evaluate("el=>el.scrollWidth<=el.clientWidth")
+        form.locator("#amapKey").fill(KEY)
+        form.locator("#amapCode").fill(KEY)
+        form.locator("button[type=submit]").click()
+        assert form.get_by_role("alert").is_visible()
+        form.locator("#amapCode").fill(DEMO)
+        form.locator("button[type=submit]").click()
+        assert not form.is_visible()
+        assert form.locator("#amapCode").input_value()==""
+    page.wait_for_selector("#geoBase[data-ready]")
     page.evaluate("() => {atlasMap.map.setView([32.04,118.78], 11.5, {animate:false})}")
     wait_idle(page)
-    geo = page.locator("#geoBase")
-    assert float(geo.get_attribute("data-level")) == 11.5
-    coords = geo.get_attribute("data-position")
-    lng, lat = map(float, coords.split(","))
-    assert 118.782 < lng < 118.788 and 32.034 < lat < 32.041, coords
+    geo=page.locator("#geoBase")
+    assert float(geo.get_attribute("data-z")) == 11.5
+    lng,lat=[float(geo.get_attribute("data-"+k)) for k in ("lng","lat")]
+    assert 118.782<lng<118.788 and 32.034<lat<32.041, (lng,lat)
     page.locator("#timeline button").nth(1).click()
-    assert geo.get_attribute("data-position") == coords
-    assert not log["pageerrors"] and not log["errors"], log
-    print("PASS 旧链接转入主站，JS API 代理先于地图初始化，视野受同一主图驱动")
-    context.close()
+    assert float(geo.get_attribute("data-lng"))==lng
+    assert not errors,errors
+    assert len([url for url in requests if VIEW_RE.match(url)])==1
+    assert not any(DEMO in url or "/ssr/embed" in url for url in requests)
+    if not shared:
+        assert DEMO not in page.evaluate("JSON.stringify([localStorage,sessionStorage])")
+        page.reload()
+        wait_points(page)
+        assert page.locator("#amapGate").is_visible()
+        assert not page.locator("#geoBase[data-ready]").count()
+        assert len([url for url in requests if VIEW_RE.match(url)])==1
+        page.click("#amapGate")
+        assert form.is_visible() and form.locator("#amapCode").input_value()==""
+    print("PASS",width,"安全代理和旧入口" if shared else "单页输入，单图，切换，刷新清除")
+    ctx.close()
 
 
 if __name__ == "__main__":
-    server, base = start_server()
+    server,base=start_server()
     try:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch()
-            exercise(browser, base + "/")
+            browser=pw.chromium.launch()
+            for width in (1280,390,320):
+                exercise(browser,base,width)
+            exercise(browser,base,1200,True)
             browser.close()
     finally:
         server.shutdown()
-

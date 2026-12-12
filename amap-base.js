@@ -1,8 +1,6 @@
-// 可选 Web 端 Key 和代理地址。绝对不要把安全密钥写入这个文件。
+// 公开部署可填写受域名限制的 Web 端 Key 与已配置好的 HTTPS 代理。禁止在此填写安全密钥。
 window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
 
-/* 高德 URI 地图视野是唯一的地理底图。Leaflet 处理专题图、相机和输入，
- * 不读写跨域地图内部内容，不调用非公开瓦片服务。 */
 (() => {
   "use strict";
   const uri = "https://www.amap.com/ssr/embed/view";
@@ -42,124 +40,177 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
     return L.extend({}, L.CRS.EPSG3857, { code: "GCJ02:WebMercator", projection });
   }
 
-  // 可选配置只包含浏览器公开 Key 与服务代理的 HTTPS 地址，安全密钥只存在服务端。
+
+  function validProxy(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password &&
+        !url.search && !url.hash && url.pathname === "/_AMapService";
+    } catch { return false; }
+  }
+
   function attach(map, host, status) {
     const cfg = window.ATLAS_AMAP || {};
-    if (!cfg.webKey || !cfg.serviceHost) return embed(map, host, status);
-    const address = new URL(cfg.serviceHost);
-    if (address.protocol !== "https:" || address.username || address.password ||
-        address.search || address.hash || address.pathname !== "/_AMapService") {
-      return embed(map, host, status);
+    const caption = document.getElementById("basemapCaption");
+    const open = document.createElement("button");
+    open.className = "reload-base";
+    open.id = "configureAmap";
+    open.textContent = "连接高德";
+    open.type = "button";
+    caption.append(open);
+    const access = document.createElement("button");
+    access.id = "amapGate";
+    access.type = "button";
+    access.textContent = "连接高德地图 · 输入 Web 端 Key";
+    access.style.cssText = "position:absolute;z-index:38;left:50%;bottom:68px;transform:translateX(-50%);width:max-content;max-width:92%;padding:12px 18px;color:white;background:#215e57;border:2px solid white;box-shadow:0 3px 15px #18372f33;border-radius:9px;font-size:14px;cursor:pointer";
+    host.parentElement.append(access);
+    const dialog = document.createElement("dialog");
+    dialog.id = "amapSetup";
+    dialog.setAttribute("aria-labelledby", "amapSetupTitle");
+    dialog.innerHTML = `
+      <style>
+        #amapSetup { color:#152725;background:#fffcf5;border:1px solid #b0c3b9;border-radius:14px;padding:22px;width:min(418px,91vw);max-height:90dvh;box-sizing:border-box;overflow:auto; }
+        #amapSetup::backdrop { background:#10272480 }
+        #amapSetup h2 { font:700 23px/1.3 SimSun,serif;margin:0 0 10px; }
+        #amapSetup p { color:#425e56;font-size:13px;line-height:1.65;margin:10px 0; }
+        #amapSetup label { display:block;font-size:14px;margin:14px 0 5px;font-weight:600; }
+        #amapSetup input { display:block;width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1px solid #829d94;border-radius:6px; }
+        #amapSetup a { text-decoration:underline;text-underline-offset:3px; }
+        #amapSetup menu { display:flex;gap:10px;justify-content:flex-end;padding:0;margin:16px 0 0; }
+        #amapSetup button { cursor:pointer;border-radius:7px;border:1px solid #adc1b6;padding:9px 15px;background:transparent;color:#214f46;font-size:14px; }
+        #amapSetup button[type=submit] { color:white;background:#245f55;border-color:#245f55; }
+      </style>
+      <form autocomplete="off" method="dialog">
+        <h2 id="amapSetupTitle">连接高德地图</h2>
+        <p>从<a href="https://console.amap.com/dev/key/app" target="_blank" rel="noopener noreferrer">高德控制台</a>复制同一个 Web 端（JS API）应用的两项配置。域名白名单填 longmaogithub.github.io。</p>
+        <label for="amapKey">Web 端 Key</label>
+        <input id="amapKey" type="password" required autocomplete="off" spellcheck="false" maxlength="96">
+        <label for="amapCode">安全密钥（securityJsCode）</label>
+        <input id="amapCode" type="password" required autocomplete="off" spellcheck="false" maxlength="96">
+        <p>仅在本人设备上临时调试。配置留在本页内存中，供高德 JS API 鉴权。刷新页面后重新填写。不要在公共电脑上输入。</p>
+        <p><a href="https://github.com/longmaogithub/geoai-dialect-atlas/blob/main/docs/amap-setup.md" target="_blank" rel="noopener noreferrer">查看全站安全代理配置</a></p>
+        <p role="alert" style="color:#943b22" hidden></p>
+        <menu><button type="button">取消</button><button type="submit">连接地图</button></menu>
+      </form>`;
+    document.body.append(dialog);
+    const form = dialog.querySelector("form");
+    const error = form.querySelector("[role=alert]");
+    let local = null, layer = null, loader = null, timer, raf, generation = 0;
+    function configure() {
+      if (layer || loader) {
+        if (!confirm("重新配置会刷新页面并清除本次临时输入，继续吗？")) return;
+        const url = new URL(location.href);
+        url.searchParams.set("configure","1");
+        location.replace(url.href);
+        return;
+      }
+      error.hidden=true;
+      dialog.showModal();
     }
-    let layer, loader, timeout, raf;
+    access.onclick = open.onclick = configure;
+    form.querySelector("[type=button]").onclick = () => dialog.close();
+    dialog.addEventListener("close", () => form.reset());
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const webKey = form.querySelector("#amapKey").value.trim();
+      const code = form.querySelector("#amapCode").value.trim();
+      if (![webKey, code].every(val => /^[a-zA-Z0-9_-]{16,96}$/.test(val)) || code === webKey) {
+        error.textContent = "请核对 Web 端 Key 和安全密钥，分别填写两项，不要带引号或空格。";
+        error.hidden=false;
+        return;
+      }
+      local = {webKey, code};
+      form.reset();
+      dialog.close();
+      start();
+    });
+
     function center() {
-      const q = gcj(map.getCenter());
-      return [q.lng, q.lat];
+      const p = gcj(map.containerPointToLatLng(map.getSize().divideBy(2)));
+      return [p.lng,p.lat];
     }
     function sync() {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        if (layer) layer.setZoomAndCenter(map.getZoom(), center(), true, 0);
+        if (!layer) return;
+        try { layer.setZoomAndCenter(map.getZoom(),center(),true,0); }
+        catch { finish("error"); }
       });
     }
-    function fail() {
-      clearTimeout(timeout);
-      status("error");
-    }
-    function init() {
-      try {
-        layer = new AMap.Map(host, {
-          viewMode:"2D", center:center(), zoom:map.getZoom(), zooms:[3,19], resizeEnable:true,
-          dragEnable:false, zoomEnable:false, rotateEnable:false, keyboardEnable:false,
-          doubleClickZoom:false, scrollWheel:false, touchZoom:false, animateEnable:false
-        });
-        layer.on("complete", () => {clearTimeout(timeout);status("");sync();});
-        layer.on("error",fail);
-      } catch { fail(); }
+    function finish(result) {
+      clearTimeout(timer);
+      host.setAttribute("aria-busy","false");
+      open.textContent = local ? "断开 / 重连" : "连接高德";
+      status(result);
     }
     function start() {
-      clearTimeout(timeout);
+      const shared = cfg.webKey && validProxy(cfg.serviceHost);
+      if (!local && !shared) {
+        status("");
+        if (!dialog.open && !access.hidden) configure();
+        return;
+      }
+      const ticket = ++generation;
+      clearTimeout(timer);
+      cancelAnimationFrame(raf);
       if (loader) loader.remove();
-      if (layer) {layer.destroy();layer=null;}
+      if (layer) { layer.destroy(); layer=null; }
+      access.hidden = true;
+      open.textContent = local ? "断开 / 重连" : "连接高德";
       status("");
-      timeout = setTimeout(() => status("timeout"),12000);
+      host.setAttribute("aria-busy","true");
+      const fail = () => { if (generation === ticket) finish("error"); };
+      timer = setTimeout(() => finish("timeout"),12000);
+      function init() {
+        if (generation !== ticket) return;
+        try {
+          layer = new AMap.Map(host, {
+            viewMode:"2D", center:center(), zoom:map.getZoom(), zooms:[3,19], resizeEnable:true,
+            dragEnable:false, zoomEnable:false, rotateEnable:false, keyboardEnable:false,
+            doubleClickZoom:false, scrollWheel:false, touchZoom:false, animateEnable:false
+          });
+          layer.on("complete", () => {
+            if (generation !== ticket) return;
+            finish("");
+            sync();
+          });
+          layer.on("error", fail);
+          sync();
+        } catch { fail(); }
+      }
       if (window.AMap && window.AMap.Map) { init(); return; }
-      window._AMapSecurityConfig = {serviceHost:address.href};
+      window._AMapSecurityConfig = local
+        ? {securityJsCode:local.code}
+        : {serviceHost:cfg.serviceHost};
       loader = document.createElement("script");
-      loader.src = "https://webapi.amap.com/maps?v=2.0&key="+encodeURIComponent(cfg.webKey);
+      loader.src = "https://webapi.amap.com/maps?v=2.0&key="+encodeURIComponent(local ? local.webKey : cfg.webKey);
       loader.onload = init;
       loader.onerror = fail;
       document.head.appendChild(loader);
     }
-    map.on("move resize moveend", sync);
-    start();
-    return start;
-  }
-
-  function embed(map, host, status) {
-    let active, settle, timeout;
-    const place = () => {
-      if (!active) return;
-      const {frame, center, z} = active;
-      const xy = map.latLngToContainerPoint(center);
-      const scale = map.getZoomScale(map.getZoom(), z);
-      const delta = xy.subtract(map.getSize().divideBy(2));
-      frame.style.transform = "translate("+delta.x+"px,"+delta.y+"px) scale("+scale+")";
-    };
-    function update(force=false) {
-      window.clearTimeout(settle);
-      if (!navigator.onLine) return;
-      const size = map.getSize();
-      if (!size.x || !size.y) return;
-      const center = map.containerPointToLatLng(size.divideBy(2));
-      const camera = gcj(center);
-      const z = Math.min(18, Math.max(3, Math.round(map.getZoom())));
-      const scale = map.getZoomScale(map.getZoom(),z);
-      const params = new URLSearchParams({
-        lng:camera.lng.toFixed(8), lat:camera.lat.toFixed(8), zoom:z,
-        platform:"pc", maptype:"roadmap", src:"geoai-dialect-atlas"
-      });
-      const src = uri+"?"+params;
-      if (!force && active && active.frame.src === src && active.scale === scale &&
-          active.size.equals(size)) return;
-      const frame = document.createElement("iframe");
-      frame.title = "高德地图 · 现代地名";
-      frame.tabIndex = -1;
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.width = Math.round(size.x/scale);
-      frame.height = Math.round(size.y/scale);
-      frame.style.left = (size.x-frame.width)/2+"px";
-      frame.style.top = (size.y-frame.height)/2+"px";
-      frame.style.transform = "scale("+scale+")";
-      host.setAttribute("aria-busy", "true");
-      // 只保留一个视野，避免拖动时向浏览器的后退记录写入 URL。
-      active = {frame, center, z, size, scale};
-      clearTimeout(timeout);
-      timeout = setTimeout(() => status("timeout"), 12000);
-      status("");
-      frame.addEventListener("load", () => {
-        if (frame !== active.frame) return;
-        clearTimeout(timeout);
-        host.setAttribute("aria-busy", "false");
-        frame.classList.add("ready");
-        status("");
-      });
-      frame.addEventListener("error", () => {
-        if (frame !== active.frame) return;
-        clearTimeout(timeout);
-        status("error");
-      });
-      frame.src = src;
-      host.replaceChildren(frame);
-    }
-    function schedule() {
-      clearTimeout(settle);
-      settle = setTimeout(update, 140);
-    }
-    map.on("movestart",()=>clearTimeout(settle));
-    map.on("move", place).on("moveend resize", schedule);
-    update();
-    return () => update(true);
+    host.style.isolation="isolate";
+    host.style.setProperty("position","absolute","important");
+    map.on("move resize moveend",sync);
+    const url = new URL(location.href);
+    const wantsSettings = url.searchParams.get("configure")==="1";
+    if (wantsSettings) {
+      url.searchParams.delete("configure");
+      history.replaceState(null,"",url);
+      configure();
+    } else if (cfg.webKey && validProxy(cfg.serviceHost)) start();
+    window.addEventListener("pagehide", () => {
+      if (!local) return;
+      generation++;
+      clearTimeout(timer);
+      cancelAnimationFrame(raf);
+      form.reset();
+      local=null;
+      delete window._AMapSecurityConfig;
+      if (layer) layer.destroy();
+      layer=null;
+    });
+    window.addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
+    return () => { if (local || cfg.webKey) start(); else configure(); };
   }
   window.AtlasBase = {crs, attach};
 })();
