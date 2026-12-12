@@ -6,7 +6,7 @@ KEY, DEMO = "demo-user-public-key", "session-only-example"
 PROXY = "https://proxy.example.org/_AMapService"
 
 
-def exercise(browser, base, width, shared=False):
+def exercise(browser, base, width, shared=False, automatic=False):
     ctx = browser.new_context(viewport={"width":width, "height":840})
     page=ctx.new_page()
     page.set_default_timeout(6000)
@@ -16,7 +16,11 @@ def exercise(browser, base, width, shared=False):
     if shared:
         src=(REPO / "amap-base.js").read_text(encoding="utf8")
         src=src.replace('webKey: "", serviceHost: ""',f'webKey: "{KEY}", serviceHost: "{PROXY}"')
-        page.route("**/amap-base.js", lambda r:r.fulfill(content_type="text/javascript",body=src))
+        if automatic:
+            src=src.replace(f'webKey: "{KEY}"','webKey: ""')
+            page.route("https://proxy.example.org/atlas-config.json",lambda r:r.fulfill(
+                json={"webKey":KEY},headers={"access-control-allow-origin":"*"}))
+        page.route("**/amap-base.js*", lambda r:r.fulfill(content_type="text/javascript",body=src))
     def fake(route):
         assert "v=2.0&key="+KEY in route.request.url
         expected = "serviceHost" if shared else "securityJsCode"
@@ -51,12 +55,18 @@ def exercise(browser, base, width, shared=False):
         page.mouse.move(x,y)
         wait_idle(page)
         initial=float(geo.get_attribute("data-z"))
+        if automatic:
+            assert page.locator("#amapGate").is_hidden()
+            assert page.locator("#configureAmap").is_hidden()
+            assert page.locator("#amapSetup").is_hidden()
+            assert any(url.endswith("atlas-config.json") for url in requests)
         for delta in [-120,-120,120]:
             page.mouse.wheel(0,delta)
             wait_idle(page)
             actual=float(geo.get_attribute("data-z"))
             target=page.evaluate("atlasMap.map.getZoom()")
             assert abs(target-actual)<1e-5 and (actual-initial)*delta<0,(initial,actual,target)
+            assert f"{actual:.1f}" in page.locator("#amapLevel").inner_text()
             initial=actual
         before=float(geo.get_attribute("data-lng"))
         page.mouse.down()
@@ -97,6 +107,7 @@ if __name__ == "__main__":
             for width in (1280,390,320):
                 exercise(browser,base,width)
             exercise(browser,base,1200,True)
+            exercise(browser,base,1366,True,True)
             browser.close()
     finally:
         server.shutdown()

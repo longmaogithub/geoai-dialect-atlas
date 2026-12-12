@@ -6,7 +6,7 @@
     <meta name="description" content="基于GeoAI的可互动中国汉语方言演变动态地图" />
     <title>中国汉语方言演变动态地图</title>
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=camera3" />
   </head>
   <body>
     <header class="topbar">
@@ -237,7 +237,7 @@
           </p>
           <h3 class="about-subhead">底图、坐标系与地名</h3>
           <p>
-            高德地图提供现代地名、道路和水系。方言分区、资料点与迁徙方向都叠加在同一张地图上。调查点和历史资料保留 WGS84 经纬度，显示时统一换算到高德地图的 GCJ-02 坐标。切换时期只更新专题资料，底图始终表示今天的地理环境。
+            高德地图提供现代地名、道路和水系。地图下方标出高德实际返回的缩放级别。方言分区、资料点与迁徙方向都叠加在同一张地图上。调查点和历史资料保留 WGS84 经纬度，显示时统一换算到高德地图的 GCJ-02 坐标。切换时期只更新专题资料，底图始终表示今天的地理环境。
           </p>
         </div>
         <aside class="paper-card">
@@ -258,12 +258,12 @@
     <script src="vendor/leaflet/leaflet.js"></script>
     <script src="data/atlas-data.js"></script>
     <script src="data/dialect-atlas.js"></script>
-    <script src="lexicon-search.js"></script>
-    <script src="amap-base.js"></script>
-    <script src="map.js"></script>
+    <script src="lexicon-search.js?v=camera3"></script>
+    <script src="amap-base.js?v=camera3"></script>
+    <script src="map.js?v=camera3"></script>
     <script src="data/contact-study.js"></script>
-    <script src="contact-study.js"></script>
-    <script src="app.js"></script>
-    <script src="dialect-panel.js"></script>
+    <script src="contact-study.js?v=camera3"></script>
+    <script src="app.js?v=camera3"></script>
+    <script src="dialect-panel.js?v=camera3"></script>
   </body>
 </html>

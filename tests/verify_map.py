@@ -253,7 +253,7 @@ def open_page(context, base, state, marks, json_mode="file", block_leaflet=False
     code = (REPO / "amap-base.js").read_text(encoding="utf8")
     code = code.replace('webKey: "", serviceHost: ""',
                         'webKey: "unit-test", serviceHost: "https://proxy.example.org/_AMapService"')
-    page.route("**/amap-base.js", lambda route: route.fulfill(content_type="text/javascript",body=code))
+    page.route("**/amap-base.js*", lambda route: route.fulfill(content_type="text/javascript",body=code))
     page.expose_function("reportCamera", lambda z,x,y:state["requests"].append(("webapi.amap.com",z,x,y)))
     page.route(VIEW_RE, make_view_handler(state, marks))
     if json_mode == "fail":

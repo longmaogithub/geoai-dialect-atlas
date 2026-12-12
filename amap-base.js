@@ -128,20 +128,62 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
       const p = gcj(map.containerPointToLatLng(map.getSize().divideBy(2)));
       return [p.lng,p.lat];
     }
+    const level = document.createElement("small");
+    level.id = "amapLevel";
+    caption.prepend(level);
+    let settle, lastView = "", recovered = false;
+
+    function reportZoom() {
+      if (!layer?.getZoom) return true;
+      const z = Number(layer.getZoom());
+      level.textContent = Number.isFinite(z) ? "底图 " + z.toFixed(1) + " 级 · " : "";
+      if (Math.abs(z - map.getZoom()) > .015) return false;
+      if (layer.getCenter) {
+        const actual = layer.getCenter();
+        const a = L.Projection.SphericalMercator.project(L.latLng(actual.lat,actual.lng));
+        const b = map.options.crs.projection.project(map.containerPointToLatLng(map.getSize().divideBy(2)));
+        const pixels = a.distanceTo(b) * map.options.crs.scale(z) / 40075016.686;
+        if (pixels > 3) return false;
+      }
+      return true;
+    }
+
+    // 在拖动或滚轮结束后检查实际视野，防止异步渲染把底图留在旧级别。
+    function verifyCamera() {
+      if (!layer || reportZoom()) return;
+      if (!recovered) {
+        recovered = true;
+        start(true);
+      } else {
+        finish("error");
+      }
+    }
+
     function sync() {
+      if (!layer) return;
+      clearTimeout(settle);
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         if (!layer) return;
-        try {
-          const z = map.getZoom(), point = center();
-          layer.setZoomAndCenter(z, point, true);
-          // 核对 SDK 真正应用的级别。个别设备首次加载时会跳过合并的视野更新。
-          if (typeof layer.getZoom === "function" && Math.abs(layer.getZoom() - z) > .001) {
-            layer.setZoom(z, true);
-            layer.setCenter(point, true);
-          }
+        const z = map.getZoom(), point = center();
+        const id = [z,...point].join(",");
+        if (id !== lastView) {
+          lastView = id;
+          recovered = false;
         }
-        catch { finish("error"); }
+        try {
+          if (typeof layer.setZoom === "function" && typeof layer.setCenter === "function") {
+            if (Math.abs(Number(layer.getZoom()) - z) > .00001) layer.setZoom(z, true);
+            layer.setCenter(point, true);
+          } else {
+            layer.setZoomAndCenter(z,point,true);
+          }
+          reportZoom();
+        } catch {
+          try { layer.setZoomAndCenter(z, point, true); }
+          catch { finish("error"); return; }
+        }
+        settle = setTimeout(verifyCamera, 380);
       });
     }
     function finish(result) {
@@ -150,7 +192,9 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
       open.textContent = local ? "断开 / 重连" : "连接高德";
       status(result);
     }
-    function start() {
+    function start(realign = false) {
+      clearTimeout(settle);
+      if (!realign) recovered=false;
       const shared = cfg.webKey && validProxy(cfg.serviceHost);
       if (!local && !shared) {
         status("");
@@ -161,7 +205,7 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
       clearTimeout(timer);
       cancelAnimationFrame(raf);
       if (loader) loader.remove();
-      if (layer) { layer.destroy(); layer=null; }
+      if (layer) { layer.destroy(); layer=null; host.replaceChildren(); }
       access.hidden = true;
       open.textContent = local ? "断开 / 重连" : "连接高德";
       status("");
@@ -174,13 +218,14 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
           layer = new AMap.Map(host, {
             viewMode:"2D", center:center(), zoom:map.getZoom(), zooms:[3,19], resizeEnable:true,
             // 缩放总开关也会限制程序设定级别。滚轮和手势只交给上层处理一次。
-            dragEnable:false, zoomEnable:true, rotateEnable:false, keyboardEnable:false,
-            doubleClickZoom:false, scrollWheel:false, touchZoom:false, animateEnable:false
+            dragEnable:true, zoomEnable:true, rotateEnable:false, keyboardEnable:false,
+            animateEnable:false, jogEnable:false
           });
+          let firstFrame = true;
           layer.on("complete", () => {
             if (generation !== ticket) return;
             finish("");
-            sync();
+            if (firstFrame) { firstFrame=false; sync(); }
           });
           layer.on("error", fail);
           sync();
@@ -199,16 +244,39 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
     host.style.isolation="isolate";
     host.style.setProperty("position","absolute","important");
     map.on("zoom move resize zoomend moveend",sync);
+    let reconnect;
     const url = new URL(location.href);
     const wantsSettings = url.searchParams.get("configure")==="1";
     if (wantsSettings) {
       url.searchParams.delete("configure");
       history.replaceState(null,"",url);
       configure();
-    } else if (cfg.webKey && validProxy(cfg.serviceHost)) start();
+    } else if (cfg.webKey && validProxy(cfg.serviceHost)) { access.hidden = open.hidden = true; start(); }
+    else if (validProxy(cfg.serviceHost)) {
+      const origin = new URL(cfg.serviceHost).origin;
+      access.hidden = open.hidden = true;
+      host.setAttribute("aria-busy","true");
+      const connect = async () => {
+        const response = await fetch(origin + "/atlas-config.json", {
+          credentials:"omit", redirect:"error", cache:"no-store", signal:AbortSignal.timeout(8500)
+        });
+        if (!response.ok) throw Error("map configuration");
+        const {webKey} = await response.json();
+        if (!/^[a-zA-Z0-9_-]{16,96}$/.test(webKey || "")) throw Error("invalid key");
+        if (local || dialog.open) return;
+        cfg.webKey=webKey;
+        start();
+      };
+      connect().catch(() => { if (!local) finish("error"); });
+      reconnect = () => {
+        if (cfg.webKey || local) start();
+        else connect().catch(() => finish("error"));
+      };
+    }
     window.addEventListener("pagehide", () => {
       if (!local) return;
       generation++;
+      clearTimeout(settle);
       clearTimeout(timer);
       cancelAnimationFrame(raf);
       form.reset();
@@ -218,7 +286,7 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
       layer=null;
     });
     window.addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
-    return () => { if (local || cfg.webKey) start(); else configure(); };
+    return reconnect || (() => { if (local || cfg.webKey) start(); else configure(); });
   }
   window.AtlasBase = {crs, attach};
 })();
