@@ -91,6 +91,8 @@
       type: record.type || "survey",
       era: record.era || era,
       entry: entries[source] === "character" ? "character" : "word",
+      // 界面据此改用扩展语料的出处写法：逐条出处、调查年代、可信度和释义。
+      ext: true,
       form: word,
       ipa: text(record.phonetic),
       concept: text(record.concept),
