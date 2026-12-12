@@ -1,139 +1,3224 @@
 {
   "sources": {
     "fangyan": {
-      "name": "扬雄《方言》", "locator": "卷八「虎」",
+      "name": "扬雄《方言》",
+      "locator": "卷八「虎」",
       "edition": "维基文库 · 修订 6873613",
       "url": "https://zh.wikisource.org/wiki/方言/卷八#:~:text=陳魏宋楚之間或謂之李父",
       "parallels": [
-        {"edition": "中国哲学书电子化计划 · 《古今逸史》本第八", "url": "https://ctext.org/fang-yan/di-ba#:~:text=陳魏宋楚之間或謂之李父"}
+        {
+          "edition": "中国哲学书电子化计划 · 《古今逸史》本第八",
+          "url": "https://ctext.org/fang-yan/di-ba#:~:text=陳魏宋楚之間或謂之李父"
+        }
       ]
     },
     "yan-fengcao": {
-      "name": "颜之推《颜氏家训》", "locator": "卷二《风操第六》",
+      "name": "颜之推《颜氏家训》",
+      "locator": "卷二《风操第六》",
       "edition": "维基文库 · 修订 2596811",
       "url": "https://zh.wikisource.org/wiki/顏氏家訓/卷第2#風操第六"
     },
     "wang": {
-      "name": "王辟之《渑水燕谈录》", "locator": "卷十「钱镠之据钱塘也」",
+      "name": "王辟之《渑水燕谈录》",
+      "locator": "卷十「钱镠之据钱塘也」",
       "edition": "维基文库 · 四库全书本 · 修订 788399",
       "url": "https://zh.wikisource.org/wiki/澠水燕談録_(四庫全書本)/卷10#:~:text=杭人為諱之乃稱茄為落蘇",
       "parallels": [
-        {"edition": "维基文库 · 卷九（录作“乃秒”）· 修订 1307954", "url": "https://zh.wikisource.org/wiki/澠水燕談錄/卷九#:~:text=杭人為諱之"},
-        {"edition": "识典古籍 · 四库本卷十", "url": "https://www.shidianguji.com/zh/book/SK2041/chapter/1jurfy3e0nb51"}
+        {
+          "edition": "维基文库 · 卷九（录作“乃秒”）· 修订 1307954",
+          "url": "https://zh.wikisource.org/wiki/澠水燕談錄/卷九#:~:text=杭人為諱之"
+        },
+        {
+          "edition": "识典古籍 · 四库本卷十",
+          "url": "https://www.shidianguji.com/zh/book/SK2041/chapter/1jurfy3e0nb51"
+        }
       ]
     },
     "lu": {
-      "name": "陆游《老学庵笔记》", "locator": "卷二引《酉阳杂俎》茄子条",
+      "name": "陆游《老学庵笔记》",
+      "locator": "卷二引《酉阳杂俎》茄子条",
       "edition": "维基文库 · 修订 2257598",
       "url": "https://zh.wikisource.org/wiki/老學庵筆記/卷二#:~:text=今吳人正謂之落蘇",
       "parallels": [
-        {"edition": "维基文库 · 四库全书本卷二 · 修订 635772", "url": "https://zh.wikisource.org/wiki/老學庵筆記_(四庫全書本)/卷02#:~:text=今吴人正謂之落蘇"}
+        {
+          "edition": "维基文库 · 四库全书本卷二 · 修订 635772",
+          "url": "https://zh.wikisource.org/wiki/老學庵筆記_(四庫全書本)/卷02#:~:text=今吴人正謂之落蘇"
+        }
       ]
     },
     "lingwai": {
-      "name": "周去非《岭外代答》", "locator": "卷四「方言」",
+      "name": "周去非《岭外代答》",
+      "locator": "卷四「方言」",
       "edition": "维基文库 · 四库全书本 · 修订 596641",
       "url": "https://zh.wikisource.org/wiki/嶺外代答_(四庫全書本)/卷04#:~:text=早曰朝時晚曰晡時"
     },
     "guangdong": {
-      "name": "屈大均《广东新语》", "locator": "卷二十七「茄」",
+      "name": "屈大均《广东新语》",
+      "locator": "卷二十七「茄」",
       "edition": "维基文库 · 修订 2399654",
       "url": "https://zh.wikisource.org/wiki/廣東新語/卷27#茄"
     },
     "nongzheng": {
-      "name": "徐光启《农政全书》", "locator": "《古今图书集成·草木典》卷五十四引「甘藷」",
+      "name": "徐光启《农政全书》",
+      "locator": "《古今图书集成·草木典》卷五十四引「甘藷」",
       "edition": "维基文库 · 类书引文 · 修订 1943357",
       "url": "https://zh.wikisource.org/wiki/欽定古今圖書集成/博物彙編/草木典/第054卷#甘藷"
+    },
+    "fangyan-1": {
+      "name": "扬雄《方言》",
+      "locator": "卷一",
+      "edition": "维基文库 · 修订 2333305（2023-11-17）",
+      "url": "https://zh.wikisource.org/wiki/方言/卷一",
+      "parallels": [
+        {
+          "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷一",
+          "url": "https://ctext.org/fang-yan/di-yi/zh"
+        }
+      ]
+    },
+    "fangyan-2": {
+      "name": "扬雄《方言》",
+      "locator": "卷二",
+      "edition": "维基文库 · 修订 12898170（2026-11-15）",
+      "url": "https://zh.wikisource.org/wiki/方言/卷二",
+      "parallels": [
+        {
+          "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷二",
+          "url": "https://ctext.org/fang-yan/di-er/zh"
+        }
+      ]
+    },
+    "fangyan-3": {
+      "name": "扬雄《方言》",
+      "locator": "卷三",
+      "edition": "维基文库 · 修订 2333300（2023-11-17）",
+      "url": "https://zh.wikisource.org/wiki/方言/卷三",
+      "parallels": [
+        {
+          "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷三",
+          "url": "https://ctext.org/fang-yan/di-san/zh"
+        }
+      ]
+    },
+    "fangyan-4": {
+      "name": "扬雄《方言》",
+      "locator": "卷四",
+      "edition": "维基文库 · 修订 618139（2016-10-14）",
+      "url": "https://zh.wikisource.org/wiki/方言/卷四",
+      "parallels": [
+        {
+          "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷四",
+          "url": "https://ctext.org/fang-yan/di-si/zh"
+        }
+      ]
+    },
+    "fangyan-5": {
+      "name": "扬雄《方言》",
+      "locator": "卷五",
+      "edition": "维基文库 · 修订 6301286（2026-06-05）",
+      "url": "https://zh.wikisource.org/wiki/方言/卷五",
+      "parallels": [
+        {
+          "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷五",
+          "url": "https://ctext.org/fang-yan/di-wu/zh"
+        }
+      ]
+    },
+    "fangyan-6": {
+      "name": "扬雄《方言》",
+      "locator": "卷六",
+      "edition": "维基文库 · 修订 6311438（2026-06-05）",
+      "url": "https://zh.wikisource.org/wiki/方言/卷六",
+      "parallels": [
+        {
+          "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷六",
+          "url": "https://ctext.org/fang-yan/di-liu/zh"
+        }
+      ]
+    },
+    "fangyan-7": {
+      "name": "扬雄《方言》",
+      "locator": "卷七",
+      "edition": "维基文库 · 修订 6311754（2026-06-05）",
+      "url": "https://zh.wikisource.org/wiki/方言/卷七",
+      "parallels": [
+        {
+          "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷七",
+          "url": "https://ctext.org/fang-yan/di-qi/zh"
+        }
+      ]
+    },
+    "fangyan-8": {
+      "name": "扬雄《方言》",
+      "locator": "卷八",
+      "edition": "维基文库 · 修订 6873613（2026-06-08）",
+      "url": "https://zh.wikisource.org/wiki/方言/卷八",
+      "parallels": [
+        {
+          "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷八",
+          "url": "https://ctext.org/fang-yan/di-ba/zh"
+        }
+      ]
+    },
+    "fangyan-9": {
+      "name": "扬雄《方言》",
+      "locator": "卷九",
+      "edition": "维基文库 · 修订 6312219（2026-06-05）",
+      "url": "https://zh.wikisource.org/wiki/方言/卷九",
+      "parallels": [
+        {
+          "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷九",
+          "url": "https://ctext.org/fang-yan/di-jiu/zh"
+        }
+      ]
+    },
+    "fangyan-10": {
+      "name": "扬雄《方言》",
+      "locator": "卷十",
+      "edition": "维基文库 · 修订 11101259（2026-10-01）",
+      "url": "https://zh.wikisource.org/wiki/方言/卷十",
+      "parallels": [
+        {
+          "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷十",
+          "url": "https://ctext.org/fang-yan/di-shi/zh"
+        }
+      ]
+    },
+    "fangyan-11": {
+      "name": "扬雄《方言》",
+      "locator": "卷十一",
+      "edition": "维基文库 · 修订 6381411（2026-06-05）",
+      "url": "https://zh.wikisource.org/wiki/方言/卷十一",
+      "parallels": [
+        {
+          "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷十一",
+          "url": "https://ctext.org/fang-yan/di-shi-yi/zh"
+        }
+      ]
+    },
+    "fangyan-12": {
+      "name": "扬雄《方言》",
+      "locator": "卷十二",
+      "edition": "维基文库 · 修订 6382425（2026-06-05）",
+      "url": "https://zh.wikisource.org/wiki/方言/卷十二",
+      "parallels": [
+        {
+          "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷十二",
+          "url": "https://ctext.org/fang-yan/di-shi-er/zh"
+        }
+      ]
+    },
+    "fangyan-13": {
+      "name": "扬雄《方言》",
+      "locator": "卷十三",
+      "edition": "维基文库 · 修订 618140（2016-10-14）",
+      "url": "https://zh.wikisource.org/wiki/方言/卷十三",
+      "parallels": [
+        {
+          "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷十三",
+          "url": "https://ctext.org/fang-yan/di-shi-san/zh"
+        }
+      ]
+    },
+    "guopu": {
+      "name": "郭璞《方言注》",
+      "locator": "附于《方言》卷一至卷四各条之下",
+      "edition": "维基文库 · 随《方言》卷一至卷四各页（修订 2333305 / 12898170 / 2333300 / 618139）",
+      "url": "https://zh.wikisource.org/wiki/方言/卷一",
+      "parallels": [
+        {
+          "edition": "中国哲学书电子化计划 · 四部丛刊初编本（郭璞注同附）",
+          "url": "https://ctext.org/fang-yan/di-yi/zh"
+        }
+      ]
+    },
+    "yanshi-2": {
+      "name": "颜之推《颜氏家训》",
+      "locator": "卷二《风操第六》",
+      "edition": "维基文库 · 修订 2596811（2025-09-08）",
+      "url": "https://zh.wikisource.org/wiki/顏氏家訓/卷第2#風操第六"
+    },
+    "yanshi-7": {
+      "name": "颜之推《颜氏家训》",
+      "locator": "卷七《音辞第十八》",
+      "edition": "维基文库 · 修订 10682324（2026-09-27）",
+      "url": "https://zh.wikisource.org/wiki/顏氏家訓/卷第7#音辭第十八"
+    },
+    "qieyun-xu": {
+      "name": "陆法言《切韵序》",
+      "locator": "严可均辑《全隋文》卷二十七「切韵序」",
+      "edition": "维基文库 · 修订 2581996（2025-07-26）",
+      "url": "https://zh.wikisource.org/wiki/全隋文/卷二十七#切韻序"
+    },
+    "song-laoxuean-1": {
+      "name": "陆游《老学庵笔记》",
+      "locator": "卷一「予在南鄭」条",
+      "edition": "维基文库 · 修订 2260833",
+      "url": "https://zh.wikisource.org/wiki/老學庵筆記/卷一",
+      "parallels": []
+    },
+    "song-laoxuean-3": {
+      "name": "陆游《老学庵笔记》",
+      "locator": "卷三「吳人謂杜宇」「南人謂之簡版」条",
+      "edition": "维基文库 · 修订 2257605",
+      "url": "https://zh.wikisource.org/wiki/老學庵筆記/卷三",
+      "parallels": []
+    },
+    "song-laoxuean-6": {
+      "name": "陆游《老学庵笔记》",
+      "locator": "卷六「四方之音有訛者」条",
+      "edition": "维基文库 · 修订 2257681",
+      "url": "https://zh.wikisource.org/wiki/老學庵筆記/卷六",
+      "parallels": []
+    },
+    "song-laoxuean-7": {
+      "name": "陆游《老学庵笔记》",
+      "locator": "卷七「北人謂向為望」条",
+      "edition": "维基文库 · 修订 2257680",
+      "url": "https://zh.wikisource.org/wiki/老學庵筆記/卷七",
+      "parallels": []
+    },
+    "song-laoxuean-8": {
+      "name": "陆游《老学庵笔记》",
+      "locator": "卷八「及游成都」「陳師錫家享儀」条",
+      "edition": "维基文库 · 修订 2621872",
+      "url": "https://zh.wikisource.org/wiki/老學庵筆記/卷八",
+      "parallels": []
+    },
+    "song-laoxuean-9": {
+      "name": "陆游《老学庵笔记》",
+      "locator": "卷九「今蜀人謂中原人為虜子」条",
+      "edition": "维基文库 · 修订 2257665",
+      "url": "https://zh.wikisource.org/wiki/老學庵筆記/卷九",
+      "parallels": []
+    },
+    "song-laoxuean-10": {
+      "name": "陆游《老学庵笔记》",
+      "locator": "卷十「北人大抵以相字作入聲」「俗謂南人入京師」条",
+      "edition": "维基文库 · 修订 2257666",
+      "url": "https://zh.wikisource.org/wiki/老學庵筆記/卷十",
+      "parallels": []
+    },
+    "song-lingwai-4": {
+      "name": "周去非《岭外代答》",
+      "locator": "卷四「方言」",
+      "edition": "维基文库 · 四库全书本 · 修订 596641",
+      "url": "https://zh.wikisource.org/wiki/嶺外代答_(四庫全書本)/卷04",
+      "parallels": []
+    },
+    "song-pingzhou-2": {
+      "name": "朱彧《萍洲可谈》",
+      "locator": "卷二市舶与海舶条",
+      "edition": "维基文库 · 修订 353955",
+      "url": "https://zh.wikisource.org/wiki/萍洲可談/卷二",
+      "parallels": []
+    },
+    "song-yunlu": {
+      "name": "赵彦卫《云麓漫钞》",
+      "locator": "卷四「朱勔之父朱沖者」条、「罘罳」条",
+      "edition": "维基文库 · 修订 2618453",
+      "url": "https://zh.wikisource.org/wiki/雲麓漫鈔",
+      "parallels": []
+    },
+    "song-lengzhai-1": {
+      "name": "释惠洪《冷斋夜话》",
+      "locator": "卷一「诗多用方言」",
+      "edition": "维基文库 · 修订 1495417",
+      "url": "https://zh.wikisource.org/wiki/冷齋夜話/卷一",
+      "parallels": []
+    },
+    "song-jilei-xia": {
+      "name": "庄绰《鸡肋编》",
+      "locator": "卷下「古所謂媵妾者」条",
+      "edition": "维基文库 · 修订 2593714",
+      "url": "https://zh.wikisource.org/wiki/雞肋編/卷下",
+      "parallels": []
+    },
+    "song-dongpo-3": {
+      "name": "苏轼《东坡志林》",
+      "locator": "卷三「眉州青神縣」条",
+      "edition": "维基文库 · 修订 5977148",
+      "url": "https://zh.wikisource.org/wiki/東坡志林/卷三",
+      "parallels": []
+    },
+    "song-dongpo-4": {
+      "name": "苏轼《东坡志林》",
+      "locator": "卷四「黃州隋永安郡」条",
+      "edition": "维基文库 · 修订 5977486",
+      "url": "https://zh.wikisource.org/wiki/東坡志林/卷四",
+      "parallels": []
+    },
+    "song-dongjing-1": {
+      "name": "孟元老《东京梦华录》",
+      "locator": "卷一「东都外城」",
+      "edition": "维基文库 · 修订 854041",
+      "url": "https://zh.wikisource.org/wiki/東京夢華錄/卷一",
+      "parallels": []
+    },
+    "song-dongjing-3": {
+      "name": "孟元老《东京梦华录》",
+      "locator": "卷三「马行街北诸医铺」",
+      "edition": "维基文库 · 修订 2313204",
+      "url": "https://zh.wikisource.org/wiki/東京夢華錄/卷三",
+      "parallels": []
     }
   },
   "places": {
-    "han-chen": {"name": "陈、魏、宋、楚之间", "nameUpstream": "陳魏宋楚之間", "precision": "跨地域示意"},
-    "han-huai": {"name": "江淮南楚之间", "nameUpstream": "江淮南楚之間", "precision": "跨流域示意"},
-    "han-pass": {"name": "关东西", "nameUpstream": "自關東西", "precision": "范围待考", "unlocated": true},
-    "weijin-hebei": {"name": "河北", "nameUpstream": "河北", "precision": "流域方位示意"},
-    "weijin-jiangnan": {"name": "江南", "nameUpstream": "江南", "precision": "流域方位示意"},
-    "song-hang": {"name": "杭州一带", "nameUpstream": "錢塘、杭人", "precision": "地域示意"},
-    "song-wu": {"name": "吴地", "nameUpstream": "吳人", "precision": "区域示意"},
-    "song-guangxi": {"name": "广西", "nameUpstream": "廣西", "precision": "区域示意"},
-    "mingqing-yue": {"name": "广州与东莞", "nameUpstream": "廣州、東莞", "precision": "府县一带示意"},
-    "mingqing-jianghu": {"name": "江、湖、闽中", "nameUpstream": "江、湖、閩中", "precision": "范围待考", "unlocated": true},
-    "mingqing-min": {"name": "闽广（图示闽地）", "nameUpstream": "閩、廣之境", "precision": "区域示意"}
+    "han-chen": {
+      "name": "陈、魏、宋、楚之间",
+      "nameUpstream": "陳魏宋楚之間",
+      "precision": "跨地域示意"
+    },
+    "han-huai": {
+      "name": "江淮南楚之间",
+      "nameUpstream": "江淮南楚之間",
+      "precision": "跨流域示意"
+    },
+    "han-pass": {
+      "name": "关东西",
+      "nameUpstream": "自關東西",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "weijin-hebei": {
+      "name": "河北",
+      "nameUpstream": "河北",
+      "precision": "流域方位示意"
+    },
+    "weijin-jiangnan": {
+      "name": "江南",
+      "nameUpstream": "江南",
+      "precision": "流域方位示意"
+    },
+    "song-hang": {
+      "name": "杭州一带",
+      "nameUpstream": "錢塘、杭人",
+      "precision": "地域示意"
+    },
+    "song-wu": {
+      "name": "吴地",
+      "nameUpstream": "吳人",
+      "precision": "区域示意"
+    },
+    "song-guangxi": {
+      "name": "广西",
+      "nameUpstream": "廣西",
+      "precision": "区域示意"
+    },
+    "mingqing-yue": {
+      "name": "广州与东莞",
+      "nameUpstream": "廣州、東莞",
+      "precision": "府县一带示意"
+    },
+    "mingqing-jianghu": {
+      "name": "江、湖、闽中",
+      "nameUpstream": "江、湖、閩中",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "mingqing-min": {
+      "name": "闽广（图示闽地）",
+      "nameUpstream": "閩、廣之境",
+      "precision": "区域示意"
+    },
+    "han-wan": {
+      "name": "宛",
+      "nameUpstream": "宛",
+      "precision": "县级"
+    },
+    "han-ying": {
+      "name": "郢",
+      "nameUpstream": "郢",
+      "precision": "城址级"
+    },
+    "han-wanling": {
+      "name": "宛陵",
+      "nameUpstream": "宛陵",
+      "precision": "县级"
+    },
+    "han-wuxian": {
+      "name": "吴",
+      "nameUpstream": "吳",
+      "precision": "县级"
+    },
+    "han-chengdu": {
+      "name": "成都",
+      "nameUpstream": "成都",
+      "precision": "县级"
+    },
+    "han-nanzheng": {
+      "name": "南郑",
+      "nameUpstream": "南鄭",
+      "precision": "县级"
+    },
+    "han-luoyang": {
+      "name": "雒阳",
+      "nameUpstream": "雒陽",
+      "precision": "县级"
+    },
+    "han-tan": {
+      "name": "郯",
+      "nameUpstream": "郯",
+      "precision": "城址级"
+    },
+    "han-xiapi": {
+      "name": "下邳",
+      "nameUpstream": "邳",
+      "precision": "县级"
+    },
+    "han-pingyuan": {
+      "name": "平原",
+      "nameUpstream": "平原",
+      "precision": "县级"
+    },
+    "han-linzi": {
+      "name": "临淄",
+      "nameUpstream": "臨甾",
+      "precision": "城址级"
+    },
+    "han-handan": {
+      "name": "邯郸",
+      "nameUpstream": "邯鄲",
+      "precision": "县级"
+    },
+    "han-ji": {
+      "name": "蓟",
+      "nameUpstream": "薊",
+      "precision": "县级"
+    },
+    "han-suiyang": {
+      "name": "睢阳",
+      "nameUpstream": "睢陽",
+      "precision": "县级"
+    },
+    "han-pengcheng": {
+      "name": "彭城",
+      "nameUpstream": "彭城",
+      "precision": "县级"
+    },
+    "han-puyang": {
+      "name": "濮阳",
+      "nameUpstream": "濮陽",
+      "precision": "县级"
+    },
+    "han-shouchun": {
+      "name": "寿春",
+      "nameUpstream": "壽春",
+      "precision": "城址级"
+    },
+    "han-panyu": {
+      "name": "番禺",
+      "nameUpstream": "番禺",
+      "precision": "县级"
+    },
+    "han-daliang": {
+      "name": "大梁",
+      "nameUpstream": "大梁",
+      "precision": "县级"
+    },
+    "han-jinyang": {
+      "name": "晋阳",
+      "nameUpstream": "晉陽",
+      "precision": "县级"
+    },
+    "han-yong": {
+      "name": "雍",
+      "nameUpstream": "雍",
+      "precision": "县级"
+    },
+    "han-yangcheng": {
+      "name": "阳城",
+      "nameUpstream": "陽城",
+      "precision": "县级"
+    },
+    "han-xiangyang": {
+      "name": "襄阳",
+      "nameUpstream": "襄陽",
+      "precision": "县级"
+    },
+    "han-changsha": {
+      "name": "长沙",
+      "nameUpstream": "長沙",
+      "precision": "县级"
+    },
+    "han-lingling": {
+      "name": "零陵",
+      "nameUpstream": "零陵",
+      "precision": "县级"
+    },
+    "han-yongning": {
+      "name": "永宁",
+      "nameUpstream": "永寧",
+      "precision": "县级"
+    },
+    "han-lu": {
+      "name": "潞",
+      "nameUpstream": "潞",
+      "precision": "县级"
+    },
+    "han-qinjin": {
+      "name": "秦晋之间",
+      "nameUpstream": "自關而西秦晉之間",
+      "precision": "跨地域示意"
+    },
+    "han-dongqi": {
+      "name": "东齐海岱",
+      "nameUpstream": "東齊海岱之間",
+      "precision": "跨地域示意"
+    },
+    "han-zhaowei": {
+      "name": "赵魏之间",
+      "nameUpstream": "趙魏之間",
+      "precision": "跨地域示意"
+    },
+    "han-liangyi": {
+      "name": "梁益之间",
+      "nameUpstream": "梁益之間",
+      "precision": "跨地域示意"
+    },
+    "han-wuyang": {
+      "name": "吴扬之间",
+      "nameUpstream": "吳揚之間",
+      "precision": "跨地域示意"
+    },
+    "han-nanchu": {
+      "name": "南楚",
+      "nameUpstream": "南楚",
+      "precision": "跨地域示意"
+    },
+    "han-zhongxia": {
+      "name": "中夏",
+      "nameUpstream": "中夏",
+      "precision": "跨地域示意"
+    },
+    "han-xiangtan": {
+      "name": "湘潭之原、荆之南鄙",
+      "nameUpstream": "湘潭之原荊之南鄙",
+      "precision": "跨地域示意"
+    },
+    "han-songlu": {
+      "name": "宋鲁之间",
+      "nameUpstream": "宋魯之間",
+      "precision": "跨地域示意"
+    },
+    "han-qilu": {
+      "name": "齐鲁之间",
+      "nameUpstream": "齊魯之間",
+      "precision": "跨地域示意"
+    },
+    "han-qingyou": {
+      "name": "青幽之间",
+      "nameUpstream": "青幽之間",
+      "precision": "跨地域示意"
+    },
+    "han-jingyang": {
+      "name": "荆扬之间",
+      "nameUpstream": "荊揚之間",
+      "precision": "跨地域示意"
+    },
+    "han-liangzhou": {
+      "name": "凉州",
+      "nameUpstream": "涼州",
+      "precision": "跨地域示意"
+    },
+    "han-guandong": {
+      "name": "自关而东",
+      "nameUpstream": "自關而東",
+      "precision": "跨地域示意"
+    },
+    "han-sanfu": {
+      "name": "三辅",
+      "nameUpstream": "三輔",
+      "precision": "跨地域示意"
+    },
+    "han-guilin": {
+      "name": "桂林之中",
+      "nameUpstream": "桂林之中",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "han-xiou": {
+      "name": "西甌、毒屋、黄石野",
+      "nameUpstream": "西甌毒屋黃石野之間",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "han-chaoxian": {
+      "name": "朝鲜洌水之间",
+      "nameUpstream": "朝鮮洌水之間",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "weijin-ye": {
+      "name": "邺",
+      "nameUpstream": "鄴",
+      "precision": "城址级"
+    },
+    "weijin-jiangling": {
+      "name": "江陵",
+      "nameUpstream": "江陵",
+      "precision": "县级"
+    },
+    "weijin-pingcheng": {
+      "name": "平城",
+      "nameUpstream": "平城",
+      "precision": "城址级"
+    },
+    "weijin-jingkou": {
+      "name": "京口",
+      "nameUpstream": "京口",
+      "precision": "县级"
+    },
+    "weijin-shanyin": {
+      "name": "山阴",
+      "nameUpstream": "山陰",
+      "precision": "县级"
+    },
+    "weijin-shouchun": {
+      "name": "寿春",
+      "nameUpstream": "壽春",
+      "precision": "城址级"
+    },
+    "weijin-dunqiu": {
+      "name": "顿丘",
+      "nameUpstream": "頓丘",
+      "precision": "县级"
+    },
+    "weijin-taishan": {
+      "name": "太山",
+      "nameUpstream": "太山",
+      "precision": "县级"
+    },
+    "weijin-wujun": {
+      "name": "吴郡",
+      "nameUpstream": "吳郡",
+      "precision": "县级"
+    },
+    "weijin-jiangning": {
+      "name": "江宁",
+      "nameUpstream": "江寧",
+      "precision": "县级"
+    },
+    "weijin-yuzhang": {
+      "name": "豫章",
+      "nameUpstream": "豫章",
+      "precision": "县级"
+    },
+    "weijin-jiangzhou": {
+      "name": "江州",
+      "nameUpstream": "江州",
+      "precision": "县级"
+    },
+    "weijin-yingzhou": {
+      "name": "郢州",
+      "nameUpstream": "郢州",
+      "precision": "县级"
+    },
+    "weijin-changsha": {
+      "name": "长沙",
+      "nameUpstream": "長沙",
+      "precision": "县级"
+    },
+    "weijin-jianping": {
+      "name": "建平",
+      "nameUpstream": "建平郡",
+      "precision": "县级"
+    },
+    "weijin-runan": {
+      "name": "汝南",
+      "nameUpstream": "汝南",
+      "precision": "县级"
+    },
+    "weijin-jiangdong": {
+      "name": "江东",
+      "nameUpstream": "江東",
+      "precision": "跨地域示意"
+    },
+    "weijin-guanxi": {
+      "name": "关西",
+      "nameUpstream": "關西",
+      "precision": "跨地域示意"
+    },
+    "weijin-longyou": {
+      "name": "陇右",
+      "nameUpstream": "隴右",
+      "precision": "跨地域示意"
+    },
+    "weijin-huainan": {
+      "name": "淮南",
+      "nameUpstream": "淮南",
+      "precision": "跨地域示意"
+    },
+    "weijin-wuchu": {
+      "name": "吴楚",
+      "nameUpstream": "吳楚",
+      "precision": "跨地域示意"
+    },
+    "weijin-yanzhao": {
+      "name": "燕赵",
+      "nameUpstream": "燕趙",
+      "precision": "跨地域示意"
+    },
+    "weijin-qinlong": {
+      "name": "秦陇",
+      "nameUpstream": "秦隴",
+      "precision": "跨地域示意"
+    },
+    "weijin-liangyi": {
+      "name": "梁益",
+      "nameUpstream": "梁益",
+      "precision": "跨地域示意"
+    },
+    "weijin-shandong": {
+      "name": "山东",
+      "nameUpstream": "山東",
+      "precision": "跨地域示意"
+    },
+    "weijin-beitu": {
+      "name": "北土",
+      "nameUpstream": "北土",
+      "precision": "跨地域示意"
+    },
+    "weijin-guanzhong": {
+      "name": "关中",
+      "nameUpstream": "關中",
+      "precision": "跨地域示意"
+    },
+    "weijin-lianghou": {
+      "name": "梁世一侯",
+      "nameUpstream": "梁世有一侯",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "weijin-qiaozhou-jiangbei": {
+      "name": "江北侨立四州",
+      "nameUpstream": "幽、冀、青、并",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "song-luoyang": {
+      "name": "洛阳",
+      "nameUpstream": "洛陽",
+      "precision": "城址级"
+    },
+    "song-chengdu": {
+      "name": "成都",
+      "nameUpstream": "成都",
+      "precision": "城址级"
+    },
+    "song-nanzheng": {
+      "name": "南郑",
+      "nameUpstream": "南鄭",
+      "precision": "县级"
+    },
+    "song-bianjing": {
+      "name": "汴京",
+      "nameUpstream": "東京",
+      "precision": "城址级"
+    },
+    "song-guangzhou": {
+      "name": "广州",
+      "nameUpstream": "廣州",
+      "precision": "城址级"
+    },
+    "song-pingjiang": {
+      "name": "平江府",
+      "nameUpstream": "吳中",
+      "precision": "县级"
+    },
+    "song-qingshen": {
+      "name": "青神县",
+      "nameUpstream": "眉州青神縣",
+      "precision": "县级"
+    },
+    "song-huangzhou": {
+      "name": "黄州",
+      "nameUpstream": "黃州",
+      "precision": "县级"
+    },
+    "song-min": {
+      "name": "闽",
+      "nameUpstream": "閩人、閩音",
+      "precision": "跨地域示意"
+    },
+    "song-qin": {
+      "name": "秦地",
+      "nameUpstream": "秦人",
+      "precision": "跨地域示意"
+    },
+    "song-shu": {
+      "name": "蜀地",
+      "nameUpstream": "蜀人、蜀語",
+      "precision": "跨地域示意"
+    },
+    "song-bei": {
+      "name": "北人",
+      "nameUpstream": "北人",
+      "precision": "跨地域示意"
+    },
+    "song-nan": {
+      "name": "南人",
+      "nameUpstream": "南人",
+      "precision": "跨地域示意"
+    },
+    "song-zhe": {
+      "name": "浙人",
+      "nameUpstream": "浙人",
+      "precision": "跨地域示意"
+    },
+    "song-jiangnan": {
+      "name": "江南",
+      "nameUpstream": "江南",
+      "precision": "跨地域示意"
+    },
+    "song-xibei": {
+      "name": "西北",
+      "nameUpstream": "西北",
+      "precision": "跨地域示意"
+    },
+    "song-jingshi": {
+      "name": "京师（相蓝）",
+      "nameUpstream": "京師、相藍",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "song-overseas": {
+      "name": "海外",
+      "nameUpstream": "海外",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "song-louyu": {
+      "name": "广西蔞语",
+      "nameUpstream": "廣西之蔞語",
+      "precision": "范围待考",
+      "unlocated": true
+    }
   },
   "passages": [
     {
-      "source": "fangyan", "era": "汉代", "date": "西汉末前后",
+      "source": "fangyan",
+      "era": "汉代",
+      "date": "西汉末前后",
       "quote": "虎，陳魏宋楚之間或謂之李父，江淮南楚之間謂之李耳，或謂之於䖘。自關東西或謂之伯都。",
       "words": [
-        {"id": "hist-fangyan-han-lifu", "concept": "老虎", "form": "李父", "historyId": "han-chen"},
-        {"id": "hist-fangyan-han-lier", "concept": "老虎", "form": "李耳", "historyId": "han-huai"},
-        {"id": "hist-fangyan-han-wutu", "concept": "老虎", "form": "於䖘", "historyId": "han-huai", "formAliases": ["於菟", "于菟", "wūtú", "wutu"], "note": "旧检索名“於菟”保留为异写。"},
-        {"id": "hist-fangyan-han-bodu", "concept": "老虎", "form": "伯都", "historyId": "han-pass"}
+        {
+          "id": "hist-fangyan-han-lifu",
+          "concept": "老虎",
+          "form": "李父",
+          "historyId": "han-chen"
+        },
+        {
+          "id": "hist-fangyan-han-lier",
+          "concept": "老虎",
+          "form": "李耳",
+          "historyId": "han-huai"
+        },
+        {
+          "id": "hist-fangyan-han-wutu",
+          "concept": "老虎",
+          "form": "於䖘",
+          "historyId": "han-huai",
+          "formAliases": [
+            "於菟",
+            "于菟",
+            "wūtú",
+            "wutu"
+          ],
+          "note": "旧检索名“於菟”保留为异写。"
+        },
+        {
+          "id": "hist-fangyan-han-bodu",
+          "concept": "老虎",
+          "form": "伯都",
+          "historyId": "han-pass"
+        }
       ]
     },
     {
-      "source": "yan-fengcao", "era": "魏晋南北朝", "date": "六世纪后期",
+      "source": "yan-fengcao",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
       "quote": "河北士人，皆呼外祖父母爲家公家母；江南田里間亦言之。",
       "anchor": "皆呼外祖父母",
       "words": [
-        {"id": "hist-yan-hebei-jiagong", "concept": "外公", "aliases": ["外祖父", "姥爷"], "form": "家公", "historyId": "weijin-hebei", "scope": "河北士人"},
-        {"id": "hist-yan-hebei-jiamu", "concept": "外婆", "aliases": ["外祖母", "姥姥"], "form": "家母", "historyId": "weijin-hebei", "scope": "河北士人"},
-        {"id": "hist-yan-jiangnan-jiagong", "concept": "外公", "aliases": ["外祖父", "姥爷"], "form": "家公", "historyId": "weijin-jiangnan", "scope": "江南田里間"},
-        {"id": "hist-yan-jiangnan-jiamu", "concept": "外婆", "aliases": ["外祖母", "姥姥"], "form": "家母", "historyId": "weijin-jiangnan", "scope": "江南田里間"}
+        {
+          "id": "hist-yan-hebei-jiagong",
+          "concept": "外公",
+          "aliases": [
+            "外祖父",
+            "姥爷"
+          ],
+          "form": "家公",
+          "historyId": "weijin-hebei",
+          "scope": "河北士人"
+        },
+        {
+          "id": "hist-yan-hebei-jiamu",
+          "concept": "外婆",
+          "aliases": [
+            "外祖母",
+            "姥姥"
+          ],
+          "form": "家母",
+          "historyId": "weijin-hebei",
+          "scope": "河北士人"
+        },
+        {
+          "id": "hist-yan-jiangnan-jiagong",
+          "concept": "外公",
+          "aliases": [
+            "外祖父",
+            "姥爷"
+          ],
+          "form": "家公",
+          "historyId": "weijin-jiangnan",
+          "scope": "江南田里間"
+        },
+        {
+          "id": "hist-yan-jiangnan-jiamu",
+          "concept": "外婆",
+          "aliases": [
+            "外祖母",
+            "姥姥"
+          ],
+          "form": "家母",
+          "historyId": "weijin-jiangnan",
+          "scope": "江南田里間"
+        }
       ]
     },
     {
-      "source": "yan-fengcao", "era": "魏晋南北朝", "date": "六世纪后期",
+      "source": "yan-fengcao",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
       "quote": "河北士人全不辨之，名亦呼爲字，字固呼爲字。",
       "anchor": "河北士人全不辨之",
       "words": [
-        {"id": "hist-yan-hebei-zi-ming", "concept": "本名", "form": "字", "historyId": "weijin-hebei", "scope": "河北士人", "note": "对应“名亦呼爲字”，指人的名。"},
-        {"id": "hist-yan-hebei-zi-biaozi", "concept": "表字", "form": "字", "historyId": "weijin-hebei", "scope": "河北士人", "note": "对应“字固呼爲字”，指名以外的字。"}
+        {
+          "id": "hist-yan-hebei-zi-ming",
+          "concept": "本名",
+          "form": "字",
+          "historyId": "weijin-hebei",
+          "scope": "河北士人",
+          "note": "对应“名亦呼爲字”，指人的名。"
+        },
+        {
+          "id": "hist-yan-hebei-zi-biaozi",
+          "concept": "表字",
+          "form": "字",
+          "historyId": "weijin-hebei",
+          "scope": "河北士人",
+          "note": "对应“字固呼爲字”，指名以外的字。"
+        }
       ]
     },
     {
-      "source": "wang", "era": "宋代", "date": "北宋笔记追述五代",
+      "source": "wang",
+      "era": "宋代",
+      "date": "北宋笔记追述五代",
       "quote": "錢鏐之㨿錢塘也子跛鏐鍾愛之諺謂跛為瘸杭人為諱之乃稱茄為落蘇",
       "words": [
-        {"id": "hist-mianshui-song-luosu", "concept": "茄子", "form": "落蘇", "historyId": "song-hang", "scope": "杭人", "note": "王辟之以避讳解释词源，陆游对此存疑。"}
+        {
+          "id": "hist-mianshui-song-luosu",
+          "concept": "茄子",
+          "form": "落蘇",
+          "historyId": "song-hang",
+          "scope": "杭人",
+          "note": "王辟之以避讳解释词源，陆游对此存疑。"
+        }
       ]
     },
     {
-      "source": "lu", "era": "宋代", "date": "南宋",
+      "source": "lu",
+      "era": "宋代",
+      "date": "南宋",
       "quote": "《酉陽雜俎》云：“茄子一名落蘇”，今吳人正謂之落蘇。",
       "words": [
-        {"id": "hist-laoxuean-song-luosu", "concept": "茄子", "form": "落蘇", "historyId": "song-wu", "note": "吴人的用词据陆游所记，前半句为所引唐人旧文。"}
+        {
+          "id": "hist-laoxuean-song-luosu",
+          "concept": "茄子",
+          "form": "落蘇",
+          "historyId": "song-wu",
+          "note": "吴人的用词据陆游所记，前半句为所引唐人旧文。"
+        }
       ]
     },
     {
-      "source": "lingwai", "era": "宋代", "date": "南宋",
+      "source": "lingwai",
+      "era": "宋代",
+      "date": "南宋",
       "quote": "至城郭居民語乃平易……早曰朝時晚曰晡時",
       "words": [
-        {"id": "hist-lingwai-song-zhaoshi", "concept": "早晨", "form": "朝時", "historyId": "song-guangxi", "scope": "广西城郭居民"},
-        {"id": "hist-lingwai-song-bushi", "concept": "傍晚", "form": "晡時", "historyId": "song-guangxi", "scope": "广西城郭居民", "note": "据文中“晚”释义，不换算为具体钟点。"}
+        {
+          "id": "hist-lingwai-song-zhaoshi",
+          "concept": "早晨",
+          "form": "朝時",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-bushi",
+          "concept": "傍晚",
+          "form": "晡時",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民",
+          "note": "据文中“晚”释义，不换算为具体钟点。"
+        }
       ]
     },
     {
-      "source": "guangdong", "era": "明清", "date": "清初",
+      "source": "guangdong",
+      "era": "明清",
+      "date": "清初",
       "quote": "廣州茄，有兩年宿根者，名為茄樹。詠者云：「種茄成樹子，歲歲矮瓜多。」茄一名矮瓜，產東莞者特圓，名荷包茄。",
       "words": [
-        {"id": "hist-guangdongxinyu-mingqing-aigua", "concept": "茄子", "form": "矮瓜", "historyId": "mingqing-yue", "scope": "广州茄的别称"},
-        {"id": "hist-guangdongxinyu-mingqing-hebaoqie", "concept": "茄子（东莞圆茄）", "form": "荷包茄", "historyId": "mingqing-yue", "scope": "东莞所产圆茄", "note": "东莞是文中所记产地，称谓使用范围待考。"}
+        {
+          "id": "hist-guangdongxinyu-mingqing-aigua",
+          "concept": "茄子",
+          "form": "矮瓜",
+          "historyId": "mingqing-yue",
+          "scope": "广州茄的别称"
+        },
+        {
+          "id": "hist-guangdongxinyu-mingqing-hebaoqie",
+          "concept": "茄子（东莞圆茄）",
+          "form": "荷包茄",
+          "historyId": "mingqing-yue",
+          "scope": "东莞所产圆茄",
+          "note": "东莞是文中所记产地，称谓使用范围待考。"
+        }
       ]
     },
     {
-      "source": "nongzheng", "era": "明清", "date": "明末转引《图经》",
+      "source": "nongzheng",
+      "era": "明清",
+      "date": "明末转引《图经》",
       "quote": "江、湖、閩中出甘藷，根如薑、芋之類，而皮紫。",
       "anchor": "閩中出甘藷",
       "words": [
-        {"id": "hist-nongzhengquanshu-mingqing-ganshu", "concept": "薯类（《图经》旧称）", "form": "甘藷", "formAliases": ["甘薯"], "historyId": "mingqing-jianghu", "note": "引文列产地，具体物种待考。与下文引种的番藷分列。"}
+        {
+          "id": "hist-nongzhengquanshu-mingqing-ganshu",
+          "concept": "薯类（《图经》旧称）",
+          "form": "甘藷",
+          "formAliases": [
+            "甘薯"
+          ],
+          "historyId": "mingqing-jianghu",
+          "note": "引文列产地，具体物种待考。与下文引种的番藷分列。"
+        }
       ]
     },
     {
-      "source": "nongzheng", "era": "明清", "date": "明末",
+      "source": "nongzheng",
+      "era": "明清",
+      "date": "明末",
       "quote": "其一名番藷，則土人傳云：近年有人在海外得此種，……因此分種移植，略通閩、廣之境也。",
       "anchor": "一名番藷",
       "words": [
-        {"id": "hist-nongzhengquanshu-mingqing-fanshu", "concept": "甘薯", "form": "番藷", "formAliases": ["番薯"], "historyId": "mingqing-min", "note": "元扈先生记引种传闻。闽、广为移植所及，图示闽地，不据此推断称谓分布。"}
+        {
+          "id": "hist-nongzhengquanshu-mingqing-fanshu",
+          "concept": "甘薯",
+          "form": "番藷",
+          "formAliases": [
+            "番薯"
+          ],
+          "historyId": "mingqing-min",
+          "note": "元扈先生记引种传闻。闽、广为移植所及，图示闽地，不据此推断称谓分布。"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-1",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "嫁、逝、徂、適，往也。自家而出謂之嫁，由女而出爲嫁也。逝，秦晉語也。徂，齊語也。適，宋魯語也。往，凡語也。",
+      "words": [
+        {
+          "id": "hist-fy1-han-shi",
+          "concept": "往（去）",
+          "form": "逝",
+          "historyId": "han-qinjin",
+          "scope": "秦晉語"
+        },
+        {
+          "id": "hist-fy1-han-cu",
+          "concept": "往（去）",
+          "form": "徂",
+          "historyId": "han-dongqi",
+          "scope": "齊語"
+        },
+        {
+          "id": "hist-fy1-han-shi2",
+          "concept": "往（去）",
+          "form": "適",
+          "historyId": "han-songlu",
+          "scope": "宋魯語"
+        },
+        {
+          "id": "hist-fy1-han-jia",
+          "concept": "往（出嫁）",
+          "form": "嫁",
+          "historyId": "han-zhongxia",
+          "scope": "通語（揚雄以「往」為凡語，「嫁」為自家而出之稱）"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-1",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "娥、㜲，好也。秦曰娥，宋魏之間謂之㜲，秦晉之間凡好而輕者謂之娥。自關而東河濟之間謂之媌，或謂之姣。趙魏燕代之間曰姝，或曰妦。自關而西秦晉之故都曰妍。好，其通語也。",
+      "words": [
+        {
+          "id": "hist-fy1-han-e",
+          "concept": "美好",
+          "form": "娥",
+          "historyId": "han-qinjin",
+          "scope": "秦曰娥；秦晉之間凡好而輕者"
+        },
+        {
+          "id": "hist-fy1-han-ying",
+          "concept": "美好",
+          "form": "㜲",
+          "historyId": "han-songlu",
+          "scope": "宋魏之間"
+        },
+        {
+          "id": "hist-fy1-han-shu",
+          "concept": "美好",
+          "form": "姝",
+          "historyId": "han-zhaowei",
+          "scope": "趙魏燕代之間"
+        },
+        {
+          "id": "hist-fy1-han-yan",
+          "concept": "美好",
+          "form": "妍",
+          "historyId": "han-qinjin",
+          "scope": "自關而西秦晉之故都"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-1",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "虔、儇，慧也。秦謂之謾，晉謂之㦟，宋楚之間謂之倢，楚或謂之䜏。自關而東趙魏之間謂之黠，或謂之鬼。",
+      "words": [
+        {
+          "id": "hist-fy1-han-man",
+          "concept": "聰慧",
+          "form": "謾",
+          "historyId": "han-qinjin",
+          "scope": "秦"
+        },
+        {
+          "id": "hist-fy1-han-kui",
+          "concept": "聰慧",
+          "form": "㦟",
+          "historyId": "han-qinjin",
+          "scope": "晉"
+        },
+        {
+          "id": "hist-fy1-han-jie",
+          "concept": "聰慧",
+          "form": "倢",
+          "historyId": "han-songlu",
+          "scope": "宋楚之間"
+        },
+        {
+          "id": "hist-fy1-han-xia",
+          "concept": "聰慧",
+          "form": "黠",
+          "historyId": "han-zhaowei",
+          "scope": "自關而東趙魏之間"
+        },
+        {
+          "id": "hist-fy1-han-gui",
+          "concept": "聰慧",
+          "form": "鬼",
+          "historyId": "han-zhaowei",
+          "scope": "自關而東趙魏之間"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-1",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "釗、薄，勉也。秦晉曰釗，或曰薄。故其鄙語曰薄努，猶勉努也。南楚之外曰薄努，自關而東周鄭之間曰勔釗，齊魯曰勗茲。",
+      "words": [
+        {
+          "id": "hist-fy1-han-bonu",
+          "concept": "努力",
+          "form": "薄努",
+          "historyId": "han-qinjin",
+          "scope": "秦晉鄙語"
+        },
+        {
+          "id": "hist-fy1-han-bonu2",
+          "concept": "努力",
+          "form": "薄努",
+          "historyId": "han-nanchu",
+          "scope": "南楚之外"
+        },
+        {
+          "id": "hist-fy1-han-mianzhao",
+          "concept": "努力",
+          "form": "勔釗",
+          "historyId": "han-guandong",
+          "scope": "自關而東周鄭之間"
+        },
+        {
+          "id": "hist-fy1-han-xuzi",
+          "concept": "努力",
+          "form": "勗茲",
+          "historyId": "han-qilu",
+          "scope": "齊魯"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-1",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "墳，地大也。青幽之間凡土而高且大者謂之墳。",
+      "words": [
+        {
+          "id": "hist-fy1-han-fen",
+          "concept": "高地",
+          "form": "墳",
+          "historyId": "han-qingyou",
+          "scope": "青幽之間"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-3",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "楚東海之間亭父謂之亭公。卒謂之弩父，或謂之褚。",
+      "words": [
+        {
+          "id": "hist-fy3-han-tinggong",
+          "concept": "亭長",
+          "form": "亭公",
+          "historyId": "han-tan",
+          "scope": "楚東海之間"
+        },
+        {
+          "id": "hist-fy3-han-nufu",
+          "concept": "亭卒",
+          "form": "弩父",
+          "historyId": "han-tan",
+          "scope": "楚東海之間"
+        },
+        {
+          "id": "hist-fy3-han-chu",
+          "concept": "亭卒",
+          "form": "褚",
+          "historyId": "han-tan",
+          "scope": "楚東海之間",
+          "note": "郭璞注：「言衣赤也。褚音赭。」"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-3",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "蘴、蕘，蕪菁也。陳楚之郊謂之蘴；魯齊之郊謂之蕘；關之東西謂之蕪菁；趙魏之郊謂之大芥，其小者謂之辛芥，或謂之幽芥，其紫華者謂之蘆菔。東魯謂之菈𦿚。",
+      "words": [
+        {
+          "id": "hist-fy3-han-feng",
+          "concept": "蕪菁",
+          "form": "蘴",
+          "historyId": "han-chen",
+          "scope": "陳楚之郊"
+        },
+        {
+          "id": "hist-fy3-han-rao",
+          "concept": "蕪菁",
+          "form": "蕘",
+          "historyId": "han-dongqi",
+          "scope": "魯齊之郊"
+        },
+        {
+          "id": "hist-fy3-han-wujing",
+          "concept": "蕪菁",
+          "form": "蕪菁",
+          "historyId": "han-pass",
+          "scope": "關之東西"
+        },
+        {
+          "id": "hist-fy3-han-dajie",
+          "concept": "蕪菁",
+          "form": "大芥",
+          "historyId": "han-zhaowei",
+          "scope": "趙魏之郊"
+        },
+        {
+          "id": "hist-fy3-han-lufu",
+          "concept": "蕪菁（紫華者）",
+          "form": "蘆菔",
+          "historyId": "han-zhaowei",
+          "scope": "趙魏之郊"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-3",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "膠、譎、詐也。涼州西南之間曰膠，自關而東西或曰譎，或曰膠。詐，通語也。",
+      "words": [
+        {
+          "id": "hist-fy3-han-jiao",
+          "concept": "欺詐",
+          "form": "膠",
+          "historyId": "han-liangzhou",
+          "scope": "涼州西南之間"
+        },
+        {
+          "id": "hist-fy3-han-jue",
+          "concept": "欺詐",
+          "form": "譎",
+          "historyId": "han-pass",
+          "scope": "自關而東西"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-5",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "鍑，北燕朝鮮洌水之間或謂之錪，或謂之鉼。江淮陳楚之間謂之錡，或謂之鏤。吳揚之間謂之鬲。",
+      "words": [
+        {
+          "id": "hist-fy5-han-tian",
+          "concept": "釜",
+          "form": "錪",
+          "historyId": "han-chaoxian",
+          "scope": "北燕朝鮮洌水之間"
+        },
+        {
+          "id": "hist-fy5-han-ping",
+          "concept": "釜",
+          "form": "鉼",
+          "historyId": "han-chaoxian",
+          "scope": "北燕朝鮮洌水之間"
+        },
+        {
+          "id": "hist-fy5-han-qi",
+          "concept": "釜",
+          "form": "錡",
+          "historyId": "han-huai",
+          "scope": "江淮陳楚之間"
+        },
+        {
+          "id": "hist-fy5-han-lou",
+          "concept": "釜",
+          "form": "鏤",
+          "historyId": "han-huai",
+          "scope": "江淮陳楚之間"
+        },
+        {
+          "id": "hist-fy5-han-li",
+          "concept": "釜",
+          "form": "鬲",
+          "historyId": "han-wuyang",
+          "scope": "吳揚之間"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-5",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "㿿、椷、盞、䀀、閜、𥂸、𥂓，桮也。秦晉之郊謂之㿿。自關而東趙魏之間曰椷，或曰盞，或曰䀀。其大者謂之閜。吳越之間曰𥂸，齊右平原以東或謂之𥂓。桮，其通語也。",
+      "words": [
+        {
+          "id": "hist-fy5-han-jia",
+          "concept": "杯",
+          "form": "㿿",
+          "historyId": "han-qinjin",
+          "scope": "秦晉之郊"
+        },
+        {
+          "id": "hist-fy5-han-jian",
+          "concept": "杯",
+          "form": "椷",
+          "historyId": "han-zhaowei",
+          "scope": "自關而東趙魏之間"
+        },
+        {
+          "id": "hist-fy5-han-zhan",
+          "concept": "杯",
+          "form": "盞",
+          "historyId": "han-zhaowei",
+          "scope": "自關而東趙魏之間"
+        },
+        {
+          "id": "hist-fy5-han-geng",
+          "concept": "杯",
+          "form": "𥂸",
+          "historyId": "han-wuyang",
+          "scope": "吳越之間"
+        },
+        {
+          "id": "hist-fy5-han-dou",
+          "concept": "杯",
+          "form": "𥂓",
+          "historyId": "han-pingyuan",
+          "scope": "齊右平原以東"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-5",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "俎，几也。西南蜀漢之郊曰杫。榻前几，江沔之間曰桯，趙魏之間謂之椸。",
+      "words": [
+        {
+          "id": "hist-fy5-han-si",
+          "concept": "几",
+          "form": "杫",
+          "historyId": "han-chengdu",
+          "scope": "西南蜀漢之郊"
+        },
+        {
+          "id": "hist-fy5-han-ting",
+          "concept": "榻前几",
+          "form": "桯",
+          "historyId": "han-xiangyang",
+          "scope": "江沔之間"
+        },
+        {
+          "id": "hist-fy5-han-yi",
+          "concept": "榻前几",
+          "form": "椸",
+          "historyId": "han-zhaowei",
+          "scope": "趙魏之間"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-6",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "𠋢、艾、長，老也。東齊魯衛之間凡尊老謂之𠋢，或謂之艾。周晉秦隴謂之公，或謂之翁。南楚謂之父，或謂之父老。南楚瀑洭之間母謂之媓，謂婦妣曰母姼，稱婦考曰父姼。",
+      "words": [
+        {
+          "id": "hist-fy6-han-ai",
+          "concept": "老人（尊稱）",
+          "form": "艾",
+          "historyId": "han-dongqi",
+          "scope": "東齊魯衛之間"
+        },
+        {
+          "id": "hist-fy6-han-gong",
+          "concept": "老人（尊稱）",
+          "form": "公",
+          "historyId": "han-qinjin",
+          "scope": "周晉秦隴"
+        },
+        {
+          "id": "hist-fy6-han-weng",
+          "concept": "老人（尊稱）",
+          "form": "翁",
+          "historyId": "han-qinjin",
+          "scope": "周晉秦隴"
+        },
+        {
+          "id": "hist-fy6-han-fu",
+          "concept": "老人（尊稱）",
+          "form": "父",
+          "historyId": "han-nanchu",
+          "scope": "南楚"
+        },
+        {
+          "id": "hist-fy6-han-huang",
+          "concept": "母親",
+          "form": "媓",
+          "historyId": "han-nanchu",
+          "scope": "南楚瀑洭之間"
+        },
+        {
+          "id": "hist-fy6-han-musi",
+          "concept": "亡母",
+          "form": "母姼",
+          "historyId": "han-nanchu",
+          "scope": "南楚瀑洭之間"
+        },
+        {
+          "id": "hist-fy6-han-fusi",
+          "concept": "亡父",
+          "form": "父姼",
+          "historyId": "han-nanchu",
+          "scope": "南楚瀑洭之間"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-8",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "雞，陳楚宋魏之間謂之鸊𪀍，桂林之中謂之割雞，或曰𩀨。北燕朝鮮洌水之間謂伏雞曰抱。",
+      "words": [
+        {
+          "id": "hist-fy8-han-biji",
+          "concept": "雞",
+          "form": "鸊𪀍",
+          "historyId": "han-chen",
+          "scope": "陳楚宋魏之間"
+        },
+        {
+          "id": "hist-fy8-han-geji",
+          "concept": "雞",
+          "form": "割雞",
+          "historyId": "han-guilin",
+          "scope": "桂林之中"
+        },
+        {
+          "id": "hist-fy8-han-bao",
+          "concept": "孵雞",
+          "form": "抱",
+          "historyId": "han-chaoxian",
+          "scope": "北燕朝鮮洌水之間"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-9",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "三刃枝，南楚宛郢謂之匽戟。其柄自關而西謂之柲，或謂之殳。",
+      "words": [
+        {
+          "id": "hist-fy9-han-yanji",
+          "concept": "三刃戟",
+          "form": "匽戟",
+          "historyId": "han-wan",
+          "scope": "南楚宛郢（宛、郢二地并称，郢另见 han-ying）"
+        },
+        {
+          "id": "hist-fy9-han-bi",
+          "concept": "戟柄",
+          "form": "柲",
+          "historyId": "han-qinjin",
+          "scope": "自關而西"
+        },
+        {
+          "id": "hist-fy9-han-shu",
+          "concept": "戟柄",
+          "form": "殳",
+          "historyId": "han-qinjin",
+          "scope": "自關而西"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-9",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "矛，吳揚江淮南楚五湖之間謂之鍦，或謂之鋋，或謂之鏦。其柄謂之矜。",
+      "words": [
+        {
+          "id": "hist-fy9-han-shi",
+          "concept": "矛",
+          "form": "鍦",
+          "historyId": "han-wuyang",
+          "scope": "吳揚江淮南楚五湖之間"
+        },
+        {
+          "id": "hist-fy9-han-chan",
+          "concept": "矛",
+          "form": "鋋",
+          "historyId": "han-wuyang",
+          "scope": "吳揚江淮南楚五湖之間"
+        },
+        {
+          "id": "hist-fy9-han-cong",
+          "concept": "矛",
+          "form": "鏦",
+          "historyId": "han-wuyang",
+          "scope": "吳揚江淮南楚五湖之間"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-9",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "舟，自關而西謂之船，自關而東或謂之舟，或謂之航。",
+      "words": [
+        {
+          "id": "hist-fy9-han-chuan",
+          "concept": "船",
+          "form": "船",
+          "historyId": "han-qinjin",
+          "scope": "自關而西"
+        },
+        {
+          "id": "hist-fy9-han-zhou",
+          "concept": "船",
+          "form": "舟",
+          "historyId": "han-guandong",
+          "scope": "自關而東"
+        },
+        {
+          "id": "hist-fy9-han-hang",
+          "concept": "船",
+          "form": "航",
+          "historyId": "han-guandong",
+          "scope": "自關而東"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-10",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "𩔣、頟、顏，顙也。湘江之間謂之𩔣，中夏之謂頟，東齊謂之顙，汝潁淮泗之間謂之顏。",
+      "words": [
+        {
+          "id": "hist-fy10-han-lei",
+          "concept": "額頭",
+          "form": "𩔣",
+          "historyId": "han-xiangtan",
+          "scope": "湘江之間"
+        },
+        {
+          "id": "hist-fy10-han-e",
+          "concept": "額頭",
+          "form": "頟",
+          "historyId": "han-zhongxia",
+          "scope": "中夏"
+        },
+        {
+          "id": "hist-fy10-han-sang",
+          "concept": "額頭",
+          "form": "顙",
+          "historyId": "han-dongqi",
+          "scope": "東齊"
+        },
+        {
+          "id": "hist-fy10-han-yan",
+          "concept": "額頭",
+          "form": "顏",
+          "historyId": "han-zhongxia",
+          "scope": "汝潁淮泗之間"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-10",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "曾、訾，何也。湘潭之原荊之南鄙謂何為曾，或謂之訾，若中夏言何為也。",
+      "words": [
+        {
+          "id": "hist-fy10-han-zeng",
+          "concept": "什麼",
+          "form": "曾",
+          "historyId": "han-xiangtan",
+          "scope": "湘潭之原荊之南鄙"
+        },
+        {
+          "id": "hist-fy10-han-zi",
+          "concept": "什麼",
+          "form": "訾",
+          "historyId": "han-xiangtan",
+          "scope": "湘潭之原荊之南鄙"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-10",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "潛、涵，沉也。楚郢以南曰涵，或曰潛。潛又遊也。",
+      "words": [
+        {
+          "id": "hist-fy10-han-han",
+          "concept": "沉",
+          "form": "涵",
+          "historyId": "han-ying",
+          "scope": "楚郢以南"
+        },
+        {
+          "id": "hist-fy10-han-qian",
+          "concept": "沉",
+          "form": "潛",
+          "historyId": "han-ying",
+          "scope": "楚郢以南"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-10",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "膊，兄也。荊揚之鄙謂之膊，桂林之中謂之｛⿰彖盂｝（疑同「劙」）。",
+      "words": [
+        {
+          "id": "hist-fy10-han-bo",
+          "concept": "哥哥",
+          "form": "膊",
+          "historyId": "han-jingyang",
+          "scope": "荊揚之鄙"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-11",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "蚍蜉，齊魯之間謂之蚼蟓，西南梁益之間謂之玄蚼，燕謂之蛾蝆。",
+      "words": [
+        {
+          "id": "hist-fy11-han-gouxiang",
+          "concept": "螞蟻",
+          "form": "蚼蟓",
+          "historyId": "han-qilu",
+          "scope": "齊魯之間"
+        },
+        {
+          "id": "hist-fy11-han-xuangou",
+          "concept": "螞蟻",
+          "form": "玄蚼",
+          "historyId": "han-liangyi",
+          "scope": "西南梁益之間"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-12",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "水中可居為洲。三輔謂之淤，蜀漢謂之嬖。",
+      "words": [
+        {
+          "id": "hist-fy12-han-yu",
+          "concept": "沙洲",
+          "form": "淤",
+          "historyId": "han-sanfu",
+          "scope": "三輔"
+        },
+        {
+          "id": "hist-fy12-han-bi",
+          "concept": "沙洲",
+          "form": "嬖",
+          "historyId": "han-chengdu",
+          "scope": "蜀漢"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "今關西人亦呼好爲媌，莫交反。",
+      "words": [
+        {
+          "id": "hist-gp-wj-miao",
+          "concept": "美好",
+          "form": "媌",
+          "historyId": "weijin-guanxi",
+          "scope": "今關西人",
+          "note": "《方言》卷一正文作「自關而東河濟之間謂之媌」，郭璞注记晋代关西亦呼好為媌。"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "今關西人呼打爲㨆，音廩，或洛感反。",
+      "words": [
+        {
+          "id": "hist-gp-wj-lin",
+          "concept": "打",
+          "form": "㨆",
+          "historyId": "weijin-guanxi",
+          "scope": "今關西人"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "今關西人呼食欲包爲䭡䭓。",
+      "words": [
+        {
+          "id": "hist-gp-wj-yijin",
+          "concept": "食欲不振",
+          "form": "䭡䭓",
+          "historyId": "weijin-guanxi",
+          "scope": "今關西人",
+          "note": "郭璞以「食欲包」释之，《方言》正文系于「秦晉之際河陰之間」，具体语义待考。"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "今江東人呼快為愃，相緣反。",
+      "words": [
+        {
+          "id": "hist-gp-wj-xuan",
+          "concept": "快",
+          "form": "愃",
+          "historyId": "weijin-jiangdong",
+          "scope": "今江東人"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "言黠姡也。今建平郡人呼姣為姡，胡刮反。",
+      "words": [
+        {
+          "id": "hist-gp-wj-huo",
+          "concept": "聰慧",
+          "form": "姡",
+          "historyId": "weijin-jianping",
+          "scope": "今建平郡人"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "蘴音蜂，今江東音嵩，字作菘也。",
+      "words": [
+        {
+          "id": "hist-gp-wj-song",
+          "concept": "蕪菁",
+          "form": "菘",
+          "historyId": "weijin-jiangdong",
+          "scope": "今江東音"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "今江東名為溫菘，實如小豆。",
+      "words": [
+        {
+          "id": "hist-gp-wj-wensong",
+          "concept": "蘿蔔",
+          "form": "溫菘",
+          "historyId": "weijin-jiangdong",
+          "scope": "今江東"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "音翡翠。今江東人呼荏為䓊，音魚。",
+      "words": [
+        {
+          "id": "hist-gp-wj-wu",
+          "concept": "荏（白蘇）",
+          "form": "䓊",
+          "historyId": "weijin-jiangdong",
+          "scope": "今江東人"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "今長沙人呼野蘓為𦵯，音車轄。",
+      "words": [
+        {
+          "id": "hist-gp-wj-yi",
+          "concept": "野蘇",
+          "form": "𦵯",
+          "historyId": "weijin-changsha",
+          "scope": "今長沙人"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "今江東亦呼葰耳。",
+      "words": [
+        {
+          "id": "hist-gp-wj-jun",
+          "concept": "雞頭（芡實）",
+          "form": "葰",
+          "historyId": "weijin-jiangdong",
+          "scope": "今江東"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "今淮南人亦呼壯。壯，傷也。",
+      "words": [
+        {
+          "id": "hist-gp-wj-zhuang",
+          "concept": "草木刺人",
+          "form": "壯",
+          "historyId": "weijin-huainan",
+          "scope": "今淮南人"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "汝南人呼欺為讉，託回反。亦曰詒，音殆。",
+      "words": [
+        {
+          "id": "hist-gp-wj-dui",
+          "concept": "欺騙",
+          "form": "讉",
+          "historyId": "weijin-runan",
+          "scope": "汝南人"
+        },
+        {
+          "id": "hist-gp-wj-yi2",
+          "concept": "欺騙",
+          "form": "詒",
+          "historyId": "weijin-runan",
+          "scope": "汝南人"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "倯猶保倯也。今隴右人名孏為倯，相容反。",
+      "words": [
+        {
+          "id": "hist-gp-wj-song2",
+          "concept": "懈怠",
+          "form": "倯",
+          "historyId": "weijin-longyou",
+          "scope": "今隴右人",
+          "note": "郭璞以「保倯」释倯，并记陇右以倯为孏（懈怠）之称。"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "俗人呼接下，江東通言下裳。",
+      "words": [
+        {
+          "id": "hist-gp-wj-xiachang",
+          "concept": "下裳",
+          "form": "下裳",
+          "historyId": "weijin-jiangdong",
+          "scope": "江東通言",
+          "note": "郭璞注《方言》卷四「繞衿謂之帬」条，另记俗人称「接下」。"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "江東呼椀，音婉。",
+      "words": [
+        {
+          "id": "hist-gp-wj-wan",
+          "concept": "衣袖",
+          "form": "椀",
+          "historyId": "weijin-jiangdong",
+          "scope": "江東"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "江東通呼巾𢁥耳。",
+      "words": [
+        {
+          "id": "hist-gp-wj-ge",
+          "concept": "大巾",
+          "form": "𢁥",
+          "historyId": "weijin-jiangdong",
+          "scope": "江東通呼"
+        }
+      ]
+    },
+    {
+      "source": "guopu",
+      "era": "魏晋南北朝",
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "quote": "今俗呼袴踦為襱，音銅魚。",
+      "words": [
+        {
+          "id": "hist-gp-wj-long",
+          "concept": "袴踦（褲腿）",
+          "form": "襱",
+          "historyId": "weijin-shandong",
+          "scope": "今俗呼",
+          "note": "郭璞注作「今俗呼」，未系具体地域；《方言》正文系于「齊魯之間」，暂附于山东。"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-2",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "北土多有名兒爲驢駒、豚子者",
+      "words": [
+        {
+          "id": "hist-yan2-wj-lvju",
+          "concept": "小名（男兒）",
+          "form": "驢駒",
+          "historyId": "weijin-beitu",
+          "scope": "北土"
+        },
+        {
+          "id": "hist-yan2-wj-tunzi",
+          "concept": "小名（男兒）",
+          "form": "豚子",
+          "historyId": "weijin-beitu",
+          "scope": "北土"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-2",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "兄弟之子已孤，與他人言，對孤者前，呼爲兄子弟子，頗爲不忍；北土人多呼爲姪。",
+      "words": [
+        {
+          "id": "hist-yan2-wj-zhi",
+          "concept": "兄弟之子",
+          "form": "姪",
+          "historyId": "weijin-beitu",
+          "scope": "北土人"
+        },
+        {
+          "id": "hist-yan2-wj-xiongzidi",
+          "concept": "兄弟之子",
+          "form": "兄子弟子",
+          "historyId": "weijin-jiangnan",
+          "scope": "《風操》所記舊稱",
+          "note": "《风操》以「北土人多呼爲姪」与「兄子弟子」相对，颜之推自南入北，所述旧称以江南士人为近；地域系属据文意推定。"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-2",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "江南風俗，自茲已往，高秩者，通呼爲尊，同昭穆者，雖百世猶稱兄弟；若對他人稱之，皆云族人。河北士人，雖三二十世，猶呼爲從伯從叔。",
+      "words": [
+        {
+          "id": "hist-yan2-wj-zun",
+          "concept": "遠房尊親",
+          "form": "尊",
+          "historyId": "weijin-jiangnan",
+          "scope": "江南風俗"
+        },
+        {
+          "id": "hist-yan2-wj-zuren",
+          "concept": "同族之人",
+          "form": "族人",
+          "historyId": "weijin-jiangnan",
+          "scope": "江南風俗"
+        },
+        {
+          "id": "hist-yan2-wj-congbo",
+          "concept": "遠房伯父",
+          "form": "從伯",
+          "historyId": "weijin-hebei",
+          "scope": "河北士人"
+        },
+        {
+          "id": "hist-yan2-wj-congshu",
+          "concept": "遠房叔父",
+          "form": "從叔",
+          "historyId": "weijin-hebei",
+          "scope": "河北士人"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-2",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "人有憂疾，則呼天地父母，自古而然。今世諱避，觸途急切。而江東士庶，痛則稱禰。",
+      "words": [
+        {
+          "id": "hist-yan2-wj-ni",
+          "concept": "父親（痛呼）",
+          "form": "禰",
+          "historyId": "weijin-jiangdong",
+          "scope": "江東士庶"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-2",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "蒼頡篇有侑字，訓詁云：「痛而謼也，音羽罪反。」今北人痛則呼之。聲類音於耒反，今南人痛或呼之。",
+      "words": [
+        {
+          "id": "hist-yan2-wj-you",
+          "concept": "痛呼",
+          "form": "侑",
+          "historyId": "weijin-beitu",
+          "scope": "今北人",
+          "note": "同条另记「聲類音於耒反，今南人痛或呼之」，为同一字形的南方异读。"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-2",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "江南喪哭，時有哀訴之言耳；山東重喪，則唯呼蒼天，期功以下，則唯呼痛深，便是號而不哭。",
+      "words": [
+        {
+          "id": "hist-yan2-wj-cangtian",
+          "concept": "哭喪呼號",
+          "form": "蒼天",
+          "historyId": "weijin-shandong",
+          "scope": "山東重喪"
+        },
+        {
+          "id": "hist-yan2-wj-tongshen",
+          "concept": "哭喪呼號",
+          "form": "痛深",
+          "historyId": "weijin-shandong",
+          "scope": "山東期功以下"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-2",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "江南風俗，兒生一期，爲製新衣，盥浴裝飾，男則用弓矢紙筆，女則刀尺針縷，幷加飲食之物，及珍寶服玩，置之兒前，觀其發意所取，以驗貪廉愚智，名之爲試兒。",
+      "words": [
+        {
+          "id": "hist-yan2-wj-shier",
+          "concept": "周歲抓周",
+          "form": "試兒",
+          "historyId": "weijin-jiangnan",
+          "scope": "江南風俗"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-2",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "若沒，言須及者，則斂容肅坐，稱大門中，世父、叔父則稱從兄弟門中，兄弟則稱亡者子某門中，各以其尊卑輕重爲容色之節，皆變於常。",
+      "words": [
+        {
+          "id": "hist-yan2-wj-damenzhong",
+          "concept": "亡父之稱",
+          "form": "大門中",
+          "historyId": "weijin-jiangnan",
+          "scope": "江南士人",
+          "note": "同条末云「北土風俗，都不行此」，故系于江南。"
+        },
+        {
+          "id": "hist-yan2-wj-congxiongdi",
+          "concept": "亡伯叔之稱",
+          "form": "從兄弟門中",
+          "historyId": "weijin-jiangnan",
+          "scope": "江南士人",
+          "note": "同条末云「北土風俗，都不行此」，故系于江南。"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-2",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "吾嘗問周弘讓曰：「父母中外姊妹，何以稱之？」周曰：「亦呼爲丈人。」",
+      "words": [
+        {
+          "id": "hist-yan2-wj-zhangren",
+          "concept": "父母之姊妹（姨母）",
+          "form": "丈人",
+          "historyId": "weijin-jiangnan",
+          "scope": "周弘讓所答",
+          "note": "周弘讓为南朝梁陈间人，颜之推记其称说，暂系于江南。"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-2",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "中外丈人之婦，猥俗呼爲丈母，士大夫謂之王母、謝母云。",
+      "words": [
+        {
+          "id": "hist-yan2-wj-zhangmu",
+          "concept": "姨母之夫",
+          "form": "丈母",
+          "historyId": "weijin-jiangnan",
+          "scope": "猥俗"
+        },
+        {
+          "id": "hist-yan2-wj-wangmu",
+          "concept": "姨母（士大夫稱）",
+          "form": "王母、謝母",
+          "historyId": "weijin-jiangnan",
+          "scope": "士大夫"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-2",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "齊朝士子，皆呼祖僕射爲祖公",
+      "words": [
+        {
+          "id": "hist-yan2-wj-zugong",
+          "concept": "祖父之稱",
+          "form": "祖公",
+          "historyId": "weijin-beitu",
+          "scope": "齊朝士子",
+          "note": "「齊朝」指北齐，暂系于北土。"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-7",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "其謬失輕微者，則南人以錢為涎，以石為射，以賤為羨，以是為舐；北人以庶為戍，以如為儒，以紫為姊，以洽為狎。",
+      "words": [
+        {
+          "id": "hist-yan7-wj-xian",
+          "concept": "讀音（錢／涎）",
+          "form": "涎",
+          "historyId": "weijin-jiangnan",
+          "scope": "南人"
+        },
+        {
+          "id": "hist-yan7-wj-she",
+          "concept": "讀音（石／射）",
+          "form": "射",
+          "historyId": "weijin-jiangnan",
+          "scope": "南人"
+        },
+        {
+          "id": "hist-yan7-wj-xian2",
+          "concept": "讀音（賤／羨）",
+          "form": "羨",
+          "historyId": "weijin-jiangnan",
+          "scope": "南人"
+        },
+        {
+          "id": "hist-yan7-wj-shi",
+          "concept": "讀音（是／舐）",
+          "form": "舐",
+          "historyId": "weijin-jiangnan",
+          "scope": "南人"
+        },
+        {
+          "id": "hist-yan7-wj-shu",
+          "concept": "讀音（庶／戍）",
+          "form": "戍",
+          "historyId": "weijin-hebei",
+          "scope": "北人"
+        },
+        {
+          "id": "hist-yan7-wj-ru",
+          "concept": "讀音（如／儒）",
+          "form": "儒",
+          "historyId": "weijin-hebei",
+          "scope": "北人"
+        },
+        {
+          "id": "hist-yan7-wj-zi",
+          "concept": "讀音（紫／姊）",
+          "form": "姊",
+          "historyId": "weijin-hebei",
+          "scope": "北人"
+        },
+        {
+          "id": "hist-yan7-wj-xia",
+          "concept": "讀音（洽／狎）",
+          "form": "狎",
+          "historyId": "weijin-hebei",
+          "scope": "北人"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-7",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "璵璠，魯人寶玉，當音餘煩，江南皆音藩屏之藩。岐山當音為奇，江南皆呼為神祇之祇。",
+      "words": [
+        {
+          "id": "hist-yan7-wj-fan",
+          "concept": "讀音（璵璠）",
+          "form": "藩",
+          "historyId": "weijin-jiangnan",
+          "scope": "江南"
+        },
+        {
+          "id": "hist-yan7-wj-qi",
+          "concept": "讀音（岐山）",
+          "form": "祇",
+          "historyId": "weijin-jiangnan",
+          "scope": "江南"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-7",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "北人之音，多以舉、莒為矩",
+      "words": [
+        {
+          "id": "hist-yan7-wj-ju",
+          "concept": "讀音（舉／莒／矩）",
+          "form": "矩",
+          "historyId": "weijin-hebei",
+          "scope": "北人"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-7",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "甫者，男子之美稱，古書多假借為父字；北人遂無一人呼為甫者，亦所未喻。",
+      "words": [
+        {
+          "id": "hist-yan7-wj-fu",
+          "concept": "男子美稱",
+          "form": "甫",
+          "historyId": "weijin-hebei",
+          "scope": "北人不呼"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-7",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "邪者，未定之詞。…而北人即呼為也，亦為誤矣。",
+      "words": [
+        {
+          "id": "hist-yan7-wj-ye",
+          "concept": "疑問語氣詞",
+          "form": "也",
+          "historyId": "weijin-hebei",
+          "scope": "北人",
+          "note": "颜之推记北人呼「邪」为「也」，并断为误。"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-7",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "河北切攻字為古琮，與工、公、功三字不同，殊為僻也。",
+      "words": [
+        {
+          "id": "hist-yan7-wj-gong",
+          "concept": "讀音（攻）",
+          "form": "攻（古琮切）",
+          "historyId": "weijin-hebei",
+          "scope": "河北"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-7",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "江南學士讀左傳，口相傳述，自為凡例，軍自敗曰敗，打破人軍曰敗。",
+      "words": [
+        {
+          "id": "hist-yan7-wj-bai",
+          "concept": "讀音（敗）",
+          "form": "敗（兩讀）",
+          "historyId": "weijin-jiangnan",
+          "scope": "江南學士"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-7",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "通俗文曰：「入室求曰搜。」反為兄侯。然則兄當音所榮反。今北俗通行此音，亦古語之不可用者。",
+      "words": [
+        {
+          "id": "hist-yan7-wj-sou",
+          "concept": "搜尋",
+          "form": "搜（兄侯反）",
+          "historyId": "weijin-beitu",
+          "scope": "今北俗",
+          "note": "颜之推据《通俗文》谓当音「所榮反」，并记北俗通行「兄侯」之音。"
+        }
+      ]
+    },
+    {
+      "source": "yanshi-7",
+      "era": "魏晋南北朝",
+      "date": "六世纪后期",
+      "quote": "至鄴已來，唯見崔子約、崔瞻叔姪，李祖仁、李蔚兄弟，頗事言詞，少為切正。",
+      "words": [
+        {
+          "id": "hist-yan7-wj-qiezheng",
+          "concept": "正音",
+          "form": "切正",
+          "historyId": "weijin-ye",
+          "scope": "鄴下崔、李二族"
+        }
+      ]
+    },
+    {
+      "source": "qieyun-xu",
+      "era": "魏晋南北朝",
+      "date": "六世纪末至七世纪初（序作于隋仁寿元年 601，记开皇初论音）",
+      "quote": "吳楚則時傷輕淺，燕趙則多傷重濁，秦隴則去聲為入，梁益則平聲似去。",
+      "words": [
+        {
+          "id": "hist-qy-wj-qingqian",
+          "concept": "方音特徵",
+          "form": "輕淺",
+          "historyId": "weijin-wuchu",
+          "scope": "吳楚"
+        },
+        {
+          "id": "hist-qy-wj-zhongzhuo",
+          "concept": "方音特徵",
+          "form": "重濁",
+          "historyId": "weijin-yanzhao",
+          "scope": "燕趙"
+        },
+        {
+          "id": "hist-qy-wj-qusheng",
+          "concept": "聲調特徵",
+          "form": "去聲為入",
+          "historyId": "weijin-qinlong",
+          "scope": "秦隴"
+        },
+        {
+          "id": "hist-qy-wj-pingsheng",
+          "concept": "聲調特徵",
+          "form": "平聲似去",
+          "historyId": "weijin-liangyi",
+          "scope": "梁益"
+        }
+      ]
+    },
+    {
+      "source": "qieyun-xu",
+      "era": "魏晋南北朝",
+      "date": "六世纪末至七世纪初（序作于隋仁寿元年 601，记开皇初论音）",
+      "quote": "江東取韻，與河北復殊。",
+      "words": [
+        {
+          "id": "hist-qy-wj-jiangdong",
+          "concept": "取韻",
+          "form": "江東取韻",
+          "historyId": "weijin-jiangdong",
+          "scope": "江東"
+        },
+        {
+          "id": "hist-qy-wj-hebei",
+          "concept": "取韻",
+          "form": "河北取韻",
+          "historyId": "weijin-hebei",
+          "scope": "河北"
+        }
+      ]
+    },
+    {
+      "source": "song-laoxuean-6",
+      "era": "宋代",
+      "date": "南宋",
+      "quote": "四方之音有訛者，則一韻盡訛。如閩人訛“高”字，則謂“高”為“歌”，謂“勞”為“羅”。秦人訛“青”字，則謂“青”為“萋”，謂“經”為“稽”。蜀人訛“登”字，則一韻皆合口。吳人訛“魚”字，則一韻皆開口，他仿此。中原惟洛陽得天地之中，語音最正，然謂“弦”為“玄”、謂“玄”為“弦”、謂“犬”為“遣”、謂“遣”為“犬”之類，亦自不少。",
+      "anchor": "四方之音有訛者",
+      "words": [
+        {
+          "id": "hist-laoxuean-song-min-gao",
+          "concept": "高（读音）",
+          "form": "歌",
+          "historyId": "song-min",
+          "scope": "闽人",
+          "note": "陆游记闽人讹“高”字，谓“高”为“歌”。"
+        },
+        {
+          "id": "hist-laoxuean-song-min-lao",
+          "concept": "劳（读音）",
+          "form": "罗",
+          "historyId": "song-min",
+          "scope": "闽人",
+          "note": "同条所举闽音例。"
+        },
+        {
+          "id": "hist-laoxuean-song-qin-qing",
+          "concept": "青（读音）",
+          "form": "萋",
+          "historyId": "song-qin",
+          "scope": "秦人",
+          "note": "陆游记秦人讹“青”字。"
+        },
+        {
+          "id": "hist-laoxuean-song-qin-jing",
+          "concept": "经（读音）",
+          "form": "稽",
+          "historyId": "song-qin",
+          "scope": "秦人",
+          "note": "同条所举秦音例。"
+        },
+        {
+          "id": "hist-laoxuean-song-shu-deng",
+          "concept": "登（读音）",
+          "form": "登（合口）",
+          "historyId": "song-shu",
+          "scope": "蜀人",
+          "note": "原文只说“一韻皆合口”，未举具体字形。"
+        },
+        {
+          "id": "hist-laoxuean-song-wu-yu",
+          "concept": "鱼（读音）",
+          "form": "鱼（开口）",
+          "historyId": "song-wu",
+          "scope": "吳人",
+          "note": "原文只说“一韻皆開口”，未举具体字形。"
+        },
+        {
+          "id": "hist-laoxuean-song-luoyang-xian",
+          "concept": "弦（读音）",
+          "form": "玄",
+          "historyId": "song-luoyang",
+          "scope": "洛阳",
+          "note": "陆游谓洛阳语音最正，但仍举此混读之例。"
+        },
+        {
+          "id": "hist-laoxuean-song-luoyang-xuan",
+          "concept": "玄（读音）",
+          "form": "弦",
+          "historyId": "song-luoyang",
+          "scope": "洛阳"
+        },
+        {
+          "id": "hist-laoxuean-song-luoyang-quan",
+          "concept": "犬（读音）",
+          "form": "遣",
+          "historyId": "song-luoyang",
+          "scope": "洛阳"
+        },
+        {
+          "id": "hist-laoxuean-song-luoyang-qian",
+          "concept": "遣（读音）",
+          "form": "犬",
+          "historyId": "song-luoyang",
+          "scope": "洛阳"
+        }
+      ]
+    },
+    {
+      "source": "song-laoxuean-8",
+      "era": "宋代",
+      "date": "南宋",
+      "quote": "及游成都，過木行街，有大署市肆曰“郭家鮮翠紅紫鋪。”問土人，乃知蜀語鮮翠猶言鮮明也。東坡蓋用鄉語云。蜀人又謂糊窗曰“泥窗”，花蕊夫人《宮詞》云：“紅錦泥窗繞四廊。”",
+      "anchor": "乃知蜀語鮮翠猶言鮮明也",
+      "words": [
+        {
+          "id": "hist-laoxuean-song-chengdu-xiancui",
+          "concept": "鲜明",
+          "form": "鲜翠",
+          "historyId": "song-chengdu",
+          "scope": "蜀语（成都木行街）",
+          "note": "陆游由成都街市招牌推知此词义，并指出苏轼用乡语。"
+        },
+        {
+          "id": "hist-laoxuean-song-chengdu-nichuang",
+          "concept": "糊窗",
+          "form": "泥窗",
+          "historyId": "song-chengdu",
+          "scope": "蜀人",
+          "note": "陆游引花蕊夫人《宫词》作证。"
+        }
+      ]
+    },
+    {
+      "source": "song-laoxuean-1",
+      "era": "宋代",
+      "date": "南宋",
+      "quote": "予在南鄭，見西郵俚俗謂父曰老子，雖年十七八，有子亦稱老子。",
+      "anchor": "見西郵俚俗謂父曰老子",
+      "words": [
+        {
+          "id": "hist-laoxuean-song-nanzheng-laozi",
+          "concept": "父亲",
+          "aliases": [
+            "父"
+          ],
+          "form": "老子",
+          "historyId": "song-nanzheng",
+          "scope": "西邮俚俗（陆游在南郑所见）",
+          "note": "原文的“西郵”所指范围待考，词例系于陆游自述的南郑。"
+        }
+      ]
+    },
+    {
+      "source": "song-laoxuean-3",
+      "era": "宋代",
+      "date": "南宋",
+      "quote": "吳人謂杜宇為“謝豹”。杜宇初啼時，漁人得蝦曰“謝豹蝦”，市中賣筍曰“謝豹筍”。",
+      "anchor": "吳人謂杜宇為",
+      "words": [
+        {
+          "id": "hist-laoxuean-song-wu-xiebao",
+          "concept": "杜鹃",
+          "aliases": [
+            "杜宇"
+          ],
+          "form": "谢豹",
+          "historyId": "song-wu",
+          "scope": "吳人",
+          "note": "陆游并记以此命名的“谢豹虾”“谢豹笋”。"
+        }
+      ]
+    },
+    {
+      "source": "song-laoxuean-3",
+      "era": "宋代",
+      "date": "南宋",
+      "quote": "南人謂之簡版，北人謂之牌子。後又通謂之簡版，或簡牌。",
+      "anchor": "南人謂之簡版",
+      "words": [
+        {
+          "id": "hist-laoxuean-song-nan-jianban",
+          "concept": "封缄的往来书帖",
+          "form": "简版",
+          "historyId": "song-nan",
+          "scope": "南人",
+          "note": "陆游记以两版相合封缄的书帖形制。"
+        },
+        {
+          "id": "hist-laoxuean-song-bei-paizi",
+          "concept": "封缄的往来书帖",
+          "form": "牌子",
+          "historyId": "song-bei",
+          "scope": "北人",
+          "note": "与南人“简版”对举，后又通谓简版、简牌。"
+        }
+      ]
+    },
+    {
+      "source": "song-laoxuean-7",
+      "era": "宋代",
+      "date": "南宋",
+      "quote": "北人謂向為望，謂欲往城南，乃向城北，亦皇惑避死，不能記南北之意。",
+      "anchor": "北人謂向為望",
+      "words": [
+        {
+          "id": "hist-laoxuean-song-bei-wang",
+          "concept": "向（表示方向）",
+          "form": "望",
+          "historyId": "song-bei",
+          "scope": "北人",
+          "note": "陆游用以解释杜诗“欲往城南望城北”。"
+        }
+      ]
+    },
+    {
+      "source": "song-laoxuean-8",
+      "era": "宋代",
+      "date": "南宋",
+      "quote": "陳師錫家享儀，謂冬至前一日為“冬住”，與歲除夜為對，蓋閩音也。",
+      "anchor": "謂冬至前一日為",
+      "words": [
+        {
+          "id": "hist-laoxuean-song-min-dongzhu",
+          "concept": "冬至前一日",
+          "form": "冬住",
+          "historyId": "song-min",
+          "scope": "陈师锡家（闽人）",
+          "note": "陆游据《太平广记》推测本字当作“冬除”。"
+        }
+      ]
+    },
+    {
+      "source": "song-laoxuean-9",
+      "era": "宋代",
+      "date": "南宋",
+      "quote": "今蜀人謂中原人為虜子，東坡詩“久客厭虜饌”是也，因目北人仕蜀者為虜官。",
+      "anchor": "今蜀人謂中原人為虜子",
+      "words": [
+        {
+          "id": "hist-laoxuean-song-shu-luzi",
+          "concept": "中原人（贬称）",
+          "form": "虏子",
+          "historyId": "song-shu",
+          "scope": "蜀人",
+          "note": "陆游并记北人仕蜀者被称为“虏官”。"
+        }
+      ]
+    },
+    {
+      "source": "song-laoxuean-10",
+      "era": "宋代",
+      "date": "南宋",
+      "quote": "俗謂南人入京師，效北語，過相藍，輒讀其榜曰大廝國寺，傳以為笑。",
+      "anchor": "過相藍輒讀其榜曰大廝國寺",
+      "words": [
+        {
+          "id": "hist-laoxuean-song-jingshi-dasiguo",
+          "concept": "相国寺（南人效北语的误读）",
+          "form": "大厮国寺",
+          "historyId": "song-jingshi",
+          "scope": "南人入京师效北语",
+          "note": "同卷另记北人大抵以“相”字作入声。所指京师是汴京还是行在临安，原文未明。"
+        }
+      ]
+    },
+    {
+      "source": "song-lingwai-4",
+      "era": "宋代",
+      "date": "南宋",
+      "quote": "至城郭居民語乃平易，自福建、湖湘皆不及也。其間所言意義頗善，有非中州所可及也。……以竹器盛飯如篋曰簞，以瓦瓶盛水曰罌，相交曰契交，自稱曰寒賤，長於我稱之曰老兄，少於我稱之曰老弟，丈人行呼其少曰老姪，呼至少者曰孫，泛呼孩提曰細子，謂慵惰為不事産業，謂人讐記曰彼期待我，力作而手倦曰指窮，困貧無力曰力匱，令人先行曰行前，水落曰水尾，殺泊舟曰埋船頭，離岸曰皮船頭，舟行曰船在水皮上。",
+      "anchor": "以竹器盛飯如篋曰簞",
+      "words": [
+        {
+          "id": "hist-lingwai-song-dan",
+          "concept": "竹器盛饭",
+          "form": "簞",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-ying",
+          "concept": "瓦瓶盛水",
+          "form": "罌",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-qijiao",
+          "concept": "相交",
+          "form": "契交",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-hanjian",
+          "concept": "自称（谦称）",
+          "form": "寒贱",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-laoxiong",
+          "concept": "称长于己者",
+          "form": "老兄",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-laodi",
+          "concept": "称少于己者",
+          "form": "老弟",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-laozhi",
+          "concept": "称丈人行的年少者",
+          "form": "老姪",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-xizi",
+          "concept": "孩提",
+          "form": "细子",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-bushishiye",
+          "concept": "慵惰",
+          "form": "不事产业",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-biqidaiwo",
+          "concept": "记仇",
+          "form": "彼期待我",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民",
+          "note": "原文“謂人讐記曰彼期待我”，据文意释为记仇。"
+        },
+        {
+          "id": "hist-lingwai-song-zhiqiong",
+          "concept": "力作而手倦",
+          "form": "指穷",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-likui",
+          "concept": "困贫无力",
+          "form": "力匮",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-xingqian",
+          "concept": "先行",
+          "form": "行前",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-shuiwei",
+          "concept": "水落",
+          "form": "水尾",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-maichuantou",
+          "concept": "泊舟",
+          "form": "埋船头",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-pichuantou",
+          "concept": "离岸",
+          "form": "皮船头",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        },
+        {
+          "id": "hist-lingwai-song-shuizhipi",
+          "concept": "舟行",
+          "form": "船在水皮上",
+          "historyId": "song-guangxi",
+          "scope": "广西城郭居民"
+        }
+      ]
+    },
+    {
+      "source": "song-lingwai-4",
+      "era": "宋代",
+      "date": "南宋",
+      "quote": "乃若廣西之蔞語，如稱官為溝主，母為米囊，外祖母為僕使，曰齋捽，喫飯為報崖，若此之類，當待譯而後通。",
+      "anchor": "乃若廣西之蔞語",
+      "words": [
+        {
+          "id": "hist-lingwai-song-gouzhu",
+          "concept": "官",
+          "form": "沟主",
+          "historyId": "song-louyu",
+          "scope": "广西蔞语"
+        },
+        {
+          "id": "hist-lingwai-song-minang",
+          "concept": "母亲",
+          "aliases": [
+            "母"
+          ],
+          "form": "米囊",
+          "historyId": "song-louyu",
+          "scope": "广西蔞语"
+        },
+        {
+          "id": "hist-lingwai-song-pushi",
+          "concept": "外祖母",
+          "form": "仆使",
+          "historyId": "song-louyu",
+          "scope": "广西蔞语"
+        },
+        {
+          "id": "hist-lingwai-song-baoya",
+          "concept": "吃饭",
+          "form": "报崖",
+          "historyId": "song-louyu",
+          "scope": "广西蔞语"
+        }
+      ]
+    },
+    {
+      "source": "song-pingzhou-2",
+      "era": "宋代",
+      "date": "北宋",
+      "quote": "其檣植定而帆側掛，以一頭就檣柱如門扇，帆席謂之「加突」，方言也。",
+      "anchor": "帆席謂之加突",
+      "words": [
+        {
+          "id": "hist-pingzhou-song-jiatu",
+          "concept": "帆席",
+          "form": "加突",
+          "historyId": "song-guangzhou",
+          "scope": "广州海舶",
+          "note": "朱彧自注“方言也”，未指明所据方言。"
+        }
+      ]
+    },
+    {
+      "source": "song-pingzhou-2",
+      "era": "宋代",
+      "date": "北宋",
+      "quote": "北人過海外，是歲不還者，謂之「住蕃」；諸國人至廣州，是歲不歸者，謂之「住唐」。",
+      "anchor": "北人過海外是歲不還者",
+      "words": [
+        {
+          "id": "hist-pingzhou-song-zhufan",
+          "concept": "出海经年不归的北人",
+          "form": "住蕃",
+          "historyId": "song-overseas",
+          "scope": "广州海商"
+        },
+        {
+          "id": "hist-pingzhou-song-zhutang",
+          "concept": "至广州经年不归的外国人",
+          "form": "住唐",
+          "historyId": "song-guangzhou",
+          "scope": "广州海商"
+        }
+      ]
+    },
+    {
+      "source": "song-yunlu",
+      "era": "宋代",
+      "date": "南宋",
+      "quote": "朱勔之父朱沖者，吳中常賣人，方言以微細物博易於鄉市中自唱，曰常賣。一日至虎丘，主僧聽其聲，甚驚，出觀之，但見憩於廊廡下，延之，設茶，語以它日必貴。",
+      "anchor": "方言以微細物博易於鄉市中自唱",
+      "words": [
+        {
+          "id": "hist-yunlu-song-changmai",
+          "concept": "沿街叫卖的小贩",
+          "form": "常卖",
+          "historyId": "song-pingjiang",
+          "scope": "吳中（至虎丘）",
+          "note": "赵彦卫以朱冲其人其业说明“常卖”一词。"
+        }
+      ]
+    },
+    {
+      "source": "song-yunlu",
+      "era": "宋代",
+      "date": "南宋",
+      "quote": "且以言為話，南人之方言，非北人語也。",
+      "anchor": "南人之方言非北人語也",
+      "words": [
+        {
+          "id": "hist-yunlu-song-nan-hua",
+          "concept": "说（动词）",
+          "form": "话",
+          "historyId": "song-nan",
+          "scope": "南人",
+          "note": "赵彦卫以此辨“罘罳”一词所出，并断言“话”作动词是南人方言。"
+        }
+      ]
+    },
+    {
+      "source": "song-lengzhai-1",
+      "era": "宋代",
+      "date": "北宋末",
+      "quote": "詩人多用方言，南人謂象牙爲「白暗」，犀爲「黑暗」，故詩曰：「黑暗通蠻貨。」又謂睡美爲「黑甜」，謂飲酒爲「軟飽」，故詩曰：「三盃軟飽罷，一枕黑甜餘。」",
+      "anchor": "詩人多用方言",
+      "words": [
+        {
+          "id": "hist-lengzhai-song-baian",
+          "concept": "象牙",
+          "form": "白暗",
+          "historyId": "song-nan",
+          "scope": "南人"
+        },
+        {
+          "id": "hist-lengzhai-song-heian",
+          "concept": "犀角",
+          "form": "黑暗",
+          "historyId": "song-nan",
+          "scope": "南人"
+        },
+        {
+          "id": "hist-lengzhai-song-heitian",
+          "concept": "睡美",
+          "form": "黑甜",
+          "historyId": "song-nan",
+          "scope": "南人"
+        },
+        {
+          "id": "hist-lengzhai-song-ruanbao",
+          "concept": "饮酒",
+          "form": "软饱",
+          "historyId": "song-nan",
+          "scope": "南人"
+        }
+      ]
+    },
+    {
+      "source": "song-jilei-xia",
+      "era": "宋代",
+      "date": "南宋",
+      "quote": "古所謂媵妾者，今世俗西北名曰『祗候人』，或云『左右人』，以其親近爲言，已極鄙陋。而浙人呼爲『貼身』，或曰『橫床』，江南又云『橫門』，尤爲可笑。",
+      "anchor": "今世俗西北名曰",
+      "words": [
+        {
+          "id": "hist-jilei-song-xibei-zhihouren",
+          "concept": "媵妾",
+          "form": "祗候人",
+          "historyId": "song-xibei",
+          "scope": "西北"
+        },
+        {
+          "id": "hist-jilei-song-xibei-zuoyouren",
+          "concept": "媵妾",
+          "form": "左右人",
+          "historyId": "song-xibei",
+          "scope": "西北"
+        },
+        {
+          "id": "hist-jilei-song-zhe-tieshen",
+          "concept": "媵妾",
+          "form": "贴身",
+          "historyId": "song-zhe",
+          "scope": "浙人"
+        },
+        {
+          "id": "hist-jilei-song-zhe-hengchuang",
+          "concept": "媵妾",
+          "form": "横床",
+          "historyId": "song-zhe",
+          "scope": "浙人"
+        },
+        {
+          "id": "hist-jilei-song-jiangnan-hengmen",
+          "concept": "媵妾",
+          "form": "横门",
+          "historyId": "song-jiangnan",
+          "scope": "江南"
+        }
+      ]
+    },
+    {
+      "source": "song-dongpo-3",
+      "era": "宋代",
+      "date": "北宋",
+      "quote": "眉州青神縣道側有一小佛屋，俗謂之「豬母佛」，云百年前有牝豬伏於此，化為泉，有二鯉魚在泉中，云：「蓋豬龍也。」蜀人謂牝豬為母，而立佛堂其上，故以名之。",
+      "anchor": "蜀人謂牝豬為母",
+      "words": [
+        {
+          "id": "hist-dongpo-song-qingshen-mu",
+          "concept": "母猪",
+          "aliases": [
+            "牝猪"
+          ],
+          "form": "母",
+          "historyId": "song-qingshen",
+          "scope": "蜀人",
+          "note": "苏轼以蜀人称牝猪为“母”解释“猪母佛”的得名。"
+        }
+      ]
+    },
+    {
+      "source": "song-dongpo-4",
+      "era": "宋代",
+      "date": "北宋",
+      "quote": "今黃州都十五里許有永安城，而俗謂之「女王城」，其說甚鄙野。",
+      "anchor": "而俗謂之女王城",
+      "words": [
+        {
+          "id": "hist-dongpo-song-huangzhou-nvwangcheng",
+          "concept": "黄州城外的永安城",
+          "form": "女王城",
+          "historyId": "song-huangzhou",
+          "scope": "黄州俗呼",
+          "note": "苏轼辨此城本名永安，俗呼为女王城。"
+        }
+      ]
+    },
+    {
+      "source": "song-dongjing-1",
+      "era": "宋代",
+      "date": "北宋末（追述崇宁至宣和年间）",
+      "quote": "北城一邊，其門有四：從東曰陳橋門（乃大遼人使驛路）；次曰封丘門（北郊御路）；次曰新酸棗門；次曰衞州門。（諸門名皆俗呼。其正名如西水門曰利澤，鄭門本順天門，固子門本金耀門。）",
+      "anchor": "諸門名皆俗呼",
+      "words": [
+        {
+          "id": "hist-dongjing-song-chenqiaomen",
+          "concept": "东京外城北门（俗呼）",
+          "form": "陈桥门",
+          "historyId": "song-bianjing",
+          "scope": "东京城民"
+        },
+        {
+          "id": "hist-dongjing-song-fengqiumen",
+          "concept": "东京外城北门（俗呼）",
+          "form": "封丘门",
+          "historyId": "song-bianjing",
+          "scope": "东京城民"
+        },
+        {
+          "id": "hist-dongjing-song-xinsuanzaomen",
+          "concept": "东京外城北门（俗呼）",
+          "form": "新酸枣门",
+          "historyId": "song-bianjing",
+          "scope": "东京城民"
+        },
+        {
+          "id": "hist-dongjing-song-weizhoumen",
+          "concept": "东京外城北门（俗呼）",
+          "form": "卫州门",
+          "historyId": "song-bianjing",
+          "scope": "东京城民",
+          "note": "孟元老并记正名，如西水门本作利泽、郑门本作顺天门、固子门本作金耀门。"
+        }
+      ]
+    },
+    {
+      "source": "song-dongjing-3",
+      "era": "宋代",
+      "date": "北宋末（追述崇宁至宣和年间）",
+      "quote": "夜市北州橋又盛百倍，車馬闐擁，不可駐足，都人謂之『裏頭』。",
+      "anchor": "都人謂之裏頭",
+      "words": [
+        {
+          "id": "hist-dongjing-song-litou",
+          "concept": "州桥夜市",
+          "form": "里头",
+          "historyId": "song-bianjing",
+          "scope": "东京都人",
+          "note": "孟元老记州桥以北夜市之盛，都人称其地为“里头”。"
+        }
       ]
     }
   ]
