@@ -19,8 +19,13 @@
       layersTitle: "图层与图例", layersHint: "勾选决定地图上是否显示，点名称可以定位到对应内容",
       collapseLabel: "收起", expandLabel: "展开",
       eraGroupLabel: "本期内容", baseGroupLabel: "常驻图层",
-      countyOnlyNote: "另有 {count} 个方言群只有县级记录：{names}",
+      countyOnlyNote: "{names}这 {count} 种方言没有整片的范围，要放大到县级才看得到它们分布在哪些县",
       unlocatedHint: "文献有记载，位置无法确定，不在地图上标出",
+      levelNotes: {
+        nation: "显示方言分区和资料点",
+        city: "显示资料点名称",
+        street: "显示资料点名称和定位精度圈"
+      },
       basemapLoading: "底图载入中", basemapName: "高德地图（现代地名）",
       reloadBase: "刷新底图", connectAmap: "连接高德",
       precisionRing: "圈的大小表示这个地点的定位精度"
@@ -329,8 +334,9 @@
     const times = currentTimes();
     const timesText = formatTimes(times);
     if (document.activeElement !== zoomInput) zoomInput.value = timesText;
-    zoomState.textContent = `${copyText("map.zoomLabel", "放大")} ${timesText} ${copyText("map.zoomUnit", "倍")}`;
-    precisionText.textContent = level.label;
+    // 读屏播报：先说尺度，再说倍数；precisionText 说明这一级在地图上画了什么。
+    zoomState.textContent = `${level.label}，${copyText("map.zoomLabel", "放大")} ${timesText} ${copyText("map.zoomUnit", "倍")}`;
+    precisionText.textContent = `${level.label}：${copyText(`map.levelNotes.${level.id}`, "")}`;
     if (local) dialectScale = "county";
     else if (isModernEra()) dialectScale = "range";
     setCountyVisible(local && Boolean(countyLayer));
@@ -737,8 +743,6 @@
 
   function declutterLabels() {
     if (!map) return;
-    window.__dc = (window.__dc||0)+1;
-    window.__dcInfo = {level: shell.dataset.level, n: regionLabels.length, ctx: contextLabels.length};
     const placed = [];
     if (searchView) {
       // 标签可以省略，邻近调查点的点心要留给读者点选。
@@ -753,13 +757,18 @@
       regionLabels.concat(contextLabels).forEach(item => {
         const tooltip = item.layer.getTooltip();
         const node = tooltip && tooltip._container;
-        if (!node || !node.offsetWidth) { (window.__dcSkip = window.__dcSkip||[]).push({t: item.layer.getTooltip() && item.layer.getTooltip()._content, w: node && node.offsetWidth}); return; }
+        if (!node || !node.offsetWidth) return;
         const anchor = map.latLngToContainerPoint(item.latlng);
         const width = node.offsetWidth;
         const height = node.offsetHeight;
         const step = height + 4;
-        const candidates = [[0, 0], [0, -step], [0, step], [0, -2 * step], [0, 2 * step], [-(width / 2 + 12), 0], [width / 2 + 12, 0]];
-        let chosen = searchView ? null : candidates[0];
+        const half = width / 2 + 12;
+        const candidates = [
+          [0, 0], [0, -step], [0, step], [0, -2 * step], [0, 2 * step],
+          [-half, 0], [half, 0], [-half, -step], [half, -step], [-half, step], [half, step]
+        ];
+        // 找不到不打架的位置就隐藏标签。默认取第一个候选会让互相压住的标签全部留在屏幕上。
+        let chosen = null;
         const offsets = item.layer.getLatLng ? [[0, 0], [0, 42]] : [[0, 0]];
         for (const candidate of searchView ? offsets : candidates) {
           const left = anchor.x + item.base[0] + candidate[0] - width / 2;
@@ -771,7 +780,6 @@
           }
         }
         node.style.visibility = chosen ? "" : "hidden";
-        (window.__dcRes = window.__dcRes||[]).push({t: item.layer.getTooltip()._content, chosen: JSON.stringify(chosen)});
         if (!chosen) return;
         const left = anchor.x + item.base[0] + chosen[0] - width / 2;
         const top = anchor.y + item.base[1] + chosen[1] - height / 2;
