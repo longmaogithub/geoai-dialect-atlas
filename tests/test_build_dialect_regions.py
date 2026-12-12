@@ -1,7 +1,7 @@
 """近现代分区产物的静态核对。
 
 这些测试不需要 DataV 归档，也不访问网络；它们直接读固定源表、清单和已提交产物，
-验证 map.js / dialect-panel.js 使用的数据结构与原始行、数量和来源一致。
+验证 map.js 使用的数据结构与原始行、数量和来源一致。
 """
 from __future__ import annotations
 
