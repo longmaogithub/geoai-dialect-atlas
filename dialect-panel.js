@@ -228,17 +228,22 @@
     return path;
   }
 
+  function modernButton(label) {
+    const button = el("button", "dialect-link-button", state.searching ? "清除检索，切到近现代" : label);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      if (state.searching) document.getElementById("clearSearch").click();
+      window.atlasMap.setEra(modernIndex);
+    });
+    return button;
+  }
+
   function renderTreeStates() {
     if (!state.isModern) {
       const note = el("div", "dialect-empty");
       note.append(el("strong", "", "分区核对针对近现代层"));
-      note.append(el("p", "", "当前地图显示的是历史时期。切到近现代后，才能点选范围或县级归属。"));
-      if (modernIndex >= 0) {
-        const button = el("button", "dialect-link-button", "切到近现代");
-        button.type = "button";
-        button.addEventListener("click", () => window.atlasMap.setEra(modernIndex));
-        note.append(button);
-      }
+      note.append(el("p", "", "切到近现代分区地图后，可点选范围或县级归属。"));
+      if (modernIndex >= 0) note.append(modernButton("切到近现代"));
       tree.append(note);
       return;
     }
@@ -334,7 +339,7 @@
   }
 
   function renderBrowser() {
-    const key = [state.isModern, state.selectedNodeId, state.selectedUnitId, query].join("|");
+    const key = [state.isModern, state.searching, state.selectedNodeId, state.selectedUnitId, query].join("|");
     if (key === lastTreeKey) return;
     lastTreeKey = key;
     tree.replaceChildren();
@@ -355,13 +360,8 @@
       eraNote.append(spanLine("当前地图：近现代层。全国视角显示 10 个示意范围；放大到 7 级或切换尺度后，显示 2,957 个县/市边界。"));
       return;
     }
-    eraNote.append(spanLine("当前地图不是近现代层；下方核对仍针对近现代资料。"));
-    if (modernIndex >= 0) {
-      const button = el("button", "dialect-link-button", "切到近现代层");
-      button.type = "button";
-      button.addEventListener("click", () => window.atlasMap.setEra(modernIndex));
-      eraNote.append(button);
-    }
+    eraNote.append(spanLine(state.searching ? "当前地图显示词语检索结果。" : "下方分区核对使用近现代资料。"));
+    if (modernIndex >= 0) eraNote.append(modernButton("切到近现代层"));
   }
 
   function spanLine(text) {
@@ -711,20 +711,15 @@
   }
 
   function renderDetail() {
-    const key = [state.isModern, state.selectedNodeId, state.selectedUnitId, state.countyStatus].join("|");
+    const key = [state.isModern, state.searching, state.selectedNodeId, state.selectedUnitId, state.countyStatus].join("|");
     if (key === lastDetailKey) return;
     lastDetailKey = key;
     detail.replaceChildren();
     if (!state.isModern) {
       const empty = el("div", "dialect-empty is-large");
       empty.append(el("strong", "", "这里核对的是近现代分区"));
-      empty.append(el("p", "", "地图当前显示的历史时期不使用这套县级资料。切到近现代后，可点选范围、查看县记录和原始行号。"));
-      if (modernIndex >= 0) {
-        const button = el("button", "dialect-link-button", "切到近现代层");
-        button.type = "button";
-        button.addEventListener("click", () => window.atlasMap.setEra(modernIndex));
-        empty.append(button);
-      }
+      empty.append(el("p", "", "切到近现代分区地图后，可点选范围、查看县记录和原始行号。"));
+      if (modernIndex >= 0) empty.append(modernButton("切到近现代层"));
       detail.append(empty);
       return;
     }

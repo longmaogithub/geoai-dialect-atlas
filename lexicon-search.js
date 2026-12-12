@@ -235,5 +235,36 @@
     return { concepts: concepts.size, places: places.size };
   }
 
-  return { PAGE_SIZE, load, combine, createIndex, search, page, matchField, summarize };
+  // 先按证据归集整次命中，再单独分页。历史词例只认同一时期的文献区域。
+  function distribution(records, eras) {
+    const history = new Map();
+    for (const era of eras) {
+      for (const item of era.records || []) history.set(item.id, {era: era.name, item});
+    }
+    const groups = new Map();
+    const unmapped = new Set();
+    let points = 0;
+    for (const record of records) {
+      const {placeId, latitude, longitude, historyId, era} = record;
+      const source = history.get(historyId);
+      const region = record.type === "historical" && source?.era === era &&
+        source.item.kind === "region" && source.item.coordinates?.length >= 3 ? source.item : null;
+      const survey = record.type === "survey" && placeId &&
+        Number.isFinite(latitude) && Math.abs(latitude) <= 90 &&
+        Number.isFinite(longitude) && Math.abs(longitude) <= 180;
+      if (record.unlocated || (!region && !survey)) {
+        unmapped.add(record);
+        continue;
+      }
+      const key = region ? "region:" + historyId : "survey:" + placeId;
+      if (!groups.has(key)) {
+        groups.set(key, {key, region, records: []});
+        if (survey) points++;
+      }
+      groups.get(key).records.push(record);
+    }
+    return {groups, unmapped, points, regions: groups.size - points, total: records.length};
+  }
+
+  return { PAGE_SIZE, load, combine, createIndex, search, page, matchField, summarize, distribution };
 });

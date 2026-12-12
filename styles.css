@@ -932,3 +932,54 @@ footer a { color: var(--ink); }
 .map-shell:not([data-level="nation"]) .history-belt,
 .map-shell.hide-historical-sites .point-historical,
 .map-shell.hide-historical-sites .history-site-label { display: none; }
+
+/* 词条分布和列表共享同一次检索。 */
+#resultBar, #resultLink {
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+  background: #e1ede8; color: var(--ink); font-size: 12px; line-height: 1.55;
+}
+#resultLink { justify-content: space-between; margin-top: 10px; border-radius: 9px; }
+#resultBar > div { flex: 1; min-width: 0; }
+#resultQuery { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#resultCounts, #resultSummary { font-size: 11px; }
+#resultBar button, #resultLink button {
+  flex-shrink: 0; border: 1px solid var(--line); border-radius: 7px; background: #fffdf7;
+  color: var(--green); cursor: pointer; padding: 8px 10px;
+}
+#resultBar #backToResults, #resultLink button, #resultBar button[aria-pressed="true"] {
+  background: var(--green); color: white;
+}
+#resultBar button:hover, #resultLink button:hover { border-color: var(--green); }
+.show-results .map-search-shortcut { display: none; }
+.show-results .timeline { flex-basis: 76px; padding: 7px; gap: 4px; }
+.show-results .timeline button { padding: 6px; }
+.show-results .timeline button strong { font-size: 14px; }
+.show-results .timeline button span { margin-top: 2px; }
+.hero:has(.show-results) #legend { gap: 6px; max-height: 280px; overflow: auto; }
+#eraTitle, .result-key, .result-popup { overflow-wrap: anywhere; }
+.result-key.is-selected, .result-key:hover { color: #fffaf0; background: var(--green); }
+.result-point { fill: #1e635c; stroke: white; stroke-width: 2; fill-opacity: .98; }
+.result-point.is-selected, .result-point:focus-visible { fill: #ce5026; }
+.result-region.is-selected, .result-region:focus-visible { fill-opacity: .54; stroke-width: 3; }
+.leaflet-tooltip.result-label {
+  background: #fffdf4eb; color: var(--ink); padding: 2px 5px; border: 1px solid #2f6b6752;
+  box-shadow: none; font-size: 11px; font-weight: 600; line-height: 1.35; pointer-events: none;
+}
+.leaflet-tooltip.result-label::before { display: none; }
+.point-popup.result-popup { width: auto; max-height: none; overflow: visible; }
+.result-choices { width: 100%; margin: 2px 0 10px; padding: 7px 4px; border: 1px solid var(--line); color: var(--ink); }
+.result-popup .result-source { margin: 6px 0; }
+.search-results .record-card { cursor: pointer; }
+.search-results .record-card[aria-current] { background: #f4f8f0; border-color: var(--green); box-shadow: inset 3px 0 var(--green); }
+.record-meta .chip-unmapped { color: #884023; background: #fae6d8; }
+#lexiconWorkspace { scroll-margin-top: 78px; }
+@media (max-width: 720px) {
+  #resultBar { flex-wrap: wrap; padding: 8px 12px; gap: 4px; }
+  #resultBar > div { flex-basis: 100%; }
+  #resultBar button { flex: 1; padding: 7px 2px; }
+  #resultLink { padding: 8px; }
+  .show-results .timeline { flex-basis: 64px; grid-template-columns: 1fr 1.7fr 1fr 1fr 1.2fr; gap: 1px; padding: 6px 3px; }
+  .show-results .timeline button { text-align: center; padding: 4px 2px; }
+  .show-results .timeline button strong { font-size: 12px; }
+  .show-results .timeline button span { display: none; }
+}

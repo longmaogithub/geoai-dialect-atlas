@@ -267,3 +267,32 @@ test("不同整理版并列回查，独立文献各保留一条落苏记载", ()
   assert.match(wang[0].quote, /乃稱茄為落蘇/);
   assert.equal(lexiconSearch.search(merged, {...song, sourceId:"lu"})[0].historyId, "song-wu");
 });
+
+test("全量归集以调查地 ID 为准，跨来源同一地的全部命中保持检索顺序", () => {
+  const records = lexiconSearch.search(merged, {query: "太阳"});
+  const view = lexiconSearch.distribution(records, []);
+  assert.equal(view.total, 48);
+  assert.equal(view.points, 25);
+  assert.equal(view.unmapped.size, 0);
+  const changsha = view.groups.get("survey:Changsha").records;
+  assert.deepEqual(changsha, records.slice(45));
+  assert.deepEqual(changsha.map(r => r.sourceId), ["beida1964", "beida1964", "liu2007"]);
+  const second = {...records[0], placeId: "other"};
+  const missing = {...records[0], longitude: null};
+  const alternate = lexiconSearch.distribution([records[0], second, missing], []);
+  assert.equal(alternate.points, 2);
+  assert.deepEqual([...alternate.unmapped], [missing]);
+});
+
+test("历史词例按同一时期的区域归集，待考、城址和异期同名都不生成点或面", () => {
+  const records = lexiconSearch.search(merged, {era: "汉代", query: "老虎"});
+  const area = {id: "han-huai", kind: "region", coordinates: [[33,116], [30,118], [28,114]]};
+  const eras = [{name: "汉代", records: [area, {id: "han-chen", kind: "site", coordinates: [32,115]}]}];
+  const view = lexiconSearch.distribution(records, eras);
+  assert.equal(view.total, 4);
+  assert.equal(view.points, 0);
+  assert.equal(view.regions, 1);
+  assert.deepEqual(view.groups.get("region:han-huai").records.map(r => r.form).sort(), ["於䖘", "李耳"]);
+  assert.deepEqual([...view.unmapped].map(r => r.form).sort(), ["伯都", "李父"]);
+  assert.equal(lexiconSearch.distribution(records, [{...eras[0], name: "宋代"}]).unmapped.size, 4);
+});

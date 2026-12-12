@@ -134,6 +134,7 @@
     layers.context = L.layerGroup().addTo(map);
     layers.points = L.layerGroup().addTo(map);
     layers.pin = L.layerGroup().addTo(map);
+    layers.results = L.featureGroup().addTo(map);
     L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
     map.on("zoom", applyLevel).on("zoomend", onZoomEnd);
     map.fitBounds(HOME_BOUNDS, { padding, maxZoom: HOME_MAX_ZOOM, animate: false });
@@ -166,7 +167,12 @@
     shell.classList.toggle("show-notes", zoom >= NOTE_MIN_ZOOM);
     shell.classList.toggle("dialect-local", local);
     zoomState.textContent = `${level.label} · 缩放 ${zoom.toFixed(1)}`;
-    if (local) {
+    if (searchView) {
+      precisionText.textContent = !searchView.total ? "没有符合条件的词条"
+        : !searchView.groups.size ? "位置待考，见检索列表"
+        : zoom >= 9 && searchView.regions ? "文献区域在 9 级以下显示，点「全部」复位"
+        : "圆点为调查地，虚线为文献区域 · 同地多条合为一处";
+    } else if (local) {
       dialectScale = "county";
       ensureCountyLayer();
       precisionText.textContent = "县级归属 · 灰色为多大区，空心虚线为地级汇总 · 交界调查见图例";
@@ -196,7 +202,7 @@
   /* ---------- 近现代：范围、县级归属与核对状态 ---------- */
 
   function isModernEra() {
-    return Boolean(data.eras[currentEra] && data.eras[currentEra].name === MODERN_ERA);
+    return !searchView && data.eras[currentEra]?.name === MODERN_ERA;
   }
 
   function ensureDialectIndex() {
@@ -241,7 +247,8 @@
     const node = currentDialectNode();
     const unit = currentDialectUnit();
     return {
-      era: data.eras[currentEra] ? data.eras[currentEra].name : "",
+      era: searchView ? searchView.era || "全部时代" : data.eras[currentEra].name,
+      searching: Boolean(searchView),
       isModern: isModernEra(),
       scale: dialectScale,
       local: shell.classList.contains("dialect-local"),
@@ -569,8 +576,16 @@
   }
 
   function declutterLabels() {
-    if (!map || shell.dataset.level !== "nation") return;
+    if (!map || (!searchView && shell.dataset.level !== "nation")) return;
     const placed = [];
+    if (searchView) {
+      // 标签可以省略，邻近调查点的点心要留给读者点选。
+      for (const layer of searchView.layers.values()) {
+        if (!layer.getLatLng) continue;
+        const {x, y} = map.latLngToContainerPoint(layer.getLatLng());
+        placed.push({left: x - 10, top: y - 10, right: x + 10, bottom: y + 10});
+      }
+    }
     regionLabels.concat(contextLabels).forEach(item => {
       const tooltip = item.layer.getTooltip();
       const node = tooltip && tooltip._container;
@@ -580,8 +595,9 @@
       const height = node.offsetHeight;
       const step = height + 4;
       const candidates = [[0, 0], [0, -step], [0, step], [0, -2 * step], [0, 2 * step], [-(width / 2 + 12), 0], [width / 2 + 12, 0]];
-      let chosen = candidates[0];
-      for (const candidate of candidates) {
+      let chosen = searchView ? null : candidates[0];
+      const offsets = item.layer.getLatLng ? [[0, 0], [0, 42]] : [[0, 0]];
+      for (const candidate of searchView ? offsets : candidates) {
         const left = anchor.x + item.base[0] + candidate[0] - width / 2;
         const top = anchor.y + item.base[1] + candidate[1] - height / 2;
         const clash = placed.some(other => left < other.right && left + width > other.left && top < other.bottom && top + height > other.top);
@@ -590,6 +606,8 @@
           break;
         }
       }
+      node.style.visibility = chosen ? "" : "hidden";
+      if (!chosen) return;
       const left = anchor.x + item.base[0] + chosen[0] - width / 2;
       const top = anchor.y + item.base[1] + chosen[1] - height / 2;
       tooltip.options.offset = [item.base[0] + chosen[0], item.base[1] + chosen[1]];
@@ -611,7 +629,7 @@
     card.dataset.kind = "historical";
     card.dataset.history = record.id;
     card.dataset.geometry = record.kind;
-    card.append(el("p", "popup-kind", [era.name, record.date, HISTORY_KIND[record.kind]].join(" · ")));
+    card.append(el("p", "popup-kind", [word?.era || era.name, record.date, HISTORY_KIND[record.kind]].join(" · ")));
     card.append(el("h4", "", record.name));
     if (word) card.append(el("strong", "", [word.concept, word.form].filter(Boolean).join(" · ")));
     const meta = el("dl", "popup-meta");
@@ -778,6 +796,12 @@
 
   function setEra(index) {
     if (!Number.isInteger(index) || index < 0 || index >= data.eras.length) return;
+    if (searchView) {
+      const filter = document.getElementById("eraFilter");
+      filter.value = data.eras[index].name;
+      filter.dispatchEvent(new Event("change"));
+      return;
+    }
     if (map) {
       clearFocus();
       map.closePopup();
@@ -934,7 +958,7 @@
     const top = viewport.getBoundingClientRect().top;
     const bottom = [".zoom-state", ".map-search-shortcut"]
       .map(selector => document.querySelector(selector))
-      .filter(Boolean)
+      .filter(node => node?.getClientRects().length)
       .reduce((max, node) => Math.max(max, node.getBoundingClientRect().bottom - top), 0);
     return Math.max(26, Math.round(bottom + 12));
   }
@@ -1046,6 +1070,216 @@
     document.dispatchEvent(new CustomEvent("survey-place", {detail: {placeId: point.id}}));
   }
 
+  /* ---------- 一次检索的全部调查点与文献区域 ---------- */
+
+  let searchView = null;
+  let originalView = null;
+
+  function resultOverview() {
+    const {points, regions, unmapped, total} = searchView;
+    if (!total) return "没有符合条件的词条。返回检索更换词语、时期或区域。";
+    if (!points && !regions) return "词条位置待考，原称和出处保留在检索列表。";
+    const missing = unmapped.size ? "位置待考的词条保留在列表。" : "";
+    return "圆点表示调查地，虚线圈出文献区域。同地多条合为一处，点选可逐条核对。" + missing;
+  }
+
+  function resultForm(record) {
+    return record.form || record.ipa || "有音无字";
+  }
+
+  function addResult(group) {
+    const {region, records, key} = group;
+    const first = records[0];
+    const name = region ? first.era + " · " + region.name : first.placeName;
+    const forms = [...new Set(records.map(resultForm))];
+    const sample = forms.slice(0, 2).join("、") + (forms.length > 2 ? "…" : "");
+    const title = `${name} · ${sample}（${records.length} 条）`;
+    const button = el("button", "history-key result-key", title);
+    button.type = "button";
+    button.dataset.resultKey = key;
+    button.addEventListener("click", () => inspectResult(group, first, true));
+    legend.append(button);
+    const coords = region ? region.coordinates : [first.latitude, first.longitude];
+    const layer = region ? L.polygon(coords, {
+      pane: "regionsPane", className: "result-region region-shape", color: "#885125",
+      fillColor: "#e5a453", bubblingMouseEvents: false
+    }) : L.circleMarker(coords, {
+      pane: "pointsPane", className: "result-point", radius: 8, bubblingMouseEvents: false
+    });
+    searchView.layers.set(key, layer);
+    const base = [0, region ? 0 : -21];
+    const label = el("span", "", `${name} · ${forms[0]}${forms.length > 1 ? "等" : ""}`);
+    layer.bindTooltip(label, {
+      permanent: true, direction: "center", offset: base, pane: "labelsPane",
+      className: region ? "result-label region-label" : "result-label"
+    });
+    layer.addTo(layers.results);
+    const node = layer.getElement();
+    node.dataset.resultKey = key;
+    node.dataset.count = records.length;
+    node.setAttribute("role", "button");
+    node.setAttribute("tabindex", "0");
+    node.setAttribute("aria-label", title);
+    layer.on("dblclick", L.DomEvent.stopPropagation);
+    layer.on("click", event => inspectResult(group, first, false, event.latlng));
+    node.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      inspectResult(group, first, true);
+    });
+    regionLabels.push({layer, latlng: region ? layer.getCenter() : layer.getLatLng(), base});
+  }
+
+  function clearResultSelection() {
+    map.closePopup();
+    clearFocus();
+    historyList.replaceChildren();
+    shell.querySelectorAll("[data-result-key].is-selected").forEach(node => node.classList.remove("is-selected"));
+    legend.querySelectorAll(".is-selected").forEach(node => node.classList.remove("is-selected"));
+  }
+
+  function fitResults(scroll = false) {
+    if (!searchView) return;
+    clearResultSelection();
+    const bounds = layers.results.getBounds();
+    if (bounds.isValid()) {
+      map.fitBounds(bounds, {
+        paddingTopLeft: [36, topInset() + 18], paddingBottomRight: [36, 78], maxZoom: 8, animate: false
+      });
+    }
+    if (scroll) shell.scrollIntoView({block: "center", behavior: "instant"});
+  }
+
+  function showResults(distribution, era, select) {
+    if (!map || (!distribution && !searchView)) return;
+    if (!searchView) originalView = {center: map.getCenter(), zoom: map.getZoom()};
+    map.stop();
+    clearResultSelection();
+    layers.results.clearLayers();
+    regionLabels = [];
+    contextLabels = [];
+    document.getElementById("resultBar").hidden = !distribution;
+    shell.classList.toggle("show-results", Boolean(distribution));
+    document.getElementById("resetMap").textContent = distribution ? "全部" : "复位";
+    map.invalidateSize({animate: false, pan: false});
+    if (!distribution) {
+      searchView = null;
+      layers.regions.addTo(map);
+      layers.context.addTo(map);
+      map.setView(originalView.center, originalView.zoom, {animate: false});
+      setEra(currentEra);
+      originalView = null;
+      return;
+    }
+    if (!searchView) {
+      layers.regions.remove();
+      layers.context.remove();
+      layers.points.remove();
+    }
+    searchView = {...distribution, era, select, layers: new Map()};
+    document.getElementById("eraYears").textContent = "词语检索 · " + (era || "全部时代");
+    document.getElementById("eraTitle").textContent = document.getElementById("resultQuery").textContent;
+    document.getElementById("eraSummary").textContent = resultOverview();
+    document.getElementById("allResultEras").setAttribute("aria-pressed", String(!era));
+    timeline.querySelectorAll("button").forEach((button, i) => {
+      const active = data.eras[i].name === era;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    legend.replaceChildren();
+    legendPoints.replaceChildren();
+    for (const group of searchView.groups.values()) addResult(group);
+    for (const record of searchView.unmapped) {
+      if (!record.unlocated) continue;
+      const button = el("button", "history-key", `待考 · ${record.placeNameUpstream} · ${resultForm(record)}`);
+      button.type = "button";
+      button.onclick = () => {
+        select(record);
+        focusRecord(record);
+      };
+      legendPoints.append(button);
+    }
+    fitResults();
+    applyLevel();
+    scheduleDeclutter();
+    notifyDialect();
+  }
+
+  function surveyResultContent(record) {
+    const root = el("div", "point-popup");
+    root.dataset.kind = "survey";
+    root.append(el("p", "popup-kind", [record.era, record.region || record.group, record.precision].join(" · ")));
+    root.append(el("h4", "", record.placeName));
+    const list = el("ul", "popup-records");
+    const entry = el("li", "is-focus");
+    entry.dataset.recordId = record.id;
+    entry.append(el("b", "", record.concept), el("span", "", record.form || "有音无字"));
+    if (record.ipa) entry.append(el("i", "", record.ipa));
+    list.append(entry);
+    const period = record.surveyPeriod === "未注明" ? "调查年代未注明" : record.surveyPeriod + "调查";
+    const locator = record.sourceLine ? "原表第 " + record.sourceLine + " 行" : record.page ? "第 " + record.page + " 页" : "页码未载";
+    const citation = el("p", "result-source", `${record.sourceName} · ${locator} · ${period} · ${record.publishedYear} 年出版 `);
+    const link = sourceLink(record.sourceUrl);
+    if (link) citation.append(link);
+    const actions = el("div", "popup-actions");
+    const button = el("button", "", "改查" + record.placeName + "的全部词条");
+    button.type = "button";
+    button.onclick = () => searchPlace({id: record.placeId});
+    actions.append(button);
+    root.append(list, citation, el("small", "", record.originalId), actions);
+    return root;
+  }
+
+  function inspectResult(group, record, locate, location) {
+    clearResultSelection();
+    searchView.select(record);
+    const {key, region, records} = group;
+    const layer = searchView.layers.get(key);
+    layer.getElement().classList.add("is-selected");
+    layer.bringToFront();
+    for (const button of legend.children) {
+      if (button.dataset.resultKey === key) button.classList.add("is-selected");
+    }
+    const inset = topInset();
+    if (locate) {
+      if (region) map.fitBounds(layer.getBounds(), {
+        paddingTopLeft: [28, inset], paddingBottomRight: [28, 56], maxZoom: 8, animate: false
+      });
+      else map.setView(layer.getLatLng(), Math.max(map.getZoom(), FOCUS_ZOOM), {animate: false});
+      shell.scrollIntoView({block: "center", behavior: "instant"});
+    }
+    if (!region) {
+      focusedItem = itemFrom(record);
+      renderPin({name: record.placeName, lat: record.latitude, lon: record.longitude});
+    }
+    const label = layer.getTooltip()?.getElement();
+    if (label) label.hidden = true;
+    const anchor = region ? location || layer.getCenter() : layer.getLatLng();
+    const card = region ? historyContent(region, record) : surveyResultContent(record);
+    card.classList.add("result-popup");
+    card.dataset.recordId = record.id;
+    if (records.length > 1) {
+      const selector = el("select", "result-choices");
+      selector.setAttribute("aria-label", `同地 ${records.length} 条，选择词形和出处`);
+      for (const row of records) {
+        const source = row.publishedYear ? row.publishedYear + "年版" : row.sourceName;
+        selector.add(new Option(`${resultForm(row)} · ${row.concept} · ${source}`, row.id, false, row === record));
+      }
+      selector.onchange = () => inspectResult(group, records[selector.selectedIndex], false, anchor);
+      card.prepend(selector);
+    }
+    const width = Math.min(306, viewport.clientWidth - 72);
+    const popup = L.popup({
+      minWidth: width, maxWidth: width, maxHeight: Math.max(115, viewport.clientHeight - inset - 150),
+      autoPanPaddingTopLeft: [12, inset], autoPanPaddingBottomRight: [12, 84], offset: [0, -9]
+    }).setLatLng(anchor).setContent(card).openOn(map);
+    popup.on("remove", () => {
+      clearFocus();
+      if (label) label.hidden = false;
+    });
+    if (region) historyPopup = popup;
+  }
+
   /* ---------- 从词语检索定位到地图 ---------- */
 
   function clearFocus() {
@@ -1059,8 +1293,8 @@
     const pin = L.circleMarker([point.lat, point.lon], { pane: "pinPane", radius: 12, className: "search-pin", interactive: false });
     pin.bindTooltip(`${point.name}：${focusedItem.form || "有音无字"}`, {
       permanent: true,
-      direction: "top",
-      offset: [0, -14],
+      direction: searchView ? "bottom" : "top",
+      offset: [0, searchView ? 14 : -14],
       className: "search-pin-label",
       pane: "labelsPane"
     });
@@ -1069,6 +1303,23 @@
 
   function focusRecord(record) {
     if (!map || !record) return false;
+    if (searchView) {
+      const group = searchView.groups.get(record.historyId ? "region:" + record.historyId : "survey:" + record.placeId);
+      if (group?.records.includes(record)) {
+        inspectResult(group, record, true);
+        return true;
+      }
+      if (record.unlocated && searchView.unmapped.has(record)) {
+        const item = data.eras.find(era => era.name === record.era)?.records?.find(row =>
+          row.id === record.historyId && row.kind === "unlocated");
+        if (item) {
+          clearResultSelection();
+          inspectHistory(item, null, record);
+          return true;
+        }
+      }
+      return false;
+    }
     if (record.historyId) return focusHistory(record.historyId, record);
     const era = data.eras.find(item => item.name === record.era);
     if (record.type === "historical" || record.recordType === "历史文献" || era?.records) {
@@ -1107,6 +1358,7 @@
     document.getElementById("zoomOut").addEventListener("click", () => map && map.zoomOut());
     document.getElementById("resetMap").addEventListener("click", () => {
       if (!map) return;
+      if (searchView) return fitResults();
       dialectScale = "range";
       map.fitBounds(HOME_BOUNDS, { padding: viewport.clientWidth < 520 ? [8, 8] : [28, 28], maxZoom: HOME_MAX_ZOOM });
       applyLevel();
@@ -1128,6 +1380,11 @@
     get basemap() { return "amap"; },
     get level() { return shell.dataset.level || ""; },
     get points() {
+      if (searchView) return [...searchView.groups.values()].filter(group => !group.region).map(({records}) => {
+        const [r] = records;
+        return {id: r.placeId, name: r.placeName, kind: r.type, longitude: r.longitude,
+          latitude: r.latitude, eras: [r.era], records: records.length};
+      });
       const era = data.eras[currentEra];
       if (era.records) return era.records.filter(record => record.kind === "site").map(record => ({
         id: record.id, name: record.name, kind: "historical", latitude: record.coordinates[0],
@@ -1146,6 +1403,8 @@
     setEra,
     focusRecord,
     focusHistory,
+    showResults,
+    fitResults,
     dialect: {
       get state() { return dialectState(); },
       get atlas() { return atlas; },

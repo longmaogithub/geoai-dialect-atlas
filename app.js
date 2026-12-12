@@ -2,6 +2,8 @@
 let lexiconIndex = null;
 let currentSearchResults = [];
 let renderedCount = 0;
+let firstResult = 0;
+let distribution = null;
 const MATCH_LABELS = { form: "词形", concept: "概念", place: "地点", reading: "音标", reference: "原记录" };
 
 function escapeHtml(value) {
@@ -11,8 +13,30 @@ function escapeHtml(value) {
 }
 
 function focusSearchRecord(record) {
+  selectSearchRecord(record);
   if (window.atlasMap && window.atlasMap.focusRecord(record)) return;
   document.getElementById("atlas").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function selectSearchRecord(record) {
+  const index = currentSearchResults.indexOf(record);
+  if (index < 0) return;
+  // 从地图直接跳到目标页，不建立数万张中间卡片。原排序和前后页都保留。
+  if (index < firstResult || index >= renderedCount) {
+    resetSearchPage(index - index % LexiconSearch.PAGE_SIZE);
+    appendSearchResults();
+  }
+  const results = document.getElementById("searchResults");
+  results.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  const selected = results.querySelectorAll(".record-card")[index - firstResult];
+  selected.setAttribute("aria-current", "true");
+  results.scrollTop += selected.getBoundingClientRect().top - results.getBoundingClientRect().top - 12;
+}
+
+function backToResults() {
+  const target = document.querySelector("#searchResults [aria-current]") || document.getElementById("wordSearch");
+  target.focus({preventScroll: true});
+  target.scrollIntoView({block: "center", behavior: "instant"});
 }
 
 function populateSearchFilters(places, sources) {
@@ -158,6 +182,7 @@ function createRecordCard(record, query) {
   const card = document.createElement("article");
   card.className = "record-card";
   card.dataset.recordId = record.id;
+  card.tabIndex = -1;
   const field = query ? LexiconSearch.matchField(record, query) : "";
   const chips = [
     `<span class="chip-concept">概念：${escapeHtml(record.concept)}</span>`,
@@ -165,6 +190,8 @@ function createRecordCard(record, query) {
     `<span>${record.type === "survey" ? "现代调查" : "历史文献"}</span>`
   ];
   if (field) chips.push(`<span class="chip-match">按${MATCH_LABELS[field]}命中</span>`);
+  const unmapped = record.unlocated || distribution?.unmapped.has(record);
+  if (unmapped) chips.push('<span class="chip-unmapped">位置待考 · 未上图</span>');
   const lines = [];
   if (record.ipa) lines.push(`<p class="record-reading">音标：${escapeHtml(record.ipa)}</p>`);
   if (record.sourceForm && record.sourceForm !== record.form) {
@@ -199,7 +226,11 @@ function createRecordCard(record, query) {
   mapButton.type = "button";
   mapButton.textContent = record.unlocated ? "查看待考名录" : "在地图中查看";
   mapButton.addEventListener("click", () => focusSearchRecord(record));
-  actions.appendChild(mapButton);
+  if (!unmapped || record.unlocated) actions.appendChild(mapButton);
+  card.addEventListener("click", event => {
+    if (event.target.closest("a,button") || window.getSelection()?.toString()) return;
+    if (!unmapped || record.unlocated) focusSearchRecord(record);
+  });
   function addSource(url, title) {
     const link = document.createElement("a");
     link.href = url;
@@ -220,15 +251,22 @@ function createRecordCard(record, query) {
   return card;
 }
 
-function appendSearchResults() {
+function resetSearchPage(start) {
+  const results = document.getElementById("searchResults");
+  results.querySelectorAll(".record-card, .empty-search").forEach(card => card.remove());
+  results.scrollTop = 0;
+  firstResult = renderedCount = start;
+}
+
+function appendSearchResults(previous = false) {
   if (!lexiconIndex || !currentSearchResults.length) return;
   const results = document.getElementById("searchResults");
-  const more = document.getElementById("searchMore");
+  const before = previous ? results.querySelector(".record-card") : document.getElementById("searchMore");
   const query = document.getElementById("wordSearch").value.trim();
-  LexiconSearch.page(currentSearchResults, renderedCount).forEach(record => {
-    results.insertBefore(createRecordCard(record, query), more);
-  });
-  renderedCount = Math.min(renderedCount + LexiconSearch.PAGE_SIZE, currentSearchResults.length);
+  if (previous) firstResult = Math.max(0, firstResult - LexiconSearch.PAGE_SIZE);
+  const rows = LexiconSearch.page(currentSearchResults, previous ? firstResult : renderedCount);
+  for (const row of rows) results.insertBefore(createRecordCard(row, query), before);
+  if (!previous) renderedCount += rows.length;
   updateSearchStatus();
 }
 
@@ -238,13 +276,15 @@ function updateSearchStatus() {
   const summary = LexiconSearch.summarize(currentSearchResults);
   document.getElementById("searchCount").textContent = total;
   document.getElementById("searchTitle").textContent = query ? `“${query}”的时空记录` : "全部词语记录";
+  const progress = firstResult ? `第 ${firstResult + 1}–${renderedCount} 条` : `已显示 ${renderedCount} 条`;
   document.getElementById("searchMeta").textContent = total
-    ? `涉及 ${summary.concepts} 个概念、${summary.places} 个地点；已显示 ${renderedCount} 条，每页 ${LexiconSearch.PAGE_SIZE} 条`
+    ? `${summary.concepts} 个概念 · ${progress}，每页 ${LexiconSearch.PAGE_SIZE} 条`
     : "没有符合条件的记录";
   document.querySelectorAll(".quick-words button").forEach(button => {
     button.classList.toggle("active", button.textContent === query);
   });
   const remaining = total - renderedCount;
+  document.getElementById("searchEarlier").hidden = !firstResult;
   const more = document.getElementById("searchMore");
   more.hidden = remaining <= 0;
   document.getElementById("loadMore").textContent = `加载更多（剩余 ${remaining} 条）`;
@@ -259,12 +299,23 @@ function renderSearchResults() {
   const sourceId = document.getElementById("sourceFilter").value;
   const region = group.startsWith("a:") ? {area: group.split(":")[2]} : {group};
   currentSearchResults = LexiconSearch.search(lexiconIndex, { query, era, placeId, sourceId, ...region });
-  renderedCount = 0;
+  resetSearchPage(0);
+  const active = Boolean(query || era || group || placeId || sourceId);
+  distribution = active ? LexiconSearch.distribution(currentSearchResults, window.ATLAS_DATA?.eras || []) : null;
+  document.getElementById("resultLink").hidden = !active;
+  if (active) {
+    const {total, points, regions, unmapped} = distribution;
+    const count = `${total} 条 · ${points} 个调查点 · ${regions} 个文献区域 · ${unmapped.size} 条位置待考`;
+    document.getElementById("resultCounts").textContent = count;
+    document.getElementById("resultSummary").textContent = count + "。同地多条合为一处。";
+    const tags = ["eraFilter", "dialectFilter", "placeFilter", "sourceFilter"]
+      .map(id => document.getElementById(id)).filter(node => node.value)
+      .map(node => node.selectedOptions[0].text);
+    document.getElementById("resultQuery").textContent = [query && `“${query}”`, ...tags].filter(Boolean).join(" · ");
+    document.getElementById("showDistribution").hidden = !distribution.groups.size || !window.atlasMap?.map;
+  }
+  window.atlasMap?.showResults(distribution, era, selectSearchRecord);
   const results = document.getElementById("searchResults");
-  results.scrollTop = 0;
-  [...results.children].forEach(child => {
-    if (child.id !== "searchMore") child.remove();
-  });
   const more = document.getElementById("searchMore");
   if (!currentSearchResults.length) {
     const empty = document.createElement("div");
@@ -327,6 +378,14 @@ document.getElementById("clearSearch").addEventListener("click", () => {
   document.getElementById("sourceFilter").value = "";
   renderSearchResults();
 });
-document.getElementById("loadMore").addEventListener("click", appendSearchResults);
+document.getElementById("loadMore").addEventListener("click", () => appendSearchResults());
+document.getElementById("loadEarlier").addEventListener("click", () => appendSearchResults(true));
+document.getElementById("showDistribution").addEventListener("click", () => window.atlasMap.fitResults(true));
+document.getElementById("backToResults").addEventListener("click", backToResults);
+document.getElementById("exitResults").addEventListener("click", () => document.getElementById("clearSearch").click());
+document.getElementById("allResultEras").addEventListener("click", () => {
+  document.getElementById("eraFilter").value = "";
+  renderSearchResults();
+});
 
 initializeLexicon();

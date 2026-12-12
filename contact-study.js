@@ -74,7 +74,7 @@
     map.closePopup();
     dialect.clear();
     map.fitBounds(sites.getBounds().extend(boundaries.getBounds()), {
-      paddingTopLeft: [40, 146], paddingBottomRight: [40, 56], maxZoom: 10.5, animate: false
+      paddingTopLeft: [40, 146], paddingBottomRight: [40, 110], maxZoom: 10.5, animate: false
     });
     viewport.scrollIntoView({ block: "center", behavior: "instant" });
   }
@@ -82,7 +82,7 @@
   function inspect(record, location) {
     if (map.getZoom() < detailZoom || map.getZoom() >= streetCutoff) frameStudy();
     if (dialect.state.selectedUnitId || dialect.state.selectedNodeId) dialect.clear();
-    const top = document.getElementById("basemapSwitcher").getBoundingClientRect().bottom
+    const top = viewport.querySelector(".map-search-shortcut").getBoundingClientRect().bottom
       - viewport.getBoundingClientRect().top + 8;
     const width = Math.min(320, viewport.clientWidth - 74);
     map.closePopup();
@@ -102,6 +102,7 @@
       fillOpacity: 0.38, dashArray: band ? null : "7 5", bubblingMouseEvents: false
     });
     layer.bindTooltip(`${record.label} · ${record.name}（示意）`);
+    layer.on("dblclick", L.DomEvent.stopPropagation);
     layer.on("click", event => inspect(record, event.latlng)).addTo(boundaries);
   }
 
@@ -110,7 +111,8 @@
     symbol.append(key(record), element("span", record.label));
     const icon = L.divIcon({ className: `contact-site site-${record.id}`, html: symbol, iconSize: [40, 40] });
     const title = `${record.label} · ${record.name} · ${record.dialect}`;
-    L.marker(record.position, { pane, icon, title, alt: title, riseOnHover: true })
+    L.marker(record.position, { pane: "pointsPane", icon, title, alt: title, riseOnHover: true })
+      .on("dblclick", L.DomEvent.stopPropagation)
       .on("click", () => inspect(record)).addTo(sites);
   }
 

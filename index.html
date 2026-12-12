@@ -83,6 +83,12 @@
             <span id="basemapCaption">底图载入中</span>
             <span id="precisionText">当前显示主要方言区域</span>
           </div>
+          <div id="resultBar" hidden>
+            <div aria-live="polite"><strong id="resultQuery"></strong><span id="resultCounts"></span></div>
+            <button id="allResultEras" type="button">全部时代</button>
+            <button id="backToResults" type="button">返回检索</button>
+            <button id="exitResults" type="button">清除检索</button>
+          </div>
           <div class="timeline" id="timeline" aria-label="历史时期选择"></div>
         </div>
       </section>
@@ -163,7 +169,14 @@
               <h3 id="searchTitle">全部词语记录</h3>
               <span id="searchMeta" aria-live="polite">历史文献与现代调查分别标识</span>
             </div>
+            <div id="resultLink" hidden>
+              <span id="resultSummary"></span>
+              <button type="button" id="showDistribution">查看全部分布</button>
+            </div>
             <div class="search-results" id="searchResults">
+              <div class="search-more" id="searchEarlier" hidden>
+                <button type="button" id="loadEarlier">加载上页</button>
+              </div>
               <div class="search-more" id="searchMore" hidden>
                 <button type="button" id="loadMore">加载更多</button>
               </div>
