@@ -2,8 +2,11 @@
 
 | 文件 | 生成方式 | 内容 |
 | --- | --- | --- |
-| `atlas-data.js` | 手工维护 | 地图叠加层：五个时期、方言区域、接触带、迁徙线、证据点 |
-| `contact-study.js` | 按史皓元 2003 年论文图 1、图 2 及附录概括 | 丹徒—丹阳交界调查点、同言线、过渡带和逐项出处，见 [精度说明](../docs/adr/0004-contact-study.md) |
+| `atlas-data.js` | 手工维护 + `python analysis/merge_historical_ext.py` | 地图叠加层：五个时期、方言区域、接触带、迁徙线、证据点；历史四期共 163 条要素、107 个来源 |
+| `historical-ext-han-weijin.json`、`historical-ext-song-mingqing.json`、`historical-ext-mingqing.json` | 按文献逐条整理 | 历史扩充数据，结构见 [工单附录](../docs/work-order-2026-12.md)；由 `analysis/merge_historical_ext.py` 幂等合并进 `atlas-data.js` 与 `historical-lexicon.json` |
+| `survey-corpus-ext.json` | 按来源逐条整理 | 近现代补充语料：36 个来源、436 个调查点、11,139 条记录，见 [来源清单](../docs/sources-modern.md) 与 [ADR 0010](../docs/adr/0010-survey-corpus-ext.md) |
+| `site-copy.json` | 手工维护，后台可改 | 站点文案与图例说明；`extensions` 列出站点额外载入的语料文件 |
+| `site-config.js` | 后台发布接口生成 | 站点是否优先请求后台 API；`enabled` 为 `false` 时回退到仓库内的 JSON，请勿手工修改 |
 | `languages.csv` | 手工维护 | 18 个调查点的坐标与方言分区，`analysis/run_analysis.py` 的输入 |
 | `forms_subset.csv` | 手工维护 | 3 个概念的词形子集，`analysis/run_analysis.py` 的输入；全量导入时作为旧数据源参与合并 |
 | `upstream/beidasinitic/` | 从上游取回 | 北大《汉语方言词汇》CLDF 整理版 v5.1 的固定副本，说明见 `upstream/beidasinitic/SOURCE.md` |
@@ -14,7 +17,7 @@
 | `upstream/liusinitic/` | 从上游取回 | 刘俐李等 2007 年词表整理版 v1.4，见 [副本说明](upstream/liusinitic/SOURCE.md) |
 | `survey-supplement.json` | `python analysis/build_surveys.py` | 两表 25 个调查地、两种来源、刘等 203 个概念和 4,302 条词例 |
 | `survey-coverage.json` | 同上 | 按 16 个方言大区、24 个方言区和各调查地分列扩充前后覆盖，见[可读清单](../docs/survey-coverage.md) |
-| `historical-lexicon.json` | 按原文逐段核对 | 四期七部文献的底本、对读本、区域和 18 条词例，见[逐期核对清单](../docs/adr/0008-historical-lexicon.md) |
+| `historical-lexicon.json` | 按原文逐段核对 + `python analysis/merge_historical_ext.py` | 四期文献的底本、对读本、历史地名和 380 条词例（48 种来源、136 段引文、134 个地名），见[逐期核对清单](../docs/adr/0008-historical-lexicon.md) |
 | `lexicon-records.json` | `python analysis/build_lexicon.py` | 词语时空检索数据 |
 | `lexicon-import-report.json` | `python analysis/build_lexicon.py` | 导入数量、合并、无法索引和清理记录 |
 | `dialect-atlas.js` | `python analysis/build_dialect_regions.py` | 近现代分区：16 个方言大区、260 个层级节点、2,982 个单位、10 个示意范围、统计与来源，网页直接加载 |
@@ -43,6 +46,12 @@
 
 按地点 `id` 与基础词表合并。地点补充 `glottocode`、`province`、`precision`、`region` 和 `sourceIds`。增量记录的 `id` 与 `conceptId` 含来源前缀，`originalId` 和 `sourceLine` 指向整理版 forms.csv，`originalCharacters` 保留分词空格。记录的 `source` 指向来源表的调查年代、出版年份、许可和 DOI。不同整理版引用同一原始记录时，共用 `origin` 和原始记录编号。覆盖清单将 `before` 与 `after` 分列，`missing` 列出该节点尚无词表点的省级单位。详见[调查点统计口径](../docs/adr/0006-survey-coverage.md)。
 
+## survey-corpus-ext.json
+
+顶层是 `meta`、`sources`、`places`、`records`。记录字段为 `id`、`placeId`、`concept`、`word`、`phonetic`、`gloss`、`sourceId`、`locator`、`confidence`，`locator` 指向原始表格的具体位置（URL 与行号）。
+
+三个数字化数据集的记录口径不同：`hou2004`（现代汉语方言音库）是词条；`yongziguifan2017`（语保工程用字规范）与 `mcpdict`（漢字音典）是字音，`word` 为单字，`concept` 实际是该字的释义，`gloss` 记严式或宽式标音。站点通过 `site-copy.json` 的 `extensions` 载入本文件，适配层把 `placeId`→`place`、`sourceId`→`source`、`word`→`form`、`phonetic`→`ipa`，并按来源把字音标记为 `character`，字音的释义不进入检索域。
+
 ## dialect-atlas.js
 
 顶层字段：
@@ -70,6 +79,16 @@ python analysis/build_lexicon.py --check  # 只核对已提交产物是否与源
 python analysis/build_surveys.py          # 生成补充词表和覆盖清单，读取已有的近现代分区产物
 python analysis/build_surveys.py --check
 ```
+
+历史扩充数据：
+
+```bash
+python analysis/merge_historical_ext.py            # 把 historical-ext-*.json 合并进 atlas-data.js 与 historical-lexicon.json
+python analysis/merge_historical_ext.py --check    # 只核对，不写回
+python analysis/validate_historical_merged.py      # 合并后校验：各期要素与词例数量、词形是否见于引文、来源与地名能否回查
+```
+
+合并是幂等的：同一条记录（按 `id`）或同一个来源（按 `sourceId`）重复出现时跳过；词例引文按「来源 + 引文」去重。
 
 近现代分区：
 
