@@ -3,7 +3,6 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
 
 (() => {
   "use strict";
-  const uri = "https://www.amap.com/ssr/embed/view";
   function gcj(p) {
     const { lat, lng } = p;
     // 研究数据的坐标保留 WGS84，转换只发生在显示投影中。
@@ -133,7 +132,15 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         if (!layer) return;
-        try { layer.setZoomAndCenter(map.getZoom(),center(),true,0); }
+        try {
+          const z = map.getZoom(), point = center();
+          layer.setZoomAndCenter(z, point, true);
+          // 核对 SDK 真正应用的级别。个别设备首次加载时会跳过合并的视野更新。
+          if (typeof layer.getZoom === "function" && Math.abs(layer.getZoom() - z) > .001) {
+            layer.setZoom(z, true);
+            layer.setCenter(point, true);
+          }
+        }
         catch { finish("error"); }
       });
     }
@@ -166,7 +173,8 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
         try {
           layer = new AMap.Map(host, {
             viewMode:"2D", center:center(), zoom:map.getZoom(), zooms:[3,19], resizeEnable:true,
-            dragEnable:false, zoomEnable:false, rotateEnable:false, keyboardEnable:false,
+            // 缩放总开关也会限制程序设定级别。滚轮和手势只交给上层处理一次。
+            dragEnable:false, zoomEnable:true, rotateEnable:false, keyboardEnable:false,
             doubleClickZoom:false, scrollWheel:false, touchZoom:false, animateEnable:false
           });
           layer.on("complete", () => {
@@ -190,7 +198,7 @@ window.ATLAS_AMAP = { webKey: "", serviceHost: "" };
     }
     host.style.isolation="isolate";
     host.style.setProperty("position","absolute","important");
-    map.on("move resize moveend",sync);
+    map.on("zoom move resize zoomend moveend",sync);
     const url = new URL(location.href);
     const wantsSettings = url.searchParams.get("configure")==="1";
     if (wantsSettings) {

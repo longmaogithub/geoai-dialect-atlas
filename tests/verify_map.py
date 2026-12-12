@@ -38,12 +38,19 @@ window.AMap={Map:class {
   constructor(host,cfg) {
     this.host=host;
     this.events={};
+    this.zoomEnabled=cfg.zoomEnable !== false;
+    this.zoom=cfg.zoom;
     this.setZoomAndCenter(cfg.zoom,cfg.center);
     setTimeout(()=>this.events.complete?.(),0);
   }
   on(name, fn) {this.events[name]=fn;}
   destroy() {delete this.host.dataset.ready;this.events={};}
+  getZoom() {return this.zoom;}
+  setZoom(z) {if (this.zoomEnabled) this.zoom=z;}
+  setCenter(point) {this.setZoomAndCenter(this.zoom,point);}
   setZoomAndCenter(z,[lng,lat]) {
+    this.setZoom(z);
+    z=this.zoom;
     Object.assign(this.host.dataset,{z,lng,lat,ready:"yes"});
     this.host.addEventListener("mockerror",()=>this.events.error?.(),{once:true});
     window.reportCamera?.(z,lng,lat);

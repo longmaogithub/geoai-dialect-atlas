@@ -41,6 +41,30 @@ def exercise(browser, base, width, shared=False):
         assert not form.is_visible()
         assert form.locator("#amapCode").input_value()==""
     page.wait_for_selector("#geoBase[data-ready]")
+    geo=page.locator("#geoBase")
+    # 真实滚轮事件。分别读取 SDK 应用后的级别和专题图级别，不能只检查上层。
+    if width >= 1000:
+        frame=page.locator("#atlasMap")
+        frame.scroll_into_view_if_needed()
+        rect=frame.bounding_box()
+        x,y=rect["x"]+rect["width"]*.63,rect["y"]+rect["height"]*.42
+        page.mouse.move(x,y)
+        wait_idle(page)
+        initial=float(geo.get_attribute("data-z"))
+        for delta in [-120,-120,120]:
+            page.mouse.wheel(0,delta)
+            wait_idle(page)
+            actual=float(geo.get_attribute("data-z"))
+            target=page.evaluate("atlasMap.map.getZoom()")
+            assert abs(target-actual)<1e-5 and (actual-initial)*delta<0,(initial,actual,target)
+            initial=actual
+        before=float(geo.get_attribute("data-lng"))
+        page.mouse.down()
+        page.mouse.move(x-62,y+35,steps=8)
+        page.mouse.up()
+        wait_idle(page)
+        assert float(geo.get_attribute("data-lng"))>before
+        print("PASS",width,"滚轮两放一缩及拖动，底图级别与上层一致")
     page.evaluate("() => {atlasMap.map.setView([32.04,118.78], 11.5, {animate:false})}")
     wait_idle(page)
     geo=page.locator("#geoBase")
