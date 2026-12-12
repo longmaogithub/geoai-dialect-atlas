@@ -1,7 +1,7 @@
 /*
  * 词表检索模块，浏览器与 Node 测试共用。
  *
- * 数据来自 data/lexicon-records.json（由 analysis/build_lexicon.py 生成）。
+ * 地图和检索共用一份北大词表与补充调查数据。
  * 检索是双向的：概念、词形（含简体检索键）、调查地、方言区和音标进入同一个检索域，
  * 多个词之间取交集。结果按 时期 → 调查地 → 概念序号 → 上游顺序 排列，
  * 因此前端可以按页连续追加而不必再次排序。
@@ -14,7 +14,38 @@
   "use strict";
 
   const PAGE_SIZE = 40;
-  const FIELD_ORDER = ["form", "concept", "place", "reading"];
+  const FIELD_ORDER = ["form", "concept", "place", "reading", "reference"];
+
+  function combine(base, extra) {
+    // 同一地点共用经核对的 ID。词例与概念保留来源前缀，避免同名、同编号相互覆盖。
+    const places = new Map(base.places.map(place => [place.id, place]));
+    for (const place of extra.places) places.set(place.id, place);
+    return {
+      ...base, places: [...places.values()], sources: {...base.sources, ...extra.sources},
+      records: base.records.concat(extra.records), concepts: base.concepts.concat(extra.concepts),
+      meta: {...base.meta, supplement: extra.sources.liu2007,
+        counts: {records: base.records.length + extra.records.length,
+          places: places.size, concepts: new Set([...base.concepts, ...extra.concepts].map(c => c.name)).size,
+          survey: base.meta.counts.survey + extra.records.length, historical: base.meta.counts.historical},
+        examples: [...base.meta.examples, "波罗盖"]}
+    };
+  }
+
+  let pending;
+  function load() {
+    async function read(filename) {
+      const response = await fetch("data/" + filename);
+      if (!response.ok) throw new Error(filename + " HTTP " + response.status);
+      return response.json();
+    }
+    if (!pending) pending = Promise.all([
+      read("lexicon-records.json"), read("survey-supplement.json").catch(() => null)
+    ]).then(([base, extra]) => {
+      if (!base.places) return base;
+      return extra ? combine(base, extra) : {...base, supplementMissing: true};
+    });
+    return pending;
+  }
 
   function normalize(value) {
     return String(value == null ? "" : value).toLowerCase();
@@ -39,8 +70,9 @@
         record.conceptPinyinKey,
         record.conceptEnglish
       ]),
-      place: joinFields([record.placeName, record.placeNameUpstream, record.group, record.region]),
-      reading: joinFields([record.ipa])
+      place: joinFields([record.placeName, record.placeNameUpstream, record.group, record.region, record.province]),
+      reading: joinFields([record.ipa]),
+      reference: record.originalId
     };
   }
 
@@ -54,11 +86,15 @@
   }
 
   function hydrate(record, seq, context) {
-    const concept = context.conceptsByName.get(record.concept) || {};
+    const concept = (record.conceptId ? context.conceptsById.get(record.conceptId)
+      : context.conceptsByName.get(record.concept)) || {};
     const place = context.placesById.get(record.place) || {};
     const source = context.sources[record.source] || {};
     const hydrated = {
       id: record.id,
+      originalId: record.originalId || (record.type === "survey" ? record.id : ""),
+      sourceLine: record.sourceLine,
+      sourceId: record.source,
       type: record.type,
       era: record.era,
       eraIndex: context.eraIndex.has(record.era) ? context.eraIndex.get(record.era) : context.eraCount,
@@ -83,7 +119,10 @@
       placeNameUpstream: place.nameUpstream || "",
       placeOrder: context.placeOrder.has(record.place) ? context.placeOrder.get(record.place) : context.placeCount,
       group: place.group || "",
+      groupUpstream: place.groupUpstream || "",
       region: place.region || "",
+      province: place.province || "",
+      precision: place.precision || "",
       longitude: place.longitude,
       latitude: place.latitude,
       sourceName: source.name || "",
@@ -102,7 +141,8 @@
 
   function createIndex(payload) {
     const context = {
-      conceptsByName: new Map(payload.concepts.map(concept => [concept.name, concept])),
+      conceptsByName: new Map(payload.concepts.filter(c => !c.parameterId).map(c => [c.name, c])),
+      conceptsById: new Map(payload.concepts.map(concept => [concept.id, concept])),
       placesById: new Map(payload.places.map(place => [place.id, place])),
       eraIndex: new Map(payload.eras.map((era, index) => [era, index])),
       eraCount: payload.eras.length,
@@ -142,6 +182,9 @@
     for (const record of index.records) {
       if (era && record.era !== era) continue;
       if (group && record.group !== group) continue;
+      if (settings.area && record.region !== settings.area) continue;
+      if (settings.placeId && record.placeId !== settings.placeId) continue;
+      if (settings.sourceId && record.sourceId !== settings.sourceId) continue;
       let matched = true;
       for (const term of terms) {
         if (!record.haystack.includes(term)) {
@@ -179,5 +222,5 @@
     return { concepts: concepts.size, places: places.size };
   }
 
-  return { PAGE_SIZE, createIndex, search, page, matchField, summarize };
+  return { PAGE_SIZE, load, combine, createIndex, search, page, matchField, summarize };
 });

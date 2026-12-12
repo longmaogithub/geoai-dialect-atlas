@@ -815,7 +815,8 @@
       ["原始依据：中国语言地图集（第2版）·汉语方言卷，2012", ""],
       ["范围：Wyunhe，2011，CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Map_of_sinitic_languages_full-en.svg"],
       ["边界：ChinaGeoJson / DataV.GeoAtlas，转发仓库 MIT，上游条款需另行核对", "https://github.com/zhChuXiao/ChinaGeoJson"],
-      ["调查点：北京大学《汉语方言词汇》1964，CLDF 整理版 CC BY 4.0", "https://doi.org/10.5281/zenodo.13149151"]
+      ["调查点：北京大学《汉语方言词汇》1964，CLDF 整理版 CC BY 4.0", "https://doi.org/10.5281/zenodo.13149151"],
+      ["调查点：刘俐李等《现代汉语方言核心词·特征词集》2007，CLDF 整理版 CC BY 4.0", "https://doi.org/10.5281/zenodo.13254682"]
     ];
     items.forEach(([text, url], index) => {
       if (index) provenance.append(document.createTextNode("；"));

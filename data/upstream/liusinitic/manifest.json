@@ -1,0 +1,52 @@
+{
+  "name": "lexibank/liusinitic",
+  "version": "v1.4",
+  "doi": "10.5281/zenodo.13254682",
+  "doiUrl": "https://doi.org/10.5281/zenodo.13254682",
+  "releaseUrl": "https://github.com/lexibank/liusinitic/releases/tag/v1.4",
+  "license": "CC-BY-4.0",
+  "original": {
+    "name": "刘俐李等《现代汉语方言核心词·特征词集》",
+    "citationZh": "刘俐李、王洪钟、柏莹《现代汉语方言核心词·特征词集》，南京，凤凰，2007 年。",
+    "sourceKey": "Liu2007",
+    "surveyPeriod": "未注明",
+    "publishedYear": 2007
+  },
+  "files": [
+    {
+      "path": "cldf/cldf-metadata.json",
+      "bytes": 14320,
+      "sha256": "65ab023b0878fac8cacbca1dea7a699b3cf772cd8d87ddc84707e5535fc1ef2b"
+    },
+    {
+      "path": "cldf/forms.csv",
+      "bytes": 567187,
+      "sha256": "7496caf7dd62373791d700c0eb05e154ed7f8d7f9c8a41fb5a9b060a07c70fca"
+    },
+    {
+      "path": "cldf/languages.csv",
+      "bytes": 2333,
+      "sha256": "4e796ba750c9e93e86c2398a8bc4199b6501888b181276ca2c46de13575ccec0"
+    },
+    {
+      "path": "cldf/parameters.csv",
+      "bytes": 6292,
+      "sha256": "6ea8a355d2dec1090010b6c2f77e806bf73b6231061be7dcf693721e8cf3d11d"
+    },
+    {
+      "path": "cldf/sources.bib",
+      "bytes": 467,
+      "sha256": "f235e5f01e749761e40e9d9b56ea80899714bac80e79c8612f3698b1f0bcd783"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 18652,
+      "sha256": "945fbcb37deca05bccd7c3ca0e261679f1f5373515504fdbad68f6f3cf6f49b9"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2578,
+      "sha256": "f72ae8a62b460ab29c65407130dc04f8e82ee554600321136fcdbc9c8cd61828"
+    }
+  ]
+}

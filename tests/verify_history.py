@@ -85,7 +85,7 @@ def exercise(browser, base, width):
     page.evaluate("() => { atlasMap.setEra(1); atlasMap.map.setZoom(13,{animate:false}); }")
     assert page.locator(".point-historical:visible, .history-belt:visible, .region-shape:visible").count() == 0
     page.evaluate("() => { atlasMap.map.setZoom(5,{animate:false}); atlasMap.setEra(4); }")
-    assert page.locator(".evidence-dot").count() == 18 and not page.locator(".history-key,.history-card,.migration-line").count()
+    assert page.locator(".evidence-dot").count() == 25 and not page.locator(".history-key,.history-card,.migration-line").count()
     page.wait_for_load_state("networkidle")
     assert not log["pageerrors"] and not log["errors"], log
     context.close()

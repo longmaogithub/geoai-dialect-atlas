@@ -11,6 +11,9 @@
 | `upstream/language-atlas-county/` | 从上游取回 | 2012 年《中国语言地图集》县级属性的 2025 年 Zenodo 整理表固定副本（CC BY 4.0），含原始 TSV 与许可；说明见 `upstream/language-atlas-county/SOURCE.md` |
 | `upstream/sinitic-map/` | 从上游取回 | 2011 年 Wikimedia 英文方言示意图 SVG 固定副本（CC BY 3.0）；说明见 `upstream/sinitic-map/SOURCE.md` |
 | `upstream/datav-counties/` | 从上游取回 | DataV.GeoAtlas 边界的固定 commit 清单与来源说明；约 25 MB 归档不入库 |
+| `upstream/liusinitic/` | 从上游取回 | 刘俐李等 2007 年词表整理版 v1.4，见 [副本说明](upstream/liusinitic/SOURCE.md) |
+| `survey-supplement.json` | `python analysis/build_surveys.py` | 两表 25 个调查地、两种来源、刘等 203 个概念和 4,302 条词例 |
+| `survey-coverage.json` | 同上 | 按 16 个方言大区、24 个方言区和各调查地分列扩充前后覆盖，见[可读清单](../docs/survey-coverage.md) |
 | `lexicon-records.json` | `python analysis/build_lexicon.py` | 词语时空检索数据 |
 | `lexicon-import-report.json` | `python analysis/build_lexicon.py` | 导入数量、合并、无法索引和清理记录 |
 | `dialect-atlas.js` | `python analysis/build_dialect_regions.py` | 近现代分区：16 个方言大区、260 个层级节点、2,982 个单位、10 个示意范围、统计与来源，网页直接加载 |
@@ -32,6 +35,10 @@
 | `records` | 词例：`id`、`type`、`concept`、`form`、`formKey`、`ipa`、`place`、`era`、`source`、`page`，可选 `sourceForm`、`note`、`written` |
 
 记录中的 `concept` 是概念名，`place` 是地点 `id`，`source` 是出处表的键。`form` 是去掉数字化痕迹后的词形，`sourceForm` 是原书字形（与 `form` 不同时才出现，占位符按上游原样保留），`formKey` 是繁体转简体后的检索键。`written` 为 `false` 表示词形里没有可索引的汉字（为空或只有缺字占位符），此时 `form` 与 `formKey` 为空。
+
+## survey-supplement.json
+
+按地点 `id` 与基础词表合并。地点补充 `glottocode`、`province`、`precision`、`region` 和 `sourceIds`。增量记录的 `id` 与 `conceptId` 含来源前缀，`originalId` 和 `sourceLine` 指向整理版 forms.csv，`originalCharacters` 保留分词空格。记录的 `source` 指向来源表的调查年代、出版年份、许可和 DOI。不同整理版引用同一原始记录时，共用 `origin` 和原始记录编号。覆盖清单将 `before` 与 `after` 分列，`missing` 列出该节点尚无词表点的省级单位。详见[调查点统计口径](../docs/adr/0006-survey-coverage.md)。
 
 ## dialect-atlas.js
 
@@ -57,6 +64,8 @@
 ```bash
 python analysis/build_lexicon.py          # 重新生成检索数据与导入报告
 python analysis/build_lexicon.py --check  # 只核对已提交产物是否与源数据一致
+python analysis/build_surveys.py          # 生成补充词表和覆盖清单，读取已有的近现代分区产物
+python analysis/build_surveys.py --check
 ```
 
 近现代分区：

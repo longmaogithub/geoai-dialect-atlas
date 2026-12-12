@@ -1,8 +1,8 @@
-/* 词语时空检索：读取 data/lexicon-records.json，按概念、称谓、时代和方言区筛选。 */
+/* 词语时空检索。地图与检索共用同一套调查地和来源 ID。 */
 let lexiconIndex = null;
 let currentSearchResults = [];
 let renderedCount = 0;
-const MATCH_LABELS = { form: "词形", concept: "概念", place: "地点", reading: "音标" };
+const MATCH_LABELS = { form: "词形", concept: "概念", place: "地点", reading: "音标", reference: "原记录" };
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>'"]/g, char => ({
@@ -15,7 +15,7 @@ function focusSearchRecord(record) {
   document.getElementById("atlas").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function populateSearchFilters() {
+function populateSearchFilters(places) {
   const eraFilter = document.getElementById("eraFilter");
   lexiconIndex.eras.forEach(era => {
     const option = document.createElement("option");
@@ -30,6 +30,8 @@ function populateSearchFilters() {
     option.textContent = group;
     dialectFilter.appendChild(option);
   });
+  const placeFilter = document.getElementById("placeFilter");
+  places.forEach(place => placeFilter.add(new Option([place.province, place.name].filter(Boolean).join(" · "), place.id)));
   const quickWords = document.getElementById("quickWords");
   lexiconIndex.examples.forEach(word => {
     const button = document.createElement("button");
@@ -54,14 +56,102 @@ function renderProvenance() {
   link.target = "_blank";
   link.rel = "noopener";
   link.textContent = `${upstream.name} ${upstream.version}`;
-  line.append("数据：", link,
-    `（DOI ${upstream.doi}，${upstream.license}），共 ${counts.records} 条记录、${counts.concepts} 个概念。`,
-    `原始著录：${meta.original.citationZh}调查年代 ${meta.original.surveyPeriod}，出版年份 ${meta.original.publishedYear}。`);
+  line.append(`共 ${counts.records} 条记录（现代调查 ${counts.survey} 条，历史文献 ${counts.historical} 条）。`,
+    meta.original.citationZh, `调查年代 ${meta.original.surveyPeriod}。 `, link, `（${upstream.license}）。`);
+  if (meta.supplement) {
+    const source = meta.supplement;
+    const liu = link.cloneNode(false);
+    liu.href = source.url;
+    liu.textContent = source.edition;
+    line.append(source.detail, "调查年代未注明。", liu, `（${source.license}）。`);
+  }
+}
+
+function selectSurvey({placeId = "", region = ""}) {
+  document.getElementById("wordSearch").value = "";
+  document.getElementById("eraFilter").value = "近现代";
+  document.getElementById("dialectFilter").value = region;
+  document.getElementById("placeFilter").value = placeId;
+  document.getElementById("sourceFilter").value = "";
+  renderSearchResults();
+  document.getElementById("lexiconWorkspace").scrollIntoView({block: "start"});
+}
+
+async function showCoverage(payload, places) {
+  const output = document.getElementById("coverageDetail");
+  if (payload.supplementMissing) {
+    output.textContent = "补充词表未载入。当前地图和检索使用北大词表，请刷新重试。";
+    document.querySelector('#sourceFilter option[value="liu2007"]').disabled = true;
+    return;
+  }
+  const select = document.getElementById("coverageSelect");
+  const dialect = document.getElementById("dialectFilter");
+  const response = await fetch("data/survey-coverage.json");
+  if (!response.ok) throw new Error("未载入调查点清单");
+  const report = await response.json();
+  const entries = new Map(report.nodes.map(n => [n.id, n]));
+  for (const [level, label] of [["group", "方言大区"], ["area", "方言区"]]) {
+    const options = document.createElement("optgroup");
+    options.label = label;
+    report.nodes.filter(n => n.level === level).forEach(node => {
+      options.append(new Option(`${node.name} · ${node.after.points} 处`, node.id));
+      if (level === "area" && !lexiconIndex.groups.includes(node.name) && node.after.points) {
+        dialect.add(new Option(node.name, node.id));
+      }
+    });
+    select.append(options);
+  }
+  const join = list => list.join("、") || "无";
+  function render() {
+    const node = entries.get(select.value);
+    const {before, after} = node || report.total;
+    const sourceNames = row => join(row.sourceIds.map(id => payload.sources[id].short));
+    output.replaceChildren();
+    const line = text => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      output.append(p);
+    };
+    line(`北大词表 → 两部词表　地点 ${before.points} → ${after.points}　概念 ${before.concepts} → ${after.concepts}　来源 ${before.sources}（${sourceNames(before)}）→ ${after.sources}（${sourceNames(after)}）`);
+    const links = document.createElement("div");
+    links.className = "coverage-places";
+    function button(text, filter, added) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = text;
+      b.classList.toggle("added", added);
+      b.onclick = () => selectSurvey(filter);
+      links.append(b);
+    }
+    if (node && after.points) {
+      const region = node.level === "group" || lexiconIndex.groups.includes(node.name) ? node.name : node.id;
+      button("检索全区", {region}, false);
+    }
+    for (const place of places.filter(p => after.places.includes(p.id))) {
+      const added = !before.places.includes(place.id);
+      button((added ? "＋" : "") + place.name, {placeId: place.id}, added);
+    }
+    output.append(links);
+    if (!node) {
+      const pending = report.nodes.filter(n => n.level === "area" && !n.after.points);
+      line(`＋ 为新增调查地。选择地点查看词例。待补方言区有${join(pending.map(n => n.name))}。`);
+    } else {
+      if (!after.points) line("该区尚无可核对的词表调查点。");
+      line(`待补省区按地图集统计。扩充前为${join(before.missing)}，扩充后为${join(after.missing)}。`);
+      if (after.places.includes("Guilin")) line("桂林按刘等整理版的 Pinghua 标签列入平话。");
+      if (node.id.includes(":mandarin")) line("官话细分参照地图集，完整清单列出参考行号。");
+    }
+    line("同地多词、多来源合计一处。概念按校订后的中文检索名去重，调查地不代表整个省区。");
+  }
+  select.disabled = false;
+  select.onchange = render;
+  render();
 }
 
 function createRecordCard(record, query) {
   const card = document.createElement("article");
   card.className = "record-card";
+  card.dataset.recordId = record.id;
   const field = query ? LexiconSearch.matchField(record, query) : "";
   const chips = [
     `<span class="chip-concept">概念：${escapeHtml(record.concept)}</span>`,
@@ -75,12 +165,14 @@ function createRecordCard(record, query) {
     lines.push(`<p class="record-variant">原书词形：${escapeHtml(record.sourceForm)}</p>`);
   }
   if (record.note) lines.push(`<p class="record-variant">原书注：${escapeHtml(record.note)}</p>`);
+  const page = record.page ? `，第 ${escapeHtml(record.page)} 页` : "";
   const source = record.type === "survey"
-    ? `<p class="record-source">出处：${escapeHtml(record.sourceName)}，第 ${escapeHtml(record.page)} 页</p>` +
-      `<p class="record-source-meta">调查年代：${escapeHtml(record.surveyPeriod)}；出版年份：${escapeHtml(record.publishedYear)}；整理版：${escapeHtml(record.edition)}</p>`
+    ? `<p class="record-source">出处：${escapeHtml(record.sourceName)}${page}</p>` +
+      `<p class="record-source-meta">调查年代：${escapeHtml(record.surveyPeriod)} · ${escapeHtml(record.publishedYear)} 年出版 · ${escapeHtml(record.precision)}</p>` +
+      `<p class="record-source-meta">${escapeHtml(record.edition)} · ${escapeHtml(record.originalId)}</p>`
     : `<p class="record-source">出处：${escapeHtml(record.sourceName)}</p>` +
       `<p class="record-source-meta">${escapeHtml(record.sourceDetail)}；可信度：${escapeHtml(record.confidence)}</p>`;
-  const place = [record.placeName, record.group, record.region].filter(Boolean).map(escapeHtml).join("｜");
+  const place = [...new Set([record.province, record.placeName, record.group, record.region])].filter(Boolean).map(escapeHtml).join("｜");
   card.innerHTML = `
       <div class="record-form${record.written ? "" : " unwritten"}">${escapeHtml(record.written ? record.form : "无字形")}</div>
       <div>
@@ -103,6 +195,13 @@ function createRecordCard(record, query) {
     link.rel = "noopener";
     link.textContent = "打开资料出处";
     actions.appendChild(link);
+  }
+  if (record.sourceLine) {
+    const link = document.createElement("a");
+    link.href = "data/upstream/liusinitic/cldf/forms.csv";
+    link.textContent = `原表第 ${record.sourceLine} 行`;
+    link.download = "liusinitic-forms.csv";
+    actions.append(link);
   }
   return card;
 }
@@ -142,9 +241,13 @@ function renderSearchResults() {
   const query = document.getElementById("wordSearch").value.trim();
   const era = document.getElementById("eraFilter").value;
   const group = document.getElementById("dialectFilter").value;
-  currentSearchResults = LexiconSearch.search(lexiconIndex, { query, era, group });
+  const placeId = document.getElementById("placeFilter").value;
+  const sourceId = document.getElementById("sourceFilter").value;
+  const region = group.startsWith("a:") ? {area: group.split(":")[2]} : {group};
+  currentSearchResults = LexiconSearch.search(lexiconIndex, { query, era, placeId, sourceId, ...region });
   renderedCount = 0;
   const results = document.getElementById("searchResults");
+  results.scrollTop = 0;
   [...results.children].forEach(child => {
     if (child.id !== "searchMore") child.remove();
   });
@@ -176,13 +279,18 @@ async function initializeLexicon() {
   const results = document.getElementById("searchResults");
   const more = document.getElementById("searchMore");
   try {
-    const response = await fetch("data/lexicon-records.json");
-    lexiconIndex = LexiconSearch.createIndex(await response.json());
-    populateSearchFilters();
+    const payload = await LexiconSearch.load();
+    const places = payload.places.filter(p => p.kind === "survey").sort((a,b) => a.name.localeCompare(b.name, "zh-CN"));
+    lexiconIndex = LexiconSearch.createIndex(payload);
+    populateSearchFilters(places);
     renderProvenance();
     renderSearchResults();
     observeSearchEnd();
+    showCoverage(payload, places).catch(() => {
+      document.getElementById("coverageDetail").textContent = "清单未载入，可打开完整清单核对。";
+    });
   } catch (error) {
+    document.getElementById("coverageDetail").textContent = "词表未载入，可打开完整清单核对。";
     const empty = document.createElement("div");
     empty.className = "empty-search";
     empty.textContent = "词语数据载入失败，请确认 data/lexicon-records.json 可以读取";
@@ -194,10 +302,15 @@ async function initializeLexicon() {
 document.getElementById("wordSearch").addEventListener("input", renderSearchResults);
 document.getElementById("eraFilter").addEventListener("change", renderSearchResults);
 document.getElementById("dialectFilter").addEventListener("change", renderSearchResults);
+document.getElementById("placeFilter").addEventListener("change", renderSearchResults);
+document.getElementById("sourceFilter").addEventListener("change", renderSearchResults);
+document.addEventListener("survey-place", event => selectSurvey(event.detail));
 document.getElementById("clearSearch").addEventListener("click", () => {
   document.getElementById("wordSearch").value = "";
   document.getElementById("eraFilter").value = "";
   document.getElementById("dialectFilter").value = "";
+  document.getElementById("placeFilter").value = "";
+  document.getElementById("sourceFilter").value = "";
   renderSearchResults();
 });
 document.getElementById("loadMore").addEventListener("click", appendSearchResults);

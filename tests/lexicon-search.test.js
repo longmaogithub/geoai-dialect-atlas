@@ -187,3 +187,46 @@ test("汇总给出概念数和调查地数", () => {
   assert.equal(homograph.concepts, 3);
   assert.equal(homograph.places, 2);
 });
+
+const supplement = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "survey-supplement.json"), "utf8"));
+const merged = lexiconSearch.createIndex(lexiconSearch.combine(payload, supplement));
+
+test("跨来源同地点计一次，地点与简繁词形返回同一南京原记录", () => {
+  const q = record => record.originalId === "Nanjing-153_knee-2";
+  const byPlace = lexiconSearch.search(merged, {query:"南京"}).find(q);
+  const byForm = lexiconSearch.search(merged, {query:"波罗盖"}).find(q);
+  assert.ok(byPlace && byForm);
+  assert.equal(byForm, byPlace);
+  assert.equal(lexiconSearch.search(merged, {query:"波羅蓋"}).find(q), byPlace);
+  assert.equal(lexiconSearch.search(merged, {query:"Nanjing-153_knee-2"}).find(q), byPlace);
+  assert.equal(byPlace.sourceId, "liu2007");
+  assert.equal(byPlace.page, "");
+  assert.equal(byPlace.sourceLine, 1552);
+  assert.equal(byPlace.conceptId, "liu2007:153_knee");
+  assert.equal(byPlace.concept, "膝");
+  assert.equal(byPlace.surveyPeriod, "未注明");
+  assert.equal(byPlace.publishedYear, 2007);
+  const modern = lexiconSearch.search(merged, {era:"近现代"});
+  assert.equal(modern.length, 22361);
+  assert.deepEqual(lexiconSearch.summarize(modern), {places:25, concepts:1022});
+  assert.equal(lexiconSearch.search(merged, {placeId:"Suzhou"}).length, 1272);
+  assert.equal(lexiconSearch.search(merged, {sourceId:"liu2007"}).length, 4302);
+  assert.equal(lexiconSearch.search(merged, {area:"平话"}).length, 203);
+  assert.equal(lexiconSearch.search(merged, {group:"徽语",query:"细人家"})[0].placeName, "绩溪");
+});
+
+test("同名异地可按 ID 分开，跨表同名概念保留各自标识", () => {
+  const clone = {...supplement.places.find(p => p.id === "Nanjing"), id:"other"};
+  const row = merged.records.find(r => r.originalId === "Nanjing-153_knee-2");
+  const synthetic = lexiconSearch.createIndex({
+    eras: ["近现代"], concepts: [], meta: {},
+    places: [{...clone, id:"Nanjing"}, clone],
+    records: [{...row, place:"Nanjing"}, {...row, id:"other-record", place:"other"}]
+  });
+  assert.equal(lexiconSearch.summarize(lexiconSearch.search(synthetic, {query:"南京"})).places, 2);
+  assert.equal(lexiconSearch.search(synthetic, {placeId:"other"}).length, 1);
+  const sun = lexiconSearch.search(merged, {placeId:"Beijing", query:"太阳"});
+  assert.ok(sun.some(r => r.conceptId === "1_sun"));
+  assert.ok(sun.some(r => r.conceptId === "liu2007:133_sun"));
+  assert.ok(!lexiconSearch.search(merged, {sourceId:"liu2007", query:"狮子"}).some(r => r.concept === "虱子"));
+});

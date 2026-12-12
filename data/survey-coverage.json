@@ -1,0 +1,2341 @@
+{
+  "nodes": [
+    {
+      "id": "g:mandarin",
+      "name": "官话",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 8,
+        "places": [
+          "Beijing",
+          "Chengdu",
+          "Hefei",
+          "Jinan",
+          "Kunming",
+          "Shenyang",
+          "XiAn",
+          "Yangzhou"
+        ],
+        "concepts": 905,
+        "records": 7913,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "内蒙古自治区",
+          "吉林省",
+          "天津市",
+          "宁夏回族自治区",
+          "山西省",
+          "广西壮族自治区",
+          "新疆维吾尔自治区",
+          "江西省",
+          "河北省",
+          "河南省",
+          "浙江省",
+          "湖北省",
+          "湖南省",
+          "甘肃省",
+          "贵州省",
+          "重庆市",
+          "青海省",
+          "黑龙江省"
+        ]
+      },
+      "after": {
+        "points": 11,
+        "places": [
+          "Beijing",
+          "Chengdu",
+          "Haerbin",
+          "Hefei",
+          "Jinan",
+          "Kunming",
+          "Nanjing",
+          "Rongcheng",
+          "Shenyang",
+          "XiAn",
+          "Yangzhou"
+        ],
+        "concepts": 1022,
+        "records": 9497,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "内蒙古自治区",
+          "吉林省",
+          "天津市",
+          "宁夏回族自治区",
+          "山西省",
+          "广西壮族自治区",
+          "新疆维吾尔自治区",
+          "江西省",
+          "河北省",
+          "河南省",
+          "浙江省",
+          "湖北省",
+          "湖南省",
+          "甘肃省",
+          "贵州省",
+          "重庆市",
+          "青海省"
+        ]
+      }
+    },
+    {
+      "id": "g:jin",
+      "name": "晋语",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "内蒙古自治区",
+          "山西省",
+          "河北省",
+          "河南省",
+          "陕西省"
+        ]
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Taiyuan"
+        ],
+        "concepts": 203,
+        "records": 234,
+        "sources": 1,
+        "sourceIds": [
+          "liu2007"
+        ],
+        "missing": [
+          "内蒙古自治区",
+          "河北省",
+          "河南省",
+          "陕西省"
+        ]
+      }
+    },
+    {
+      "id": "g:wu",
+      "name": "吴语",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 2,
+        "places": [
+          "Suzhou",
+          "Wenzhou"
+        ],
+        "concepts": 905,
+        "records": 2056,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "上海市",
+          "安徽省",
+          "江西省",
+          "福建省"
+        ]
+      },
+      "after": {
+        "points": 2,
+        "places": [
+          "Suzhou",
+          "Wenzhou"
+        ],
+        "concepts": 1022,
+        "records": 2493,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "上海市",
+          "安徽省",
+          "江西省",
+          "福建省"
+        ]
+      }
+    },
+    {
+      "id": "g:hui",
+      "name": "徽语",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "安徽省",
+          "江西省",
+          "浙江省"
+        ]
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Jixi"
+        ],
+        "concepts": 203,
+        "records": 223,
+        "sources": 1,
+        "sourceIds": [
+          "liu2007"
+        ],
+        "missing": [
+          "江西省",
+          "浙江省"
+        ]
+      }
+    },
+    {
+      "id": "g:gan",
+      "name": "赣语",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 1,
+        "places": [
+          "Nanchang"
+        ],
+        "concepts": 904,
+        "records": 996,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "安徽省",
+          "湖北省",
+          "湖南省",
+          "福建省",
+          "陕西省"
+        ]
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Nanchang"
+        ],
+        "concepts": 1021,
+        "records": 1236,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "安徽省",
+          "湖北省",
+          "湖南省",
+          "福建省",
+          "陕西省"
+        ]
+      }
+    },
+    {
+      "id": "g:xiang",
+      "name": "湘语",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 1,
+        "places": [
+          "Changsha"
+        ],
+        "concepts": 904,
+        "records": 974,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "广西壮族自治区"
+        ]
+      },
+      "after": {
+        "points": 2,
+        "places": [
+          "Changsha",
+          "Loudi"
+        ],
+        "concepts": 1021,
+        "records": 1455,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "广西壮族自治区"
+        ]
+      }
+    },
+    {
+      "id": "g:min",
+      "name": "闽语",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 3,
+        "places": [
+          "Chaozhou",
+          "Fuzhou",
+          "Xiamen"
+        ],
+        "concepts": 905,
+        "records": 3171,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "台湾省",
+          "广西壮族自治区",
+          "江西省",
+          "浙江省",
+          "海南省"
+        ]
+      },
+      "after": {
+        "points": 3,
+        "places": [
+          "Chaozhou",
+          "Fuzhou",
+          "Xiamen"
+        ],
+        "concepts": 1022,
+        "records": 3652,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "台湾省",
+          "广西壮族自治区",
+          "江西省",
+          "浙江省",
+          "海南省"
+        ]
+      }
+    },
+    {
+      "id": "g:yue",
+      "name": "粤语",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 2,
+        "places": [
+          "Guangzhou",
+          "Yangjiang"
+        ],
+        "concepts": 904,
+        "records": 1973,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "广西壮族自治区"
+        ]
+      },
+      "after": {
+        "points": 2,
+        "places": [
+          "Guangzhou",
+          "Yangjiang"
+        ],
+        "concepts": 1021,
+        "records": 2181,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "广西壮族自治区"
+        ]
+      }
+    },
+    {
+      "id": "g:hakka",
+      "name": "客家话",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 1,
+        "places": [
+          "Meixian"
+        ],
+        "concepts": 901,
+        "records": 976,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "台湾省",
+          "广西壮族自治区",
+          "江西省",
+          "海南省",
+          "湖南省",
+          "福建省",
+          "香港特别行政区"
+        ]
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Meixian"
+        ],
+        "concepts": 1018,
+        "records": 1187,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "台湾省",
+          "广西壮族自治区",
+          "江西省",
+          "海南省",
+          "湖南省",
+          "福建省",
+          "香港特别行政区"
+        ]
+      }
+    },
+    {
+      "id": "g:ping",
+      "name": "平话和土话",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "广东省",
+          "广西壮族自治区",
+          "湖南省"
+        ]
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Guilin"
+        ],
+        "concepts": 203,
+        "records": 203,
+        "sources": 1,
+        "sourceIds": [
+          "liu2007"
+        ],
+        "missing": [
+          "广东省",
+          "湖南省"
+        ]
+      }
+    },
+    {
+      "id": "g:danzhou",
+      "name": "儋州话",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      },
+      "after": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      }
+    },
+    {
+      "id": "g:xianghua",
+      "name": "乡话",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "湖南省"
+        ]
+      },
+      "after": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "湖南省"
+        ]
+      }
+    },
+    {
+      "id": "g:junhua",
+      "name": "军话",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      },
+      "after": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      }
+    },
+    {
+      "id": "g:changliu",
+      "name": "长流土话",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      },
+      "after": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      }
+    },
+    {
+      "id": "g:danjia",
+      "name": "疍家话",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      },
+      "after": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      }
+    },
+    {
+      "id": "g:mai",
+      "name": "迈话",
+      "level": "group",
+      "parentId": null,
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      },
+      "after": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      }
+    },
+    {
+      "id": "a:mandarin:东北官话",
+      "name": "东北官话",
+      "level": "area",
+      "parentId": "g:mandarin",
+      "before": {
+        "points": 1,
+        "places": [
+          "Shenyang"
+        ],
+        "concepts": 904,
+        "records": 995,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "内蒙古自治区",
+          "吉林省",
+          "黑龙江省"
+        ]
+      },
+      "after": {
+        "points": 2,
+        "places": [
+          "Haerbin",
+          "Shenyang"
+        ],
+        "concepts": 1021,
+        "records": 1240,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "内蒙古自治区",
+          "吉林省"
+        ]
+      }
+    },
+    {
+      "id": "a:mandarin:中原官话",
+      "name": "中原官话",
+      "level": "area",
+      "parentId": "g:mandarin",
+      "before": {
+        "points": 1,
+        "places": [
+          "XiAn"
+        ],
+        "concepts": 904,
+        "records": 958,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "四川省",
+          "宁夏回族自治区",
+          "安徽省",
+          "山东省",
+          "山西省",
+          "新疆维吾尔自治区",
+          "江苏省",
+          "河北省",
+          "河南省",
+          "甘肃省",
+          "青海省"
+        ]
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "XiAn"
+        ],
+        "concepts": 1021,
+        "records": 1192,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "四川省",
+          "宁夏回族自治区",
+          "安徽省",
+          "山东省",
+          "山西省",
+          "新疆维吾尔自治区",
+          "江苏省",
+          "河北省",
+          "河南省",
+          "甘肃省",
+          "青海省"
+        ]
+      }
+    },
+    {
+      "id": "a:mandarin:兰银官话",
+      "name": "兰银官话",
+      "level": "area",
+      "parentId": "g:mandarin",
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "宁夏回族自治区",
+          "新疆维吾尔自治区",
+          "甘肃省"
+        ]
+      },
+      "after": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "宁夏回族自治区",
+          "新疆维吾尔自治区",
+          "甘肃省"
+        ]
+      }
+    },
+    {
+      "id": "a:mandarin:冀鲁官话",
+      "name": "冀鲁官话",
+      "level": "area",
+      "parentId": "g:mandarin",
+      "before": {
+        "points": 1,
+        "places": [
+          "Jinan"
+        ],
+        "concepts": 905,
+        "records": 979,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "北京市",
+          "天津市",
+          "山西省",
+          "河北省"
+        ]
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Jinan"
+        ],
+        "concepts": 1022,
+        "records": 1186,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "北京市",
+          "天津市",
+          "山西省",
+          "河北省"
+        ]
+      }
+    },
+    {
+      "id": "a:mandarin:北京官话",
+      "name": "北京官话",
+      "level": "area",
+      "parentId": "g:mandarin",
+      "before": {
+        "points": 1,
+        "places": [
+          "Beijing"
+        ],
+        "concepts": 904,
+        "records": 1038,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "内蒙古自治区",
+          "天津市",
+          "河北省",
+          "辽宁省"
+        ]
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Beijing"
+        ],
+        "concepts": 1021,
+        "records": 1244,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "内蒙古自治区",
+          "天津市",
+          "河北省",
+          "辽宁省"
+        ]
+      }
+    },
+    {
+      "id": "a:mandarin:江淮官话",
+      "name": "江淮官话",
+      "level": "area",
+      "parentId": "g:mandarin",
+      "before": {
+        "points": 2,
+        "places": [
+          "Hefei",
+          "Yangzhou"
+        ],
+        "concepts": 905,
+        "records": 1988,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "江西省",
+          "浙江省",
+          "湖北省",
+          "陕西省"
+        ]
+      },
+      "after": {
+        "points": 3,
+        "places": [
+          "Hefei",
+          "Nanjing",
+          "Yangzhou"
+        ],
+        "concepts": 1022,
+        "records": 2217,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "江西省",
+          "浙江省",
+          "湖北省",
+          "陕西省"
+        ]
+      }
+    },
+    {
+      "id": "a:mandarin:胶辽官话",
+      "name": "胶辽官话",
+      "level": "area",
+      "parentId": "g:mandarin",
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "山东省",
+          "辽宁省"
+        ]
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Rongcheng"
+        ],
+        "concepts": 203,
+        "records": 203,
+        "sources": 1,
+        "sourceIds": [
+          "liu2007"
+        ],
+        "missing": [
+          "辽宁省"
+        ]
+      }
+    },
+    {
+      "id": "a:mandarin:西南官话",
+      "name": "西南官话",
+      "level": "area",
+      "parentId": "g:mandarin",
+      "before": {
+        "points": 2,
+        "places": [
+          "Chengdu",
+          "Kunming"
+        ],
+        "concepts": 903,
+        "records": 1955,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "安徽省",
+          "广西壮族自治区",
+          "江西省",
+          "湖北省",
+          "湖南省",
+          "贵州省",
+          "重庆市",
+          "陕西省"
+        ]
+      },
+      "after": {
+        "points": 2,
+        "places": [
+          "Chengdu",
+          "Kunming"
+        ],
+        "concepts": 1020,
+        "records": 2215,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "安徽省",
+          "广西壮族自治区",
+          "江西省",
+          "湖北省",
+          "湖南省",
+          "贵州省",
+          "重庆市",
+          "陕西省"
+        ]
+      }
+    },
+    {
+      "id": "a:jin:晋语",
+      "name": "晋语",
+      "level": "area",
+      "parentId": "g:jin",
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "内蒙古自治区",
+          "山西省",
+          "河北省",
+          "河南省",
+          "陕西省"
+        ]
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Taiyuan"
+        ],
+        "concepts": 203,
+        "records": 234,
+        "sources": 1,
+        "sourceIds": [
+          "liu2007"
+        ],
+        "missing": [
+          "内蒙古自治区",
+          "河北省",
+          "河南省",
+          "陕西省"
+        ]
+      }
+    },
+    {
+      "id": "a:wu:吴语",
+      "name": "吴语",
+      "level": "area",
+      "parentId": "g:wu",
+      "before": {
+        "points": 2,
+        "places": [
+          "Suzhou",
+          "Wenzhou"
+        ],
+        "concepts": 905,
+        "records": 2056,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "上海市",
+          "安徽省",
+          "江西省",
+          "福建省"
+        ]
+      },
+      "after": {
+        "points": 2,
+        "places": [
+          "Suzhou",
+          "Wenzhou"
+        ],
+        "concepts": 1022,
+        "records": 2493,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "上海市",
+          "安徽省",
+          "江西省",
+          "福建省"
+        ]
+      }
+    },
+    {
+      "id": "a:hui:徽语",
+      "name": "徽语",
+      "level": "area",
+      "parentId": "g:hui",
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "安徽省",
+          "江西省",
+          "浙江省"
+        ]
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Jixi"
+        ],
+        "concepts": 203,
+        "records": 223,
+        "sources": 1,
+        "sourceIds": [
+          "liu2007"
+        ],
+        "missing": [
+          "江西省",
+          "浙江省"
+        ]
+      }
+    },
+    {
+      "id": "a:gan:赣语",
+      "name": "赣语",
+      "level": "area",
+      "parentId": "g:gan",
+      "before": {
+        "points": 1,
+        "places": [
+          "Nanchang"
+        ],
+        "concepts": 904,
+        "records": 996,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "安徽省",
+          "湖北省",
+          "湖南省",
+          "福建省",
+          "陕西省"
+        ]
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Nanchang"
+        ],
+        "concepts": 1021,
+        "records": 1236,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "安徽省",
+          "湖北省",
+          "湖南省",
+          "福建省",
+          "陕西省"
+        ]
+      }
+    },
+    {
+      "id": "a:xiang:湘语",
+      "name": "湘语",
+      "level": "area",
+      "parentId": "g:xiang",
+      "before": {
+        "points": 1,
+        "places": [
+          "Changsha"
+        ],
+        "concepts": 904,
+        "records": 974,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "广西壮族自治区"
+        ]
+      },
+      "after": {
+        "points": 2,
+        "places": [
+          "Changsha",
+          "Loudi"
+        ],
+        "concepts": 1021,
+        "records": 1455,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "广西壮族自治区"
+        ]
+      }
+    },
+    {
+      "id": "a:min:闽语",
+      "name": "闽语",
+      "level": "area",
+      "parentId": "g:min",
+      "before": {
+        "points": 3,
+        "places": [
+          "Chaozhou",
+          "Fuzhou",
+          "Xiamen"
+        ],
+        "concepts": 905,
+        "records": 3171,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "台湾省",
+          "广西壮族自治区",
+          "江西省",
+          "浙江省",
+          "海南省"
+        ]
+      },
+      "after": {
+        "points": 3,
+        "places": [
+          "Chaozhou",
+          "Fuzhou",
+          "Xiamen"
+        ],
+        "concepts": 1022,
+        "records": 3652,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "台湾省",
+          "广西壮族自治区",
+          "江西省",
+          "浙江省",
+          "海南省"
+        ]
+      }
+    },
+    {
+      "id": "a:yue:粤语",
+      "name": "粤语",
+      "level": "area",
+      "parentId": "g:yue",
+      "before": {
+        "points": 2,
+        "places": [
+          "Guangzhou",
+          "Yangjiang"
+        ],
+        "concepts": 904,
+        "records": 1973,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "广西壮族自治区"
+        ]
+      },
+      "after": {
+        "points": 2,
+        "places": [
+          "Guangzhou",
+          "Yangjiang"
+        ],
+        "concepts": 1021,
+        "records": 2181,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "广西壮族自治区"
+        ]
+      }
+    },
+    {
+      "id": "a:hakka:客家话",
+      "name": "客家话",
+      "level": "area",
+      "parentId": "g:hakka",
+      "before": {
+        "points": 1,
+        "places": [
+          "Meixian"
+        ],
+        "concepts": 901,
+        "records": 976,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": [
+          "台湾省",
+          "广西壮族自治区",
+          "江西省",
+          "海南省",
+          "湖南省",
+          "福建省",
+          "香港特别行政区"
+        ]
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Meixian"
+        ],
+        "concepts": 1018,
+        "records": 1187,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": [
+          "台湾省",
+          "广西壮族自治区",
+          "江西省",
+          "海南省",
+          "湖南省",
+          "福建省",
+          "香港特别行政区"
+        ]
+      }
+    },
+    {
+      "id": "a:ping:土话",
+      "name": "土话",
+      "level": "area",
+      "parentId": "g:ping",
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "广东省",
+          "湖南省"
+        ]
+      },
+      "after": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "广东省",
+          "湖南省"
+        ]
+      }
+    },
+    {
+      "id": "a:ping:平话",
+      "name": "平话",
+      "level": "area",
+      "parentId": "g:ping",
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "广西壮族自治区"
+        ]
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Guilin"
+        ],
+        "concepts": 203,
+        "records": 203,
+        "sources": 1,
+        "sourceIds": [
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "id": "a:danzhou:儋州话",
+      "name": "儋州话",
+      "level": "area",
+      "parentId": "g:danzhou",
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      },
+      "after": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      }
+    },
+    {
+      "id": "a:xianghua:乡话",
+      "name": "乡话",
+      "level": "area",
+      "parentId": "g:xianghua",
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "湖南省"
+        ]
+      },
+      "after": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "湖南省"
+        ]
+      }
+    },
+    {
+      "id": "a:junhua:军话",
+      "name": "军话",
+      "level": "area",
+      "parentId": "g:junhua",
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      },
+      "after": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      }
+    },
+    {
+      "id": "a:changliu:长流土话",
+      "name": "长流土话",
+      "level": "area",
+      "parentId": "g:changliu",
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      },
+      "after": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      }
+    },
+    {
+      "id": "a:danjia:疍家话",
+      "name": "疍家话",
+      "level": "area",
+      "parentId": "g:danjia",
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      },
+      "after": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      }
+    },
+    {
+      "id": "a:mai:迈话",
+      "name": "迈话",
+      "level": "area",
+      "parentId": "g:mai",
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      },
+      "after": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": [
+          "海南省"
+        ]
+      }
+    }
+  ],
+  "total": {
+    "before": {
+      "points": 18,
+      "places": [
+        "Beijing",
+        "Changsha",
+        "Chaozhou",
+        "Chengdu",
+        "Fuzhou",
+        "Guangzhou",
+        "Hefei",
+        "Jinan",
+        "Kunming",
+        "Meixian",
+        "Nanchang",
+        "Shenyang",
+        "Suzhou",
+        "Wenzhou",
+        "XiAn",
+        "Xiamen",
+        "Yangjiang",
+        "Yangzhou"
+      ],
+      "concepts": 905,
+      "records": 18059,
+      "sources": 1,
+      "sourceIds": [
+        "beida1964"
+      ],
+      "missing": [
+        "上海市",
+        "内蒙古自治区",
+        "台湾省",
+        "吉林省",
+        "天津市",
+        "宁夏回族自治区",
+        "山西省",
+        "广西壮族自治区",
+        "新疆维吾尔自治区",
+        "河北省",
+        "河南省",
+        "海南省",
+        "湖北省",
+        "甘肃省",
+        "贵州省",
+        "重庆市",
+        "青海省",
+        "香港特别行政区",
+        "黑龙江省"
+      ]
+    },
+    "after": {
+      "points": 25,
+      "places": [
+        "Beijing",
+        "Changsha",
+        "Chaozhou",
+        "Chengdu",
+        "Fuzhou",
+        "Guangzhou",
+        "Guilin",
+        "Haerbin",
+        "Hefei",
+        "Jinan",
+        "Jixi",
+        "Kunming",
+        "Loudi",
+        "Meixian",
+        "Nanchang",
+        "Nanjing",
+        "Rongcheng",
+        "Shenyang",
+        "Suzhou",
+        "Taiyuan",
+        "Wenzhou",
+        "XiAn",
+        "Xiamen",
+        "Yangjiang",
+        "Yangzhou"
+      ],
+      "concepts": 1022,
+      "records": 22361,
+      "sources": 2,
+      "sourceIds": [
+        "beida1964",
+        "liu2007"
+      ],
+      "missing": [
+        "上海市",
+        "内蒙古自治区",
+        "台湾省",
+        "吉林省",
+        "天津市",
+        "宁夏回族自治区",
+        "新疆维吾尔自治区",
+        "河北省",
+        "河南省",
+        "海南省",
+        "湖北省",
+        "甘肃省",
+        "贵州省",
+        "重庆市",
+        "青海省",
+        "香港特别行政区"
+      ]
+    }
+  },
+  "sites": {
+    "Beijing": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Beijing"
+        ],
+        "concepts": 904,
+        "records": 1038,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Beijing"
+        ],
+        "concepts": 1021,
+        "records": 1244,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Changsha": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Changsha"
+        ],
+        "concepts": 904,
+        "records": 974,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Changsha"
+        ],
+        "concepts": 1021,
+        "records": 1239,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Chaozhou": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Chaozhou"
+        ],
+        "concepts": 905,
+        "records": 1026,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Chaozhou"
+        ],
+        "concepts": 905,
+        "records": 1026,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      }
+    },
+    "Chengdu": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Chengdu"
+        ],
+        "concepts": 903,
+        "records": 1000,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Chengdu"
+        ],
+        "concepts": 1020,
+        "records": 1260,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Fuzhou": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Fuzhou"
+        ],
+        "concepts": 905,
+        "records": 1067,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Fuzhou"
+        ],
+        "concepts": 1022,
+        "records": 1337,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Guangzhou": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Guangzhou"
+        ],
+        "concepts": 904,
+        "records": 1027,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Guangzhou"
+        ],
+        "concepts": 1021,
+        "records": 1235,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Hefei": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Hefei"
+        ],
+        "concepts": 904,
+        "records": 960,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Hefei"
+        ],
+        "concepts": 904,
+        "records": 960,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      }
+    },
+    "Jinan": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Jinan"
+        ],
+        "concepts": 905,
+        "records": 979,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Jinan"
+        ],
+        "concepts": 1022,
+        "records": 1186,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Kunming": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Kunming"
+        ],
+        "concepts": 903,
+        "records": 955,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Kunming"
+        ],
+        "concepts": 903,
+        "records": 955,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      }
+    },
+    "Meixian": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Meixian"
+        ],
+        "concepts": 901,
+        "records": 976,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Meixian"
+        ],
+        "concepts": 1018,
+        "records": 1187,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Nanchang": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Nanchang"
+        ],
+        "concepts": 904,
+        "records": 996,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Nanchang"
+        ],
+        "concepts": 1021,
+        "records": 1236,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Shenyang": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Shenyang"
+        ],
+        "concepts": 904,
+        "records": 995,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Shenyang"
+        ],
+        "concepts": 904,
+        "records": 995,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      }
+    },
+    "Suzhou": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Suzhou"
+        ],
+        "concepts": 904,
+        "records": 1053,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Suzhou"
+        ],
+        "concepts": 1021,
+        "records": 1272,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Wenzhou": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Wenzhou"
+        ],
+        "concepts": 905,
+        "records": 1003,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Wenzhou"
+        ],
+        "concepts": 1022,
+        "records": 1221,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "XiAn": {
+      "before": {
+        "points": 1,
+        "places": [
+          "XiAn"
+        ],
+        "concepts": 904,
+        "records": 958,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "XiAn"
+        ],
+        "concepts": 1021,
+        "records": 1192,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Xiamen": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Xiamen"
+        ],
+        "concepts": 905,
+        "records": 1078,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Xiamen"
+        ],
+        "concepts": 1021,
+        "records": 1289,
+        "sources": 2,
+        "sourceIds": [
+          "beida1964",
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Yangjiang": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Yangjiang"
+        ],
+        "concepts": 903,
+        "records": 946,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Yangjiang"
+        ],
+        "concepts": 903,
+        "records": 946,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      }
+    },
+    "Yangzhou": {
+      "before": {
+        "points": 1,
+        "places": [
+          "Yangzhou"
+        ],
+        "concepts": 905,
+        "records": 1028,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Yangzhou"
+        ],
+        "concepts": 905,
+        "records": 1028,
+        "sources": 1,
+        "sourceIds": [
+          "beida1964"
+        ],
+        "missing": []
+      }
+    },
+    "Guilin": {
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Guilin"
+        ],
+        "concepts": 203,
+        "records": 203,
+        "sources": 1,
+        "sourceIds": [
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Haerbin": {
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Haerbin"
+        ],
+        "concepts": 203,
+        "records": 245,
+        "sources": 1,
+        "sourceIds": [
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Jixi": {
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Jixi"
+        ],
+        "concepts": 203,
+        "records": 223,
+        "sources": 1,
+        "sourceIds": [
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Loudi": {
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Loudi"
+        ],
+        "concepts": 203,
+        "records": 216,
+        "sources": 1,
+        "sourceIds": [
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Nanjing": {
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Nanjing"
+        ],
+        "concepts": 203,
+        "records": 229,
+        "sources": 1,
+        "sourceIds": [
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Rongcheng": {
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Rongcheng"
+        ],
+        "concepts": 203,
+        "records": 203,
+        "sources": 1,
+        "sourceIds": [
+          "liu2007"
+        ],
+        "missing": []
+      }
+    },
+    "Taiyuan": {
+      "before": {
+        "points": 0,
+        "places": [],
+        "concepts": 0,
+        "records": 0,
+        "sources": 0,
+        "sourceIds": [],
+        "missing": []
+      },
+      "after": {
+        "points": 1,
+        "places": [
+          "Taiyuan"
+        ],
+        "concepts": 203,
+        "records": 234,
+        "sources": 1,
+        "sourceIds": [
+          "liu2007"
+        ],
+        "missing": []
+      }
+    }
+  }
+}

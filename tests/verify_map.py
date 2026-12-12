@@ -138,7 +138,7 @@ def start_server():
 
 def load_marks():
     marks = [(lon, lat) for _, lon, lat in LANDMARKS]
-    payload = json.loads((REPO / "data" / "lexicon-records.json").read_text(encoding="utf-8"))
+    payload = json.loads((REPO / "data" / "survey-supplement.json").read_text(encoding="utf-8"))
     for place in payload.get("places", []):
         if place.get("kind") != "survey":
             continue
@@ -314,7 +314,7 @@ def test_desktop(context, base, state, marks, report):
     kinds = [point["kind"] for point in info["points"]]
     report.check(
         "桌面：资料点数量与标记一致",
-        info["dots"] == len(info["points"]) and kinds.count("survey") == 18 and kinds.count("historical") == 0,
+        info["dots"] == len(info["points"]) and kinds.count("survey") == 25 and kinds.count("historical") == 0,
         f"共 {len(info['points'])} 个，调查点 {kinds.count('survey')}，历史资料点 {kinds.count('historical')}",
     )
     report.check(
@@ -327,7 +327,7 @@ def test_desktop(context, base, state, marks, report):
         info["attribution"].replace("\n", " "),
     )
     report.check("桌面：比例尺显示公制", re.match(r"^\d+ (km|m)$", info["scale"]) is not None, info["scale"])
-    report.check("桌面：图例区分调查点与历史资料点", "现代调查点 18 个" in info["legendPoints"] and "历史" not in info["legendPoints"], info["legendPoints"].replace("\n", "｜"))
+    report.check("桌面：图例区分调查点与历史资料点", "现代调查点 25 个" in info["legendPoints"] and "历史" not in info["legendPoints"], info["legendPoints"].replace("\n", "｜"))
 
     # 标签互不重叠
     rects = page.evaluate(
@@ -497,7 +497,7 @@ def test_desktop(context, base, state, marks, report):
             })"""
         )
         era_name = ["汉代", "魏晋南北朝", "宋代", "明清", "近现代"][index]
-        expected_current = [1, 2, 1, 1, 18][index]
+        expected_current = [1, 2, 1, 1, 25][index]
         ok = (
             abs(after["zoom"] - before["zoom"]) < 1e-9
             and abs(after["lat"] - before["lat"]) < 1e-9

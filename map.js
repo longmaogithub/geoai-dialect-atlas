@@ -897,6 +897,8 @@
   function itemFrom(record) {
     return {
       id: record.id || "",
+      originalId: record.originalId || record.id || "",
+      sourceId: record.sourceId || record.source,
       concept: record.concept || "",
       form: record.form || "",
       ipa: record.ipa || record.reading || "",
@@ -951,7 +953,9 @@
         lat: latitude,
         eras: new Set(),
         items: [],
-        source: null,
+        sources: new Map(),
+        precision: place.precision,
+        groupUpstream: place.groupUpstream,
         total: 0,
         conceptCount: 0,
         unwritten: 0,
@@ -966,9 +970,9 @@
       const point = byId.get(record.place);
       if (!point) return;
       const item = itemFrom(record);
-      if (!point.source) {
-        if (sources[record.source]) point.source = sources[record.source];
-        else if (item.sourceName) point.source = { name: item.sourceName, detail: item.sourceDetail, url: item.sourceUrl };
+      if (!point.sources.has(record.source)) {
+        point.sources.set(record.source, sources[record.source] ||
+          { name: item.sourceName, detail: item.sourceDetail, url: item.sourceUrl });
       }
       if (record.era) point.eras.add(record.era);
       point.total += 1;
@@ -978,6 +982,10 @@
     list.forEach(point => {
       point.conceptCount = new Set(point.items.map(item => item.concept)).size;
       point.samples = examples.map(name => point.items.find(item => item.concept === name)).filter(Boolean);
+      if (point.id === "Nanjing") {
+        const knee = point.items.find(item => item.originalId === "Nanjing-153_knee-2");
+        if (knee) point.samples.unshift(knee);
+      }
     });
     data.surveyChecks.forEach(([place, lon, lat]) => {
       const match = list.find(point => point.name === place);
@@ -990,9 +998,7 @@
 
   async function loadLexicon() {
     try {
-      const response = await fetch("data/lexicon-records.json");
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const payload = await response.json();
+      const payload = await LexiconSearch.load();
       if (!map) return;
       points = buildPoints(payload);
       layers.points.clearLayers();
@@ -1077,13 +1083,16 @@
       if (link) cell.append(" ", link);
       meta.append(el("dt", "", label), cell);
     };
-    const source = point.source;
-    const period = source && source.surveyPeriod ? `（${source.surveyPeriod}调查）` : "";
-    row("时期", `${[...point.eras].join("、") || "近现代"}${period}`);
-    row("方言", point.group || "—");
-    const published = source && source.publishedYear ? `，${source.publishedYear}年出版` : "";
-    row("来源", source ? `${source.name}${published}` : "—", source ? sourceLink(source.url) : null);
-    row("坐标", `${formatCoord(point.lat, point.lon)}，WGS84`);
+    row("时期", [...point.eras].join("、") || "近现代");
+    row("方言", point.groupUpstream === "Pinghua" ? "平话（整理版 Pinghua）" :
+      [...new Set([point.group, point.region])].filter(Boolean).join(" · ") || "—");
+    point.sources.forEach(source => {
+      const period = source.surveyPeriod === "未注明" ? "，调查年代未注明"
+        : source.surveyPeriod ? `，${source.surveyPeriod}调查` : "";
+      const published = source.publishedYear ? `，${source.publishedYear}年出版` : "";
+      row("来源", source.name + period + published, sourceLink(source.url));
+    });
+    row("坐标", [formatCoord(point.lat, point.lon), "WGS84", point.precision].filter(Boolean).join("，"));
     root.append(meta);
 
     const list = el("ul", "popup-records");
@@ -1092,11 +1101,16 @@
       const entry = el("li", className);
       entry.append(el("b", "", item.concept), el("span", "", item.form || "有音无字"));
       if (item.ipa) entry.append(el("i", "", item.ipa));
+      entry.dataset.recordId = item.id;
+      if (className && item.originalId) {
+        const origin = point.sources.get(item.sourceId);
+        entry.append(el("small", "", [origin?.short, item.originalId].filter(Boolean).join(" · ")));
+      }
       list.append(entry);
       shown.add(item.id);
     };
     if (focusedPoint === point && focusedItem) addItem(focusedItem, "is-focus");
-    point.samples.forEach(item => {
+    point.samples.slice(0, 3).forEach(item => {
       if (!shown.has(item.id)) addItem(item, "");
     });
     if (list.childElementCount) root.append(list);
@@ -1116,13 +1130,7 @@
   }
 
   function searchPlace(point) {
-    const input = document.getElementById("wordSearch");
-    if (!input) return;
-    input.value = point.name;
-    document.getElementById("eraFilter").value = "";
-    document.getElementById("dialectFilter").value = "";
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    document.getElementById("lexicon").scrollIntoView({ behavior: "smooth", block: "start" });
+    document.dispatchEvent(new CustomEvent("survey-place", {detail: {placeId: point.id}}));
   }
 
   /* ---------- 从词语检索定位到地图 ---------- */
@@ -1155,8 +1163,7 @@
       const matched = era?.records?.find(item => item.placeId && item.placeId === placeId);
       return matched ? focusHistory(matched.id, record) : false;
     }
-    const point = points.find(item => item.id === (record.placeId || record.place))
-      || points.find(item => item.name === record.placeName);
+    const point = points.find(item => item.id === (record.placeId || record.place));
     if (!point) return false;
     if (!isModernEra()) setEra(data.eras.findIndex(item => item.name === MODERN_ERA));
     focusedPoint = point;
