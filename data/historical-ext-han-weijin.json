@@ -4651,9 +4651,10 @@
           {
             "id": "hist-yan7-wj-gong",
             "concept": "讀音（攻）",
-            "form": "攻（古琮切）",
+            "form": "攻",
             "historyId": "weijin-hebei",
-            "scope": "河北"
+            "scope": "河北",
+            "note": "词形取引文原串「攻」；原括注「古琮切」移入注记。"
           }
         ]
       },
@@ -4666,9 +4667,10 @@
           {
             "id": "hist-yan7-wj-bai",
             "concept": "讀音（敗）",
-            "form": "敗（兩讀）",
+            "form": "敗",
             "historyId": "weijin-jiangnan",
-            "scope": "江南學士"
+            "scope": "江南學士",
+            "note": "词形取引文原串「敗」；原括注「兩讀」移入注记，引文作「軍自敗曰敗，打破人軍曰敗」。"
           }
         ]
       },
@@ -4681,10 +4683,10 @@
           {
             "id": "hist-yan7-wj-sou",
             "concept": "搜尋",
-            "form": "搜（兄侯反）",
+            "form": "搜",
             "historyId": "weijin-beitu",
             "scope": "今北俗",
-            "note": "颜之推据《通俗文》谓当音「所榮反」，并记北俗通行「兄侯」之音。"
+            "note": "颜之推据《通俗文》谓当音「所榮反」，并记北俗通行「兄侯」之音；词形取引文原串「搜」，原括注「兄侯反」移入注记。"
           }
         ]
       },
@@ -4750,14 +4752,8 @@
             "concept": "取韻",
             "form": "江東取韻",
             "historyId": "weijin-jiangdong",
-            "scope": "江東"
-          },
-          {
-            "id": "hist-qy-wj-hebei",
-            "concept": "取韻",
-            "form": "河北取韻",
-            "historyId": "weijin-hebei",
-            "scope": "河北"
+            "scope": "江東",
+            "note": "引文只把「取韻」归于江东，河北一侧仅作「復殊」对照，没有可引的词形，故不另立河北词例。"
           }
         ]
       }
