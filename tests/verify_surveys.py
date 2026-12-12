@@ -67,7 +67,7 @@ def provenance(page):
     assert f"出处：{hist['sourceName']}{hist['locator']}" in text
     assert hist["edition"] in text and f"原文：{hist['quote']}" in text
     assert all(f"对读：{item['edition']}" in text for item in hist["parallels"])
-    links = card.locator("a").evaluate_all("ns => ns.map(n => n.getAttribute('href'))")
+    links = card.locator("a:not(.record-report)").evaluate_all("ns => ns.map(n => n.getAttribute('href'))")
     assert links == [hist["sourceUrl"]] + [item["url"] for item in hist["parallels"]], links
 
     page.click("#clearSearch")

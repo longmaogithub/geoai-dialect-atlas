@@ -161,7 +161,8 @@ def exercise(browser, base, width):
     page.select_option("#sourceFilter", "wang")
     wang = INDEX.search("落苏", era=era_song, source_id="wang")
     assert cards.count() == len(wang) == 1 and "卷九" in cards.inner_text() and "卷十" in cards.inner_text()
-    assert cards.locator("a").count() == (1 if wang[0]["sourceUrl"] else 0) + len(wang[0]["parallels"]) + (1 if wang[0]["sourceLine"] else 0)
+    # 卡片末尾另有一个纠错反馈链接（.record-report），不属于出处链接。
+    assert cards.locator("a:not(.record-report)").count() == (1 if wang[0]["sourceUrl"] else 0) + len(wang[0]["parallels"]) + (1 if wang[0]["sourceLine"] else 0)
     page.click("#clearSearch")
     page.fill("#wordSearch", "伯都")
     bodu = INDEX.search("伯都")
