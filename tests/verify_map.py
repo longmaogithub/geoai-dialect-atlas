@@ -140,6 +140,8 @@ def load_marks():
     marks = [(lon, lat) for _, lon, lat in LANDMARKS]
     payload = json.loads((REPO / "data" / "lexicon-records.json").read_text(encoding="utf-8"))
     for place in payload.get("places", []):
+        if place.get("kind") != "survey":
+            continue
         marks.append((place["longitude"], place["latitude"]))
     return marks
 
@@ -304,15 +306,15 @@ def test_desktop(context, base, state, marks, report):
     report.check("桌面：Leaflet 引擎载入", info["hasL"], f"Leaflet {info['version']}")
     report.check("桌面：底图瓦片载入", info["tiles"] > 0, f"{info['tiles']} 张已载入瓦片")
     report.check(
-        "桌面：全国层显示区域、接触带、迁徙线",
-        info["level"] == "nation" and info["regions"] == 10 and info["transitions"] == 1 and info["lines"] == 1 and not info["legacy"] and info["migrations"] == 3 and info["arrows"] == 3,
+        "桌面：近现代显示区域和交界调查，不混入历史迁徙线",
+        info["level"] == "nation" and info["regions"] == 10 and info["transitions"] == 1 and info["lines"] == 1 and not info["legacy"] and info["migrations"] == 0 and info["arrows"] == 0,
         f"level={info['level']} 区域={info['regions']} 接触带={info['transitions']} 迁徙={info['migrations']} 箭头={info['arrows']}",
     )
     report.check("桌面：尺度标签与说明", info["zoomText"].startswith("全国") and "资料点" in info["precision"], f"{info['zoomText']}｜{info['precision']}")
     kinds = [point["kind"] for point in info["points"]]
     report.check(
         "桌面：资料点数量与标记一致",
-        info["dots"] == len(info["points"]) and kinds.count("survey") == 18 and kinds.count("historical") >= 8,
+        info["dots"] == len(info["points"]) and kinds.count("survey") == 18 and kinds.count("historical") == 0,
         f"共 {len(info['points'])} 个，调查点 {kinds.count('survey')}，历史资料点 {kinds.count('historical')}",
     )
     report.check(
@@ -325,7 +327,7 @@ def test_desktop(context, base, state, marks, report):
         info["attribution"].replace("\n", " "),
     )
     report.check("桌面：比例尺显示公制", re.match(r"^\d+ (km|m)$", info["scale"]) is not None, info["scale"])
-    report.check("桌面：图例区分调查点与历史资料点", "现代调查点 18 个" in info["legendPoints"] and "位置示意" in info["legendPoints"], info["legendPoints"].replace("\n", "｜"))
+    report.check("桌面：图例区分调查点与历史资料点", "现代调查点 18 个" in info["legendPoints"] and "历史" not in info["legendPoints"], info["legendPoints"].replace("\n", "｜"))
 
     # 标签互不重叠
     rects = page.evaluate(
@@ -422,7 +424,7 @@ def test_desktop(context, base, state, marks, report):
         tiles = loaded_tiles(page)
         zs = sorted({tile["z"] for tile in tiles})
         expected = {
-            "nation": detail["regions"] > 0 and detail["lines"] > 0 and detail["labels"] == 0,
+            "nation": detail["regions"] > 0 and detail["lines"] == 0 and detail["labels"] == 0,
             "city": detail["regions"] == 0 and detail["lines"] == 0 and detail["labels"] > 0,
             "street": detail["regions"] == 0 and detail["lines"] == 0 and detail["labels"] > 0,
         }[level]
@@ -458,20 +460,21 @@ def test_desktop(context, base, state, marks, report):
     page.keyboard.press("Escape")
     page.evaluate("() => { window.atlasMap.map.closePopup(); }")
 
-    # 点击历史资料点
-    page.evaluate("() => { window.atlasMap.map.setView([35.5, 109.5], 7, { animate: false }); }")
+    # 广域记录不再使用中心点。按城址点击长安。
+    page.evaluate("atlasMap.setEra(0)")
+    page.evaluate("() => { window.atlasMap.map.setView([34.32, 108.89], 7, { animate: false }); }")
     wait_idle(page)
-    click_point(page, "秦晋")
+    click_point(page, "长安")
     historical = popup_text(page)
     report.check(
         "桌面：历史资料点与底图地名区分",
         historical is not None
         and historical["kind"] == "historical"
-        and "历史资料 · 位置示意" in historical["text"]
+        and "城址级示意" in historical["text"]
         and "汉代" in historical["text"]
-        and "《方言》中的区域词记录" in historical["text"]
+        and "班固《汉书》" in historical["text"]
         and "示意" in historical["text"]
-        and "底图地名为现代名称；此条为历史资料，位置仅示意。" in historical["text"],
+        and "底图为现代地名" in historical["text"],
         (historical["text"].replace("\n", "｜")[:120] if historical else "没有气泡"),
     )
     page.screenshot(path=str(OUT / "desktop-popup-historical.png"))
@@ -480,7 +483,7 @@ def test_desktop(context, base, state, marks, report):
     before = map_state(page)
     era_rows = []
     era_ok = True
-    expected_regions = [7, 7, 8, 9, 10]
+    expected_regions = [2, 2, 3, 2, 10]
     for index in range(5):
         page.locator(".timeline button").nth(index).click()
         page.wait_for_timeout(120)
@@ -490,11 +493,11 @@ def test_desktop(context, base, state, marks, report):
                 title: document.getElementById('eraTitle').textContent,
                 regions: document.querySelectorAll('.region-shape').length,
                 current: document.querySelectorAll('.evidence-dot.is-current').length,
-                legend: document.querySelectorAll('#legend .legend-item').length
+                legend: document.querySelectorAll('#legend .legend-item, #legend .history-region').length
             })"""
         )
         era_name = ["汉代", "魏晋南北朝", "宋代", "明清", "近现代"][index]
-        expected_current = sum(1 for point in info["points"] if era_name in point["eras"])
+        expected_current = [1, 2, 1, 1, 18][index]
         ok = (
             abs(after["zoom"] - before["zoom"]) < 1e-9
             and abs(after["lat"] - before["lat"]) < 1e-9
@@ -529,7 +532,7 @@ def test_desktop(context, base, state, marks, report):
     follow_rows = []
     follow_ok = True
     checked = 0
-    for name in ["北京", "苏州", "广州", "成都", "福州", "陈、魏、宋、楚之间"]:
+    for name in ["北京", "苏州", "广州", "成都", "福州", "济南"]:
         point = next(item for item in info["points"] if item["name"] == name)
         for zoom in (5, 11, 16, 19):
             tx, ty, lx, ly = tile_of(point["longitude"], point["latitude"], zoom)
@@ -569,7 +572,7 @@ def test_desktop(context, base, state, marks, report):
 
     # 从词语检索定位到地图
     page.evaluate("() => { window.atlasMap.map.setView([35, 105], 4.5, { animate: false }); }")
-    page.fill("#wordSearch", "茄子")
+    page.fill("#wordSearch", "苏州 茄子")
     page.wait_for_function("() => document.querySelectorAll('.record-card').length > 0", timeout=15000)
     first_card = page.locator(".record-card").first.inner_text()
     page.locator(".record-card .record-actions button").first.click()
@@ -757,17 +760,17 @@ def test_legacy(context, base, state, marks, report):
         page.evaluate("() => { window.atlasMap.map.closePopup(); }")
         page.evaluate("() => { window.atlasMap.map.setView([33.5, 113.5], 7, { animate: false }); }")
         wait_idle(page)
-        click_point(page, "陈、魏、宋、楚之间")
+        page.evaluate("record => atlasMap.focusRecord(record)", LEGACY_PAYLOAD["records"][0])
         historical = popup_text(page)
         report.check(
             "桌面：兼容旧版词表数据",
-            {"苏州", "陈、魏、宋、楚之间"}.issubset(names)
+            names == {"苏州"} and page.locator("#atlasMap .history-area[data-history=han-chen]").count() == 1
             and survey is not None
             and "落苏" in survey["text"]
             and "北京大学《汉语方言词汇》" in survey["text"]
             and historical is not None
             and historical["kind"] == "historical"
-            and "扬雄《方言》第八" in historical["text"],
+            and "扬雄《方言》卷八" in historical["text"] and "李父" in historical["text"],
             f"{len(points)} 个资料点",
         )
         report.check("桌面：旧版数据下没有脚本错误", not log["pageerrors"], "；".join(log["pageerrors"])[:200])

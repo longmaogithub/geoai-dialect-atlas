@@ -1,0 +1,104 @@
+"""分期历史资料验收。模拟本地瓦片，核对图形、词表关联与四期原文入口。"""
+import json
+
+from playwright.sync_api import sync_playwright
+from shapely.geometry import Polygon
+
+from verify_map import REPO, load_marks, map_state, open_page, start_server, wait_points
+
+
+CASES = [
+    ("han", "han-chen", "陳魏宋楚之間", "扬雄《方言》卷八"),
+    ("weijin", "weijin-jinling", "金陵", "颜之推《颜氏家训》"),
+    ("song", "song-move", "汴梁、臨安", "吴中杰"),
+    ("mingqing", "mingqing-belt", "成都、岷江", "周及徐"),
+]
+
+
+def exercise(browser, base, width):
+    mobile = width < 500
+    context = browser.new_context(viewport={"width": width, "height": 780}, is_mobile=mobile, has_touch=mobile)
+    page, log = open_page(context, base, {"mode": "ok", "requests": []}, load_marks())
+    page.set_default_timeout(5000)
+    wait_points(page)
+    data = page.evaluate("ATLAS_DATA")
+    ids = set()
+    page.evaluate("() => { atlasMap.map.setView([32,112], 5.15, {animate:false}); }")
+    before = map_state(page)
+    for index, (era, _, _, _) in enumerate(CASES):
+        group = data["eras"][index]
+        assert group["id"] == era
+        records = group["records"]
+        assert {"site", "contact", "region", "migration"} <= {r["kind"] for r in records}
+        page.locator("#timeline button").nth(index).click()
+        assert before == map_state(page)
+        assert "现代地名" in page.locator("#basemapCaption").inner_text()
+        assert not page.locator(".contact-site,.contact-shape,.dialect-range,.point-label,.search-pin").count()
+        shapes = page.locator("#atlasMap path[data-history]")
+        assert set(shapes.evaluate_all("paths=>paths.map(n=>n.dataset.history)")) == {
+            record["id"] for record in records if record.get("coordinates")
+        }
+        assert page.locator(".migration-line").count() == page.locator(".migration-arrow").count() == 1
+        assert page.locator(".history-belt").count() == 1
+        assert page.locator(".evidence-dot").count() == sum(r["kind"] == "site" for r in records)
+        for record in records:
+            key = record["id"]
+            assert key.startswith(era + "-") and key not in ids
+            ids.add(key)
+            assert all(record[k] for k in ("date", "original", "precision", "basis", "sources"))
+            assert all(data["sources"][k][1].startswith("https://") for k in record["sources"])
+            if record["kind"] == "unlocated":
+                assert "coordinates" not in record
+            elif record["kind"] == "region":
+                polygon = Polygon(record["coordinates"])
+                assert polygon.is_valid and polygon.area > 0
+            elif record["kind"] in {"contact", "migration"}:
+                assert record["direction"] and len(record["coordinates"]) >= 2
+    # 在汉代区域内部点击，不触发其他时期和词表的定位点。
+    page.evaluate("() => { atlasMap.setEra(0); atlasMap.map.setView([34,114],7,{animate:false}); }")
+    page.locator("#atlasMap").click()
+    assert "扬雄《方言》卷八" in page.locator('.history-card[data-history="han-chen"]').inner_text()
+    for i, (_, key, original, source) in enumerate(CASES):
+        page.locator("#timeline button").nth(i).click()
+        page.locator(f'button[data-history="{key}"]').click()
+        card = page.locator(f'.history-card[data-history="{key}"]')
+        card.wait_for()
+        assert all(term in card.inner_text() for term in [original, source, "原称", "精度", "释地", "现代地名"])
+        assert card.locator('a[href^="https://"]').count() > 0
+        page.wait_for_timeout(320)
+        rect = page.locator(".leaflet-popup").bounding_box()
+        assert rect["x"] >= 0 and rect["x"] + rect["width"] <= width, rect
+    page.evaluate("atlasMap.setEra(0)")
+    page.wait_for_selector(".history-card", state="detached")
+    before = map_state(page)
+    page.locator('button[data-history="han-pass"]').click()
+    assert "自關東西" in page.locator("#historyList").inner_text()
+    assert before == map_state(page) and not page.locator(".leaflet-popup").count()
+    # 旧词表里的地域中心不能变成点。每个历史词都可回查区域或名录。
+    payload = json.loads((REPO / "data/lexicon-records.json").read_text("utf8"))
+    for word in (r for r in payload["records"] if r["type"] == "historical"):
+        assert page.evaluate("word=>atlasMap.focusRecord(word)", word), word
+        key = page.locator(".history-card").last.get_attribute("data-history")
+        assert key in ids and not page.locator(".search-pin").count()
+        page.evaluate("() => { atlasMap.map.closePopup(); }")
+        page.wait_for_selector(".leaflet-popup .history-card", state="detached")
+    page.evaluate("() => { atlasMap.setEra(1); atlasMap.map.setZoom(13,{animate:false}); }")
+    assert page.locator(".point-historical:visible, .history-belt:visible, .region-shape:visible").count() == 0
+    page.evaluate("() => { atlasMap.map.setZoom(5,{animate:false}); atlasMap.setEra(4); }")
+    assert page.locator(".evidence-dot").count() == 18 and not page.locator(".history-key,.history-card,.migration-line").count()
+    page.wait_for_load_state("networkidle")
+    assert not log["pageerrors"] and not log["errors"], log
+    context.close()
+    print(f"PASS {width}px · 四期同视野，{len(ids)} 条资料，四类图形、待考名录和词表联动")
+
+
+if __name__ == "__main__":
+    server, base = start_server()
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            for width in (1440, 390):
+                exercise(browser, base, width)
+            browser.close()
+    finally:
+        server.shutdown()
