@@ -37,7 +37,7 @@ class UpstreamImportTests(unittest.TestCase):
 
     def test_concepts_and_places_match_upstream(self) -> None:
         self.assertEqual(len([c for c in self.payload["concepts"] if not c["id"].startswith("hist:")]), 905)
-        self.assertEqual(len(self.payload["concepts"]), 909)
+        self.assertEqual(len(self.payload["concepts"]), 1041)
         survey_places = [place for place in self.payload["places"] if place["kind"] == "survey"]
         self.assertEqual(len(survey_places), 18)
 
@@ -88,11 +88,21 @@ class UpstreamImportTests(unittest.TestCase):
             self.assertEqual(record["formKey"], "")
             self.assertTrue(record["ipa"])
         # 独立复核：词形里至少有一个真正的汉字，才算有可索引的字形。
-        for record in self.payload["records"]:
-            indexable = any(
-                "\u4e00" <= char <= "\u9fff" and char not in "囗□!"
-                for char in record["form"]
+        def is_han(char: str) -> bool:
+            # 历史词例含《方言》郭璞注的生僻字，落在 CJK 扩展区，同样是汉字。
+            return (
+                "\u4e00" <= char <= "\u9fff"
+                or "\u3400" <= char <= "\u4dbf"
+                or "\U00020000" <= char <= "\U0002ffff"
             )
+
+        for record in self.payload["records"]:
+            if record["type"] == "survey":
+                indexable = any(
+                    "\u4e00" <= char <= "\u9fff" and char not in "囗□!" for char in record["form"]
+                )
+            else:
+                indexable = any(is_han(char) and char not in "囗□!" for char in record["form"])
             self.assertEqual(indexable, record.get("written") is not False, record["id"])
         # 原书占位符保留在 sourceForm，原始词表词形栏为空的记录没有 sourceForm。
         self.assertEqual(self.records["Chengdu-573_benddown-1"]["sourceForm"], "!")
@@ -116,9 +126,9 @@ class UpstreamImportTests(unittest.TestCase):
         historical = [
             record for record in self.payload["records"] if record["type"] == "historical"
         ]
-        self.assertEqual(len(historical), 18)
+        self.assertEqual(len(historical), 212)
         self.assertEqual(self.report["imported"]["byEra"],
-                         {"汉代": 4, "魏晋南北朝": 6, "宋代": 4, "明清": 4})
+                         {"汉代": 77, "魏晋南北朝": 65, "宋代": 66, "明清": 4})
         self.assertEqual(self.records["hist-fangyan-han-lifu"]["form"], "李父")
         tiger = self.records["hist-fangyan-han-wutu"]
         self.assertEqual(tiger["form"], "於䖘")
@@ -127,17 +137,35 @@ class UpstreamImportTests(unittest.TestCase):
         self.assertEqual(self.records["hist-nongzhengquanshu-mingqing-fanshu"]["concept"], "甘薯")
         self.assertNotEqual(self.records["hist-nongzhengquanshu-mingqing-ganshu"]["concept"], "甘薯")
         places = {p["id"]: p for p in self.payload["places"] if p["kind"] == "historical"}
-        self.assertEqual(set(places), {r["historyId"] for r in historical})
+        # 历史区域按文献地图要素登记，允许有区域暂时没有词例，但每条词例的区域必须存在。
+        self.assertLessEqual({r["historyId"] for r in historical}, set(places))
+        variants = build_lexicon.load_variant_map()
+
+        def simplified(text: str) -> str:
+            return "".join(variants.get(char, char) for char in text)
+
         for record in historical:
             place = places[record["place"]]
             source = self.payload["sources"][record["source"]]
             self.assertTrue(record["date"] and record["era"] != "近现代")
             self.assertEqual(self.concepts[record["conceptId"]]["name"], record["concept"])
-            self.assertIn(record["form"], record["quote"])
+            # 词形必须能回查到引文原串：先按原串比对；引文是繁体或异体原刻、
+            # 词形按简体录入时，按 OpenCC 逐字归一后仍要能在引文里定位到原串。
+            form, quote = record["form"], record["quote"]
+            index = quote.find(form)
+            if index < 0:
+                index = simplified(quote).find(simplified(form))
+                self.assertGreaterEqual(index, 0, record["id"])
+                self.assertEqual(
+                    simplified(quote[index:index + len(form)]), simplified(form), record["id"]
+                )
             self.assertTrue(place["nameUpstream"] and place["precision"])
             self.assertFalse({"longitude", "latitude", "coordinates"} & (place.keys() | record.keys()))
             self.assertTrue(source["name"] and source["edition"] and "卷" in source["locator"])
             self.assertTrue(source["url"].startswith("https://"))
+            # anchor 用于原文网页的文本片段高亮，必须是引文的逐字片段。
+            if "anchor" in record:
+                self.assertIn(record["anchor"], quote)
 
     def test_legacy_subset_is_merged_without_duplicates(self) -> None:
         self.assertEqual(self.report["imported"]["legacyRowsRead"], 60)
@@ -145,8 +173,8 @@ class UpstreamImportTests(unittest.TestCase):
         self.assertEqual(
             self.report["merged"]["byReason"], {"legacy_subset_duplicate": 60}
         )
-        self.assertEqual(len(self.payload["records"]), 18077)
-        self.assertEqual(len(self.records), 18077)
+        self.assertEqual(len(self.payload["records"]), 18271)
+        self.assertEqual(len(self.records), 18271)
 
     def test_build_is_idempotent(self) -> None:
         first_payload, first_report = build_lexicon.build()
