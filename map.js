@@ -179,6 +179,16 @@
     return node;
   }
 
+  // 深链接靠这两个事件得知读者选中了什么、换到了哪一期（deeplink.js 监听）。
+  function notifySelection(kind, id) {
+    document.dispatchEvent(new CustomEvent("atlas-select", { detail: { kind: kind || "", id: id || "" } }));
+  }
+
+  function notifyEra(index) {
+    const era = data.eras[index];
+    if (era) document.dispatchEvent(new CustomEvent("atlas-era", { detail: { index, name: era.name } }));
+  }
+
   function formatCoord(lat, lon) {
     return `${Math.abs(lat).toFixed(4)}°${lat >= 0 ? "N" : "S"}，${Math.abs(lon).toFixed(4)}°${lon >= 0 ? "E" : "W"}`;
   }
@@ -603,6 +613,7 @@
     updateCountyStyles();
     if (options.fit) fitDialectNode(node, options.scale || dialectScale);
     applyLevel();
+    notifySelection("dialect", node.id);
     return true;
   }
 
@@ -622,6 +633,7 @@
       );
     }
     applyLevel();
+    notifySelection("dialect", unit.id);
     return true;
   }
 
@@ -976,6 +988,7 @@
     if (!map || !record.coordinates) {
       historyList.append(content);
       historyList.hidden = false;
+      notifySelection("history", record.id);
       return;
     }
     historyList.hidden = true;
@@ -995,6 +1008,7 @@
       minWidth: width, maxWidth: width, maxHeight: Math.max(115, viewport.clientHeight - inset - below - 24),
       autoPanPaddingTopLeft: [12, inset], autoPanPaddingBottomRight: [12, below], offset: [0, -6]
     }).setLatLng(location).setContent(content).openOn(map);
+    notifySelection("history", record.id);
   }
 
   function drawHistory(record, color) {
@@ -1205,6 +1219,7 @@
     if (isModernEra() && countyEnabled && map && map.getZoom() >= DIALECT_LOCAL_ZOOM) ensureCountyLayer();
     setCountyVisible(countyEnabled && isModernEra() && Boolean(countyLayer) && map && map.getZoom() >= DIALECT_LOCAL_ZOOM);
     scheduleDeclutter();
+    notifyEra(index);
   }
 
   function scheduleDeclutterAfterFonts() {
@@ -1404,6 +1419,7 @@
     const popup = point.marker.getPopup();
     if (popup) popup.options.autoPanPaddingTopLeft = L.point(26, topInset());
     point.marker.openPopup();
+    notifySelection("point", point.id);
   }
 
   function createMarker(point) {
@@ -1418,6 +1434,7 @@
     marker.on("click", () => openPopup(point));
     marker.on("popupclose", () => {
       if (focusedPoint === point) clearFocus();
+      else notifySelection("", "");
     });
     marker.on("add", () => {
       const node = marker.getElement();
@@ -1824,6 +1841,7 @@
     focusedPoint = null;
     focusedItem = null;
     if (layers.pin) layers.pin.clearLayers();
+    notifySelection("", "");
   }
 
   function renderPin(point) {
@@ -1882,6 +1900,19 @@
     return true;
   }
 
+  // 深链接还原：按调查点 ID 重新选中并弹出气泡，不改变当前视野。
+  function focusPoint(placeId) {
+    if (!map || searchView || !placeId) return false;
+    const point = points.find(item => item.id === placeId);
+    if (!point) return false;
+    if (!isModernEra()) setEra(data.eras.findIndex(item => item.name === MODERN_ERA));
+    if (hiddenFeatures.has("survey-points")) setFeatureVisible("survey-points", true);
+    focusedPoint = point;
+    focusedItem = null;
+    openPopup(point);
+    return true;
+  }
+
   /* ---------- 启动 ---------- */
 
   function bindControls() {
@@ -1900,6 +1931,7 @@
       selectedDialectUnitId = "";
       updateDialectRangeStyles();
       updateCountyStyles();
+      notifySelection("", "");
       goHome();
       applyLevel();
     });
@@ -1970,6 +2002,7 @@
     get basemap() { return "amap"; },
     get level() { return shell.dataset.level || ""; },
     get copy() { return copy; },
+    get era() { return (data.eras[currentEra] || {}).name || ""; },
     get times() { return currentTimes(); },
     get baseZoom() { return homeZoom(); },
     get points() {
@@ -1996,6 +2029,7 @@
     setEra,
     focusRecord,
     focusHistory,
+    focusPoint,
     showResults,
     fitResults,
     // 扩展语料到达后由 app.js 调用，重画调查点。
@@ -2025,6 +2059,7 @@
         selectedDialectUnitId = "";
         updateDialectRangeStyles();
         updateCountyStyles();
+        notifySelection("", "");
         return true;
       }
     }

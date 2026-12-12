@@ -31,7 +31,10 @@
     "basemapName": "高德地图（现代地名）",
     "reloadBase": "刷新底图",
     "connectAmap": "连接高德",
-    "precisionRing": "圈的大小表示这个地点的定位精度"
+    "precisionRing": "圈的大小表示这个地点的定位精度",
+    "copyLink": "复制链接",
+    "copyLinkDone": "链接已复制",
+    "copyLinkFailed": "复制失败，请手动复制地址栏链接"
   },
   "layers": [
     {
@@ -179,6 +182,27 @@
         "reading": "音标",
         "reference": "原记录"
       }
+    },
+    "exportCsv": {
+      "label": "导出 CSV",
+      "filenamePrefix": "方言地图检索",
+      "allLabel": "全部记录",
+      "pageLabel": "第 {page} 页",
+      "headers": {
+        "id": "记录编号",
+        "originalId": "原记录编号",
+        "type": "类型",
+        "concept": "概念",
+        "form": "词形",
+        "sourceForm": "原书词形",
+        "ipa": "读音",
+        "place": "地点",
+        "placeUpstream": "原称",
+        "era": "时期",
+        "source": "来源",
+        "locator": "定位",
+        "url": "出处链接"
+      }
     }
   },
   "about": {
@@ -209,6 +233,12 @@
       "url": "https://commons.wikimedia.org/wiki/File:Map_of_sinitic_languages_full-en.svg"
     }
   ],
+  "feedback": {
+    "repo": "longmaogithub/geoai-dialect-atlas",
+    "label": "资料有误",
+    "title": "资料有误：{place}「{form}」",
+    "body": "下面这条记录看起来有误，请补充说明。\n\n记录编号：{id}\n原记录编号：{originalId}\n地点：{place}\n词形：{form}\n概念：{concept}\n时期：{era}\n来源：{source}\n定位：{locator}\n出处链接：{url}\n\n哪里不对：\n\n正确的是什么：\n"
+  },
   "footer": {
     "note": "中国方言地图",
     "links": [

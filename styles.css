@@ -168,6 +168,19 @@ button { font: inherit; }
 }
 .layer-panel-toggle[aria-expanded="false"] .layer-panel-caret { transform: rotate(45deg); }
 .layer-panel-body { min-height: 0; padding: 0 12px 12px; overflow: auto; }
+/* 分享入口放在图层面板底部，不占地图左上角的控件高度，窄屏也不会挡住地图。 */
+.layer-panel-foot { flex: none; padding: 8px 12px 10px; border-top: 1px solid var(--line); }
+.layer-panel-foot .share-link {
+  width: 100%;
+  padding: 6px 9px;
+  color: var(--green);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.layer-panel-foot .share-link:hover { border-color: var(--green); }
 .map-shell.panel-collapsed .layer-panel { max-height: none; }
 .layer-panel-hint { margin: 0 0 8px; color: var(--muted); font-size: 10.5px; line-height: 1.6; }
 .layer-group-title {
@@ -604,6 +617,17 @@ button { font: inherit; }
 .search-results-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .search-results-head h3 { margin: 0; font-family: SimSun, serif; font-size: 24px; }
 .search-results-head span { color: var(--muted); font-size: 11px; }
+.search-results-tools { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+#exportCsv {
+  padding: 6px 10px;
+  color: var(--green);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 11px;
+  cursor: pointer;
+}
+#exportCsv:hover { border-color: var(--green); }
 #resultLink {
   display: flex;
   align-items: center;
@@ -695,6 +719,18 @@ button { font: inherit; }
   cursor: pointer;
 }
 .record-actions button { color: #fff; background: var(--green); border-color: var(--green); }
+/* 纠错入口：靠右的小字链接，不与「在地图中查看」这类主操作抢位置。 */
+.record-actions a.record-report {
+  margin-left: auto;
+  padding: 7px 2px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  font-size: 10px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.record-actions a.record-report:hover { color: var(--coral); }
 .empty-search { grid-column: 1 / -1; padding: 90px 20px; color: var(--muted); text-align: center; }
 .search-more { grid-column: 1 / -1; display: flex; justify-content: center; padding: 6px 0 4px; }
 .search-more button {

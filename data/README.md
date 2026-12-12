@@ -67,6 +67,10 @@
 
 `data/county-geometry.json` 是 GeoJSON FeatureCollection，每个要素的 `properties.unitId` 对应 `units[].id`；没有几何的 25 个单位只出现在 `dialect-atlas.js` 中。
 
+## site-copy.json
+
+页面文案，站点运行时由 `SiteCopy` 读取。Schema 见 `docs/work-order-2026-12.md` 的 T3；深链接、检索导出和纠错反馈新增的键及其用途见 [深链接、检索导出与纠错反馈](../docs/deeplink-and-export.md)。
+
 ## upstream/opencc/
 
 `TSCharacters.txt` 是 OpenCC（<https://github.com/BYVoid/OpenCC>，ver.1.4.2，Apache-2.0）的繁体到简体单字对照表，每行一个繁体字和它的简体候选，导入时取第一个候选。`manifest.json` 记录来源、版本、许可、字节数和 SHA-256，导入脚本在使用前校验。

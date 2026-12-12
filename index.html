@@ -49,6 +49,9 @@
                 <h2 class="layer-group-title" id="baseGroupTitle" data-copy="map.baseGroupLabel">常驻图层</h2>
                 <ul class="layer-list" id="legendBase"></ul>
               </div>
+              <div class="layer-panel-foot">
+                <button type="button" id="copyLink" class="share-link" hidden></button>
+              </div>
             </aside>
 
             <div class="basemap-status" id="basemapStatus" role="status" aria-live="polite" hidden></div>
@@ -109,7 +112,10 @@
           <div class="search-results-wrap">
             <div class="search-results-head">
               <h3 id="searchTitle" data-copy="search.allTitle">全部词语记录</h3>
-              <span id="searchMeta" aria-live="polite"></span>
+              <div class="search-results-tools">
+                <span id="searchMeta" aria-live="polite"></span>
+                <button type="button" id="exportCsv" hidden></button>
+              </div>
             </div>
             <div id="resultLink" hidden>
               <span id="resultSummary"></span>
@@ -160,5 +166,6 @@
     <script src="amap-base.js?v=public1"></script>
     <script src="map.js?v=public1"></script>
     <script src="app.js?v=public1"></script>
+    <script src="deeplink.js?v=public1"></script>
   </body>
 </html>
