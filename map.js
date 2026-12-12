@@ -737,6 +737,8 @@
 
   function declutterLabels() {
     if (!map) return;
+    window.__dc = (window.__dc||0)+1;
+    window.__dcInfo = {level: shell.dataset.level, n: regionLabels.length, ctx: contextLabels.length};
     const placed = [];
     if (searchView) {
       // 标签可以省略，邻近调查点的点心要留给读者点选。
@@ -751,7 +753,7 @@
       regionLabels.concat(contextLabels).forEach(item => {
         const tooltip = item.layer.getTooltip();
         const node = tooltip && tooltip._container;
-        if (!node || !node.offsetWidth) return;
+        if (!node || !node.offsetWidth) { (window.__dcSkip = window.__dcSkip||[]).push({t: item.layer.getTooltip() && item.layer.getTooltip()._content, w: node && node.offsetWidth}); return; }
         const anchor = map.latLngToContainerPoint(item.latlng);
         const width = node.offsetWidth;
         const height = node.offsetHeight;
@@ -769,6 +771,7 @@
           }
         }
         node.style.visibility = chosen ? "" : "hidden";
+        (window.__dcRes = window.__dcRes||[]).push({t: item.layer.getTooltip()._content, chosen: JSON.stringify(chosen)});
         if (!chosen) return;
         const left = anchor.x + item.base[0] + chosen[0] - width / 2;
         const top = anchor.y + item.base[1] + chosen[1] - height / 2;

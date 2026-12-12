@@ -305,7 +305,7 @@ button { font: inherit; }
   position: absolute;
   z-index: 40;
   left: 14px;
-  bottom: calc(var(--bar-h) + 12px);
+  bottom: calc(var(--bar-h) + 30px);
   max-width: min(380px, calc(100% - 28px));
   padding: 12px 14px;
   color: #fff;
@@ -381,6 +381,10 @@ button { font: inherit; }
 .region-shape.is-selected { fill-opacity: 0.36; stroke-width: 2.8; }
 .region-shape.is-dimmed { fill-opacity: 0.07; stroke-opacity: 0.28; }
 .region-shape.is-hover { fill-opacity: 0.42; stroke-width: 3; }
+/* 悬停图例项时，其余要素让位 */
+.map-shell.has-hover .region-shape:not(.is-hover) { fill-opacity: 0.09; stroke-opacity: 0.3; }
+.map-shell.has-hover .history-belt:not(.is-hover),
+.map-shell.has-hover .migration-line:not(.is-hover) { opacity: 0.22; }
 .migration-line { fill: none; stroke: #304f4c; stroke-width: 4; stroke-dasharray: 8 8; opacity: 0.8; }
 .migration-arrow { pointer-events: none; background: none; border: 0; }
 .migration-arrow i {
@@ -660,6 +664,7 @@ button { font: inherit; }
 .record-card h4 { margin: 10px 0 5px; font-size: 14px; }
 .record-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
 .record-card .record-reading { color: var(--ink); font-family: "Segoe UI", "Noto Sans", sans-serif; }
+.record-variant { margin: 0 0 3px; color: #51625f; font-size: 11px; line-height: 1.6; }
 .record-source { margin-top: 10px !important; padding-top: 9px; border-top: 1px solid var(--line); }
 .record-source-meta { margin-top: 3px !important; font-size: 10px; }
 .record-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
@@ -764,7 +769,7 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .timeline button strong { font-size: 13px; }
   .timeline button span { display: none; }
   .map-caption { right: 10px; bottom: calc(var(--bar-h) + 30px); }
-  .basemap-status { left: 10px; right: 10px; max-width: none; }
+  .basemap-status { left: 10px; right: 10px; max-width: none; bottom: calc(var(--bar-h) + 62px); }
   .atlas-map .leaflet-bottom.leaflet-left { left: 6px; }
   .lexicon-section { padding: 40px 14px 56px; }
   .lexicon-workspace { grid-template-columns: 1fr; }
