@@ -101,11 +101,13 @@
     "sourceLabel": "来源",
     "sourceAllLabel": "全部来源",
     "historicalWorksLabel": "历史文献",
+    "modernWorksLabel": "近现代补充语料",
     "noResults": "没有符合条件的记录",
     "countLabel": "条可追溯记录",
     "allTitle": "全部词语记录",
     "resultTitle": "“{query}”的记录",
     "metaLine": "{concepts} 个概念，已显示 {shown} 条，每页 {page} 条",
+    "characterHint": "另有 {count} 条字音记录，按汉字检索可见。",
     "emptyText": "换一个概念、称谓或地区继续查找",
     "loadError": "词语数据载入失败，请确认 data/lexicon-records.json 可以读取",
     "loadMore": "加载更多（剩余 {count} 条）",
@@ -139,13 +141,16 @@
     "coverageSearchArea": "检索全区",
     "coverageNone": "无",
     "coverageFootnote": "同一个地点的多个词、多个来源合在一起算一个调查点。调查点只代表这个地点，不代表整个省区。",
+    "coverageExtNote": "另有 {points} 个近现代补充语料调查点只在地图和检索里，不计入这份清单。",
     "provenancePrefix": "共 {records} 条记录（现代调查 {survey} 条，历史文献 {historical} 条）。",
+    "provenanceExt": "另有近现代补充语料 {records} 条、{places} 个调查点，已并入检索与地图。",
     "placeOption": "{name}（{province}）",
     "coverageOption": "{name}（{points} 处）",
     "record": {
       "conceptChip": "概念：{concept}",
       "surveyChip": "现代调查",
       "historicalChip": "历史文献",
+      "characterChip": "字音",
       "matchChip": "按{field}命中",
       "unmappedChip": "位置待考，未上图",
       "readingLabel": "音标：",
@@ -153,8 +158,11 @@
       "originalNameLabel": "原称：{name}（{precision}）",
       "quoteLabel": "原文：",
       "glossLabel": "释义：",
+      "glyphLabel": "字形描述：",
       "noteLabel": "原书注：",
       "sourceLabel": "出处：",
+      "locatorLabel": "逐条出处：",
+      "confidenceLabel": "可信度：{confidence}",
       "pageLabel": "，第 {page} 页",
       "surveyPeriodLabel": "调查年代：{period}，{year} 年出版，{precision}",
       "editionLabel": "{edition}（{id}）",
@@ -210,5 +218,10 @@
       }
     ]
   },
-  "extensions": []
+  "extensions": ["survey-corpus-ext.json"],
+  "extensionEntries": {
+    "hou2004": "word",
+    "yongziguifan2017": "character",
+    "mcpdict": "character"
+  }
 }
