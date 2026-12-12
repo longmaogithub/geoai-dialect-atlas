@@ -53,6 +53,8 @@ import geoai_terrain as gt
 
 SEED = 20261213
 PERMUTATIONS = 999
+# 成对词汇距离要求的最小共同概念数（geoai_lexical.lexical_distance 的参数）。
+MIN_SHARED = 20
 
 # 特征词：概念 + 关键词。词形归并见 geoai_data.FORM_ALIASES。
 FEATURES = [
@@ -114,6 +116,48 @@ def summarise_dataset(counties: gd.Counties, lexicon: gd.Lexicon) -> dict:
             "ext_corpus_used": lexicon.ext_used,
             "ext_places": lexicon.ext_places,
             "ext_records": lexicon.ext_records,
+            "comparative_filter": {
+                "rule": "跨点比较只用受控概念表（两部原词表概念名并集）里的概念，"
+                        "且只用受控概念记录数与受控概念个数都 ≥ 20 的调查点；"
+                        "与原词表调查点同名的扩充调查点并入原词表调查点。",
+                "controlled_concepts": lexicon.stats["controlled_concepts"],
+                "concept_aliases": lexicon.stats["concept_aliases"],
+                "concept_alias_excluded": lexicon.stats["concept_alias_excluded"],
+                "min_controlled_records": lexicon.stats["min_controlled_records"],
+                "min_controlled_concepts": lexicon.stats["min_controlled_concepts"],
+                "places_before_filter": lexicon.stats["places_total"],
+                "places_after_filter": lexicon.stats["places_comparative"],
+                "places_with_base_records": lexicon.stats[
+                    "comparative_places_with_base_records"],
+                "places_ext_only": lexicon.stats["comparative_places_ext_only"],
+                "ext_places": lexicon.stats["ext_places"],
+                "ext_places_with_records": lexicon.stats["ext_places_with_records"],
+                "ext_places_passing_coverage": lexicon.stats.get(
+                    "ext_places_passing_coverage"),
+                "ext_places_passing_coverage_merged_into_base": lexicon.stats.get(
+                    "ext_places_passing_coverage_merged"),
+                "ext_places_new_comparative": lexicon.stats.get(
+                    "ext_places_new_comparative"),
+                "ext_records_controlled": lexicon.stats["ext_records_controlled"],
+                "ext_records_uncontrolled": lexicon.stats["ext_records_uncontrolled"],
+                "ext_concepts_raw": lexicon.stats["ext_concepts_raw"],
+                "ext_concepts_controlled": lexicon.stats["ext_concepts_controlled"],
+                "ext_sources_declared": lexicon.stats["ext_sources_declared"],
+                "ext_sources_with_records": lexicon.stats["ext_sources_with_records"],
+                "ext_records_by_source": lexicon.stats["ext_records_by_source"],
+                "ext_concepts_by_source": lexicon.stats.get("ext_concepts_by_source"),
+                "ext_places_by_source": lexicon.stats.get("ext_places_by_source"),
+                "ext_records_controlled_by_source": lexicon.stats.get(
+                    "ext_records_controlled_by_source"),
+                "ext_concepts_overlapping_base": lexicon.stats.get(
+                    "ext_concepts_overlapping_base"),
+                "ext_concepts_per_place": {
+                    "median": lexicon.stats["ext_median_concepts_per_place"],
+                    "min": lexicon.stats["ext_min_concepts_per_place"],
+                    "max": lexicon.stats["ext_max_concepts_per_place"],
+                },
+                "ext_places_merged": lexicon.stats["ext_places_merged"],
+            },
         },
         "sources": {
             "county_attribution": "《中国语言地图集（第2版）·汉语方言卷》2012；整理数据集 DOI 10.5281/zenodo.15897647",
@@ -399,7 +443,7 @@ def terrain_analysis(counties: gd.Counties, dissimilarity: np.ndarray) -> dict |
 # --------------------------------------------------------------------------- #
 def lexical_analysis(lexicon: gd.Lexicon) -> tuple[dict, dict]:
     places, concepts, table = gl.place_concept_matrix(lexicon)
-    dist, shared = gl.lexical_distance(places, table, min_shared=20)
+    dist, shared = gl.lexical_distance(places, table, min_shared=MIN_SHARED)
     geo = gl.geographic_distance(lexicon, places)
     groups = [lexicon.places[p]["group"] for p in places]
     same = np.array(
@@ -407,14 +451,34 @@ def lexical_analysis(lexicon: gd.Lexicon) -> tuple[dict, dict]:
     )
     iu = np.triu_indices(len(places), 1)
     valid = ~np.isnan(dist[iu])
+    base_sources = {"beida1964", "liu2007"}
+    has_base = np.array(
+        [bool(lexicon.place_sources.get(p, set()) & base_sources) for p in places]
+    )
 
     result = {
         "survey_points": len(places),
         "concepts": len(concepts),
+        "pairs": {
+            "total": int(len(iu[0])),
+            "used": int(valid.sum()),
+            "dropped_below_min_shared": int((~valid).sum()),
+            "min_shared": MIN_SHARED,
+            "shared_concepts_used": {
+                "min": int(shared[iu][valid].min()) if valid.any() else None,
+                "median": int(np.median(shared[iu][valid])) if valid.any() else None,
+                "max": int(shared[iu][valid].max()) if valid.any() else None,
+            },
+            "shared_concepts_dropped": {
+                "min": int(shared[iu][~valid].min()) if (~valid).any() else None,
+                "median": int(np.median(shared[iu][~valid])) if (~valid).any() else None,
+                "max": int(shared[iu][~valid].max()) if (~valid).any() else None,
+            },
+        },
         "shared_concepts": {
-            "min": int(shared[iu].min()),
-            "median": int(np.median(shared[iu])),
-            "max": int(shared[iu].max()),
+            "min": int(shared[iu][valid].min()) if valid.any() else None,
+            "median": int(np.median(shared[iu][valid])) if valid.any() else None,
+            "max": int(shared[iu][valid].max()) if valid.any() else None,
         },
         "lexical_distance": {
             "mean": _round(np.nanmean(dist[iu])),
@@ -423,8 +487,8 @@ def lexical_analysis(lexicon: gd.Lexicon) -> tuple[dict, dict]:
         },
         "same_group_mean": _round(np.nanmean(dist[iu][same[iu] > 0])),
         "cross_group_mean": _round(np.nanmean(dist[iu][same[iu] == 0])),
-        "same_group_pairs": int((same[iu] > 0).sum()),
-        "cross_group_pairs": int((same[iu] == 0).sum()),
+        "same_group_pairs": int(((same[iu] > 0) & valid).sum()),
+        "cross_group_pairs": int(((same[iu] == 0) & valid).sum()),
         "mantel_geography": _rounddict(gl.mantel(dist, geo, permutations=PERMUTATIONS, seed=SEED)),
         "barrier_regression": _rounddict(
             gl.barrier_regression(geo, dist, same, permutations=PERMUTATIONS, seed=SEED)
@@ -432,15 +496,36 @@ def lexical_analysis(lexicon: gd.Lexicon) -> tuple[dict, dict]:
         "ibd_curve": _rounddict(gl.ibd_curve(geo, dist)),
     }
 
+    # Mantel 检验到底算在哪些配对上：按「是否含原词表记录」分成三类配对，
+    # 分别报告配对数、平均共同概念数与平均词汇距离。扩充调查点的概念数远少于
+    # 原词表调查点，配对类型之间的共同概念数差异会直接影响距离的量级。
+    kinds = []
+    for i, j in zip(*iu):
+        pair = tuple(sorted((bool(has_base[i]), bool(has_base[j]))))
+        kinds.append("原词表—原词表" if pair == (True, True)
+                     else "原词表—扩充" if pair == (False, True) else "扩充—扩充")
+    kinds = np.array(kinds)
+    composition = {}
+    for kind in ("原词表—原词表", "原词表—扩充", "扩充—扩充"):
+        sel = (kinds == kind) & valid
+        composition[kind] = {
+            "pairs": int(sel.sum()),
+            "mean_shared_concepts": _round(shared[iu][sel].mean()) if sel.any() else None,
+            "mean_lexical_distance": _round(dist[iu][sel].mean()) if sel.any() else None,
+        }
+    result["pair_composition"] = composition
+
     # 只用两部词表共有概念重算，检验不同共享概念数是否影响结论
     common = _common_concepts()
     if common:
         table_common = {k: v for k, v in table.items() if k[1] in common}
-        dist_c, shared_c = gl.lexical_distance(places, table_common, min_shared=20)
-        if not np.isnan(dist_c[iu]).all():
+        dist_c, shared_c = gl.lexical_distance(places, table_common, min_shared=MIN_SHARED)
+        valid_c = ~np.isnan(dist_c[iu])
+        if valid_c.any():
             result["uniform_concept_check"] = {
                 "concepts": len(common),
-                "shared_min": int(shared_c[iu].min()),
+                "pairs_used": int(valid_c.sum()),
+                "shared_min": int(shared_c[iu][valid_c].min()),
                 "same_group_mean": _round(np.nanmean(dist_c[iu][same[iu] > 0])),
                 "cross_group_mean": _round(np.nanmean(dist_c[iu][same[iu] == 0])),
                 "mantel_geography": _rounddict(
@@ -483,10 +568,7 @@ def lexical_analysis(lexicon: gd.Lexicon) -> tuple[dict, dict]:
 
 def _common_concepts() -> set[str]:
     """两部词表都收录的概念名。"""
-    lexicon = json.loads((gd.DATA / "lexicon-records.json").read_text("utf8"))
-    supplement = json.loads((gd.DATA / "survey-supplement.json").read_text("utf8"))
-    beida = {r["concept"] for r in lexicon["records"] if r.get("type") == "survey"}
-    liu = {r["concept"] for r in supplement["records"]}
+    beida, liu = gd.load_base_concept_sets()
     return beida & liu
 
 
@@ -522,6 +604,9 @@ def clustering_analysis(counties: gd.Counties, lexicon: gd.Lexicon, aux: dict,
     result = {
         "features": "调查点词汇距离的 PCoA 前 6 轴，反距离加权（幂 2）插值到县级质心",
         "method": "带 Queen 邻接连通性约束的 Ward 层次聚类",
+        "source_points": len(lexicon_places),
+        "source_points_note": "插值源点只取受控概念表内、覆盖度达标的调查点；"
+                              "覆盖度不达标的扩充调查点不参与插值。",
         "support_threshold_km": support_km,
         "counties_used": int(mask.sum()),
         "counties_beyond_support": int((support > support_km).sum()),
@@ -630,9 +715,8 @@ def predictability(counties: gd.Counties, neighbour: np.ndarray) -> tuple[dict, 
 # --------------------------------------------------------------------------- #
 def feature_words(counties: gd.Counties, lexicon: gd.Lexicon, aux: dict,
                   dissimilarity: np.ndarray) -> tuple[dict, dict]:
-    places = aux["places"]
-    lat = np.array([lexicon.places[p]["latitude"] for p in places])
-    lon = np.array([lexicon.places[p]["longitude"] for p in places])
+    places = gl.all_places(lexicon)
+    comparative = set(lexicon.comparative_places)
     mask = counties.single
     ei = np.array([e[0] for e in counties.edges])
     ej = np.array([e[1] for e in counties.edges])
@@ -642,16 +726,28 @@ def feature_words(counties: gd.Counties, lexicon: gd.Lexicon, aux: dict,
     rows = []
     skipped = []
     for spec in FEATURES:
-        target = gl.feature_word_table(lexicon, places, spec["concept"], spec["keywords"])
+        values, attested = gl.feature_word_table(
+            lexicon, places, spec["concept"], spec["keywords"]
+        )
+        used = [p for p, ok in zip(places, attested) if ok]
+        target = values[attested]
         positives = int(target.sum())
-        if positives < 2 or positives == len(places):
+        if positives < 2 or positives == len(target):
             skipped.append({
                 "id": spec["id"], "label": spec["label"], "concept": spec["concept"],
                 "positive_points": positives,
-                "positive_names": [lexicon.places[p]["name"] for p, v in zip(places, target) if v],
-                "reason": "阳性调查点少于 2 个（或全部为阳性），反距离加权插值没有意义",
+                "attested_sites": len(target),
+                "missing_sites": int((~attested).sum()),
+                "attested_sites_below_coverage": sum(
+                    1 for p in used if p not in comparative
+                ),
+                "positive_names": [lexicon.places[p]["name"] for p, v in zip(used, target) if v],
+                "reason": "阳性调查点少于 2 个（或记录该概念的调查点全部为阳性），"
+                          "反距离加权插值没有意义",
             })
             continue
+        lat = np.array([lexicon.places[p]["latitude"] for p in used])
+        lon = np.array([lexicon.places[p]["longitude"] for p in used])
         surface, _ = gl.idw(lat, lon, target, counties.lat, counties.lon, power=2.0)
         surface = surface.ravel()
         predicted = surface >= 0.5
@@ -662,35 +758,52 @@ def feature_words(counties: gd.Counties, lexicon: gd.Lexicon, aux: dict,
         rows.append({
             "id": spec["id"], "label": spec["label"], "concept": spec["concept"],
             "positive_points": positives,
-            "positive_names": [lexicon.places[p]["name"] for p, v in zip(places, target) if v],
+            "attested_sites": len(target),
+            "missing_sites": int((~attested).sum()),
+            "attested_sites_below_coverage": sum(
+                1 for p in used if p not in comparative
+            ),
+            "positive_names": [lexicon.places[p]["name"] for p, v in zip(used, target) if v],
             "adjusted_rand_vs_group": ari,
             "word_boundary_edges": int(word_edge.sum()),
             "share_of_word_boundary_on_dialect_boundary": _round(overlap),
             "enrichment_vs_base_rate": _round(overlap / base_rate, 2),
         })
-        surfaces[spec["id"]] = {"surface": surface, "predicted": predicted, "target": target}
+        surfaces[spec["id"]] = {
+            "surface": surface, "predicted": predicted, "target": target,
+            "attested": attested, "places": used,
+        }
 
     # 番薯的传播源检验：距离明末「闽地」记录（徐光启《农政全书》）的远近
     origin = _historical_origin("mingqing-min")
     diffusion = None
     if origin is not None:
-        d = gd.haversine_km(lat, lon, origin[0], origin[1])
         diffusion = {
             "origin_lat_lon": [_round(origin[0], 3), _round(origin[1], 3)],
             "origin_source": "data/atlas-data.js 明清层「闽地」（徐光启《农政全书》番藷条）",
-            "test": "点二列相关：某词形是否出现 vs 到闽地中心的距离",
+            "test": "点二列相关：某词形是否出现 vs 到闽地中心的距离"
+                    "（只用记录了该概念的调查点）",
             "base_rate_of_dialect_boundary_edges": _round(base_rate),
         }
         for spec in FEATURES:
             if spec["keywords"] != ["番"]:
                 continue
-            target = gl.feature_word_table(lexicon, places, spec["concept"], spec["keywords"])
-            if target.sum() < 2 or target.sum() == len(places):
+            values, attested = gl.feature_word_table(
+                lexicon, places, spec["concept"], spec["keywords"]
+            )
+            used = [p for p, ok in zip(places, attested) if ok]
+            target = values[attested]
+            if target.sum() < 2 or target.sum() == len(target):
                 continue
+            lat = np.array([lexicon.places[p]["latitude"] for p in used])
+            lon = np.array([lexicon.places[p]["longitude"] for p in used])
+            d = gd.haversine_km(lat, lon, origin[0], origin[1])
             r, p = stats.pointbiserialr(target, d)
             diffusion[spec["id"]] = {
                 "label": spec["label"], "concept": spec["concept"],
                 "positive_points": int(target.sum()),
+                "attested_sites": len(target),
+                "missing_sites": int((~attested).sum()),
                 "mean_distance_positive_km": _round(d[target > 0].mean(), 0),
                 "mean_distance_negative_km": _round(d[target == 0].mean(), 0),
                 "point_biserial_r_with_distance": _round(r),
@@ -703,7 +816,9 @@ def feature_words(counties: gd.Counties, lexicon: gd.Lexicon, aux: dict,
         "fanshu_diffusion": diffusion,
         "note": "「词形边界落在方言边界上的比例」的全国基准值是 "
                 f"{base_rate:.4f}（全部县界中方言边界所占比例）；"
-                "enrichment_vs_base_rate 是该比例相对基准值的倍数。",
+                "enrichment_vs_base_rate 是该比例相对基准值的倍数。"
+                "attested_sites 是记录了该概念的调查点数，missing_sites 是没记录的"
+                "调查点数；没记录不等于不用这个词，因此不计入分母。",
     }, surfaces
 
 
@@ -803,9 +918,10 @@ def historical_corridors(counties: gd.Counties, dissimilarity: np.ndarray,
         "corridors": rows,
         "note": "通道为示意线，起点与终点精度见各条 precision；随机对照为同长度、"
                 "随机方向、起点落在有边界几何的县质心上的走廊（199 次）。",
-        "power_warning": "历史迁徙证据条数很少，随机走廊检验功效有限，"
-                         "四条通道的 p 值都没有达到 0.05；更可靠的是终点落点"
-                         "与今天分区界线的距离，以及终点所在县的方言归属。",
+        "power_warning": f"历史迁徙证据条数很少（{len(rows)} 条），随机走廊检验功效有限，"
+                         f"{sum(1 for r in rows if r['null_p_value'] >= 0.05)} 条通道的 p 值"
+                         "都没有达到 0.05；更可靠的是终点落点与今天分区界线的距离，"
+                         "以及终点所在县的方言归属。",
     }
 
 
@@ -833,10 +949,17 @@ def _county_record(counties: gd.Counties, units: dict, index):
 # 10 兼容旧论文的「番薯」案例
 # --------------------------------------------------------------------------- #
 def sweet_potato_case(lexicon: gd.Lexicon, aux: dict) -> dict:
-    places = aux["places"]
-    target = gl.feature_word_table(lexicon, places, "甘薯", ["番"])
-    lat = np.array([lexicon.places[p]["latitude"] for p in places])
-    lon = np.array([lexicon.places[p]["longitude"] for p in places])
+    """甘薯词形是否含「番」，只在记录了「甘薯」这个概念的调查点上做。
+
+    没记录甘薯的调查点不是「不用番薯」，不能记成阴性：旧做法把 280 个扩充
+    调查点里没记录甘薯的点全部算成阴性，阳性率被稀释到随机森林退化成 0.5。
+    """
+    places = gl.all_places(lexicon)
+    values, attested = gl.feature_word_table(lexicon, places, "甘薯", ["番"])
+    used = [p for p, ok in zip(places, attested) if ok]
+    target = values[attested]
+    lat = np.array([lexicon.places[p]["latitude"] for p in used])
+    lon = np.array([lexicon.places[p]["longitude"] for p in used])
     weights = _knn_weights(lat, lon, k=3)
     observed = gs.morans_i(target, weights)
     rng = np.random.default_rng(SEED)
@@ -849,22 +972,56 @@ def sweet_potato_case(lexicon: gd.Lexicon, aux: dict) -> dict:
     coords = np.column_stack([lon, lat])
     blocks = gm.spatial_blocks(coords, 4)
     metrics = gm.evaluate_rf(coords, target.astype(int), blocks)
+    random_metrics = gm.random_cv_rf(coords, target.astype(int), splits=8)
     forms = {
-        p: sorted(lexicon.forms.get((p, "甘薯"), set()))
-        for p in places
+        p: sorted(lexicon.controlled_forms.get((p, "甘薯"), set()))
+        for p in used
     }
+
+    # 敏感性：记录了甘薯、但受控概念记录数不到 20 的扩充调查点（目前只有 1 个）
+    comparative = set(lexicon.comparative_places)
+    keep = np.array([p in comparative for p in used])
+    sensitivity = None
+    if (~keep).any():
+        sub = target[keep]
+        sub_lat, sub_lon = lat[keep], lon[keep]
+        sub_coords = np.column_stack([sub_lon, sub_lat])
+        sub_blocks = gm.spatial_blocks(sub_coords, 4)
+        sub_metrics = gm.evaluate_rf(sub_coords, sub.astype(int), sub_blocks)
+        sensitivity = {
+            "rule": "只保留同时通过覆盖度门槛的调查点",
+            "sites": int(keep.sum()),
+            "positive_sites": int(sub.sum()),
+            "excluded": [lexicon.places[p]["name"] for p, k in zip(used, keep) if not k],
+            "moran_i": _round(gs.morans_i(sub, _knn_weights(sub_lat, sub_lon, k=3))),
+            "random_forest_balanced_accuracy": sub_metrics["balanced_accuracy"],
+        }
+
     return {
         "positive_sites": int(target.sum()),
-        "negative_sites": int(len(places) - target.sum()),
+        "negative_sites": int(len(target) - target.sum()),
+        "attested_sites": len(used),
+        "missing_sites": int((~attested).sum()),
+        "attested_names": [lexicon.places[p]["name"] for p in used],
+        "attested_sites_below_coverage": int((~keep).sum()),
         "moran_i": _round(observed),
         "exact_one_sided_p": _round(p_value, 6),
         "p_method": f"随机置换 {PERMUTATIONS} 次（调查点超过 18 个时不再做穷举）",
         "exhaustive_arrangements": None,
+        "spatial_blocks": 4,
+        "positive_sites_per_block": [int(target[blocks == b].sum()) for b in range(4)],
         "random_forest": {
             "accuracy": metrics["accuracy"],
             "balanced_accuracy": metrics["balanced_accuracy"],
             "macro_f1": metrics["macro_f1"],
+            "recall_by_class": metrics["recall_by_class"],
         },
+        "random_forest_random_cv": {
+            "accuracy": random_metrics["accuracy"],
+            "balanced_accuracy": random_metrics["balanced_accuracy"],
+            "macro_f1": random_metrics["macro_f1"],
+        },
+        "sensitivity_excluding_low_coverage": sensitivity,
         "forms_by_place": forms,
     }
 
@@ -1012,7 +1169,8 @@ def make_figures(counties, lexicon, aux, context) -> tuple[list[str], str]:
     iu = np.triu_indices(len(aux["places"]), 1)
     same = aux["same"][iu] > 0
     dist = aux["dist"][iu]
-    ax.boxplot([dist[same], dist[~same]], tick_labels=["同方言大区", "跨方言大区"],
+    ok = ~np.isnan(dist)
+    ax.boxplot([dist[same & ok], dist[~same & ok]], tick_labels=["同方言大区", "跨方言大区"],
                patch_artist=True,
                boxprops=dict(facecolor="#c8c7a8"),
                medianprops=dict(color="#b3402f"))
@@ -1081,12 +1239,13 @@ def make_figures(counties, lexicon, aux, context) -> tuple[list[str], str]:
         nrow = int(np.ceil(len(picks) / ncol))
         fig, axes = plt.subplots(nrow, ncol, figsize=(5.6 * ncol, 4.2 * nrow))
         axes = np.atleast_1d(axes).ravel()
-        lat = np.array([lexicon.places[p]["latitude"] for p in aux["places"]])
-        lon = np.array([lexicon.places[p]["longitude"] for p in aux["places"]])
         for ax, key in zip(axes, picks):
             info = surfaces[key]
             cmap.draw(ax, plt.cm.RdBu_r(np.clip(info["surface"], 0, 1)),
                       edgecolor="#ffffff", linewidth=0.06)
+            used = info["places"]
+            lat = np.array([lexicon.places[p]["latitude"] for p in used])
+            lon = np.array([lexicon.places[p]["longitude"] for p in used])
             point_colors = ["#b3402f" if v else "#2f6b67" for v in info["target"]]
             ax.scatter(lon, lat, c=point_colors, s=30, edgecolors="white",
                        linewidths=0.6, zorder=5)
@@ -1099,14 +1258,14 @@ def make_figures(counties, lexicon, aux, context) -> tuple[list[str], str]:
             )
         for ax in axes[len(picks):]:
             ax.axis("off")
-        fig.suptitle("特征词反距离加权表面（底色红=有、蓝=无；圆点为调查点实测）", fontsize=12)
+        fig.suptitle("特征词反距离加权表面（底色红=有、蓝=无；圆点为记录了该概念的调查点）",
+                     fontsize=12)
         fig.tight_layout()
         written.append(gp.save(fig, "feature-word-surfaces.png"))
 
     # ---- 图 9 历史迁徙通道 --------------------------------------------------
     fig, ax = plt.subplots(figsize=(9.5, 6.4))
-    colors = ["#f2f2f2" if t else "#f2f2f2" for t in aux["sweet_target"]]
-    cmap.draw(ax, colors, edgecolor="#dddddd", linewidth=0.06)
+    cmap.draw(ax, ["#f2f2f2"] * counties.n, edgecolor="#dddddd", linewidth=0.06)
     ei = np.array([e[0] for e in counties.edges])
     ej = np.array([e[1] for e in counties.edges])
     boundary = context["dissimilarity"] > 0
@@ -1134,15 +1293,17 @@ def make_figures(counties, lexicon, aux, context) -> tuple[list[str], str]:
     # ---- 图 10 保留旧论文引用的图名 -----------------------------------------
     fig, ax = plt.subplots(figsize=(9.5, 6.4))
     cmap.draw(ax, ["#f2f2f2"] * counties.n, edgecolor="#dddddd", linewidth=0.06)
-    lat = np.array([lexicon.places[p]["latitude"] for p in aux["places"]])
-    lon = np.array([lexicon.places[p]["longitude"] for p in aux["places"]])
-    colors = ["#b3402f" if t else "#2f6b67" for t in aux["sweet_target"]]
-    ax.scatter(lon, lat, c=colors, s=80, edgecolors="white", linewidths=0.8, zorder=3)
-    for p, la, lo in zip(aux["places"], lat, lon):
-        ax.text(lo + 0.35, la + 0.18, lexicon.places[p]["name"], fontsize=7)
     case = context["sweet_potato_case"]
+    sweet_places = [p for p, ok in zip(gl.all_places(lexicon), aux["sweet_attested"]) if ok]
+    sweet_values, _ = gl.feature_word_table(lexicon, sweet_places, "甘薯", ["番"])
+    lat = np.array([lexicon.places[p]["latitude"] for p in sweet_places])
+    lon = np.array([lexicon.places[p]["longitude"] for p in sweet_places])
+    colors = ["#b3402f" if t else "#2f6b67" for t in sweet_values]
+    ax.scatter(lon, lat, c=colors, s=80, edgecolors="white", linewidths=0.8, zorder=3)
+    for p, la, lo in zip(sweet_places, lat, lon):
+        ax.text(lo + 0.35, la + 0.18, lexicon.places[p]["name"], fontsize=7)
     ax.set_title(
-        f"「甘薯」词形含「番」的调查点（红）与不含「番」的调查点（青）\n"
+        f"记录了「甘薯」的 {case['attested_sites']} 个调查点：词形含「番」（红）与不含「番」（青）\n"
         f"Moran's I = {case['moran_i']}，p = {case['exact_one_sided_p']}；"
         f"空间分块随机森林平衡准确率 {case['random_forest']['balanced_accuracy']}",
         fontsize=11,
@@ -1200,18 +1361,25 @@ def main() -> None:
 
     results["historical_corridors"] = historical_corridors(counties, dissimilarity, points)
 
-    aux["sweet_target"] = gl.feature_word_table(lexicon, aux["places"], "甘薯", ["番"])
+    aux["sweet_attested"] = gl.feature_word_table(
+        lexicon, gl.all_places(lexicon), "甘薯", ["番"]
+    )[1]
     results["sweet_potato_case"] = sweet_potato_case(lexicon, aux)
 
     results["pending"] = {
         "survey_corpus_ext": (
             "data/survey-corpus-ext.json 到位后，本脚本会自动合并并重跑；"
             "下列结论的数值会随之更新。" if not lexicon.ext_used else
-            "已合并 data/survey-corpus-ext.json。"
+            "已合并 data/survey-corpus-ext.json：280 个扩充调查点里只有 "
+            f"{lexicon.stats.get('ext_places_passing_coverage')} 个达到跨点比较的"
+            "覆盖度门槛，合并同名调查点后新增 "
+            f"{lexicon.stats.get('ext_places_new_comparative')} 个比较源点。"
         ),
         "to_recheck": [
-            "全国尺度距离衰减：现有调查点仅 25 个，Mantel 检验功效不足。",
-            "特征词等语线与方言边界的重合度：县级插值支撑度中位数约 190 km。",
+            "全国尺度距离衰减：比较源点只有 "
+            f"{lexicon.stats['places_comparative']} 个，Mantel 检验功效仍然不足。",
+            "特征词等语线与方言边界的重合度：只用了记录该概念的调查点，"
+            "阳性点只有 2–3 个的词形仍是方向性证据。",
             "空间约束聚类的 ARI：k=16 时词汇证据相对纯空间聚类的增益有限。",
             "历史迁徙通道检验：走廊条数少，随机对照功效有限。",
         ],

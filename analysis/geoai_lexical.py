@@ -1,7 +1,9 @@
 """词汇距离、主坐标分析、空间插值与距离衰减。
 
 调查点数据来自两部词表（北大 1964、刘俐李等 2007），概念用中文检索名统一。
-``data/survey-corpus-ext.json`` 到位后同一套函数直接吃到更多调查点。
+``data/survey-corpus-ext.json`` 到位后同一套函数直接吃到更多调查点——但只吃
+受控概念表里的概念、且只吃覆盖度达标的调查点，详见 ``geoai_data`` 的
+「受控概念表与概念别名」一节。
 """
 
 from __future__ import annotations
@@ -15,14 +17,23 @@ from geoai_data import Lexicon, haversine_km
 # 词汇距离
 # --------------------------------------------------------------------------- #
 def place_concept_matrix(lexicon: Lexicon) -> tuple[list[str], list[str], dict]:
-    """整理成 place × concept → 词形集合。"""
-    places = sorted(lexicon.places)
-    concepts = sorted({c for (_, c) in lexicon.forms})
-    table: dict[tuple[str, str], set] = {}
-    for (place, concept), forms in lexicon.forms.items():
-        if forms:
-            table[(place, concept)] = forms
+    """整理成 place × concept → 词形集合。
+
+    只取受控概念表里的概念、且只取覆盖度达标的调查点：概念名不在受控表内的
+    记录（扩充语料里的词典释义、字表栏目、英文释义）不参与跨点比较。
+    """
+    places = list(lexicon.comparative_places)
+    table = {
+        key: values for key, values in lexicon.comparative_forms.items() if values
+    }
+    concepts = sorted({c for (_, c) in table})
     return places, concepts, table
+
+
+def all_places(lexicon: Lexicon) -> list[str]:
+    """全部调查点（含覆盖度不达标的扩充调查点），用于特征词这类「按概念取证」的分析。"""
+    return sorted(lexicon.places)
+
 
 
 def lexical_distance(
@@ -194,21 +205,33 @@ def barrier_regression(
 # --------------------------------------------------------------------------- #
 def feature_word_table(
     lexicon: Lexicon, places: list[str], concept: str, keywords: list[str]
-) -> np.ndarray:
-    """某概念下，地点词形是否包含任一关键词（0/1）。"""
-    out = np.zeros(len(places), dtype=float)
+) -> tuple[np.ndarray, np.ndarray]:
+    """某概念下，地点词形是否包含任一关键词。
+
+    返回 ``(取值, attested 掩码)``：没记录该概念的地点取 NaN 并在掩码里记 False。
+    「没记录」不等于「不用这个词」，不能记成 0——那会把词表覆盖度当成词形分布。
+    """
+    values = np.full(len(places), np.nan)
     for idx, place in enumerate(places):
-        forms = lexicon.forms.get((place, concept), set())
-        out[idx] = float(any(any(k in f for k in keywords) for f in forms))
-    return out
+        forms = lexicon.controlled_forms.get((place, concept))
+        if not forms:
+            continue
+        values[idx] = float(any(any(k in f for k in keywords) for f in forms))
+    return values, ~np.isnan(values)
 
 
 def keyword_surface(
     lexicon: Lexicon, places: list[str], concept: str, keywords: list[str],
     dst_lat: np.ndarray, dst_lon: np.ndarray, power: float = 2.0,
 ) -> dict:
-    lat = np.array([lexicon.places[p]["latitude"] for p in places])
-    lon = np.array([lexicon.places[p]["longitude"] for p in places])
-    target = feature_word_table(lexicon, places, concept, keywords)
+    """只用记录了该概念的调查点做反距离加权插值。"""
+    values, attested = feature_word_table(lexicon, places, concept, keywords)
+    used = [p for p, ok in zip(places, attested) if ok]
+    target = values[attested]
+    lat = np.array([lexicon.places[p]["latitude"] for p in used])
+    lon = np.array([lexicon.places[p]["longitude"] for p in used])
     surface, support = idw(lat, lon, target, dst_lat, dst_lon, power=power)
-    return {"surface": surface.ravel(), "support_km": support, "points": target}
+    return {
+        "surface": surface.ravel(), "support_km": support, "points": target,
+        "attested": attested, "places": used,
+    }
