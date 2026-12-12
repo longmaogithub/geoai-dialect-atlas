@@ -168,6 +168,7 @@ button { font: inherit; }
 }
 .layer-panel-toggle[aria-expanded="false"] .layer-panel-caret { transform: rotate(45deg); }
 .layer-panel-body { min-height: 0; padding: 0 12px 12px; overflow: auto; }
+.map-shell.panel-collapsed .layer-panel { max-height: none; }
 .layer-panel-hint { margin: 0 0 8px; color: var(--muted); font-size: 10.5px; line-height: 1.6; }
 .layer-group-title {
   margin: 10px 0 5px;
@@ -762,6 +763,8 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
     max-height: 26vh;
   }
   .layer-panel-hint { display: none; }
+  .map-shell.panel-collapsed .layer-panel { left: auto; width: auto; }
+  .map-shell.panel-collapsed .layer-panel-toggle { padding: 8px 11px; }
   .era-card { grid-template-columns: auto minmax(0, 1fr); padding: 7px 12px 3px; }
   .era-summary { grid-column: 1 / -1; -webkit-line-clamp: 2; }
   .timeline { gap: 4px; padding: 5px 10px 9px; }

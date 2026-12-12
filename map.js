@@ -1845,10 +1845,7 @@
       applyLevel();
     });
     layerPanelToggle.addEventListener("click", () => {
-      const open = layerPanelToggle.getAttribute("aria-expanded") !== "true";
-      layerPanelToggle.setAttribute("aria-expanded", String(open));
-      layerPanelBody.hidden = !open;
-      shell.classList.toggle("panel-collapsed", !open);
+      setPanelOpen(layerPanelToggle.getAttribute("aria-expanded") !== "true");
     });
     window.addEventListener("resize", syncInsets);
     window.addEventListener("offline", () => {
@@ -1860,6 +1857,12 @@
       refreshStatus();
       retryBasemap();
     });
+  }
+
+  function setPanelOpen(open) {
+    layerPanelToggle.setAttribute("aria-expanded", String(open));
+    layerPanelBody.hidden = !open;
+    shell.classList.toggle("panel-collapsed", !open);
   }
 
   function init() {
@@ -1878,6 +1881,8 @@
       renderPanel();
       scheduleDeclutter();
     });
+    // 窄屏上图层面板展开会盖住大半个地图，默认收起。
+    if (window.matchMedia && window.matchMedia("(max-width: 720px)").matches) setPanelOpen(false);
   }
 
   // 这些节点由脚本随时改写，文案文件晚到时不能覆盖它们的内容。
