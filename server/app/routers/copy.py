@@ -8,7 +8,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from pydantic import BaseModel, Field
 
-from .. import audit, copy_store
+from .. import audit, copy_schema, copy_store
 from ..deps import Admin, client_ip, get_conn, require_admin
 
 router = APIRouter()
@@ -18,6 +18,12 @@ class EntryPayload(BaseModel):
     key: str = Field(min_length=1, max_length=200)
     value: Any = None
     description: str | None = None
+
+
+@router.get("/schema")
+def schema(admin: Admin = Depends(require_admin)) -> dict:
+    """站点实际读取哪些文案键、每个键是什么类型。"""
+    return copy_schema.describe()
 
 
 @router.get("")
@@ -54,7 +60,10 @@ def replace_document(
     if not isinstance(payload, dict):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "文案需要是 JSON 对象")
     before = copy_store.get_document(conn)
-    count = copy_store.replace_document(conn, payload, actor=admin.actor)
+    try:
+        count = copy_store.replace_document(conn, payload, actor=admin.actor)
+    except copy_schema.CopyError as exc:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
     after = copy_store.get_document(conn)
     audit.record(
         conn,
@@ -83,7 +92,7 @@ def upsert_entry(
             description=payload.description,
             actor=admin.actor,
         )
-    except ValueError as exc:
+    except (ValueError, copy_schema.CopyError) as exc:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
     audit.record(
         conn,
@@ -116,7 +125,7 @@ def update_entry(
             description=payload.get("description"),
             actor=admin.actor,
         )
-    except ValueError as exc:
+    except (ValueError, copy_schema.CopyError) as exc:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
     audit.record(
         conn,
@@ -140,6 +149,8 @@ def delete_entry(
 ) -> dict:
     try:
         copy_store.delete_entry(conn, key)
+    except copy_schema.CopyError as exc:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
     except KeyError as exc:
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"文案 {key} 不存在") from exc
     audit.record(

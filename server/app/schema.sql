@@ -1,6 +1,12 @@
 -- 方言地图后台数据库结构（SQLite）
--- 语料部分按 data/survey-supplement.json 与工单 T2 的 schema 设计，
--- 历史部分按 data/atlas-data.js 与 data/historical-lexicon.json 设计。
+-- 语料部分覆盖仓库里的四个语料文件：data/survey-supplement.json、
+-- data/lexicon-records.json、data/survey-corpus-ext.json 与 data/historical-lexicon.json；
+-- 历史图层按 data/atlas-data.js 设计。
+--
+-- dataset 列记录这一行来自哪个数据文件，库内编号统一写成「数据集:文件内编号」，
+-- 这样不同文件里同名的调查点、来源不会互相覆盖。
+-- raw 列保存导入时的原始文件行（JSON），导出时作为底稿，只覆盖被改动的字段，
+-- 因此写回仓库时字段顺序、空值与数值类型都与原文件一致。
 
 CREATE TABLE IF NOT EXISTS meta (
   key   TEXT PRIMARY KEY,
@@ -59,6 +65,10 @@ CREATE TABLE IF NOT EXISTS sources (
   notes         TEXT NOT NULL DEFAULT '',
   parallels     TEXT NOT NULL DEFAULT '[]',
   extra         TEXT NOT NULL DEFAULT '{}',
+  dataset       TEXT NOT NULL DEFAULT '',
+  entry_kind    TEXT NOT NULL DEFAULT 'lexeme',
+  sort_order    INTEGER NOT NULL DEFAULT 0,
+  raw           TEXT NOT NULL DEFAULT '',
   created_at    TEXT NOT NULL,
   updated_at    TEXT NOT NULL
 );
@@ -86,6 +96,9 @@ CREATE TABLE IF NOT EXISTS places (
   notes         TEXT NOT NULL DEFAULT '',
   source_ids    TEXT NOT NULL DEFAULT '[]',
   extra         TEXT NOT NULL DEFAULT '{}',
+  dataset       TEXT NOT NULL DEFAULT '',
+  sort_order    INTEGER NOT NULL DEFAULT 0,
+  raw           TEXT NOT NULL DEFAULT '',
   created_at    TEXT NOT NULL,
   updated_at    TEXT NOT NULL
 );
@@ -101,6 +114,9 @@ CREATE TABLE IF NOT EXISTS concepts (
   concepticon     TEXT NOT NULL DEFAULT '',
   notes           TEXT NOT NULL DEFAULT '',
   extra           TEXT NOT NULL DEFAULT '{}',
+  dataset         TEXT NOT NULL DEFAULT '',
+  sort_order      INTEGER NOT NULL DEFAULT 0,
+  raw             TEXT NOT NULL DEFAULT '',
   created_at      TEXT NOT NULL,
   updated_at      TEXT NOT NULL
 );
@@ -127,6 +143,10 @@ CREATE TABLE IF NOT EXISTS records (
   written             INTEGER NOT NULL DEFAULT 1,
   note                TEXT NOT NULL DEFAULT '',
   extra               TEXT NOT NULL DEFAULT '{}',
+  dataset             TEXT NOT NULL DEFAULT '',
+  entry_kind          TEXT NOT NULL DEFAULT 'lexeme',
+  sort_order          INTEGER NOT NULL DEFAULT 0,
+  raw                 TEXT NOT NULL DEFAULT '',
   created_at          TEXT NOT NULL,
   updated_at          TEXT NOT NULL
 );
@@ -149,6 +169,8 @@ CREATE TABLE IF NOT EXISTS historical_features (
   sources     TEXT NOT NULL DEFAULT '[]',
   sort_order  INTEGER NOT NULL DEFAULT 0,
   extra       TEXT NOT NULL DEFAULT '{}',
+  dataset     TEXT NOT NULL DEFAULT '',
+  raw         TEXT NOT NULL DEFAULT '',
   created_at  TEXT NOT NULL,
   updated_at  TEXT NOT NULL
 );
@@ -171,6 +193,9 @@ CREATE TABLE IF NOT EXISTS historical_words (
   passage_index INTEGER NOT NULL DEFAULT 0,
   sort_order    INTEGER NOT NULL DEFAULT 0,
   extra         TEXT NOT NULL DEFAULT '{}',
+  dataset       TEXT NOT NULL DEFAULT '',
+  passage_anchor TEXT NOT NULL DEFAULT '',
+  raw           TEXT NOT NULL DEFAULT '',
   created_at    TEXT NOT NULL,
   updated_at    TEXT NOT NULL
 );
@@ -187,15 +212,22 @@ CREATE TABLE IF NOT EXISTS copy_entries (
 );
 
 CREATE INDEX IF NOT EXISTS idx_sources_scope      ON sources(scope);
+CREATE INDEX IF NOT EXISTS idx_sources_dataset    ON sources(dataset, sort_order);
 CREATE INDEX IF NOT EXISTS idx_places_kind        ON places(kind);
 CREATE INDEX IF NOT EXISTS idx_places_group       ON places("group");
+CREATE INDEX IF NOT EXISTS idx_places_dataset     ON places(dataset, sort_order);
+CREATE INDEX IF NOT EXISTS idx_concepts_dataset   ON concepts(dataset, sort_order);
 CREATE INDEX IF NOT EXISTS idx_records_place      ON records(place_id);
 CREATE INDEX IF NOT EXISTS idx_records_source     ON records(source_id);
 CREATE INDEX IF NOT EXISTS idx_records_concept    ON records(concept);
 CREATE INDEX IF NOT EXISTS idx_records_word       ON records(word);
+CREATE INDEX IF NOT EXISTS idx_records_dataset    ON records(dataset, sort_order);
+CREATE INDEX IF NOT EXISTS idx_records_entry_kind ON records(entry_kind);
 CREATE INDEX IF NOT EXISTS idx_histfeat_era       ON historical_features(era_id);
+CREATE INDEX IF NOT EXISTS idx_histfeat_dataset   ON historical_features(dataset, sort_order);
 CREATE INDEX IF NOT EXISTS idx_histword_history   ON historical_words(history_id);
 CREATE INDEX IF NOT EXISTS idx_histword_passage   ON historical_words(passage_index);
+CREATE INDEX IF NOT EXISTS idx_histword_dataset   ON historical_words(dataset, passage_index, sort_order);
 CREATE INDEX IF NOT EXISTS idx_audit_ts           ON audit_log(ts DESC);
 CREATE INDEX IF NOT EXISTS idx_audit_entity       ON audit_log(entity, entity_id);
 CREATE INDEX IF NOT EXISTS idx_copy_section       ON copy_entries(section, sort_order);

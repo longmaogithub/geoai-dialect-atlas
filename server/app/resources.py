@@ -9,6 +9,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from .datasets import ENTRY_KINDS
+
 
 @dataclass(frozen=True)
 class Field:
@@ -21,6 +23,7 @@ class Field:
     filterable: bool = False
     readonly: bool = False
     help: str = ""
+    options: tuple[str, ...] = ()  # 有取值范围时给管理界面渲染下拉框
 
     @property
     def is_json(self) -> bool:
@@ -67,6 +70,25 @@ def _timestamps() -> list[Field]:
     ]
 
 
+def _dataset() -> Field:
+    return Field(
+        "dataset",
+        "dataset",
+        "text",
+        "数据集",
+        filterable=True,
+        searchable=True,
+        help=(
+            "这一行来自仓库里的哪个数据文件：survey-supplement、lexicon-records、"
+            "survey-corpus-ext、historical-lexicon、atlas-data"
+        ),
+    )
+
+
+def _sort_order() -> Field:
+    return Field("sortOrder", "sort_order", "int", "文件内顺序", help="导出时按这个顺序写回文件")
+
+
 SOURCE_FIELDS = [
     Field("id", "id", "text", "来源编号", required=True),
     Field("scope", "scope", "text", "范围", filterable=True,
@@ -92,6 +114,12 @@ SOURCE_FIELDS = [
     Field("extra", "extra", "json", "其他字段"),
     Field("originalId", "original_id", "text", "原始编号",
           help="导出到仓库文件时使用的编号；留空则与 id 相同"),
+    Field("entryKind", "entry_kind", "text", "记录性质", filterable=True,
+          options=ENTRY_KINDS,
+          help="lexeme 词条（concept 是概念、word 是词形）；"
+               "character 字音（word 是单个汉字、phonetic 是读音、concept 是该字释义）"),
+    _dataset(),
+    _sort_order(),
 ] + _timestamps()
 
 PLACE_FIELDS = [
@@ -118,6 +146,8 @@ PLACE_FIELDS = [
     Field("notes", "notes", "text", "备注", searchable=True),
     Field("sourceIds", "source_ids", "list", "来源编号"),
     Field("extra", "extra", "json", "其他字段"),
+    _dataset(),
+    _sort_order(),
 ] + _timestamps()
 
 CONCEPT_FIELDS = [
@@ -131,16 +161,19 @@ CONCEPT_FIELDS = [
     Field("concepticon", "concepticon", "text", "Concepticon"),
     Field("notes", "notes", "text", "备注", searchable=True),
     Field("extra", "extra", "json", "其他字段"),
+    _dataset(),
+    _sort_order(),
 ] + _timestamps()
 
 RECORD_FIELDS = [
     Field("id", "id", "text", "记录编号", required=True),
     Field("placeId", "place_id", "text", "地点编号", searchable=True, filterable=True),
     Field("placeRef", "place_ref", "text", "地点原值", readonly=True),
-    Field("concept", "concept", "text", "概念", required=True, searchable=True, filterable=True),
+    Field("concept", "concept", "text", "概念", required=True, searchable=True, filterable=True,
+          help="词条填概念；字音填该字的释义"),
     Field("conceptId", "concept_id", "text", "概念编号", filterable=True),
     Field("word", "word", "text", "词形", searchable=True, filterable=True,
-          help="没有可索引汉字的记录可以留空"),
+          help="词条填词形；字音填单个汉字或 IDS 描述（如 ⿱十八）。没有可索引汉字的记录可以留空"),
     Field("formKey", "form_key", "text", "检索键", searchable=True),
     Field("phonetic", "phonetic", "text", "读音", searchable=True),
     Field("gloss", "gloss", "text", "释义", searchable=True),
@@ -156,6 +189,11 @@ RECORD_FIELDS = [
     Field("written", "written", "bool", "含汉字"),
     Field("note", "note", "text", "备注", searchable=True),
     Field("extra", "extra", "json", "其他字段"),
+    Field("entryKind", "entry_kind", "text", "记录性质", filterable=True,
+          options=ENTRY_KINDS,
+          help="lexeme 词条；character 字音。字音的 word 只能是单个汉字或 IDS 描述，且必须填读音"),
+    _dataset(),
+    _sort_order(),
 ] + _timestamps()
 
 HISTORICAL_FEATURE_FIELDS = [
@@ -178,6 +216,7 @@ HISTORICAL_FEATURE_FIELDS = [
     Field("sources", "sources", "list", "来源编号"),
     Field("sortOrder", "sort_order", "int", "排序"),
     Field("extra", "extra", "json", "其他字段"),
+    _dataset(),
 ] + _timestamps()
 
 HISTORICAL_WORD_FIELDS = [
@@ -197,7 +236,10 @@ HISTORICAL_WORD_FIELDS = [
     Field("formAliases", "form_aliases", "list", "字形检索别名"),
     Field("passageIndex", "passage_index", "int", "段落序号", filterable=True),
     Field("sortOrder", "sort_order", "int", "排序"),
+    Field("passageAnchor", "passage_anchor", "text", "段落定位词", searchable=True,
+          help="写在段落一级（source/era/date/quote/anchor/words）的定位词"),
     Field("extra", "extra", "json", "其他字段"),
+    _dataset(),
 ] + _timestamps()
 
 
@@ -209,7 +251,8 @@ RESOURCES: dict[str, Resource] = {
         fields=SOURCE_FIELDS,
         default_sort="id",
         aliases={"survey_period": "surveyPeriod", "publishedYear": "year", "parallels": "parallels"},
-        note="近现代语料来源与历史文献来源共用一张表，用 scope 区分。",
+        note="五个数据文件里的来源共用一张表，用 dataset 区分来自哪个文件；"
+             "entryKind 说明这个来源提供的是词条还是字音。",
     ),
     "places": Resource(
         name="places",
@@ -222,7 +265,8 @@ RESOURCES: dict[str, Resource] = {
             "coordSource": "coordSource",
             "groupUpstream": "extra:groupUpstream",
         },
-        note="kind=survey 为近现代调查点，kind=historical 为历史文献区域。",
+        note="kind=survey 为近现代调查点，kind=historical 为历史文献区域；"
+             "同一个地点在不同数据文件里各有一行，用 dataset 区分。",
     ),
     "concepts": Resource(
         name="concepts",
@@ -235,7 +279,7 @@ RESOURCES: dict[str, Resource] = {
     "records": Resource(
         name="records",
         table="records",
-        label="词条记录",
+        label="语料记录",
         fields=RECORD_FIELDS,
         default_sort="id",
         aliases={
@@ -246,7 +290,9 @@ RESOURCES: dict[str, Resource] = {
             "page": "locator",
             "formKey": "formKey",
         },
-        note="词形字段统一叫 word，导入时兼容 form / place / source / ipa / page。",
+        note="词条与字音共用一张表，用 entryKind 区分：词条的 word 是词形、concept 是概念；"
+             "字音的 word 是单个汉字或 IDS 描述、phonetic 是读音、concept 是该字释义。"
+             "词形字段统一叫 word，导入时兼容 form / place / source / ipa / page。",
     ),
     "historical-features": Resource(
         name="historical-features",
@@ -264,7 +310,8 @@ RESOURCES: dict[str, Resource] = {
         fields=HISTORICAL_WORD_FIELDS,
         default_sort="passage_index",
         aliases={"source": "sourceId", "word": "form", "historyId": "historyId"},
-        note="对应 data/historical-lexicon.json 的 passages[].words。",
+        note="对应 data/historical-lexicon.json 的 passages[].words；"
+             "段落一级的 source/era/date/quote/anchor 逐词保存，导出时再按段落序号还原。",
     ),
 }
 
@@ -293,6 +340,7 @@ def describe(resource: Resource) -> dict[str, Any]:
                 "filterable": f.filterable,
                 "readonly": f.readonly,
                 "help": f.help,
+                "options": list(f.options),
             }
             for f in resource.fields
         ],

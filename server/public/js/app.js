@@ -14,18 +14,25 @@
   };
 
   var COLUMNS = {
-    'sources': ['id', 'name', 'authors', 'year', 'kind', 'surveyPeriod', 'url'],
-    'places': ['id', 'name', 'province', 'city', 'county', 'group', 'region', 'precision', 'latitude', 'longitude'],
-    'concepts': ['id', 'name', 'english', 'gloss', 'number'],
-    'records': ['id', 'placeId', 'concept', 'word', 'phonetic', 'sourceId', 'locator', 'confidence'],
+    'sources': ['id', 'dataset', 'name', 'authors', 'year', 'kind', 'entryKind', 'surveyPeriod', 'url'],
+    'places': ['id', 'dataset', 'name', 'province', 'city', 'county', 'group', 'region', 'precision', 'latitude', 'longitude'],
+    'concepts': ['id', 'dataset', 'name', 'english', 'gloss', 'number'],
+    'records': ['id', 'dataset', 'entryKind', 'placeId', 'concept', 'word', 'phonetic', 'sourceId', 'locator', 'confidence'],
     'historical-features': ['id', 'eraName', 'kind', 'name', 'original', 'date', 'precision', 'sources'],
-    'historical-words': ['id', 'era', 'concept', 'form', 'sourceId', 'historyId', 'date']
+    'historical-words': ['id', 'era', 'concept', 'form', 'sourceId', 'historyId', 'date', 'passageAnchor']
   };
+
+  // 数据集与记录性质排在筛选栏最前面，其余按字段定义顺序
+  function filterRank(field) {
+    if (field.name === 'dataset') return 0;
+    if (field.name === 'entryKind') return 1;
+    return 2;
+  }
 
   var TABS = [
     { id: 'dashboard', label: '概览' },
     { id: 'places', label: '调查点' },
-    { id: 'records', label: '词条记录' },
+    { id: 'records', label: '语料记录' },
     { id: 'concepts', label: '概念' },
     { id: 'sources', label: '来源' },
     { id: 'historical-features', label: '历史要素' },
@@ -208,7 +215,8 @@
 
     var toolbar = el('div', { class: 'toolbar' });
     var searchable = resource.fields.filter(function (f) { return f.searchable; });
-    var filterable = resource.fields.filter(function (f) { return f.filterable; });
+    var filterable = resource.fields.filter(function (f) { return f.filterable; })
+      .sort(function (a, b) { return filterRank(a) - filterRank(b); });
     var searchInput = el('input', { placeholder: '搜索：' + searchable.map(function (f) { return f.label; }).join('、') });
     toolbar.appendChild(el('label', null, ['搜索', searchInput]));
 
@@ -359,6 +367,11 @@
         input = el('input', { type: 'checkbox', checked: !!value });
       } else if (field.type === 'list' || field.type === 'json') {
         input = el('textarea', { text: JSON.stringify(value === undefined ? (field.type === 'list' ? [] : {}) : value, null, 2) });
+      } else if (field.options && field.options.length) {
+        input = el('select', null, field.options.map(function (option) {
+          return el('option', { value: option, text: option });
+        }));
+        input.value = value === null || value === undefined ? '' : String(value);
       } else if (field.type === 'int' || field.type === 'float') {
         input = el('input', { type: 'number', step: field.type === 'int' ? '1' : 'any', value: value === null || value === undefined ? '' : value });
       } else {
@@ -439,7 +452,15 @@
   async function renderCopy(main) {
     var card = el('div', { class: 'card' });
     card.appendChild(el('h2', { text: '网站文案' }));
-    card.appendChild(el('p', { class: 'muted', text: '按点路径逐条保存，导出时还原为 data/site-copy.json 的嵌套结构。数组与对象按 JSON 编辑。' }));
+
+    var schema = null;
+    try {
+      schema = await API.get('/api/copy/schema');
+    } catch (err) {
+      main.appendChild(el('p', { class: 'error', text: err.message }));
+      return;
+    }
+    card.appendChild(el('p', { class: 'muted', text: '只开放站点实际读取的 ' + schema.total + ' 个键；站点没有读取的键原样保留并写回文件，这里标成只读。' }));
 
     var toolbar = el('div', { class: 'toolbar' });
     var sectionSelect = el('select');
@@ -448,13 +469,37 @@
     toolbar.appendChild(el('label', null, ['搜索', searchInput]));
     toolbar.appendChild(el('button', { class: 'primary', text: '查询', onclick: function () { load(); } }));
     toolbar.appendChild(el('div', { class: 'spacer' }));
-    toolbar.appendChild(el('button', { text: '新增文案', onclick: function () { openNewCopy(load); } }));
+    var fillButton = el('button', { text: '补齐缺失的键', onclick: fillMissing });
+    fillButton.hidden = true;
+    toolbar.appendChild(fillButton);
     toolbar.appendChild(el('button', { text: '整份 JSON', onclick: openCopyDocument }));
     card.appendChild(toolbar);
 
     var listBox = el('div', { class: 'copy-grid' });
     card.appendChild(listBox);
     main.appendChild(card);
+
+    function schemaKeys() {
+      return (schema.stringKeys || []).concat((schema.arrayKeys || []).map(function (a) { return a.key; }));
+    }
+
+    async function fillMissing() {
+      var missing = schemaKeys().filter(function (key) {
+        return !state.copy.items.some(function (item) { return item.key === key; });
+      });
+      if (!missing.length) { toast('没有缺失的键'); return; }
+      try {
+        for (var i = 0; i < missing.length; i += 1) {
+          var key = missing[i];
+          var isArray = (schema.arrayKeys || []).some(function (a) { return a.key === key; });
+          await API.post('/api/copy/entries', { key: key, value: isArray ? [] : '' });
+        }
+        toast('已补齐 ' + missing.length + ' 个键');
+        load();
+      } catch (err) {
+        toast(err.message, true);
+      }
+    }
 
     async function load() {
       try {
@@ -470,59 +515,54 @@
         });
         sectionSelect.value = current;
 
+        var missing = schemaKeys().filter(function (key) {
+          return !data.items.some(function (item) { return item.key === key; });
+        });
+        fillButton.hidden = !missing.length || !!searchInput.value.trim() || !!sectionSelect.value;
+
         clear(listBox);
         data.items.forEach(function (item) {
           var isText = item.valueType === 'string';
+          var editable = item.editable !== false;
           var input = isText
-            ? el('input', { value: item.value === null ? '' : String(item.value) })
-            : el('textarea', { text: JSON.stringify(item.value, null, 2) });
-          var desc = el('input', { value: item.description || '', placeholder: '说明（可选）' });
-          var row = el('div', { class: 'copy-item' }, [
-            el('header', null, [
-              el('span', { class: 'key', text: item.key }),
-              el('span', { class: 'muted', text: item.valueType }),
-              el('div', { class: 'spacer' }),
-              el('button', {
-                class: 'primary',
-                text: '保存',
-                onclick: async function () {
-                  var value;
-                  try {
-                    value = isText ? input.value : JSON.parse(input.value || 'null');
-                  } catch (err) {
-                    toast('JSON 格式有误：' + err.message, true);
-                    return;
-                  }
-                  try {
-                    await API.put('/api/copy/entries/' + encodeURIComponent(item.key), {
-                      value: value,
-                      description: desc.value
-                    });
-                    toast('已保存 ' + item.key);
-                    load();
-                  } catch (err) {
-                    toast(err.message, true);
-                  }
+            ? el('input', { value: item.value === null ? '' : String(item.value), disabled: !editable })
+            : el('textarea', { text: JSON.stringify(item.value, null, 2), disabled: !editable });
+          var desc = el('input', { value: item.description || '', placeholder: '说明（可选）', disabled: !editable });
+          var head = [
+            el('span', { class: 'key', text: item.key }),
+            el('span', { class: 'muted', text: item.valueType })
+          ];
+          if (item.label && item.label !== item.key) head.push(el('span', { class: 'muted', text: item.label }));
+          head.push(el('div', { class: 'spacer' }));
+          if (editable) {
+            head.push(el('button', {
+              class: 'primary',
+              text: '保存',
+              onclick: async function () {
+                var value;
+                try {
+                  value = isText ? input.value : JSON.parse(input.value || 'null');
+                } catch (err) {
+                  toast('JSON 格式有误：' + err.message, true);
+                  return;
                 }
-              }),
-              el('button', {
-                class: 'ghost danger',
-                text: '删除',
-                onclick: async function () {
-                  if (!window.confirm('删除文案 ' + item.key + '？')) return;
-                  try {
-                    await API.del('/api/copy/entries/' + encodeURIComponent(item.key));
-                    toast('已删除');
-                    load();
-                  } catch (err) {
-                    toast(err.message, true);
-                  }
+                try {
+                  await API.put('/api/copy/entries/' + encodeURIComponent(item.key), {
+                    value: value,
+                    description: desc.value
+                  });
+                  toast('已保存 ' + item.key);
+                  load();
+                } catch (err) {
+                  toast(err.message, true);
                 }
-              })
-            ]),
-            input,
-            desc
-          ]);
+              }
+            }));
+          } else {
+            head.push(el('span', { class: 'muted', text: '站点未读取，只读' }));
+          }
+          var row = el('div', { class: 'copy-item' }, [el('header', null, head), input, desc]);
+          if (item.note) row.appendChild(el('small', { class: 'muted', text: item.note }));
           listBox.appendChild(row);
         });
         if (!data.items.length) listBox.appendChild(el('p', { class: 'muted', text: '没有符合条件的文案' }));
@@ -532,37 +572,6 @@
     }
 
     load();
-  }
-
-  function openNewCopy(done) {
-    var keyInput = el('input', { placeholder: '例如 site.tagline 或 footer.note' });
-    var typeSelect = el('select', null, [
-      el('option', { value: 'string', text: '文本' }),
-      el('option', { value: 'array', text: '数组（JSON）' }),
-      el('option', { value: 'object', text: '对象（JSON）' })
-    ]);
-    var valueInput = el('textarea', { placeholder: '文本直接填写；数组与对象按 JSON 填写' });
-    var descInput = el('input', { placeholder: '说明（可选）' });
-    var form = clear(document.getElementById('modal-form'));
-    form.appendChild(el('label', { class: 'field' }, [el('span', { text: '键 *' }), keyInput]));
-    form.appendChild(el('label', { class: 'field' }, [el('span', { text: '类型' }), typeSelect]));
-    form.appendChild(el('label', { class: 'field' }, [el('span', { text: '内容' }), valueInput]));
-    form.appendChild(el('label', { class: 'field' }, [el('span', { text: '说明' }), descInput]));
-
-    document.getElementById('modal-title').textContent = '新增文案';
-    modalState = {
-      custom: async function () {
-        var key = keyInput.value.trim();
-        if (!key) throw new Error('键不能为空');
-        var value;
-        if (typeSelect.value === 'string') value = valueInput.value;
-        else value = JSON.parse(valueInput.value || (typeSelect.value === 'array' ? '[]' : '{}'));
-        await API.post('/api/copy/entries', { key: key, value: value, description: descInput.value });
-        toast('已新增 ' + key);
-        done();
-      }
-    };
-    document.getElementById('modal').hidden = false;
   }
 
   async function openCopyDocument() {
@@ -708,25 +717,27 @@
   async function renderPublish(main) {
     var card = el('div', { class: 'card' });
     card.appendChild(el('h2', { text: '发布到仓库' }));
-    card.appendChild(el('p', { class: 'muted', text: '把当前数据导出成仓库形态的 JSON。默认写入发布目录，已存在的文件不改写；需要覆盖时勾选「允许覆盖」。' }));
+    card.appendChild(el('p', { class: 'muted', text: '把当前数据按仓库文件的原样排版导出。默认写入发布目录，已存在的文件不改写；需要覆盖时勾选「允许覆盖」。预览里会标出导出结果与仓库现有文件是否完全一致。' }));
 
     var statusBox = el('div');
     card.appendChild(statusBox);
 
-    var targets = ['survey-corpus', 'historical-atlas', 'historical-lexicon', 'site-copy', 'site-config'];
-    var targetLabels = {
-      'survey-corpus': 'survey-corpus.json（近现代语料）',
-      'historical-atlas': 'historical-atlas.json（历史要素）',
-      'historical-lexicon': 'historical-lexicon.json（历史词例，仓库已有）',
-      'site-copy': 'site-copy.json（网站文案，工单 T3 维护）',
-      'site-config': 'site-config.js（站点接口地址）'
-    };
+    var status = null;
+    try {
+      status = await API.get('/api/publish/status');
+    } catch (err) {
+      statusBox.appendChild(el('p', { class: 'error', text: err.message }));
+      return;
+    }
+
+    var info = status.targetInfo || [];
+    var targets = info.map(function (item) { return item.target; });
     var checks = {};
     var list = el('div', { class: 'checkbox-list' });
-    targets.forEach(function (name) {
-      var box = el('input', { type: 'checkbox', checked: name !== 'historical-lexicon' && name !== 'site-copy' });
-      checks[name] = box;
-      list.appendChild(el('label', null, [box, targetLabels[name]]));
+    info.forEach(function (item) {
+      var box = el('input', { type: 'checkbox', checked: item.target !== 'site-config' });
+      checks[item.target] = box;
+      list.appendChild(el('label', null, [box, item.file + '（' + item.label + '）']));
     });
     card.appendChild(el('h3', { text: '发布内容' }));
     card.appendChild(list);
@@ -755,7 +766,7 @@
           try {
             var data = await API.post('/api/publish/preview', { targets: selected() });
             resultBox.textContent = data.files.map(function (f) {
-              return f.name + '（' + f.bytes + ' 字节，已存在：' + (f.exists ? '是' : '否') + '）\n' + f.preview.slice(0, 800) + '\n';
+              return f.name + '（' + f.bytes + ' 字节，与仓库现有文件一致：' + (f.sameAsRepo ? '是' : '否') + '）\n' + f.preview.slice(0, 800) + '\n';
             }).join('\n');
           } catch (err) {
             toast(err.message, true);
@@ -790,14 +801,9 @@
       return targets.filter(function (name) { return checks[name].checked; });
     }
 
-    try {
-      var status = await API.get('/api/publish/status');
-      statusBox.appendChild(el('p', { class: 'muted', text: '默认输出目录：' + status.outputDir }));
-      statusBox.appendChild(el('p', { class: 'muted', text: '仓库数据目录：' + status.dataDir }));
-      statusBox.appendChild(el('p', { class: 'muted', text: 'GitHub 提交：' + (status.github.configured ? '已配置 ' + status.github.repo + '@' + status.github.branch : '未配置令牌，勾选后只做演练') }));
-    } catch (err) {
-      statusBox.appendChild(el('p', { class: 'error', text: err.message }));
-    }
+    statusBox.appendChild(el('p', { class: 'muted', text: '默认输出目录：' + status.outputDir }));
+    statusBox.appendChild(el('p', { class: 'muted', text: '仓库数据目录：' + status.dataDir }));
+    statusBox.appendChild(el('p', { class: 'muted', text: 'GitHub 提交：' + (status.github.configured ? '已配置 ' + status.github.repo + '@' + status.github.branch : '未配置令牌，勾选后只做演练') }));
   }
 
   // ------------------------------------------------------------------ 启动

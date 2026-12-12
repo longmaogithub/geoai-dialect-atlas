@@ -12,6 +12,41 @@ from .config import get_settings
 
 SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
 
+# 建表语句用 CREATE TABLE IF NOT EXISTS，已有库不会补列，这里把后加的列补齐。
+ADDED_COLUMNS: dict[str, list[tuple[str, str]]] = {
+    "sources": [
+        ("dataset", "TEXT NOT NULL DEFAULT ''"),
+        ("entry_kind", "TEXT NOT NULL DEFAULT 'lexeme'"),
+        ("sort_order", "INTEGER NOT NULL DEFAULT 0"),
+        ("raw", "TEXT NOT NULL DEFAULT ''"),
+    ],
+    "places": [
+        ("dataset", "TEXT NOT NULL DEFAULT ''"),
+        ("sort_order", "INTEGER NOT NULL DEFAULT 0"),
+        ("raw", "TEXT NOT NULL DEFAULT ''"),
+    ],
+    "concepts": [
+        ("dataset", "TEXT NOT NULL DEFAULT ''"),
+        ("sort_order", "INTEGER NOT NULL DEFAULT 0"),
+        ("raw", "TEXT NOT NULL DEFAULT ''"),
+    ],
+    "records": [
+        ("dataset", "TEXT NOT NULL DEFAULT ''"),
+        ("entry_kind", "TEXT NOT NULL DEFAULT 'lexeme'"),
+        ("sort_order", "INTEGER NOT NULL DEFAULT 0"),
+        ("raw", "TEXT NOT NULL DEFAULT ''"),
+    ],
+    "historical_features": [
+        ("dataset", "TEXT NOT NULL DEFAULT ''"),
+        ("raw", "TEXT NOT NULL DEFAULT ''"),
+    ],
+    "historical_words": [
+        ("dataset", "TEXT NOT NULL DEFAULT ''"),
+        ("passage_anchor", "TEXT NOT NULL DEFAULT ''"),
+        ("raw", "TEXT NOT NULL DEFAULT ''"),
+    ],
+}
+
 
 def now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
@@ -42,15 +77,27 @@ def session(db_path: Path | None = None) -> Iterator[sqlite3.Connection]:
         conn.close()
 
 
+def migrate(conn: sqlite3.Connection) -> None:
+    """给已有的库补上后加的列。"""
+    for table, columns in ADDED_COLUMNS.items():
+        existing = {row["name"] for row in conn.execute(f'PRAGMA table_info("{table}")')}
+        if not existing:
+            continue
+        for name, ddl in columns:
+            if name not in existing:
+                conn.execute(f'ALTER TABLE "{table}" ADD COLUMN "{name}" {ddl}')
+
+
 def init_schema(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+    migrate(conn)
     conn.execute(
         "INSERT INTO meta(key, value) VALUES('data_version', '1') "
         "ON CONFLICT(key) DO NOTHING"
     )
     conn.execute(
-        "INSERT INTO meta(key, value) VALUES('schema_version', '1') "
-        "ON CONFLICT(key) DO NOTHING"
+        "INSERT INTO meta(key, value) VALUES('schema_version', '2') "
+        "ON CONFLICT(key) DO UPDATE SET value = excluded.value"
     )
 
 

@@ -13,7 +13,7 @@
 - 批量导入导出：每个资源都能导出 JSON 与 CSV，也能按 JSON 或 CSV 导入（新增/更新、整体替换、演练三种方式）。
 - 网站文案：按点路径逐条编辑或整份替换，导出时还原成 `data/site-copy.json` 的嵌套结构。
 - 变更记录：每次写操作留一条审计记录，保存修改前后的差异，可按对象、动作、操作人筛选。
-- 发布：把当前数据导出成仓库形态的 JSON；默认不覆盖已存在的文件，可选通过 GitHub API 提交到仓库。
+- 发布：把当前数据写回站点实际使用的全部五个数据文件，未改动时导出结果与仓库文件逐字节一致；默认不覆盖已存在的文件，可选通过 GitHub API 提交到仓库。
 - 与静态站对接：提供只读公开接口，站点优先请求后台，失败回退到仓库内 JSON。
 
 ## 目录结构
@@ -39,6 +39,7 @@ server/
 ├── public/                管理界面（index.html、css、js，无构建步骤）
 ├── scripts/
 │   ├── init_db.py         初始化数据库
+│   ├── diff_export.py     发布前自检：导出结果与仓库文件比对
 │   └── verify_api.py      端到端验证
 ├── tests/test_api.py      自动化测试
 ├── requirements.txt
@@ -63,9 +64,17 @@ cd server && python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 浏览器打开 `http://127.0.0.1:8000/` 进入管理界面；接口文档在 `http://127.0.0.1:8000/api/docs`。
 
-`init_db.py` 会导入 `data/survey-supplement.json`（25 个调查点、203 个概念、4,302 条词例）、
-`data/historical-lexicon.json`（18 条历史词例）、`data/atlas-data.js`（25 条历史要素），
-并在仓库里没有 `data/site-copy.json` 时写入一份内置默认文案。
+`init_db.py` 会导入站点实际使用的全部五个数据文件，每个文件对应一个数据集：
+
+| 数据集 | 文件 | 内容 |
+| --- | --- | --- |
+| `survey-supplement` | `data/survey-supplement.json` | 刘俐李等《核心词·特征词集》 |
+| `lexicon-records` | `data/lexicon-records.json` | 北大《汉语方言词汇》与历史词例 |
+| `survey-corpus-ext` | `data/survey-corpus-ext.json` | 近现代补充语料最终版 |
+| `historical-lexicon` | `data/historical-lexicon.json` | 历史文献词例 |
+| `atlas-data` | `data/atlas-data.js` | 历史图层 |
+
+同时导入 `data/site-copy.json` 的网站文案；仓库里没有这个文件时写入一份内置默认文案。
 `python server/scripts/init_db.py --reset` 会先清空语料与文案再重新导入。
 
 ## 环境变量
@@ -197,21 +206,27 @@ async function loadCopy() {
 
 ## 发布
 
-`POST /api/publish` 把数据库内容导出成仓库形态的文件：
+`POST /api/publish` 把数据库内容写回站点实际使用的全部五个数据文件，外加文案与站点配置：
 
 | 目标 | 文件 | 说明 |
 | --- | --- | --- |
-| `survey-corpus` | `survey-corpus.json` | 近现代语料，新文件 |
-| `historical-atlas` | `historical-atlas.json` | 历史要素，新文件 |
-| `historical-lexicon` | `historical-lexicon.json` | 仓库已有文件，默认不改写 |
-| `site-copy` | `site-copy.json` | 工单 T3 维护，默认不改写 |
-| `site-config` | `site-config.js` | 后台自己维护 |
+| `survey-supplement` | `survey-supplement.json` | 近现代补充语料（刘俐李等） |
+| `lexicon-records` | `lexicon-records.json` | 词语时空检索数据（北大词表与历史词例） |
+| `survey-corpus-ext` | `survey-corpus-ext.json` | 近现代补充语料最终版 |
+| `historical-lexicon` | `historical-lexicon.json` | 历史文献词例 |
+| `atlas-data` | `atlas-data.js` | 历史图层 |
+| `site-copy` | `site-copy.json` | 网站文案 |
+| `site-config` | `site-config.js` | 后台自己维护，按 `ATLAS_PUBLIC_BASE_URL` 生成 |
+
+导出以导入时保存的原始行为底稿，只覆盖被改动的字段，字段顺序、空值与数值类型都跟原文件一致；
+后台新填、原文件里没有的字段会补写在行尾。因此数据库没有改动时，导出结果与仓库里的文件逐字节一致。
 
 规则：
 
 - 默认写到 `ATLAS_PUBLISH_DIR`（`server/var/publish/data`），不会碰仓库里的现有文件。
 - 目标文件已存在且没有传 `overwrite: true` 时跳过，并在返回结果里注明原因。
 - `dryRun: true` 只计算不写文件。
+- `POST /api/publish/preview` 返回的 `sameAsRepo` 说明导出结果与仓库里的现有文件是否完全一致。
 - `github.commit: true` 时用 GitHub Contents API 提交到 `ATLAS_GITHUB_BRANCH`，
   令牌只从 `ATLAS_GITHUB_TOKEN` 读取；没有令牌时自动改为演练，不会报错。
 
@@ -297,29 +312,40 @@ cd server && ATLAS_ADMIN_PASSWORD='DevPass!2026' \
 python server/scripts/verify_api.py --base-url http://127.0.0.1:8000 \
   --username admin --password 'DevPass!2026'
 
-# 4. 自动化测试
+# 4. 发布前自检：把库里的数据导出成文件，与仓库里的现有文件比对（只读，不写任何文件）
+python server/scripts/diff_export.py
+
+# 5. 自动化测试
 python -m unittest discover -s server/tests
 ```
 
+`diff_export.py` 默认比对全部七个发布目标；`--target` 可以只看其中几个（可重复），
+`--verbose` 列出每一条有差异的条目编号，`--json` 只输出 JSON。退出码 0 表示全部一致。
+它连的是 `ATLAS_DB_PATH` 指向的数据库，导出的内容与 `POST /api/publish` 写出的文件完全相同。
+
 结果：
 
-- 初始化导入：`sources=28，places=36，concepts=203，records=4302，historicalWords=18，historicalFeatures=26，copyEntries=16`
-- 端到端验证：**49 项全部通过**
-- 自动化测试：**10 个用例全部通过**（含外键留空的回归用例）
+- 初始化导入：`sources=184，places=594，concepts=1112，records=33518，historicalWords=213，historicalFeatures=133，copyEntries=118`
+- 端到端验证：**80 项全部通过**
+- 导出自检：**七个目标全部与仓库文件一致**
+- 自动化测试：**16 个用例全部通过**（含外键留空的回归用例）
 
 `verify_api.py` 覆盖的内容与结果：
 
 | 类别 | 检查项 | 结果 |
 | --- | --- | --- |
-| 未授权访问 | 未登录读取词条、新增词条、读取变更记录均返回 401；公开接口无需登录 | 通过 |
+| 未授权访问 | 未登录读取词条、新增词条、读取变更记录、读取发布状态均返回 401；公开接口无需登录 | 通过 |
 | 登录 | 正确口令登录、错误口令 401、读取当前身份 | 通过 |
+| 发布前自检 | 发布目标覆盖全部数据文件、导出结果与仓库文件逐字节一致、站点配置按接口地址生成 | 通过 |
 | 来源 | 新增、重复编号 409、修改、读取、关键词搜索 | 通过 |
 | 调查点 | 新增、按方言大区与精度筛选 | 通过 |
 | 词条记录 | 新增、引用不存在的地点 400、搜索、修改 | 通过 |
+| 词条与字音 | 多字词形不能存成字音、字音必须填读音、新增字音记录、按性质筛选、词语时空检索数据已导入 | 通过 |
 | 历史要素与词例 | 新增、按时期筛选 | 通过 |
-| 网站文案 | 读取条目、新增、修改、整份结构、删除 | 通过 |
+| 网站文案 | 只有站点读取的键可以编辑、类型写错 400、站点要用的键不能删、非站点键不能单条修改、整份替换保留多余键、删除多余键后恢复原样 | 通过 |
 | 导入导出 | 导出 JSON、导出 CSV、CSV 演练导入、JSON 导入新增、导入后读取、导出整包、整包演练 | 通过 |
-| 发布 | 预览、写出文件、内容包含语料、默认不覆盖、显式允许时覆盖 | 通过 |
+| 发布 | 未知目标 400、预览、写出文件、写出的文件与仓库文件一致、默认不覆盖、显式允许时覆盖；改一条记录后只有这一条不同，改回后重新一致 | 通过 |
+| 公开接口 | 默认数据集、可切换数据集、未知数据集 400 | 通过 |
 | 变更记录 | 按对象查询到对应记录 | 通过 |
 | 清理与注销 | 逐项删除、删除后 404、注销、注销后令牌 401 | 通过 |
 | 限流 | 连续 12 次失败登录，第 9 次起返回 429 | 通过 |
@@ -377,5 +403,9 @@ curl -s http://127.0.0.1:8000/api/public/copy | head -c 120                     
 
 - 登录限流按进程内存统计，多进程部署时每个进程各算一份；需要全局限流时在反向代理层再加一层。
 - 搜索用 SQL `LIKE` 子串匹配，没有做分词与拼音检索；词表规模到十万级仍可用，再大需要换检索引擎。
-- `data/lexicon-records.json`（2.2 万条检索数据）是构建产物，没有纳入后台，仍由 `analysis/build_lexicon.py` 生成。
-- 导出的 `survey-corpus.json` 用的是工单 T2 的 schema，与现有 `data/survey-supplement.json` 的字段名不同，两者并存。
+- `data/lexicon-records.json` 已纳入后台管理；重新生成它仍用 `analysis/build_lexicon.py`，
+  重新导入后后台里的数据以导入结果为准。
+- 数据文件在仓库里是 CRLF 行尾。导出的文本统一用 `\n`，写文件时由 Python 按平台换行：
+  在 Windows 上写出的文件与仓库文件逐字节一致，在 Linux 上写出的会是 LF，需要 `git` 自行处理行尾。
+  `diff_export.py` 与 `/api/publish/preview` 的 `sameAsRepo` 比较的是按平台归一化后的文本，不是原始字节。
+- 后台新增的字段如果原文件里没有，会补写在行尾；导出时不会重排原文件已有的键顺序。

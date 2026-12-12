@@ -1,30 +1,46 @@
-"""导出：把数据库内容写成仓库里的 JSON 形态。
+"""导出：把数据库内容写回仓库里的数据文件。
 
-两套字段名：
-- api 模式：与后台接口一致，编号即库内编号，导出后再导入可以无损往返；
-- repo 模式：与仓库现有文件一致（工单 T2 的 schema、atlas-data.js、
-  historical-lexicon.json、site-copy.json），用于发布到静态站。
+每个数据文件对应一个数据集（见 datasets.py）。导出时以 raw 列保存的原始行作底稿，
+只覆盖被改动的字段：字段顺序、空值与数值类型都跟原文件一致，因此「导出 → 与原文件
+比对」应当只有被改过的条目不同。
+
+另有两套只读视图供公开接口使用：
+- build_corpus / build_historical_atlas / build_historical_lexicon：站点优先请求后台时
+  用的 JSON，字段名与仓库文件一致；
+- build_bundle：后台接口形态的全量导出，导入时按资源名逐个回灌。
 """
 
 from __future__ import annotations
 
 import json
 import sqlite3
-from datetime import date
 from typing import Any
 
 from . import copy_store
 from .config import Settings, get_settings
+from .datasets import (
+    ATLAS_DATA,
+    DATASETS,
+    HISTORICAL_LEXICON,
+    KEY_MAPS,
+    LEXICON_RECORDS,
+    SURVEY_CORPUS_EXT,
+    SURVEY_SUPPLEMENT,
+    dump_document,
+    file_id,
+    resource_of,
+    same_value,
+)
 from .db import get_meta, now_iso
 from .repository import list_rows
 from .resources import RESOURCES
 
-CORPUS_META_TITLE = "近现代汉语方言补充语料"
+# --------------------------------------------------------------------------- 旧字段名视图
 
 
 def _rows(conn: sqlite3.Connection, resource_name: str, **kwargs: Any) -> list[dict[str, Any]]:
     resource = RESOURCES[resource_name]
-    items, _ = list_rows(conn, resource, limit=100000, offset=0, **kwargs)
+    items, _ = list_rows(conn, resource, limit=1000000, offset=0, **kwargs)
     return items
 
 
@@ -44,12 +60,10 @@ def _extra(item: dict[str, Any], used: set[str]) -> dict[str, Any]:
     return {k: v for k, v in item.items() if k not in used}
 
 
-# --------------------------------------------------------------------------- 语料
-
-
 def _source_repo(item: dict[str, Any]) -> dict[str, Any]:
     used = {
-        "id", "originalId", "scope", "createdAt", "updatedAt", "extra",
+        "id", "originalId", "scope", "createdAt", "updatedAt", "extra", "dataset",
+        "entryKind", "sortOrder",
         "name", "authors", "year", "publisher", "locator", "url", "doi", "license",
         "kind", "surveyPeriod", "edition", "detail", "short", "origin", "confidence",
         "notes", "parallels",
@@ -79,10 +93,10 @@ def _source_repo(item: dict[str, Any]) -> dict[str, Any]:
 
 def _place_repo(item: dict[str, Any]) -> dict[str, Any]:
     used = {
-        "id", "createdAt", "updatedAt", "extra", "name", "nameUpstream", "kind", "adminPath",
-        "province", "city", "county", "town", "village", "latitude", "longitude", "precision",
-        "coordSource", "group", "region", "subregion", "glottocode", "surveyYear", "notes",
-        "sourceIds",
+        "id", "createdAt", "updatedAt", "extra", "dataset", "sortOrder", "name", "nameUpstream",
+        "kind", "adminPath", "province", "city", "county", "town", "village", "latitude",
+        "longitude", "precision", "coordSource", "group", "region", "subregion", "glottocode",
+        "surveyYear", "notes", "sourceIds",
     }
     payload = {
         "id": item["id"],
@@ -113,9 +127,10 @@ def _place_repo(item: dict[str, Any]) -> dict[str, Any]:
 
 def _record_repo(item: dict[str, Any]) -> dict[str, Any]:
     used = {
-        "id", "createdAt", "updatedAt", "extra", "placeId", "placeRef", "concept", "conceptId",
-        "word", "formKey", "phonetic", "gloss", "sourceId", "sourceRef", "locator", "confidence",
-        "era", "type", "originalId", "sourceLine", "originalCharacters", "written", "note",
+        "id", "createdAt", "updatedAt", "extra", "dataset", "entryKind", "sortOrder",
+        "placeId", "placeRef", "concept", "conceptId", "word", "formKey", "phonetic",
+        "gloss", "sourceId", "sourceRef", "locator", "confidence", "era", "type",
+        "originalId", "sourceLine", "originalCharacters", "written", "note",
     }
     payload = {
         "id": item["id"],
@@ -141,192 +156,286 @@ def _record_repo(item: dict[str, Any]) -> dict[str, Any]:
     return _clean(payload, keep_empty={"id", "concept", "word"})
 
 
-def _concept_repo(item: dict[str, Any]) -> dict[str, Any]:
-    used = {
-        "id", "createdAt", "updatedAt", "extra", "name", "number", "parameterId", "english",
-        "gloss", "originalGloss", "concepticon", "notes",
-    }
-    payload = {
-        "id": item["id"],
-        "name": item.get("name", ""),
-        "number": item.get("number"),
-        "parameterId": item.get("parameterId", ""),
-        "english": item.get("english", ""),
-        "gloss": item.get("gloss", ""),
-        "originalGloss": item.get("originalGloss", ""),
-        "concepticon": item.get("concepticon", ""),
-        "notes": item.get("notes", ""),
-    }
-    payload.update(_extra(item, used))
-    return _clean(payload, keep_empty={"id", "name"})
+# --------------------------------------------------------------------------- 数据集文件
 
 
-def build_corpus(conn: sqlite3.Connection) -> dict[str, Any]:
-    sources = _rows(conn, "sources", filters={"scope": "modern"})
-    places = _rows(conn, "places", filters={"kind": "survey"})
-    concepts = _rows(conn, "concepts")
-    records = _rows(conn, "records")
-    return {
-        "meta": {
-            "title": CORPUS_META_TITLE,
-            "builtAt": date.today().isoformat(),
-            "generatedBy": "server 发布接口",
-            "crs": "WGS84",
-            "counts": {
-                "sources": len(sources),
-                "places": len(places),
-                "concepts": len(concepts),
-                "records": len(records),
-            },
-        },
-        "sources": {
-            (item.get("originalId") or item["id"]): _source_repo(item) for item in sources
-        },
-        "places": [_place_repo(item) for item in places],
-        "concepts": [_concept_repo(item) for item in concepts],
-        "records": [_record_repo(item) for item in records],
-    }
+def dataset_meta(conn: sqlite3.Connection, dataset: str) -> dict[str, Any]:
+    raw = get_meta(conn, f"dataset:{dataset}", "")
+    if not raw:
+        raise LookupError(f"库里没有 {dataset} 的导入信息，请先执行导入")
+    try:
+        return json.loads(raw)
+    except ValueError as exc:  # pragma: no cover - 只会发生在人工改库之后
+        raise LookupError(f"{dataset} 的导入信息已损坏，请重新导入") from exc
 
 
-# --------------------------------------------------------------------------- 历史
+def _dataset_rows(
+    conn: sqlite3.Connection, resource_name: str, dataset: str
+) -> list[dict[str, Any]]:
+    resource = RESOURCES[resource_name]
+    items, _ = list_rows(
+        conn,
+        resource,
+        filters={"dataset": dataset},
+        limit=1000000,
+        offset=0,
+        include_raw=True,
+    )
+    return sorted(items, key=lambda item: (item.get("sortOrder") or 0, item["id"]))
+
+
+def _export_value(
+    dataset: str, key_map: dict[str, str], item: dict[str, Any], key: str
+) -> Any:
+    target = key_map.get(key)
+    if target is None:
+        return item.get(key)  # schema 之外的字段，落在 extra 里
+    if target == "#id":
+        return file_id(dataset, item.get("id", ""))
+    if target == "#place":
+        return file_id(dataset, item.get("placeId") or item.get("placeRef") or "")
+    if target == "#source":
+        return file_id(dataset, item.get("sourceId") or item.get("sourceRef") or "")
+    if target in {"#sourceIds", "#sources"}:
+        field = "sourceIds" if target == "#sourceIds" else "sources"
+        return [file_id(dataset, str(value)) for value in (item.get(field) or [])]
+    return item.get(target)
+
+
+def _default_keys(key_map: dict[str, str]) -> list[str]:
+    """键映射里每个目标只保留第一次出现的写法，避免别名重复写进文件。"""
+    seen: set[str] = set()
+    keys: list[str] = []
+    for key, target in key_map.items():
+        if target in seen:
+            continue
+        seen.add(target)
+        keys.append(key)
+    return keys
+
+
+def _is_blank(value: Any) -> bool:
+    """没填的字段不写进文件：None、空串、空集合与布尔假值都算没填。"""
+    return value is None or value is False or value == "" or value == [] or value == {}
+
+
+def _extra_keys(key_map: dict[str, str], key_order: list[str]) -> list[str]:
+    """原文件里可能没有、后台却能填的键。
+
+    先按文件里最常见的键顺序，再补上映射里的默认写法；编号与引用（# 开头）是结构
+    字段，原文件没有就不补——例如来源与调查点在文件里以对象的键作为编号。
+    """
+    result: list[str] = []
+    seen: set[str] = set()
+    for key in list(key_order) + _default_keys(key_map):
+        target = key_map.get(key, key)
+        if isinstance(target, str) and target.startswith("#"):
+            continue
+        if target in seen:
+            continue
+        seen.add(target)
+        result.append(key)
+    return result
+
+
+def _export_row(
+    dataset: str,
+    key_map: dict[str, str],
+    item: dict[str, Any],
+    key_order: list[str],
+) -> Any:
+    """以导入时的原始行为底稿，只覆盖被改动的字段。"""
+    raw = item.get("_raw") or ""
+    parsed: Any = None
+    if raw:
+        try:
+            parsed = json.loads(raw)
+        except ValueError:
+            parsed = None
+
+    if isinstance(parsed, dict):
+        row: dict[str, Any] = {}
+        covered: set[str] = set()
+        for key, base_value in parsed.items():
+            value = _export_value(dataset, key_map, item, key)
+            row[key] = base_value if same_value(value, base_value) else value
+            covered.add(key_map.get(key, key))
+        # 原文件里没有、后台新填的字段要补写进去，否则后台改过等于没改
+        for key in _extra_keys(key_map, key_order):
+            target = key_map.get(key, key)
+            if key in row or target in covered:
+                continue
+            value = _export_value(dataset, key_map, item, key)
+            if _is_blank(value):
+                continue
+            if target == "kind" and same_value(value, DATASETS[dataset].get("placeKind")):
+                continue  # 导入时补的默认值，文件里本来就不写这个键
+            row[key] = value
+            covered.add(target)
+        return row
+    if isinstance(parsed, list):
+        # atlas-data.js 的来源写成 [名称, 链接]
+        return [item.get("name", ""), item.get("url", "")]
+
+    # 后台新增的行：按这个数据集里最常见的键顺序写，空值不写
+    row = {}
+    for key in key_order or _default_keys(key_map):
+        value = _export_value(dataset, key_map, item, key)
+        if value in ("", None, [], {}):
+            continue
+        row[key] = value
+    return row
+
+
+def _build_flat_collection(
+    conn: sqlite3.Connection, dataset: str, collection: str, meta: dict[str, Any]
+) -> Any:
+    resource_name = resource_of(dataset, collection)
+    key_map = KEY_MAPS.get(dataset, {}).get(resource_name, {})
+    key_order = meta.get("keyOrder", {}).get(resource_name, [])
+    rows = _dataset_rows(conn, resource_name, dataset)
+    built = [_export_row(dataset, key_map, item, key_order) for item in rows]
+    if meta.get("shapes", {}).get(collection) == "dict":
+        return {
+            file_id(dataset, item["id"]): row for item, row in zip(rows, built)
+        }
+    return built
+
+
+def _build_passages(
+    conn: sqlite3.Connection, dataset: str, meta: dict[str, Any]
+) -> list[dict[str, Any]]:
+    key_map = KEY_MAPS[dataset]["historical-words"]
+    key_order = meta.get("keyOrder", {}).get("historical-words", [])
+    words = _dataset_rows(conn, "historical-words", dataset)
+    grouped: dict[int, list[dict[str, Any]]] = {}
+    for item in words:
+        grouped.setdefault(int(item.get("passageIndex") or 0), []).append(item)
+
+    passage_keys = meta.get("passageKeys", [])
+    result: list[dict[str, Any]] = []
+    for index in sorted(grouped):
+        items = sorted(
+            grouped[index], key=lambda item: (item.get("sortOrder") or 0, item["id"])
+        )
+        first = items[0]
+        anchor = first.get("passageAnchor") or ""
+        order = list(
+            passage_keys[index]
+            if index < len(passage_keys)
+            else ["source", "era", "date", "quote", "words"]
+        )
+        values: dict[str, Any] = {
+            "source": file_id(dataset, first.get("sourceId") or first.get("sourceRef") or ""),
+            "era": first.get("era", ""),
+            "date": first.get("date", ""),
+            "quote": first.get("quote", ""),
+            "anchor": anchor,
+            "words": [_export_row(dataset, key_map, item, key_order) for item in items],
+        }
+        if anchor and "anchor" not in order:
+            position = order.index("words") if "words" in order else len(order)
+            order.insert(position, "anchor")
+        if not anchor and "anchor" in order:
+            order.remove("anchor")
+        result.append({key: values[key] for key in order if key in values})
+    return result
+
+
+def _build_eras(
+    conn: sqlite3.Connection, dataset: str, meta: dict[str, Any]
+) -> list[dict[str, Any]]:
+    key_map = KEY_MAPS[dataset]["historical-features"]
+    key_order = meta.get("keyOrder", {}).get("historical-features", [])
+    features = _dataset_rows(conn, "historical-features", dataset)
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for item in features:
+        grouped.setdefault(str(item.get("eraId") or ""), []).append(item)
+
+    result: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for era in meta.get("eras", []):
+        era_id = str(era.get("id", ""))
+        seen.add(era_id)
+        items = grouped.get(era_id, [])
+        entry: dict[str, Any] = {
+            "id": era_id,
+            "name": era.get("name", ""),
+            "years": era.get("years", ""),
+            "summary": era.get("summary", ""),
+        }
+        if era.get("hasRecords") or items:
+            entry["records"] = [
+                _export_row(dataset, key_map, item, key_order) for item in items
+            ]
+        result.append(entry)
+
+    for era_id, items in grouped.items():
+        if era_id in seen:
+            continue
+        first = items[0]
+        result.append(
+            {
+                "id": era_id,
+                "name": first.get("eraName", ""),
+                "years": first.get("eraYears", ""),
+                "summary": first.get("eraSummary", ""),
+                "records": [
+                    _export_row(dataset, key_map, item, key_order) for item in items
+                ],
+            }
+        )
+    return result
+
+
+def build_dataset_document(conn: sqlite3.Connection, dataset: str) -> dict[str, Any]:
+    """还原成数据文件里的对象，键顺序与原文件一致。"""
+    meta = dataset_meta(conn, dataset)
+    collections = list(DATASETS[dataset]["collections"])
+    document: dict[str, Any] = {}
+    for key in meta.get("order", []):
+        if key in collections:
+            if key == "passages":
+                document[key] = _build_passages(conn, dataset, meta)
+            elif key == "eras":
+                document[key] = _build_eras(conn, dataset, meta)
+            else:
+                document[key] = _build_flat_collection(conn, dataset, key, meta)
+        else:
+            document[key] = meta.get("head", {}).get(key)
+    for key in collections:
+        if key in document:
+            continue
+        if key == "passages":
+            document[key] = _build_passages(conn, dataset, meta)
+        elif key == "eras":
+            document[key] = _build_eras(conn, dataset, meta)
+        else:
+            document[key] = _build_flat_collection(conn, dataset, key, meta)
+    return document
+
+
+def build_dataset_file(conn: sqlite3.Connection, dataset: str) -> str:
+    """还原成数据文件的文本，排版与原文件一致。"""
+    meta = dataset_meta(conn, dataset)
+    document = build_dataset_document(conn, dataset)
+    body = dump_document(document, meta.get("style", "indent2"), array_key=meta.get("arrayKey", "records"))
+    return meta.get("header", "") + body + meta.get("suffix", "")
+
+
+# --------------------------------------------------------------------------- 公开接口视图
+
+
+def build_corpus(conn: sqlite3.Connection, dataset: str = SURVEY_SUPPLEMENT) -> dict[str, Any]:
+    return build_dataset_document(conn, dataset)
 
 
 def build_historical_atlas(conn: sqlite3.Connection) -> dict[str, Any]:
-    sources = _rows(conn, "sources", filters={"scope": "historical-atlas"})
-    features = _rows(conn, "historical-features")
-    try:
-        era_order = json.loads(get_meta(conn, "atlas_era_order", "[]"))
-    except ValueError:
-        era_order = []
-    try:
-        crs = json.loads(get_meta(conn, "atlas_crs", "{}"))
-    except ValueError:
-        crs = {}
-    try:
-        survey_checks = json.loads(get_meta(conn, "atlas_survey_checks", "[]"))
-    except ValueError:
-        survey_checks = []
-
-    grouped: dict[str, list[dict[str, Any]]] = {}
-    era_meta: dict[str, dict[str, Any]] = {}
-    source_original = {
-        item["id"]: (item.get("originalId") or item["id"]) for item in sources
-    }
-    for item in features:
-        if item.get("kind") == "era":
-            era_meta.setdefault(item["eraId"], item)
-            continue
-        grouped.setdefault(item["eraId"], []).append(item)
-        era_meta.setdefault(item["eraId"], item)
-
-    ordered_ids = [e for e in era_order if e in grouped or e in era_meta]
-    ordered_ids += [e for e in grouped if e not in ordered_ids]
-
-    eras = []
-    for era_id in ordered_ids:
-        meta = era_meta.get(era_id, {})
-        records = []
-        for item in sorted(grouped.get(era_id, []), key=lambda x: (x.get("sortOrder") or 0, x["id"])):
-            record = {
-                "id": item["id"],
-                "kind": item.get("kind", ""),
-                "name": item.get("name", ""),
-                "original": item.get("original", ""),
-                "placeId": item.get("placeRef", ""),
-                "date": item.get("date", ""),
-                "precision": item.get("precision", ""),
-                "sources": [
-                    source_original.get(str(s), str(s)) for s in (item.get("sources") or [])
-                ],
-                "basis": item.get("basis", ""),
-                "direction": item.get("direction", ""),
-                "coordinates": item.get("coordinates", []),
-            }
-            used = set(record) | {
-                "createdAt", "updatedAt", "extra", "eraId", "eraName", "eraYears", "eraSummary",
-                "sortOrder", "placeRef",
-            }
-            record.update(_extra(item, used))
-            records.append(_clean(record, keep_empty={"id", "kind", "name", "sources"}))
-        eras.append(
-            _clean(
-                {
-                    "id": era_id,
-                    "name": meta.get("eraName", ""),
-                    "years": meta.get("eraYears", ""),
-                    "summary": meta.get("eraSummary", ""),
-                    "records": records,
-                },
-                keep_empty={"id", "name", "records"},
-            )
-        )
-
-    source_map: dict[str, Any] = {}
-    for item in sources:
-        key = item.get("originalId") or item["id"]
-        source_map[key] = [item.get("name", ""), item.get("url", "")]
-
-    return {
-        "crs": crs,
-        "sources": source_map,
-        "eras": eras,
-        "surveyChecks": survey_checks,
-    }
+    return build_dataset_document(conn, ATLAS_DATA)
 
 
 def build_historical_lexicon(conn: sqlite3.Connection) -> dict[str, Any]:
-    sources = _rows(conn, "sources", filters={"scope": "historical-lexicon"})
-    places = _rows(conn, "places", filters={"kind": "historical"})
-    words = _rows(conn, "historical-words")
-
-    passages: dict[int, dict[str, Any]] = {}
-    for item in sorted(words, key=lambda x: (x.get("passageIndex") or 0, x.get("sortOrder") or 0, x["id"])):
-        index = int(item.get("passageIndex") or 0)
-        passage = passages.setdefault(
-            index,
-            {
-                "source": item.get("sourceRef") or item.get("sourceId", ""),
-                "era": item.get("era", ""),
-                "date": item.get("date", ""),
-                "quote": item.get("quote", ""),
-                "words": [],
-            },
-        )
-        word = {
-            "id": item["id"],
-            "concept": item.get("concept", ""),
-            "form": item.get("form", ""),
-            "historyId": item.get("historyId", ""),
-            "note": item.get("note", ""),
-            "scope": item.get("scope", ""),
-            "anchor": item.get("anchor", ""),
-            "aliases": item.get("aliases", []),
-            "formAliases": item.get("formAliases", []),
-        }
-        used = set(word) | {
-            "createdAt", "updatedAt", "extra", "sourceId", "sourceRef", "era", "date", "quote",
-            "passageIndex", "sortOrder",
-        }
-        word.update(_extra(item, used))
-        passage["words"].append(_clean(word, keep_empty={"id", "concept", "form"}))
-
-    return {
-        "sources": {
-            (item.get("originalId") or item["id"]): _source_repo(item) for item in sources
-        },
-        "places": {
-            item["id"]: _clean(
-                {
-                    "name": item.get("name", ""),
-                    "nameUpstream": item.get("nameUpstream", ""),
-                    "precision": item.get("precision", ""),
-                },
-                keep_empty={"name"},
-            )
-            for item in places
-        },
-        "passages": [passages[key] for key in sorted(passages)],
-    }
+    return build_dataset_document(conn, HISTORICAL_LEXICON)
 
 
 # --------------------------------------------------------------------------- 文案与站点配置
@@ -370,21 +479,35 @@ def build_bundle(conn: sqlite3.Connection) -> dict[str, Any]:
     return bundle
 
 
+#: 发布目标：目标名 -> (文件名, 说明, 是否仓库里已有的文件)
+PUBLISH_TARGETS: dict[str, tuple[str, str, bool]] = {
+    SURVEY_SUPPLEMENT: ("survey-supplement.json", "近现代补充语料（刘俐李等）", True),
+    LEXICON_RECORDS: ("lexicon-records.json", "词语时空检索数据（北大词表与历史词例）", True),
+    SURVEY_CORPUS_EXT: ("survey-corpus-ext.json", "近现代补充语料最终版", True),
+    HISTORICAL_LEXICON: ("historical-lexicon.json", "历史文献词例", True),
+    ATLAS_DATA: ("atlas-data.js", "历史图层", True),
+    "site-copy": ("site-copy.json", "网站文案", True),
+    "site-config": ("site-config.js", "站点接口地址", True),
+}
+
+
 def build_publish_targets(conn: sqlite3.Connection, targets: list[str]) -> dict[str, dict[str, Any]]:
     """返回 {文件名: {"content": 文本, "protected": 是否仓库已有文件}}。"""
-    builders = {
-        "survey-corpus": ("survey-corpus.json", lambda: build_corpus(conn), False),
-        "historical-atlas": ("historical-atlas.json", lambda: build_historical_atlas(conn), False),
-        "historical-lexicon": ("historical-lexicon.json", lambda: build_historical_lexicon(conn), True),
-        "site-copy": ("site-copy.json", lambda: build_site_copy(conn), True),
-        "site-config": ("site-config.js", lambda: build_site_config_js(), False),
-    }
     result: dict[str, dict[str, Any]] = {}
     for target in targets:
-        if target not in builders:
+        if target not in PUBLISH_TARGETS:
             continue
-        filename, builder, protected = builders[target]
-        payload = builder()
-        content = payload if isinstance(payload, str) else json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
-        result[filename] = {"content": content, "protected": protected, "target": target}
+        filename, label, protected = PUBLISH_TARGETS[target]
+        if target == "site-copy":
+            content = json.dumps(build_site_copy(conn), ensure_ascii=False, indent=2) + "\n"
+        elif target == "site-config":
+            content = build_site_config_js()
+        else:
+            content = build_dataset_file(conn, target)
+        result[filename] = {
+            "content": content,
+            "protected": protected,
+            "target": target,
+            "label": label,
+        }
     return result

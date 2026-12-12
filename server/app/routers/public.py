@@ -8,9 +8,10 @@ from __future__ import annotations
 import sqlite3
 from typing import Any
 
-from fastapi import APIRouter, Depends, Query, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 
 from .. import copy_store, repository
+from ..datasets import DATASETS, SURVEY_SUPPLEMENT
 from ..db import get_data_version
 from ..deps import get_conn
 from ..exporter import (
@@ -56,11 +57,14 @@ def corpus(
     request: Request,
     response: Response,
     include: str = Query("sources,places,concepts,records"),
+    dataset: str = Query(SURVEY_SUPPLEMENT),
     conn: sqlite3.Connection = Depends(get_conn),
 ) -> dict:
     _cache_headers(conn, request, response)
+    if dataset not in DATASETS:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, f"未知数据集 {dataset}")
     wanted = {part.strip() for part in include.split(",") if part.strip()}
-    payload = build_corpus(conn)
+    payload = build_corpus(conn, dataset)
     return {key: value for key, value in payload.items() if key == "meta" or key in wanted}
 
 
