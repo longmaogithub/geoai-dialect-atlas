@@ -214,6 +214,30 @@ def _default_keys(key_map: dict[str, str]) -> list[str]:
     return keys
 
 
+def _is_blank(value: Any) -> bool:
+    """没填的字段不写进文件：None、空串、空集合与布尔假值都算没填。"""
+    return value is None or value is False or value == "" or value == [] or value == {}
+
+
+def _extra_keys(key_map: dict[str, str], key_order: list[str]) -> list[str]:
+    """原文件里可能没有、后台却能填的键。
+
+    先按文件里最常见的键顺序，再补上映射里的默认写法；编号与引用（# 开头）是结构
+    字段，原文件没有就不补——例如来源与调查点在文件里以对象的键作为编号。
+    """
+    result: list[str] = []
+    seen: set[str] = set()
+    for key in list(key_order) + _default_keys(key_map):
+        target = key_map.get(key, key)
+        if isinstance(target, str) and target.startswith("#"):
+            continue
+        if target in seen:
+            continue
+        seen.add(target)
+        result.append(key)
+    return result
+
+
 def _export_row(
     dataset: str,
     key_map: dict[str, str],
@@ -231,9 +255,23 @@ def _export_row(
 
     if isinstance(parsed, dict):
         row: dict[str, Any] = {}
+        covered: set[str] = set()
         for key, base_value in parsed.items():
             value = _export_value(dataset, key_map, item, key)
             row[key] = base_value if same_value(value, base_value) else value
+            covered.add(key_map.get(key, key))
+        # 原文件里没有、后台新填的字段要补写进去，否则后台改过等于没改
+        for key in _extra_keys(key_map, key_order):
+            target = key_map.get(key, key)
+            if key in row or target in covered:
+                continue
+            value = _export_value(dataset, key_map, item, key)
+            if _is_blank(value):
+                continue
+            if target == "kind" and same_value(value, DATASETS[dataset].get("placeKind")):
+                continue  # 导入时补的默认值，文件里本来就不写这个键
+            row[key] = value
+            covered.add(target)
         return row
     if isinstance(parsed, list):
         # atlas-data.js 的来源写成 [名称, 链接]
