@@ -35,8 +35,13 @@ def main():
                 page.locator("#query").fill("___不存在___")
                 assert "没有匹配记录" in page.locator("#stats").inner_text()
                 page.locator("#query").fill("")
+                first_location = page.locator("#evidence article:has(.where)").first.locator("strong").text_content()
                 page.get_by_role("button", name="继续显示").click()
                 assert page.locator("#evidence article").count() == 80
+                assert page.locator("#evidence article:has(.where)").first.locator("strong").text_content() == first_location
+                page.get_by_role("button", name="继续显示").click()
+                assert page.locator("#evidence article").count() == 120
+                assert page.get_by_role("button", name="继续显示").count() == 1
                 assert not errors and not external, (errors, external)
                 page.get_by_role("button", name="甘薯", exact=True).click()
                 page.get_by_role("button", name="在图中查看").first.click()

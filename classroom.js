@@ -101,7 +101,7 @@
       : rows.length + " 个原表单位。地名沿用资料记法，含旧地名和地级汇总。";
     let offset = 0;
     function more() {
-      const old = results.querySelector("button");
+      const old = results.querySelector(":scope > button");
       if (old) old.remove();
       const next = Math.min(rows.length,offset+40);
       for (; offset < next; offset++) results.append(card(rows[offset]));
