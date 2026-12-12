@@ -253,3 +253,57 @@
 - 纠错反馈入口：资料有误时能一键反馈。
 - 大文件按需加载，缩短首屏时间。
 - 移动端可操作。
+
+---
+
+## 附：T1 扩充数据的写入方式（2026-12-13 修订）
+
+为了避免多个 agent 同时改同一文件，T1 的产出改为**新文件**，由收尾阶段合并进 `data/atlas-data.js` 与 `data/historical-lexicon.json`。
+
+文件名：`data/historical-ext-<时期>.json`（例如 `data/historical-ext-han-weijin.json`），结构：
+
+```json
+{
+  "eras": ["han", "weijin"],
+  "sources": {
+    "<sourceId>": ["文献名与卷次", "可访问链接"]
+  },
+  "records": [
+    {
+      "era": "han",
+      "id": "han-xxx",
+      "kind": "region|site|contact|migration|unlocated",
+      "name": "显示名",
+      "original": "原文用字",
+      "placeId": "对接词表的地名",
+      "date": "年代",
+      "precision": "城址级|县级|乡镇级|跨地域示意|范围待考",
+      "sources": ["<sourceId>"],
+      "basis": "释地依据",
+      "direction": "仅 contact / migration 需要",
+      "coordinates": [34.32, 108.89]
+    }
+  ],
+  "lexicon": {
+    "sources": {
+      "<sourceId>": { "name": "…", "locator": "…", "edition": "…", "url": "…", "parallels": [] }
+    },
+    "places": {
+      "<historyId>": { "name": "…", "nameUpstream": "…", "precision": "…" }
+    },
+    "passages": [
+      {
+        "source": "<sourceId>",
+        "era": "汉代",
+        "date": "西汉末前后",
+        "quote": "原文引文",
+        "words": [
+          { "id": "hist-xxx", "concept": "老虎", "form": "李父", "historyId": "han-chen" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+`records[].coordinates`：点用 `[纬度, 经度]`，面用 `[[纬度, 经度], …]`，`unlocated` 不给坐标。坐标一律 WGS84。
