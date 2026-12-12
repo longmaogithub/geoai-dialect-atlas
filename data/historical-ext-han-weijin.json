@@ -1,6 +1,7 @@
 {
   "eras": [
-    "han"
+    "han",
+    "weijin"
   ],
   "sources": {
     "fangyan-1": [
@@ -51,6 +52,10 @@
       "扬雄《方言》卷十二（附郭璞注）",
       "https://zh.wikisource.org/wiki/方言/卷十二"
     ],
+    "fangyan-13": [
+      "扬雄《方言》卷十三（附郭璞注）",
+      "https://zh.wikisource.org/wiki/方言/卷十三"
+    ],
     "guopu": [
       "郭璞《方言注》（晋，附于《方言》卷一至卷四）",
       "https://zh.wikisource.org/wiki/方言/卷一"
@@ -59,9 +64,25 @@
       "班固《汉书》卷二十八下·地理志下",
       "https://zh.wikisource.org/wiki/漢書/卷028下"
     ],
+    "yanshi-2": [
+      "颜之推《颜氏家训》卷二·风操第六",
+      "https://zh.wikisource.org/wiki/顏氏家訓/卷第2#風操第六"
+    ],
+    "yanshi-7": [
+      "颜之推《颜氏家训》卷七·音辞第十八",
+      "https://zh.wikisource.org/wiki/顏氏家訓/卷第7#音辭第十八"
+    ],
     "songshu-35": [
       "沈约《宋书》卷三十五·州郡志一",
       "https://zh.wikisource.org/wiki/宋書/卷35"
+    ],
+    "weishu-7b": [
+      "魏收《魏书》卷七下·高祖纪下",
+      "https://zh.wikisource.org/wiki/魏書_(維基文庫點校本)/卷7下"
+    ],
+    "qieyun-xu": [
+      "陆法言《切韵序》（严可均辑《全隋文》卷二十七）",
+      "https://zh.wikisource.org/wiki/全隋文/卷二十七#切韻序"
     ],
     "wd-Q1198725": [
       "维基数据 Q1198725「宛城区」坐标声明（P625，WGS84）— 汉南阳郡治宛县，今河南省南阳市宛城区",
@@ -70,6 +91,10 @@
     "wd-Q1504476": [
       "维基数据 Q1504476「郢（纪南城）」坐标声明（P625，WGS84）— 楚郢都纪南城遗址，今湖北省荆州市荆州区北",
       "https://www.wikidata.org/wiki/Q1504476"
+    ],
+    "wd-Q1198838": [
+      "维基数据 Q1198838「荆州区」坐标声明（P625，WGS84）— 今湖北省荆州市荆州区（汉南郡江陵县、梁江陵）",
+      "https://www.wikidata.org/wiki/Q1198838"
     ],
     "wd-Q1197942": [
       "维基数据 Q1197942「宣州区」坐标声明（P625，WGS84）— 汉丹阳郡治宛陵县，今安徽省宣城市宣州区",
@@ -170,6 +195,58 @@
     "wd-Q166383": [
       "维基数据 Q166383「潞城区」坐标声明（P625，WGS84）— 汉、晋上党郡潞县，今山西省长治市潞城区",
       "https://www.wikidata.org/wiki/Q166383"
+    ],
+    "wd-Q1274372": [
+      "维基数据 Q1274372「邺」坐标声明（P625，WGS84）— 邺城遗址，今河北省临漳县西南",
+      "https://www.wikidata.org/wiki/Q1274372"
+    ],
+    "wd-Q11060796": [
+      "维基数据 Q11060796「平城遗址」坐标声明（P625，WGS84）— 北魏平城（代京）遗址，今山西省大同市",
+      "https://www.wikidata.org/wiki/Q11060796"
+    ],
+    "wd-Q11133430": [
+      "维基数据 Q11133430「汉魏洛阳故城」坐标声明（P625，WGS84）— 汉魏洛阳故城，今河南省洛阳市东",
+      "https://www.wikidata.org/wiki/Q11133430"
+    ],
+    "wd-Q57958": [
+      "维基数据 Q57958「鎮江市」坐标声明（P625，WGS84）— 南徐州治京口，今江苏省镇江市",
+      "https://www.wikidata.org/wiki/Q57958"
+    ],
+    "wd-Q42666": [
+      "维基数据 Q42666「紹興市」坐标声明（P625，WGS84）— 会稽郡治山阴县，今浙江省绍兴市",
+      "https://www.wikidata.org/wiki/Q42666"
+    ],
+    "wd-Q432146": [
+      "维基数据 Q432146「清丰县」坐标声明（P625，WGS84）— 顿丘郡、顿丘县，今河南省清丰县一带",
+      "https://www.wikidata.org/wiki/Q432146"
+    ],
+    "wd-Q217681": [
+      "维基数据 Q217681「泰安市」坐标声明（P625，WGS84）— 泰山郡治，今山东省泰安市一带",
+      "https://www.wikidata.org/wiki/Q217681"
+    ],
+    "wd-Q16666": [
+      "维基数据 Q16666「南京市」坐标声明（P625，WGS84）— 江宁县（建康京畿属县），今江苏省南京市",
+      "https://www.wikidata.org/wiki/Q16666"
+    ],
+    "wd-Q171943": [
+      "维基数据 Q171943「南昌市」坐标声明（P625，WGS84）— 豫章郡治南昌县，今江西省南昌市",
+      "https://www.wikidata.org/wiki/Q171943"
+    ],
+    "wd-Q216077": [
+      "维基数据 Q216077「九江市」坐标声明（P625，WGS84）— 梁江州治寻阳，今江西省九江市",
+      "https://www.wikidata.org/wiki/Q216077"
+    ],
+    "wd-Q11746": [
+      "维基数据 Q11746「武汉市」坐标声明（P625，WGS84）— 梁郢州治江夏郡，今湖北省武汉市武昌一带",
+      "https://www.wikidata.org/wiki/Q11746"
+    ],
+    "wd-Q1262713": [
+      "维基数据 Q1262713「巫山县」坐标声明（P625，WGS84）— 晋建平郡治巫县，今重庆市巫山县",
+      "https://www.wikidata.org/wiki/Q1262713"
+    ],
+    "wd-Q925681": [
+      "维基数据 Q925681「汝南县」坐标声明（P625，WGS84）— 晋汝南郡，今河南省汝南县一带",
+      "https://www.wikidata.org/wiki/Q925681"
     ],
     "wd-Q1201166": [
       "维基数据 Q1201166「渭城区」坐标声明（P625，WGS84）— 汉长陵邑，今陕西省咸阳市渭城区",
@@ -1692,6 +1769,996 @@
           118.38
         ]
       ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-ye",
+      "kind": "site",
+      "name": "邺",
+      "original": "鄴",
+      "placeId": "邺",
+      "date": "六世纪后期",
+      "precision": "城址级",
+      "sources": [
+        "yanshi-7",
+        "yanshi-2",
+        "weishu-7b",
+        "wd-Q1274372"
+      ],
+      "basis": "《颜氏家训·音辞》「至鄴已來，唯見崔子約、崔瞻叔姪，李祖仁、李蔚兄弟，頗事言詞，少為切正」，以邺为北方音韵参校之地；《风操》亦记「吾近至鄴」。《魏书·高祖纪下》太和十七年「癸卯，幸鄴城」。邺城遗址在今河北省临漳县西南；坐标取维基数据 Q1274372。",
+      "coordinates": [
+        36.2748,
+        114.4002
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-jiangling",
+      "kind": "site",
+      "name": "江陵",
+      "original": "江陵",
+      "placeId": "江陵",
+      "date": "六世纪中期（梁）",
+      "precision": "县级",
+      "sources": [
+        "yanshi-7",
+        "wd-Q1198838"
+      ],
+      "basis": "《颜氏家训·音辞》「岐山當音為奇，江南皆呼為神祇之祇。江陵陷沒，此音被於關中，不知二者何所承案」。江陵为梁元帝都城，西魏破江陵在梁承圣三年（554）。今湖北省荆州市荆州区；坐标取维基数据 Q1198838。",
+      "coordinates": [
+        30.3534,
+        112.19006
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-pingcheng",
+      "kind": "site",
+      "name": "平城",
+      "original": "平城",
+      "placeId": "平城",
+      "date": "五世纪后期（北魏）",
+      "precision": "城址级",
+      "sources": [
+        "weishu-7b",
+        "wd-Q11060796"
+      ],
+      "basis": "《魏书·高祖纪下》太和十八年「壬申，至平城宮。癸酉，臨朝堂，部分遷留」，同年「辛亥，車駕發平城宮」。平城为北魏前期都城（代京），遗址在今山西省大同市；坐标取维基数据 Q11060796。",
+      "coordinates": [
+        40.06473,
+        113.30382
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-jingkou",
+      "kind": "site",
+      "name": "京口",
+      "original": "京口",
+      "placeId": "京口",
+      "date": "四世纪至五世纪",
+      "precision": "县级",
+      "sources": [
+        "songshu-35",
+        "wd-Q57958"
+      ],
+      "basis": "《宋书·州郡志一》南徐州条「文帝元嘉八年，更以江北為南兗州，江南為南徐州，治京口，割揚州之晉陵、兗州之九郡僑在江南者屬焉，故南徐州備有徐、兗、幽、冀、青、并、揚七州郡邑」。京口在今江苏省镇江市；坐标取维基数据 Q57958。",
+      "coordinates": [
+        32.21086,
+        119.45508
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-shanyin",
+      "kind": "site",
+      "name": "山阴",
+      "original": "山陰",
+      "placeId": "山阴",
+      "date": "四世纪至五世纪",
+      "precision": "县级",
+      "sources": [
+        "songshu-35",
+        "wd-Q42666"
+      ],
+      "basis": "《宋书·州郡志一》会稽太守条「秦立，治吳。漢順帝永建四年，分會稽為吳郡，會稽移治山陰」。会稽郡治山阴县在今浙江省绍兴市；坐标取维基数据 Q42666。",
+      "coordinates": [
+        30.0,
+        120.583333
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-shouchun",
+      "kind": "site",
+      "name": "寿春",
+      "original": "壽春",
+      "placeId": "寿春",
+      "date": "六世纪后期",
+      "precision": "城址级",
+      "sources": [
+        "yanshi-2",
+        "songshu-35",
+        "wd-Q1349884"
+      ],
+      "basis": "《颜氏家训·风操》「北朝頓丘李構…其父奬，爲揚州刺史，鎮壽春，遇害」；《宋书·州郡志一》扬州刺史条「後漢治歷陽，魏、晉治壽春，晉平吳治建業」。寿春故城即今安徽省寿县县城；坐标取维基数据 Q1349884。",
+      "coordinates": [
+        32.57822,
+        116.77938
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-dunqiu",
+      "kind": "site",
+      "name": "顿丘",
+      "original": "頓丘",
+      "placeId": "顿丘",
+      "date": "六世纪后期",
+      "precision": "县级",
+      "sources": [
+        "yanshi-2",
+        "wd-Q432146"
+      ],
+      "basis": "《颜氏家训·风操》「北朝頓丘李構，母劉氏，夫人亡後，所住之堂，終身鎖閉」。顿丘郡、顿丘县在今河南省清丰县一带；坐标取维基数据 Q432146。",
+      "coordinates": [
+        35.90414,
+        115.10185
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-taishan",
+      "kind": "site",
+      "name": "太山",
+      "original": "太山",
+      "placeId": "太山",
+      "date": "六世纪前期（梁初）",
+      "precision": "县级",
+      "sources": [
+        "yanshi-2",
+        "wd-Q217681"
+      ],
+      "basis": "《颜氏家训·风操》「太山羊侃，梁初入南」。「太山」即泰山郡，郡治在今山东省泰安市一带；坐标取维基数据 Q217681。",
+      "coordinates": [
+        36.2001,
+        117.0809
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-wujun",
+      "kind": "site",
+      "name": "吴郡",
+      "original": "吳郡",
+      "placeId": "吴郡",
+      "date": "六世纪后期",
+      "precision": "县级",
+      "sources": [
+        "yanshi-2",
+        "wd-Q42622"
+      ],
+      "basis": "《颜氏家训·风操》记「吳郡陸襄，父閑被刑，襄終身布衣蔬飯」。吴郡治吴县，在今江苏省苏州市；坐标取维基数据 Q42622。",
+      "coordinates": [
+        31.3,
+        120.619444
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-jiangning",
+      "kind": "site",
+      "name": "江宁",
+      "original": "江寧",
+      "placeId": "江宁",
+      "date": "六世纪后期",
+      "precision": "县级",
+      "sources": [
+        "yanshi-2",
+        "wd-Q16666"
+      ],
+      "basis": "《颜氏家训·风操》「江寧姚子篤，母以燒死，終身不忍噉炙」。江宁县为建康京畿属县，在今江苏省南京市；坐标取维基数据 Q16666（南京市）。",
+      "coordinates": [
+        32.060833,
+        118.778889
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-yuzhang",
+      "kind": "site",
+      "name": "豫章",
+      "original": "豫章",
+      "placeId": "豫章",
+      "date": "六世纪后期",
+      "precision": "县级",
+      "sources": [
+        "yanshi-2",
+        "wd-Q171943"
+      ],
+      "basis": "《颜氏家训·风操》「豫章熊康父以醉而爲奴所殺，終身不復嘗酒」。豫章郡治南昌县，在今江西省南昌市；坐标取维基数据 Q171943。",
+      "coordinates": [
+        28.684167,
+        115.887222
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-jiangzhou",
+      "kind": "site",
+      "name": "江州",
+      "original": "江州",
+      "placeId": "江州",
+      "date": "六世纪中期（梁）",
+      "precision": "县级",
+      "sources": [
+        "yanshi-2",
+        "wd-Q216077"
+      ],
+      "basis": "《颜氏家训·风操》「梁孝元在江州，嘗有不豫；世子方等親拜中兵參軍李猷焉」，又记「孝元經牧江州」。梁江州治寻阳，在今江西省九江市；坐标取维基数据 Q216077。",
+      "coordinates": [
+        29.70475,
+        116.00206
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-yingzhou",
+      "kind": "site",
+      "name": "郢州",
+      "original": "郢州",
+      "placeId": "郢州",
+      "date": "六世纪中期（梁）",
+      "precision": "县级",
+      "sources": [
+        "yanshi-7",
+        "wd-Q11746"
+      ],
+      "basis": "《颜氏家训·音辞》记梁世一侯以「郢州」为「永州」之讹，为当时士人读音讹误之例。梁郢州治江夏郡，在今湖北省武汉市武昌一带；坐标取维基数据 Q11746（武汉市）。",
+      "coordinates": [
+        30.595,
+        114.2975
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-changsha",
+      "kind": "site",
+      "name": "长沙",
+      "original": "長沙",
+      "placeId": "长沙",
+      "date": "四世纪初（晋）",
+      "precision": "县级",
+      "sources": [
+        "fangyan-3",
+        "guopu",
+        "wd-Q174091"
+      ],
+      "basis": "郭璞《方言注》卷三「今長沙人呼野蘓為𦵯，音車轄」，以晋长沙郡人称说立论。晋长沙郡治临湘县，在今湖南省长沙市；坐标取维基数据 Q174091。",
+      "coordinates": [
+        28.19874,
+        112.97087
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-jianping",
+      "kind": "site",
+      "name": "建平",
+      "original": "建平郡",
+      "placeId": "建平",
+      "date": "四世纪初（晋）",
+      "precision": "县级",
+      "sources": [
+        "fangyan-2",
+        "guopu",
+        "wd-Q1262713"
+      ],
+      "basis": "郭璞《方言注》卷二「言黠姡也。今建平郡人呼姣為姡，胡刮反」。晋建平郡治巫县，在今重庆市巫山县；坐标取维基数据 Q1262713。",
+      "coordinates": [
+        31.07895,
+        109.87454
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-runan",
+      "kind": "site",
+      "name": "汝南",
+      "original": "汝南",
+      "placeId": "汝南",
+      "date": "四世纪初（晋）",
+      "precision": "县级",
+      "sources": [
+        "fangyan-3",
+        "guopu",
+        "wd-Q925681"
+      ],
+      "basis": "郭璞《方言注》卷三「汝南人呼欺為讉，託回反。亦曰詒，音殆」。晋汝南郡治悬瓠，在今河南省汝南县一带；坐标取维基数据 Q925681。",
+      "coordinates": [
+        33.00392,
+        114.35327
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-jiangdong",
+      "kind": "region",
+      "name": "江东",
+      "original": "江東",
+      "placeId": "江东",
+      "date": "四世纪初（晋）",
+      "precision": "跨地域示意",
+      "sources": [
+        "fangyan-1",
+        "fangyan-2",
+        "fangyan-3",
+        "fangyan-4",
+        "guopu"
+      ],
+      "basis": "郭璞《方言注》屡以「今江東」立说，如卷二「今江東人呼快為愃，相緣反」、卷三「今江東人呼荏為䓊，音魚」「今江東名為溫菘」「今江東亦呼葰耳」、卷四「江東通呼巾𢁥耳」。郭璞河东闻喜人而南渡建康，江东据此概示长江下游南岸（苏南、浙北、皖南），不按郡界画线。",
+      "coordinates": [
+        [
+          32.0,
+          117.0
+        ],
+        [
+          32.2,
+          119.8
+        ],
+        [
+          31.0,
+          121.5
+        ],
+        [
+          29.5,
+          121.0
+        ],
+        [
+          28.9,
+          119.0
+        ],
+        [
+          29.8,
+          116.5
+        ],
+        [
+          31.0,
+          116.0
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-guanxi",
+      "kind": "region",
+      "name": "关西",
+      "original": "關西",
+      "placeId": "关西",
+      "date": "四世纪初（晋）",
+      "precision": "跨地域示意",
+      "sources": [
+        "fangyan-1",
+        "fangyan-3",
+        "fangyan-4",
+        "guopu"
+      ],
+      "basis": "郭璞《方言注》卷一「今關西人亦呼好爲媌，莫交反」「今關西人呼打爲㨆，音廩，或洛感反」「今關西人呼食欲包爲䭡䭓」、卷四「音碑，今關西語然也」。「關」指函谷关，关西据此概示渭水流域至陇右，与「秦陇」区相邻，不按郡界画线。",
+      "coordinates": [
+        [
+          37.5,
+          105.0
+        ],
+        [
+          37.5,
+          108.8
+        ],
+        [
+          35.5,
+          109.5
+        ],
+        [
+          34.2,
+          108.3
+        ],
+        [
+          33.8,
+          105.5
+        ],
+        [
+          34.5,
+          103.0
+        ],
+        [
+          36.0,
+          102.8
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-longyou",
+      "kind": "region",
+      "name": "陇右",
+      "original": "隴右",
+      "placeId": "陇右",
+      "date": "四世纪初（晋）",
+      "precision": "跨地域示意",
+      "sources": [
+        "fangyan-3",
+        "guopu"
+      ],
+      "basis": "郭璞《方言注》卷三「倯猶保倯也。今隴右人名孏為倯，相容反」。陇右据此概示陇山以西至河西，与「秦陇」区部分重叠，不按郡界画线。",
+      "coordinates": [
+        [
+          38.5,
+          102.0
+        ],
+        [
+          38.5,
+          106.0
+        ],
+        [
+          35.8,
+          106.5
+        ],
+        [
+          34.3,
+          104.5
+        ],
+        [
+          33.8,
+          101.5
+        ],
+        [
+          35.5,
+          100.5
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-huainan",
+      "kind": "region",
+      "name": "淮南",
+      "original": "淮南",
+      "placeId": "淮南",
+      "date": "四世纪初（晋）",
+      "precision": "跨地域示意",
+      "sources": [
+        "fangyan-3",
+        "guopu"
+      ],
+      "basis": "郭璞《方言注》卷三「今淮南人亦呼壯。壯，傷也」。淮南据此概示淮水以南、长江以北的淮南郡一带，不按郡界画线。",
+      "coordinates": [
+        [
+          33.5,
+          115.5
+        ],
+        [
+          33.5,
+          118.5
+        ],
+        [
+          32.0,
+          119.5
+        ],
+        [
+          30.8,
+          118.5
+        ],
+        [
+          31.0,
+          115.5
+        ],
+        [
+          32.3,
+          114.5
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-wuchu",
+      "kind": "region",
+      "name": "吴楚",
+      "original": "吳楚",
+      "placeId": "吴楚",
+      "date": "六世纪末至七世纪初（《切韵序》记开皇初论音）",
+      "precision": "跨地域示意",
+      "sources": [
+        "qieyun-xu",
+        "hanshu-28x"
+      ],
+      "basis": "陆法言《切韵序》「吳楚則時傷輕淺，燕趙則多傷重濁，秦隴則去聲為入，梁益則平聲似去」，以四区并列论方音。序作于隋仁寿元年（601），所记为开皇初年（581年后）刘臻、颜之推等南北朝人论音之语，反映南北朝方音格局。范围据《汉书·地理志下》吴地、楚地两条所列郡国，概示长江中下游，不按郡界画线。",
+      "coordinates": [
+        [
+          32.0,
+          110.5
+        ],
+        [
+          32.8,
+          117.5
+        ],
+        [
+          31.8,
+          121.5
+        ],
+        [
+          30.2,
+          121.0
+        ],
+        [
+          28.6,
+          117.5
+        ],
+        [
+          27.8,
+          113.5
+        ],
+        [
+          29.5,
+          110.0
+        ],
+        [
+          30.8,
+          109.5
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-yanzhao",
+      "kind": "region",
+      "name": "燕赵",
+      "original": "燕趙",
+      "placeId": "燕赵",
+      "date": "六世纪末至七世纪初（《切韵序》记开皇初论音）",
+      "precision": "跨地域示意",
+      "sources": [
+        "qieyun-xu",
+        "hanshu-28x"
+      ],
+      "basis": "《切韵序》「燕趙則多傷重濁」。范围据《汉书·地理志下》燕地条「東有漁陽、右北平、遼西，遼東，西有上谷、代郡、雁門」与赵地条「北有信都、真定、常山、中山…西有太原、定襄、雲中、五原、上黨」，概示今河北至山西北部、辽西一带，不按郡界画线。",
+      "coordinates": [
+        [
+          40.6,
+          113.5
+        ],
+        [
+          40.6,
+          118.0
+        ],
+        [
+          39.0,
+          118.5
+        ],
+        [
+          37.2,
+          117.5
+        ],
+        [
+          36.0,
+          115.5
+        ],
+        [
+          36.3,
+          112.5
+        ],
+        [
+          38.0,
+          111.8
+        ],
+        [
+          39.6,
+          112.0
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-qinlong",
+      "kind": "region",
+      "name": "秦陇",
+      "original": "秦隴",
+      "placeId": "秦陇",
+      "date": "六世纪末至七世纪初（《切韵序》记开皇初论音）",
+      "precision": "跨地域示意",
+      "sources": [
+        "qieyun-xu",
+        "hanshu-28x"
+      ],
+      "basis": "《切韵序》「秦隴則去聲為入」。秦指关中，陇指陇右；范围据《汉书·地理志下》秦地条「其界自弘農故關以西，京兆、扶風、馮翊、北地、上郡、西河、安定、天水、隴西」，概示渭水流域至陇山以西，不按郡界画线。",
+      "coordinates": [
+        [
+          37.0,
+          103.5
+        ],
+        [
+          37.2,
+          108.5
+        ],
+        [
+          35.5,
+          109.5
+        ],
+        [
+          34.0,
+          108.5
+        ],
+        [
+          33.5,
+          105.5
+        ],
+        [
+          34.0,
+          103.0
+        ],
+        [
+          35.5,
+          102.5
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-liangyi",
+      "kind": "region",
+      "name": "梁益",
+      "original": "梁益",
+      "placeId": "梁益",
+      "date": "六世纪末至七世纪初（《切韵序》记开皇初论音）",
+      "precision": "跨地域示意",
+      "sources": [
+        "qieyun-xu",
+        "hanshu-28x"
+      ],
+      "basis": "《切韵序》「梁益則平聲似去」。梁、益为魏晋所置梁州、益州；范围据《汉书·地理志下》秦地条「南有巴、蜀、廣漢、犍為、武都」，概示汉中至四川盆地，不按郡界画线。",
+      "coordinates": [
+        [
+          33.2,
+          104.5
+        ],
+        [
+          32.5,
+          108.0
+        ],
+        [
+          30.8,
+          108.5
+        ],
+        [
+          28.8,
+          106.0
+        ],
+        [
+          28.5,
+          102.5
+        ],
+        [
+          30.5,
+          102.0
+        ],
+        [
+          32.5,
+          102.5
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-shandong",
+      "kind": "region",
+      "name": "山东",
+      "original": "山東",
+      "placeId": "山东",
+      "date": "六世纪后期",
+      "precision": "跨地域示意",
+      "sources": [
+        "yanshi-2"
+      ],
+      "basis": "《颜氏家训·风操》「江南喪哭，時有哀訴之言耳；山東重喪，則唯呼蒼天，期功以下，則唯呼痛深，便是號而不哭」。「山東」在此指太行山以东的齐、鲁旧地，与「北土」不完全重合；概示今山东及冀南、豫东一带，不按当时州郡画线。",
+      "coordinates": [
+        [
+          37.8,
+          117.0
+        ],
+        [
+          38.0,
+          120.0
+        ],
+        [
+          37.2,
+          122.3
+        ],
+        [
+          36.3,
+          120.3
+        ],
+        [
+          35.2,
+          118.8
+        ],
+        [
+          35.3,
+          116.8
+        ],
+        [
+          36.5,
+          116.5
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-beitu",
+      "kind": "region",
+      "name": "北土",
+      "original": "北土",
+      "placeId": "北土",
+      "date": "六世纪后期",
+      "precision": "跨地域示意",
+      "sources": [
+        "yanshi-2"
+      ],
+      "basis": "《颜氏家训·风操》「北土多有名兒爲驢駒、豚子者」「北土人多呼爲姪」「北土風俗，都不行此」。「北土」为与江南相对的北朝境内通称，概示黄河流域至太行以东，不按当时州郡画线。",
+      "coordinates": [
+        [
+          41.0,
+          110.0
+        ],
+        [
+          41.0,
+          119.5
+        ],
+        [
+          38.0,
+          120.5
+        ],
+        [
+          35.0,
+          117.0
+        ],
+        [
+          34.5,
+          112.0
+        ],
+        [
+          36.5,
+          108.0
+        ],
+        [
+          39.5,
+          107.5
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-guanzhong",
+      "kind": "region",
+      "name": "关中",
+      "original": "關中",
+      "placeId": "关中",
+      "date": "六世纪后期",
+      "precision": "跨地域示意",
+      "sources": [
+        "yanshi-7",
+        "yanshi-2",
+        "qieyun-xu"
+      ],
+      "basis": "《颜氏家训·音辞》记江南读音「江陵陷沒，此音被於關中，不知二者何所承案」；《风操》记北朝议曹语「豈得尙作關中舊意」。关中概示渭水中下游，与《切韵序》「秦隴則去聲為入」的秦陇区相邻，不按郡界画线。",
+      "coordinates": [
+        [
+          35.6,
+          107.0
+        ],
+        [
+          35.6,
+          110.3
+        ],
+        [
+          34.8,
+          110.5
+        ],
+        [
+          34.1,
+          109.0
+        ],
+        [
+          34.2,
+          107.2
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-move-pingcheng",
+      "kind": "migration",
+      "name": "北魏迁都洛阳",
+      "original": "平城、洛陽",
+      "date": "北魏太和十七年至十九年（493–495）",
+      "precision": "起讫城市示意",
+      "sources": [
+        "weishu-7b",
+        "wd-Q11060796",
+        "wd-Q11133430"
+      ],
+      "basis": "《魏书·高祖纪下》太和十七年九月「庚午，幸洛陽，周巡故宮基趾…仍定遷都之計」，十月「詔徵司空穆亮與尚書李沖、將作大匠董爵經始洛京」；太和十八年「壬申，至平城宮。癸酉，臨朝堂，部分遷留」，同年「辛亥，車駕發平城宮」。平城遗址在今山西省大同市（Q11060796），洛阳为汉魏洛阳故城，今河南省洛阳市东（Q11133430）。",
+      "direction": "平城（代京）→ 洛阳",
+      "coordinates": [
+        [
+          40.06473,
+          113.30382
+        ],
+        [
+          34.719483,
+          112.618301
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-move-jiangling",
+      "kind": "migration",
+      "name": "江陵陷没，音被关中",
+      "original": "江陵、關中",
+      "date": "梁承圣三年（554）以后",
+      "precision": "起讫地域示意",
+      "sources": [
+        "yanshi-7",
+        "wd-Q1198838"
+      ],
+      "basis": "《颜氏家训·音辞》「岐山當音為奇，江南皆呼為神祇之祇。江陵陷沒，此音被於關中，不知二者何所承案」。西魏破江陵在梁承圣三年（554），江陵士人多被迁入关中，颜之推记江南读音由此北传。取江陵至今陕西关中示意；江陵坐标取维基数据 Q1198838。",
+      "direction": "江陵 → 关中",
+      "coordinates": [
+        [
+          30.3534,
+          112.19006
+        ],
+        [
+          34.35,
+          108.95
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-move-taishan",
+      "kind": "migration",
+      "name": "太山羊侃入南",
+      "original": "太山、梁",
+      "date": "梁初（六世纪前期）",
+      "precision": "起讫地域示意",
+      "sources": [
+        "yanshi-2",
+        "wd-Q217681"
+      ],
+      "basis": "《颜氏家训·风操》「太山羊侃，梁初入南；吾近至鄴，其兄子肅訪侃委曲」。羊侃自泰山郡南入梁，取泰山至建康示意；原文未记其路线，线宽无实测含义。",
+      "direction": "泰山郡 → 江南",
+      "coordinates": [
+        [
+          36.2001,
+          117.0809
+        ],
+        [
+          32.04,
+          118.79
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-contact-dunqiu",
+      "kind": "contact",
+      "name": "顿丘染江南风教",
+      "original": "頓丘、江南",
+      "date": "六世纪后期",
+      "precision": "跨地域示意",
+      "sources": [
+        "yanshi-2",
+        "wd-Q432146"
+      ],
+      "basis": "《颜氏家训·风操》「北朝頓丘李構，母劉氏，夫人亡後，所住之堂，終身鎖閉，弗忍開入也。夫人，宋廣州刺史纂之孫女，故構猶染江南風教」。以顿丘（今河南省清丰县，Q432146）与江南之间的连线示意风教北传，宽度无实测含义。",
+      "direction": "江南风教北传顿丘，未定单向",
+      "coordinates": [
+        [
+          35.90414,
+          115.10185
+        ],
+        [
+          32.04,
+          118.79
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-contact-qiaojun",
+      "kind": "contact",
+      "name": "侨郡县与流民杂处",
+      "original": "僑郡縣",
+      "date": "西晋永嘉年间以后（四世纪初起）",
+      "precision": "跨地域示意",
+      "sources": [
+        "songshu-35",
+        "wd-Q57958"
+      ],
+      "basis": "《宋书·州郡志一》「自夷狄亂華，司、冀、雍、涼、青、并、兗、豫、幽、平諸州一時淪沒，遺民南渡，並僑置牧司，非舊土也」；南徐州条「其徙過江南及留在江北者，並立僑郡縣以司牧之…故南徐州備有徐、兗、幽、冀、青、并、揚七州郡邑」。以京口（Q57958）、晋陵一带示意侨郡县与江南土著杂处，不据此推断语言边界。",
+      "direction": "北方流民南渡，侨郡县与土著并置",
+      "coordinates": [
+        [
+          32.21086,
+          119.45508
+        ],
+        [
+          31.75,
+          119.95
+        ],
+        [
+          31.4,
+          120.3
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-contact-beichao",
+      "kind": "contact",
+      "name": "北杂夷虏",
+      "original": "北雜夷虜",
+      "date": "六世纪后期",
+      "precision": "跨地域示意",
+      "sources": [
+        "yanshi-7",
+        "wd-Q11060796",
+        "wd-Q1274372",
+        "wd-Q11133430"
+      ],
+      "basis": "《颜氏家训·音辞》「而南染吳、越，北雜夷虜，皆有深弊，不可具論」。「夷虜」指北朝境内的鲜卑等族，以平城—邺—洛阳一线示意北方方音的接触背景，宽度不代表语言边界。",
+      "direction": "北方方音杂入鲜卑等族语，未定单向",
+      "coordinates": [
+        [
+          40.06473,
+          113.30382
+        ],
+        [
+          36.2748,
+          114.4002
+        ],
+        [
+          34.719483,
+          112.618301
+        ]
+      ]
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-lianghou",
+      "kind": "unlocated",
+      "name": "梁世一侯",
+      "original": "梁世有一侯",
+      "placeId": "梁世一侯",
+      "date": "六世纪中期（梁）",
+      "precision": "范围待考",
+      "sources": [
+        "yanshi-7"
+      ],
+      "basis": "《颜氏家训·音辞》记「梁世有一侯，嘗對元帝飲謔」，其人自陳「癡鈍」而讹成「颸段」，元帝答之「颸異涼風，段非幹木。」，又以「郢州」为「永州」之讹。原文仅称「梁世有一侯」，未言其籍贯与任所，故保留原称、不给坐标。"
+    },
+    {
+      "era": "weijin",
+      "id": "weijin-qiaozhou-jiangbei",
+      "kind": "unlocated",
+      "name": "江北侨立四州",
+      "original": "幽、冀、青、并",
+      "placeId": "江北侨立四州",
+      "date": "东晋",
+      "precision": "范围待考",
+      "sources": [
+        "songshu-35"
+      ],
+      "basis": "《宋书·州郡志一》南徐州条「徐、兗二州或治江北，江北又僑立幽、冀、青、并四州」。江北侨州的具体治所与辖境随时间屡迁，原文未指明，故保留原称、不画界。"
     }
   ],
   "lexicon": {
@@ -1708,6 +2775,18 @@
           }
         ]
       },
+      "fangyan-2": {
+        "name": "扬雄《方言》",
+        "locator": "卷二",
+        "edition": "维基文库 · 修订 12898170（2026-11-15）",
+        "url": "https://zh.wikisource.org/wiki/方言/卷二",
+        "parallels": [
+          {
+            "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷二",
+            "url": "https://ctext.org/fang-yan/di-er/zh"
+          }
+        ]
+      },
       "fangyan-3": {
         "name": "扬雄《方言》",
         "locator": "卷三",
@@ -1717,6 +2796,18 @@
           {
             "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷三",
             "url": "https://ctext.org/fang-yan/di-san/zh"
+          }
+        ]
+      },
+      "fangyan-4": {
+        "name": "扬雄《方言》",
+        "locator": "卷四",
+        "edition": "维基文库 · 修订 618139（2016-10-14）",
+        "url": "https://zh.wikisource.org/wiki/方言/卷四",
+        "parallels": [
+          {
+            "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷四",
+            "url": "https://ctext.org/fang-yan/di-si/zh"
           }
         ]
       },
@@ -1741,6 +2832,18 @@
           {
             "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷六",
             "url": "https://ctext.org/fang-yan/di-liu/zh"
+          }
+        ]
+      },
+      "fangyan-7": {
+        "name": "扬雄《方言》",
+        "locator": "卷七",
+        "edition": "维基文库 · 修订 6311754（2026-06-05）",
+        "url": "https://zh.wikisource.org/wiki/方言/卷七",
+        "parallels": [
+          {
+            "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷七",
+            "url": "https://ctext.org/fang-yan/di-qi/zh"
           }
         ]
       },
@@ -1803,6 +2906,48 @@
             "url": "https://ctext.org/fang-yan/di-shi-er/zh"
           }
         ]
+      },
+      "fangyan-13": {
+        "name": "扬雄《方言》",
+        "locator": "卷十三",
+        "edition": "维基文库 · 修订 618140（2016-10-14）",
+        "url": "https://zh.wikisource.org/wiki/方言/卷十三",
+        "parallels": [
+          {
+            "edition": "中国哲学书电子化计划 · 四部丛刊初编本 · 卷十三",
+            "url": "https://ctext.org/fang-yan/di-shi-san/zh"
+          }
+        ]
+      },
+      "guopu": {
+        "name": "郭璞《方言注》",
+        "locator": "附于《方言》卷一至卷四各条之下",
+        "edition": "维基文库 · 随《方言》卷一至卷四各页（修订 2333305 / 12898170 / 2333300 / 618139）",
+        "url": "https://zh.wikisource.org/wiki/方言/卷一",
+        "parallels": [
+          {
+            "edition": "中国哲学书电子化计划 · 四部丛刊初编本（郭璞注同附）",
+            "url": "https://ctext.org/fang-yan/di-yi/zh"
+          }
+        ]
+      },
+      "yanshi-2": {
+        "name": "颜之推《颜氏家训》",
+        "locator": "卷二《风操第六》",
+        "edition": "维基文库 · 修订 2596811（2025-09-08）",
+        "url": "https://zh.wikisource.org/wiki/顏氏家訓/卷第2#風操第六"
+      },
+      "yanshi-7": {
+        "name": "颜之推《颜氏家训》",
+        "locator": "卷七《音辞第十八》",
+        "edition": "维基文库 · 修订 10682324（2026-09-27）",
+        "url": "https://zh.wikisource.org/wiki/顏氏家訓/卷第7#音辭第十八"
+      },
+      "qieyun-xu": {
+        "name": "陆法言《切韵序》",
+        "locator": "严可均辑《全隋文》卷二十七「切韵序」",
+        "edition": "维基文库 · 修订 2581996（2025-07-26）",
+        "url": "https://zh.wikisource.org/wiki/全隋文/卷二十七#切韻序"
       }
     },
     "places": {
@@ -2031,6 +3176,153 @@
       "han-chaoxian": {
         "name": "朝鲜洌水之间",
         "nameUpstream": "朝鮮洌水之間",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "weijin-ye": {
+        "name": "邺",
+        "nameUpstream": "鄴",
+        "precision": "城址级"
+      },
+      "weijin-jiangling": {
+        "name": "江陵",
+        "nameUpstream": "江陵",
+        "precision": "县级"
+      },
+      "weijin-pingcheng": {
+        "name": "平城",
+        "nameUpstream": "平城",
+        "precision": "城址级"
+      },
+      "weijin-jingkou": {
+        "name": "京口",
+        "nameUpstream": "京口",
+        "precision": "县级"
+      },
+      "weijin-shanyin": {
+        "name": "山阴",
+        "nameUpstream": "山陰",
+        "precision": "县级"
+      },
+      "weijin-shouchun": {
+        "name": "寿春",
+        "nameUpstream": "壽春",
+        "precision": "城址级"
+      },
+      "weijin-dunqiu": {
+        "name": "顿丘",
+        "nameUpstream": "頓丘",
+        "precision": "县级"
+      },
+      "weijin-taishan": {
+        "name": "太山",
+        "nameUpstream": "太山",
+        "precision": "县级"
+      },
+      "weijin-wujun": {
+        "name": "吴郡",
+        "nameUpstream": "吳郡",
+        "precision": "县级"
+      },
+      "weijin-jiangning": {
+        "name": "江宁",
+        "nameUpstream": "江寧",
+        "precision": "县级"
+      },
+      "weijin-yuzhang": {
+        "name": "豫章",
+        "nameUpstream": "豫章",
+        "precision": "县级"
+      },
+      "weijin-jiangzhou": {
+        "name": "江州",
+        "nameUpstream": "江州",
+        "precision": "县级"
+      },
+      "weijin-yingzhou": {
+        "name": "郢州",
+        "nameUpstream": "郢州",
+        "precision": "县级"
+      },
+      "weijin-changsha": {
+        "name": "长沙",
+        "nameUpstream": "長沙",
+        "precision": "县级"
+      },
+      "weijin-jianping": {
+        "name": "建平",
+        "nameUpstream": "建平郡",
+        "precision": "县级"
+      },
+      "weijin-runan": {
+        "name": "汝南",
+        "nameUpstream": "汝南",
+        "precision": "县级"
+      },
+      "weijin-jiangdong": {
+        "name": "江东",
+        "nameUpstream": "江東",
+        "precision": "跨地域示意"
+      },
+      "weijin-guanxi": {
+        "name": "关西",
+        "nameUpstream": "關西",
+        "precision": "跨地域示意"
+      },
+      "weijin-longyou": {
+        "name": "陇右",
+        "nameUpstream": "隴右",
+        "precision": "跨地域示意"
+      },
+      "weijin-huainan": {
+        "name": "淮南",
+        "nameUpstream": "淮南",
+        "precision": "跨地域示意"
+      },
+      "weijin-wuchu": {
+        "name": "吴楚",
+        "nameUpstream": "吳楚",
+        "precision": "跨地域示意"
+      },
+      "weijin-yanzhao": {
+        "name": "燕赵",
+        "nameUpstream": "燕趙",
+        "precision": "跨地域示意"
+      },
+      "weijin-qinlong": {
+        "name": "秦陇",
+        "nameUpstream": "秦隴",
+        "precision": "跨地域示意"
+      },
+      "weijin-liangyi": {
+        "name": "梁益",
+        "nameUpstream": "梁益",
+        "precision": "跨地域示意"
+      },
+      "weijin-shandong": {
+        "name": "山东",
+        "nameUpstream": "山東",
+        "precision": "跨地域示意"
+      },
+      "weijin-beitu": {
+        "name": "北土",
+        "nameUpstream": "北土",
+        "precision": "跨地域示意"
+      },
+      "weijin-guanzhong": {
+        "name": "关中",
+        "nameUpstream": "關中",
+        "precision": "跨地域示意"
+      },
+      "weijin-lianghou": {
+        "name": "梁世一侯",
+        "nameUpstream": "梁世有一侯",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "weijin-qiaozhou-jiangbei": {
+        "name": "江北侨立四州",
+        "nameUpstream": "幽、冀、青、并",
         "precision": "范围待考",
         "unlocated": true
       }
@@ -2721,6 +4013,751 @@
             "form": "嬖",
             "historyId": "han-chengdu",
             "scope": "蜀漢"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "今關西人亦呼好爲媌，莫交反。",
+        "words": [
+          {
+            "id": "hist-gp-wj-miao",
+            "concept": "美好",
+            "form": "媌",
+            "historyId": "weijin-guanxi",
+            "scope": "今關西人",
+            "note": "《方言》卷一正文作「自關而東河濟之間謂之媌」，郭璞注记晋代关西亦呼好為媌。"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "今關西人呼打爲㨆，音廩，或洛感反。",
+        "words": [
+          {
+            "id": "hist-gp-wj-lin",
+            "concept": "打",
+            "form": "㨆",
+            "historyId": "weijin-guanxi",
+            "scope": "今關西人"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "今關西人呼食欲包爲䭡䭓。",
+        "words": [
+          {
+            "id": "hist-gp-wj-yijin",
+            "concept": "食欲不振",
+            "form": "䭡䭓",
+            "historyId": "weijin-guanxi",
+            "scope": "今關西人",
+            "note": "郭璞以「食欲包」释之，《方言》正文系于「秦晉之際河陰之間」，具体语义待考。"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "今江東人呼快為愃，相緣反。",
+        "words": [
+          {
+            "id": "hist-gp-wj-xuan",
+            "concept": "快",
+            "form": "愃",
+            "historyId": "weijin-jiangdong",
+            "scope": "今江東人"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "言黠姡也。今建平郡人呼姣為姡，胡刮反。",
+        "words": [
+          {
+            "id": "hist-gp-wj-huo",
+            "concept": "聰慧",
+            "form": "姡",
+            "historyId": "weijin-jianping",
+            "scope": "今建平郡人"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "蘴音蜂，今江東音嵩，字作菘也。",
+        "words": [
+          {
+            "id": "hist-gp-wj-song",
+            "concept": "蕪菁",
+            "form": "菘",
+            "historyId": "weijin-jiangdong",
+            "scope": "今江東音"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "今江東名為溫菘，實如小豆。",
+        "words": [
+          {
+            "id": "hist-gp-wj-wensong",
+            "concept": "蘿蔔",
+            "form": "溫菘",
+            "historyId": "weijin-jiangdong",
+            "scope": "今江東"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "音翡翠。今江東人呼荏為䓊，音魚。",
+        "words": [
+          {
+            "id": "hist-gp-wj-wu",
+            "concept": "荏（白蘇）",
+            "form": "䓊",
+            "historyId": "weijin-jiangdong",
+            "scope": "今江東人"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "今長沙人呼野蘓為𦵯，音車轄。",
+        "words": [
+          {
+            "id": "hist-gp-wj-yi",
+            "concept": "野蘇",
+            "form": "𦵯",
+            "historyId": "weijin-changsha",
+            "scope": "今長沙人"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "今江東亦呼葰耳。",
+        "words": [
+          {
+            "id": "hist-gp-wj-jun",
+            "concept": "雞頭（芡實）",
+            "form": "葰",
+            "historyId": "weijin-jiangdong",
+            "scope": "今江東"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "今淮南人亦呼壯。壯，傷也。",
+        "words": [
+          {
+            "id": "hist-gp-wj-zhuang",
+            "concept": "草木刺人",
+            "form": "壯",
+            "historyId": "weijin-huainan",
+            "scope": "今淮南人"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "汝南人呼欺為讉，託回反。亦曰詒，音殆。",
+        "words": [
+          {
+            "id": "hist-gp-wj-dui",
+            "concept": "欺騙",
+            "form": "讉",
+            "historyId": "weijin-runan",
+            "scope": "汝南人"
+          },
+          {
+            "id": "hist-gp-wj-yi2",
+            "concept": "欺騙",
+            "form": "詒",
+            "historyId": "weijin-runan",
+            "scope": "汝南人"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "倯猶保倯也。今隴右人名孏為倯，相容反。",
+        "words": [
+          {
+            "id": "hist-gp-wj-song2",
+            "concept": "懈怠",
+            "form": "倯",
+            "historyId": "weijin-longyou",
+            "scope": "今隴右人",
+            "note": "郭璞以「保倯」释倯，并记陇右以倯为孏（懈怠）之称。"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "俗人呼接下，江東通言下裳。",
+        "words": [
+          {
+            "id": "hist-gp-wj-xiachang",
+            "concept": "下裳",
+            "form": "下裳",
+            "historyId": "weijin-jiangdong",
+            "scope": "江東通言",
+            "note": "郭璞注《方言》卷四「繞衿謂之帬」条，另记俗人称「接下」。"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "江東呼椀，音婉。",
+        "words": [
+          {
+            "id": "hist-gp-wj-wan",
+            "concept": "衣袖",
+            "form": "椀",
+            "historyId": "weijin-jiangdong",
+            "scope": "江東"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "江東通呼巾𢁥耳。",
+        "words": [
+          {
+            "id": "hist-gp-wj-ge",
+            "concept": "大巾",
+            "form": "𢁥",
+            "historyId": "weijin-jiangdong",
+            "scope": "江東通呼"
+          }
+        ]
+      },
+      {
+        "source": "guopu",
+        "era": "魏晋南北朝",
+        "date": "四世纪初（晋，郭璞 276–324）",
+        "quote": "今俗呼袴踦為襱，音銅魚。",
+        "words": [
+          {
+            "id": "hist-gp-wj-long",
+            "concept": "袴踦（褲腿）",
+            "form": "襱",
+            "historyId": "weijin-shandong",
+            "scope": "今俗呼",
+            "note": "郭璞注作「今俗呼」，未系具体地域；《方言》正文系于「齊魯之間」，暂附于山东。"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-2",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "北土多有名兒爲驢駒、豚子者",
+        "words": [
+          {
+            "id": "hist-yan2-wj-lvju",
+            "concept": "小名（男兒）",
+            "form": "驢駒",
+            "historyId": "weijin-beitu",
+            "scope": "北土"
+          },
+          {
+            "id": "hist-yan2-wj-tunzi",
+            "concept": "小名（男兒）",
+            "form": "豚子",
+            "historyId": "weijin-beitu",
+            "scope": "北土"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-2",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "兄弟之子已孤，與他人言，對孤者前，呼爲兄子弟子，頗爲不忍；北土人多呼爲姪。",
+        "words": [
+          {
+            "id": "hist-yan2-wj-zhi",
+            "concept": "兄弟之子",
+            "form": "姪",
+            "historyId": "weijin-beitu",
+            "scope": "北土人"
+          },
+          {
+            "id": "hist-yan2-wj-xiongzidi",
+            "concept": "兄弟之子",
+            "form": "兄子弟子",
+            "historyId": "weijin-jiangnan",
+            "scope": "《風操》所記舊稱",
+            "note": "《风操》以「北土人多呼爲姪」与「兄子弟子」相对，颜之推自南入北，所述旧称以江南士人为近；地域系属据文意推定。"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-2",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "江南風俗，自茲已往，高秩者，通呼爲尊，同昭穆者，雖百世猶稱兄弟；若對他人稱之，皆云族人。河北士人，雖三二十世，猶呼爲從伯從叔。",
+        "words": [
+          {
+            "id": "hist-yan2-wj-zun",
+            "concept": "遠房尊親",
+            "form": "尊",
+            "historyId": "weijin-jiangnan",
+            "scope": "江南風俗"
+          },
+          {
+            "id": "hist-yan2-wj-zuren",
+            "concept": "同族之人",
+            "form": "族人",
+            "historyId": "weijin-jiangnan",
+            "scope": "江南風俗"
+          },
+          {
+            "id": "hist-yan2-wj-congbo",
+            "concept": "遠房伯父",
+            "form": "從伯",
+            "historyId": "weijin-hebei",
+            "scope": "河北士人"
+          },
+          {
+            "id": "hist-yan2-wj-congshu",
+            "concept": "遠房叔父",
+            "form": "從叔",
+            "historyId": "weijin-hebei",
+            "scope": "河北士人"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-2",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "人有憂疾，則呼天地父母，自古而然。今世諱避，觸途急切。而江東士庶，痛則稱禰。",
+        "words": [
+          {
+            "id": "hist-yan2-wj-ni",
+            "concept": "父親（痛呼）",
+            "form": "禰",
+            "historyId": "weijin-jiangdong",
+            "scope": "江東士庶"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-2",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "蒼頡篇有侑字，訓詁云：「痛而謼也，音羽罪反。」今北人痛則呼之。聲類音於耒反，今南人痛或呼之。",
+        "words": [
+          {
+            "id": "hist-yan2-wj-you",
+            "concept": "痛呼",
+            "form": "侑",
+            "historyId": "weijin-beitu",
+            "scope": "今北人",
+            "note": "同条另记「聲類音於耒反，今南人痛或呼之」，为同一字形的南方异读。"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-2",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "江南喪哭，時有哀訴之言耳；山東重喪，則唯呼蒼天，期功以下，則唯呼痛深，便是號而不哭。",
+        "words": [
+          {
+            "id": "hist-yan2-wj-cangtian",
+            "concept": "哭喪呼號",
+            "form": "蒼天",
+            "historyId": "weijin-shandong",
+            "scope": "山東重喪"
+          },
+          {
+            "id": "hist-yan2-wj-tongshen",
+            "concept": "哭喪呼號",
+            "form": "痛深",
+            "historyId": "weijin-shandong",
+            "scope": "山東期功以下"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-2",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "江南風俗，兒生一期，爲製新衣，盥浴裝飾，男則用弓矢紙筆，女則刀尺針縷，幷加飲食之物，及珍寶服玩，置之兒前，觀其發意所取，以驗貪廉愚智，名之爲試兒。",
+        "words": [
+          {
+            "id": "hist-yan2-wj-shier",
+            "concept": "周歲抓周",
+            "form": "試兒",
+            "historyId": "weijin-jiangnan",
+            "scope": "江南風俗"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-2",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "若沒，言須及者，則斂容肅坐，稱大門中，世父、叔父則稱從兄弟門中，兄弟則稱亡者子某門中，各以其尊卑輕重爲容色之節，皆變於常。",
+        "words": [
+          {
+            "id": "hist-yan2-wj-damenzhong",
+            "concept": "亡父之稱",
+            "form": "大門中",
+            "historyId": "weijin-jiangnan",
+            "scope": "江南士人",
+            "note": "同条末云「北土風俗，都不行此」，故系于江南。"
+          },
+          {
+            "id": "hist-yan2-wj-congxiongdi",
+            "concept": "亡伯叔之稱",
+            "form": "從兄弟門中",
+            "historyId": "weijin-jiangnan",
+            "scope": "江南士人",
+            "note": "同条末云「北土風俗，都不行此」，故系于江南。"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-2",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "吾嘗問周弘讓曰：「父母中外姊妹，何以稱之？」周曰：「亦呼爲丈人。」",
+        "words": [
+          {
+            "id": "hist-yan2-wj-zhangren",
+            "concept": "父母之姊妹（姨母）",
+            "form": "丈人",
+            "historyId": "weijin-jiangnan",
+            "scope": "周弘讓所答",
+            "note": "周弘讓为南朝梁陈间人，颜之推记其称说，暂系于江南。"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-2",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "中外丈人之婦，猥俗呼爲丈母，士大夫謂之王母、謝母云。",
+        "words": [
+          {
+            "id": "hist-yan2-wj-zhangmu",
+            "concept": "姨母之夫",
+            "form": "丈母",
+            "historyId": "weijin-jiangnan",
+            "scope": "猥俗"
+          },
+          {
+            "id": "hist-yan2-wj-wangmu",
+            "concept": "姨母（士大夫稱）",
+            "form": "王母、謝母",
+            "historyId": "weijin-jiangnan",
+            "scope": "士大夫"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-2",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "齊朝士子，皆呼祖僕射爲祖公",
+        "words": [
+          {
+            "id": "hist-yan2-wj-zugong",
+            "concept": "祖父之稱",
+            "form": "祖公",
+            "historyId": "weijin-beitu",
+            "scope": "齊朝士子",
+            "note": "「齊朝」指北齐，暂系于北土。"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-7",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "其謬失輕微者，則南人以錢為涎，以石為射，以賤為羨，以是為舐；北人以庶為戍，以如為儒，以紫為姊，以洽為狎。",
+        "words": [
+          {
+            "id": "hist-yan7-wj-xian",
+            "concept": "讀音（錢／涎）",
+            "form": "涎",
+            "historyId": "weijin-jiangnan",
+            "scope": "南人"
+          },
+          {
+            "id": "hist-yan7-wj-she",
+            "concept": "讀音（石／射）",
+            "form": "射",
+            "historyId": "weijin-jiangnan",
+            "scope": "南人"
+          },
+          {
+            "id": "hist-yan7-wj-xian2",
+            "concept": "讀音（賤／羨）",
+            "form": "羨",
+            "historyId": "weijin-jiangnan",
+            "scope": "南人"
+          },
+          {
+            "id": "hist-yan7-wj-shi",
+            "concept": "讀音（是／舐）",
+            "form": "舐",
+            "historyId": "weijin-jiangnan",
+            "scope": "南人"
+          },
+          {
+            "id": "hist-yan7-wj-shu",
+            "concept": "讀音（庶／戍）",
+            "form": "戍",
+            "historyId": "weijin-hebei",
+            "scope": "北人"
+          },
+          {
+            "id": "hist-yan7-wj-ru",
+            "concept": "讀音（如／儒）",
+            "form": "儒",
+            "historyId": "weijin-hebei",
+            "scope": "北人"
+          },
+          {
+            "id": "hist-yan7-wj-zi",
+            "concept": "讀音（紫／姊）",
+            "form": "姊",
+            "historyId": "weijin-hebei",
+            "scope": "北人"
+          },
+          {
+            "id": "hist-yan7-wj-xia",
+            "concept": "讀音（洽／狎）",
+            "form": "狎",
+            "historyId": "weijin-hebei",
+            "scope": "北人"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-7",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "璵璠，魯人寶玉，當音餘煩，江南皆音藩屏之藩。岐山當音為奇，江南皆呼為神祇之祇。",
+        "words": [
+          {
+            "id": "hist-yan7-wj-fan",
+            "concept": "讀音（璵璠）",
+            "form": "藩",
+            "historyId": "weijin-jiangnan",
+            "scope": "江南"
+          },
+          {
+            "id": "hist-yan7-wj-qi",
+            "concept": "讀音（岐山）",
+            "form": "祇",
+            "historyId": "weijin-jiangnan",
+            "scope": "江南"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-7",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "北人之音，多以舉、莒為矩",
+        "words": [
+          {
+            "id": "hist-yan7-wj-ju",
+            "concept": "讀音（舉／莒／矩）",
+            "form": "矩",
+            "historyId": "weijin-hebei",
+            "scope": "北人"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-7",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "甫者，男子之美稱，古書多假借為父字；北人遂無一人呼為甫者，亦所未喻。",
+        "words": [
+          {
+            "id": "hist-yan7-wj-fu",
+            "concept": "男子美稱",
+            "form": "甫",
+            "historyId": "weijin-hebei",
+            "scope": "北人不呼"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-7",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "邪者，未定之詞。…而北人即呼為也，亦為誤矣。",
+        "words": [
+          {
+            "id": "hist-yan7-wj-ye",
+            "concept": "疑問語氣詞",
+            "form": "也",
+            "historyId": "weijin-hebei",
+            "scope": "北人",
+            "note": "颜之推记北人呼「邪」为「也」，并断为误。"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-7",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "河北切攻字為古琮，與工、公、功三字不同，殊為僻也。",
+        "words": [
+          {
+            "id": "hist-yan7-wj-gong",
+            "concept": "讀音（攻）",
+            "form": "攻（古琮切）",
+            "historyId": "weijin-hebei",
+            "scope": "河北"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-7",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "江南學士讀左傳，口相傳述，自為凡例，軍自敗曰敗，打破人軍曰敗。",
+        "words": [
+          {
+            "id": "hist-yan7-wj-bai",
+            "concept": "讀音（敗）",
+            "form": "敗（兩讀）",
+            "historyId": "weijin-jiangnan",
+            "scope": "江南學士"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-7",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "通俗文曰：「入室求曰搜。」反為兄侯。然則兄當音所榮反。今北俗通行此音，亦古語之不可用者。",
+        "words": [
+          {
+            "id": "hist-yan7-wj-sou",
+            "concept": "搜尋",
+            "form": "搜（兄侯反）",
+            "historyId": "weijin-beitu",
+            "scope": "今北俗",
+            "note": "颜之推据《通俗文》谓当音「所榮反」，并记北俗通行「兄侯」之音。"
+          }
+        ]
+      },
+      {
+        "source": "yanshi-7",
+        "era": "魏晋南北朝",
+        "date": "六世纪后期",
+        "quote": "至鄴已來，唯見崔子約、崔瞻叔姪，李祖仁、李蔚兄弟，頗事言詞，少為切正。",
+        "words": [
+          {
+            "id": "hist-yan7-wj-qiezheng",
+            "concept": "正音",
+            "form": "切正",
+            "historyId": "weijin-ye",
+            "scope": "鄴下崔、李二族"
+          }
+        ]
+      },
+      {
+        "source": "qieyun-xu",
+        "era": "魏晋南北朝",
+        "date": "六世纪末至七世纪初（序作于隋仁寿元年 601，记开皇初论音）",
+        "quote": "吳楚則時傷輕淺，燕趙則多傷重濁，秦隴則去聲為入，梁益則平聲似去。",
+        "words": [
+          {
+            "id": "hist-qy-wj-qingqian",
+            "concept": "方音特徵",
+            "form": "輕淺",
+            "historyId": "weijin-wuchu",
+            "scope": "吳楚"
+          },
+          {
+            "id": "hist-qy-wj-zhongzhuo",
+            "concept": "方音特徵",
+            "form": "重濁",
+            "historyId": "weijin-yanzhao",
+            "scope": "燕趙"
+          },
+          {
+            "id": "hist-qy-wj-qusheng",
+            "concept": "聲調特徵",
+            "form": "去聲為入",
+            "historyId": "weijin-qinlong",
+            "scope": "秦隴"
+          },
+          {
+            "id": "hist-qy-wj-pingsheng",
+            "concept": "聲調特徵",
+            "form": "平聲似去",
+            "historyId": "weijin-liangyi",
+            "scope": "梁益"
+          }
+        ]
+      },
+      {
+        "source": "qieyun-xu",
+        "era": "魏晋南北朝",
+        "date": "六世纪末至七世纪初（序作于隋仁寿元年 601，记开皇初论音）",
+        "quote": "江東取韻，與河北復殊。",
+        "words": [
+          {
+            "id": "hist-qy-wj-jiangdong",
+            "concept": "取韻",
+            "form": "江東取韻",
+            "historyId": "weijin-jiangdong",
+            "scope": "江東"
+          },
+          {
+            "id": "hist-qy-wj-hebei",
+            "concept": "取韻",
+            "form": "河北取韻",
+            "historyId": "weijin-hebei",
+            "scope": "河北"
           }
         ]
       }
