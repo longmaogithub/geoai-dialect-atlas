@@ -120,7 +120,7 @@
       offline: ["当前处于离线状态", "网络恢复后会自动重试底图；现在仍可查看调查点和历史资料。"],
       error: ["底图加载失败", `${provider.name}的瓦片没有载入，可能是网络中断或服务暂时不可用。调查点和历史资料仍可查看。`],
       timeout: ["底图加载超时", `${provider.name}在 ${TILE_TIMEOUT / 1000} 秒内没有返回瓦片。调查点和历史资料仍可查看。`],
-      data: ["资料点没有载入", "data/lexicon-records.json 读取失败，地图上只显示方言区域、接触带和迁徙线。"]
+      data: ["资料点没有载入", "data/lexicon-records.json 读取失败，词表资料点暂时不可用。"]
     }[state];
     basemapStatus.append(el("strong", "", copy[0]), el("span", "", copy[1]));
     if (state === "engine" || state === "data") return;
@@ -265,10 +265,10 @@
     if (local) {
       dialectScale = "county";
       ensureCountyLayer();
-      precisionText.textContent = "县级归属：填色为单一方言大区，灰色为多方言大区，空心虚线为地级汇总；18 个调查点是唯一资料点";
+      precisionText.textContent = "县级归属 · 灰色为多大区，空心虚线为地级汇总 · 交界调查见图例";
     } else if (isModernEra()) {
       dialectScale = "range";
-      precisionText.textContent = "全国示意：10 个方言大区范围；18 个调查点为资料点；放大到 7 级显示县级归属";
+      precisionText.textContent = "全国示意 · 10 个方言大区与词表资料点 · 7 级起显示县级归属";
     } else {
       precisionText.textContent = level.detail;
     }
@@ -764,7 +764,10 @@
       });
       layers.context.addLayer(head);
     };
-    data.transitions.forEach(([name, lon1, lat1, lon2, lat2]) => curve(lon1, lat1, lon2, lat2, 28, name, "transition-line", false));
+    // 近现代交界的几何与依据由 contact-study.js 管理，旧示意曲线只在历史层沿用。
+    if (!isModernEra()) {
+      data.transitions.forEach(([name, lon1, lat1, lon2, lat2]) => curve(lon1, lat1, lon2, lat2, 28, name, "transition-line", false));
+    }
     data.migrations.forEach(([name, lon1, lat1, lon2, lat2]) => curve(lon1, lat1, lon2, lat2, 45, name, "migration-line", true));
   }
 
@@ -787,7 +790,7 @@
     legendPoints.replaceChildren();
     const survey = points.filter(point => point.kind === "survey").length;
     const historical = points.length - survey;
-    [["point-survey", `现代调查点 ${survey} 个`], ["point-historical", `历史资料点 ${historical} 个，位置示意`]].forEach(([className, text]) => {
+    [["point-survey", `现代调查点 ${survey} 个（词表）`], ["point-historical", `历史资料点 ${historical} 个，位置示意`]].forEach(([className, text]) => {
       const item = el("span", "legend-item");
       item.append(el("i", `legend-swatch ${className}`), document.createTextNode(text));
       legendPoints.append(item);
@@ -812,6 +815,7 @@
     document.getElementById("eraTitle").textContent = era.name;
     document.getElementById("eraSummary").textContent = era.summary;
     renderRegions(era);
+    renderContextLayers();
     renderLegend(era);
     timeline.querySelectorAll("button").forEach((button, i) => button.classList.toggle("active", i === index));
     updatePointStyles();
@@ -1156,7 +1160,6 @@
     buildTimeline();
     buildBasemapSwitcher();
     initMap();
-    renderContextLayers();
     setEra(currentEra);
     applyLevel();
     scheduleDeclutterAfterFonts();

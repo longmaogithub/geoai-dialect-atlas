@@ -282,7 +282,9 @@ def test_desktop(context, base, state, marks, report):
                 hasL: !!window.L, version: window.L && window.L.version,
                 tiles: document.querySelectorAll('.leaflet-tile-loaded').length,
                 regions: document.querySelectorAll('.region-shape').length,
-                transitions: document.querySelectorAll('.transition-line').length,
+                transitions: document.querySelectorAll('.contact-shape.contact-band').length,
+                lines: document.querySelectorAll('.contact-shape.contact-line').length,
+                legacy: document.querySelectorAll('.transition-line').length,
                 migrations: document.querySelectorAll('.migration-line').length,
                 arrows: document.querySelectorAll('.migration-arrow').length,
                 dots: document.querySelectorAll('.evidence-dot').length,
@@ -303,7 +305,7 @@ def test_desktop(context, base, state, marks, report):
     report.check("桌面：底图瓦片载入", info["tiles"] > 0, f"{info['tiles']} 张已载入瓦片")
     report.check(
         "桌面：全国层显示区域、接触带、迁徙线",
-        info["level"] == "nation" and info["regions"] == 10 and info["transitions"] == 3 and info["migrations"] == 3 and info["arrows"] == 3,
+        info["level"] == "nation" and info["regions"] == 10 and info["transitions"] == 1 and info["lines"] == 1 and not info["legacy"] and info["migrations"] == 3 and info["arrows"] == 3,
         f"level={info['level']} 区域={info['regions']} 接触带={info['transitions']} 迁徙={info['migrations']} 箭头={info['arrows']}",
     )
     report.check("桌面：尺度标签与说明", info["zoomText"].startswith("全国") and "资料点" in info["precision"], f"{info['zoomText']}｜{info['precision']}")

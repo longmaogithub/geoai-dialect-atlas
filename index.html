@@ -42,6 +42,11 @@
           </div>
           <div class="legend" id="legend"></div>
           <div class="legend legend-points" id="legendPoints"></div>
+          <section id="contactStudy" aria-label="近现代交界调查" hidden>
+            <button type="button" id="contactFocus">江淮官话与吴语 · 看丹徒—丹阳交界 →</button>
+            <div id="contactLegend" aria-label="交界调查图例，点选可查看依据"></div>
+            <p id="contactNotice"></p>
+          </section>
           <div class="level-guide">
             <span><b>全国</b> 区域、接触带与迁徙</span>
             <span><b>城区</b> 调查点、道路与水系</span>
@@ -89,7 +94,7 @@
           </div>
           <p>
             全国图显示 2011 年英文示意图配准后的 10 个方言大区范围；放大到 7 级后，改按 2012 年《中国语言地图集》的县级归属上色。
-            两种尺度共用同一个选区，名称、年代和来源保持一致。只有 18 个现代调查点是点证据，县级记录不会转成点。
+            两种尺度共用同一个选区，名称、年代和来源保持一致。18 个词表调查点与丹徒—丹阳交界调查分列，县级记录不会转成点。
           </p>
         </div>
         <p class="dialect-era-note" id="dialectEraNote"></p>
@@ -180,7 +185,7 @@
           </article>
         </div>
         <div class="result-strip">
-          <div><strong>18</strong><span>现代方言调查点</span></div>
+          <div><strong>18</strong><span>词表调查点</span></div>
           <div><strong>0.642</strong><span>“番薯”词形 Moran's I</span></div>
           <div><strong>0.000206</strong><span>精确单侧检验 p 值</span></div>
           <div><strong>77.8%</strong><span>空间分块随机森林准确率</span></div>
@@ -231,6 +236,8 @@
     <script src="data/atlas-data.js"></script>
     <script src="data/dialect-atlas.js"></script>
     <script src="map.js"></script>
+    <script src="data/contact-study.js"></script>
+    <script src="contact-study.js"></script>
     <script src="lexicon-search.js"></script>
     <script src="app.js"></script>
     <script src="dialect-panel.js"></script>

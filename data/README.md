@@ -3,6 +3,7 @@
 | 文件 | 生成方式 | 内容 |
 | --- | --- | --- |
 | `atlas-data.js` | 手工维护 | 地图叠加层：五个时期、方言区域、接触带、迁徙线、证据点 |
+| `contact-study.js` | 按史皓元 2003 年论文图 1、图 2 及附录概括 | 丹徒—丹阳交界调查点、同言线、过渡带和逐项出处，见 [精度说明](../docs/adr/0004-contact-study.md) |
 | `languages.csv` | 手工维护 | 18 个调查点的坐标与方言分区，`analysis/run_analysis.py` 的输入 |
 | `forms_subset.csv` | 手工维护 | 3 个概念的词形子集，`analysis/run_analysis.py` 的输入；全量导入时作为旧数据源参与合并 |
 | `upstream/beidasinitic/` | 从上游取回 | 北大《汉语方言词汇》CLDF 整理版 v5.1 的固定副本，说明见 `upstream/beidasinitic/SOURCE.md` |

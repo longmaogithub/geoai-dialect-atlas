@@ -803,3 +803,81 @@ footer a { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* 近现代交界调查 */
+#contactStudy {
+  grid-column: 2;
+  max-width: 370px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+#contactStudy button, .contact-browse button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  color: var(--ink);
+  cursor: pointer;
+}
+#contactStudy #contactFocus { padding: 0 0 6px; color: var(--green); font-weight: 700; font-size: 14px; }
+#contactLegend, .contact-browse { display: flex; flex-wrap: wrap; gap: 3px 6px; }
+#contactStudy button:hover, .contact-browse button:hover { background: #e4e0d4; }
+#contactStudy p { margin: 5px 0; }
+#contactStudy summary { color: var(--green); cursor: pointer; }
+#contactStudy a, .contact-card a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.contact-key { display: inline-block; width: 12px; height: 12px; flex: none; }
+.contact-key.contact-point { border-radius: 50%; background: #11584e; border: 2px solid #fff; outline: 1px solid #11584e; }
+.contact-key.contact-mixed { border-radius: 50%; border: 1px solid #5b3078; background: linear-gradient(90deg,#5b3078 50%,#fff 50%); }
+.contact-key.contact-island { border: 3px double #96391a; background: #fff; }
+.contact-key.contact-line { height: 0; width: 21px; border-top: 3px dashed #5b3078; }
+.contact-key.contact-band { width: 19px; background: #e7c784; border: 1px solid #c18417; }
+.contact-symbol { display: grid; justify-items: center; gap: 4px; padding-top: 12px; }
+.contact-symbol .contact-key { width: 16px; height: 16px; box-shadow: 0 0 0 2px #fff, 0 1px 4px #24352366; }
+.contact-symbol span {
+  padding: 1px 5px;
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 4px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.contact-popup .leaflet-popup-content { margin: 16px 20px; }
+.contact-card { font-size: 12px; color: var(--ink); line-height: 1.55; }
+.contact-card small { color: var(--muted); font-size: 11px; }
+.contact-card h3 { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 16px; }
+.contact-card strong { color: var(--green); }
+.contact-popup .contact-card p { margin: 5px 0; }
+.contact-refs { display: flex; gap: 4px 8px; flex-wrap: wrap; font-size: 11px; }
+.contact-browse { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 6px; }
+.contact-browse button[aria-pressed="true"] { color: #fff; background: var(--green); }
+@media (max-width: 720px) {
+  #contactStudy button, .contact-browse button { min-height: 34px; }
+  #contactLegend, .contact-browse { display: grid; grid-template-columns: repeat(3, 1fr); }
+}
+.contact-shortcut {
+  position: absolute;
+  top: 68px;
+  right: 18px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  gap: 4px 5px;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: rgba(255,253,247,.95);
+  font-size: 11px;
+  cursor: pointer;
+}
+.contact-shortcut strong { grid-column: 1 / -1; color: var(--green); font-size: 12px; }
+.contact-shortcut:hover { background: #fff; }
