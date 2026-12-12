@@ -53,23 +53,27 @@ FORM_ALIASES = {"绿素": "落苏"}
 # --------------------------------------------------------------------------- #
 # 跨点比较（词汇距离、PCoA、反距离加权插值、空间约束聚类、距离衰减与 Mantel）
 # 只允许使用「受控概念表」里的概念，也就是两部原词表（北大《汉语方言词汇》1964、
-# 刘俐李等《现代汉语方言核心词·特征词集》2007）的概念名并集，共 1022 个。
+# 刘俐李等《现代汉语方言核心词·特征词集》2007）的概念名并集；个数由
+# ``load_controlled_concepts()`` 从数据算出，不在这里写死。
 #
 # 原因：data/survey-corpus-ext.json 的 concept 字段没有归一。
-#   - yongziguifan2017 的 3109 个「概念」是词典释义（「將器具舉起蓋打」这类）；
-#   - mcpdict 的 295 个「概念」是字表栏目（「動詞」「名詞」「文」「on」「under」）；
-#   - hou2004 的 140 个概念里有 65 个直接用英文释义（"left hand"）。
+#   - yongziguifan2017 的「概念」是词典释义（「將器具舉起蓋打」这类）；
+#   - mcpdict 的「概念」是字表栏目名与备注（「動詞」「名詞」「文」「白」「姓」）；
+#   - hou2004 的概念里有相当一部分直接用英文释义（"left hand"）。
 # 把它们当作可比概念并入，会把「两个点没有共同概念」算成「词形不同」。
 #
 # 覆盖度门槛：受控概念记录数与受控概念个数都 ≥ 20 的调查点才作跨点比较的源点。
-# 280 个扩充调查点里只有 15 个（侯精一《现代汉语方言音库》的 15 个点）达到门槛。
+# 达到门槛的扩充调查点目前全部来自 hou2004（侯精一《现代汉语方言音库》代表点）；
+# 具体点数随语料变化，由 ``load_lexicon()`` 统计后写进 ``stats``，不在这里写死。
 MIN_CONTROLLED_RECORDS = 20
 MIN_CONTROLLED_CONCEPTS = 20
 
 # 显式概念别名表：把扩充语料里的同义概念名映射到受控表里的概念名。
 # 派生方式：hou2004 每条记录的 gloss 与两部原词表 concepts[].english 逐字相同
 # （大小写、空格归一后），目标概念在受控表内，且候选唯一；再逐条核对词形是否
-# 确实同义。共 24 条，全部来自 hou2004，其余来源没有可用的英文释义。
+# 确实同义。共 24 条：20 条按上述英文 gloss 匹配派生，4 条是中文概念名不同但指
+# 同一个概念（其中「窗户」→「窗子」同时被 yongziguifan2017 使用）。其余来源没有
+# 可用的英文释义，不做归一。
 CONCEPT_ALIASES = {
     # 英文释义 → 受控表里的中文概念名
     "boy": "男孩儿",
@@ -110,9 +114,9 @@ CONCEPT_ALIAS_EXCLUDED = {
     "白菜": "卷心菜",
 }
 
-# 同一地点的多次调查合并成一个调查点：扩充语料里与原词表调查点同名的点
-# （北京、长沙、成都、广州、合肥、济南、昆明、梅县、南昌、太原、厦门、南京、
-# 娄底、温州、福州、绩溪）并入原词表调查点，词形按概念取并集。
+# 同一地点的多次调查合并成一个调查点：扩充语料里与原词表调查点**同名**的点
+# 并入原词表调查点，词形按概念取并集。命中名单由名称匹配从数据算出，写进
+# ``stats["ext_places_merged"]``，不在这里写死。
 # 不合并会在同一坐标上留下两个「独立」样本：Mantel 出现距离为 0 的配对，
 # k 近邻权重把重复点互相连成邻居，Moran's I 被人为抬高。
 MERGE_EXT_PLACES_BY_NAME = True
@@ -497,6 +501,13 @@ def load_lexicon() -> Lexicon:
         1 for pid in ext_targets
         if _passes(pid) and pid not in base_ids
     )
+    # 扩充语料里真正落在比较源点上的受控记录数：同名并点之后，这些记录才会
+    # 进入词汇距离矩阵。没落在比较源点上的受控记录不参与任何跨点比较。
+    ext_stats["ext_records_controlled_on_comparative_places"] = sum(
+        count
+        for pid, count in ext_stats.get("ext_controlled_records_by_target", {}).items()
+        if pid in comparative_set
+    )
 
     stats = {
         "base_places": base_place_count,
@@ -548,9 +559,12 @@ def _merge_ext_corpus(places, forms, analysis_forms, sources, controlled_records
         "ext_sources_with_records": 0, "ext_records_by_source": {},
         "ext_concepts_by_source": {}, "ext_places_by_source": {},
         "ext_records_controlled_by_source": {},
+        "ext_top_controlled_concepts_by_source": {},
+        "ext_controlled_records_by_target": {},
         "ext_concepts_overlapping_base": {"raw": {}, "after_alias": {}},
         "ext_concepts_raw": 0, "ext_concepts_controlled": 0,
         "ext_records_controlled": 0, "ext_records_uncontrolled": 0,
+        "ext_places_with_controlled_records": 0,
         "ext_target_ids": [], "ext_place_targets": {},
         "ext_places_passing_coverage_on_own": [], "ext_places_merged": [],
         "ext_median_concepts_per_place": None,
@@ -610,6 +624,8 @@ def _merge_ext_corpus(places, forms, analysis_forms, sources, controlled_records
     concepts_by_source: dict[str, set] = defaultdict(set)
     places_by_source: dict[str, set] = defaultdict(set)
     controlled_by_source: Counter = Counter()
+    controlled_concepts_by_source: dict[str, Counter] = defaultdict(Counter)
+    controlled_by_target: Counter = Counter()
     raw_concepts: set[str] = set()
     controlled_concepts_seen: set[str] = set()
     per_place_concepts: dict[str, set] = defaultdict(set)
@@ -643,8 +659,11 @@ def _merge_ext_corpus(places, forms, analysis_forms, sources, controlled_records
             raw_controlled_records[raw_pid] += 1
             raw_controlled_concepts[raw_pid].add(concept)
             controlled_concepts_seen.add(concept)
-            controlled_by_source[rec.get("sourceId", "survey-corpus-ext")] += 1
-            place_sources[pid].add(rec.get("sourceId", "survey-corpus-ext"))
+            source_id = rec.get("sourceId", "survey-corpus-ext")
+            controlled_by_source[source_id] += 1
+            controlled_concepts_by_source[source_id][concept] += 1
+            controlled_by_target[pid] += 1
+            place_sources[pid].add(source_id)
 
     # 合并后按目标点统计覆盖度
     ext_targets = {place_map[p] for p in ext_place_ids}
@@ -667,6 +686,18 @@ def _merge_ext_corpus(places, forms, analysis_forms, sources, controlled_records
             k: len(v) for k, v in sorted(places_by_source.items())
         },
         "ext_records_controlled_by_source": dict(sorted(controlled_by_source.items())),
+        # 每个来源命中的受控概念里，记录数最多的 5 个：用来判断这些「受控记录」
+        # 是不是真的词形记录。字音类来源（mcpdict）的 concept 字段是字表栏目名，
+        # 栏目名与受控概念名重名时会被算进来，但记录的是单字读音而不是词形。
+        "ext_top_controlled_concepts_by_source": {
+            source: [
+                {"concept": concept, "records": int(count)}
+                for concept, count in counter.most_common(5)
+            ]
+            for source, counter in sorted(controlled_concepts_by_source.items())
+        },
+        "ext_controlled_records_by_target": dict(sorted(controlled_by_target.items())),
+        "ext_places_with_controlled_records": len(raw_controlled_records),
         "ext_concepts_overlapping_base": {
             "raw": {
                 "beida1964": len(raw_concepts & beida_concepts),

@@ -132,6 +132,8 @@ def summarise_dataset(counties: gd.Counties, lexicon: gd.Lexicon) -> dict:
                 "places_ext_only": lexicon.stats["comparative_places_ext_only"],
                 "ext_places": lexicon.stats["ext_places"],
                 "ext_places_with_records": lexicon.stats["ext_places_with_records"],
+                "ext_places_with_controlled_records": lexicon.stats.get(
+                    "ext_places_with_controlled_records"),
                 "ext_places_passing_coverage": lexicon.stats.get(
                     "ext_places_passing_coverage"),
                 "ext_places_passing_coverage_merged_into_base": lexicon.stats.get(
@@ -139,6 +141,8 @@ def summarise_dataset(counties: gd.Counties, lexicon: gd.Lexicon) -> dict:
                 "ext_places_new_comparative": lexicon.stats.get(
                     "ext_places_new_comparative"),
                 "ext_records_controlled": lexicon.stats["ext_records_controlled"],
+                "ext_records_controlled_on_comparative_places": lexicon.stats.get(
+                    "ext_records_controlled_on_comparative_places"),
                 "ext_records_uncontrolled": lexicon.stats["ext_records_uncontrolled"],
                 "ext_concepts_raw": lexicon.stats["ext_concepts_raw"],
                 "ext_concepts_controlled": lexicon.stats["ext_concepts_controlled"],
@@ -149,6 +153,8 @@ def summarise_dataset(counties: gd.Counties, lexicon: gd.Lexicon) -> dict:
                 "ext_places_by_source": lexicon.stats.get("ext_places_by_source"),
                 "ext_records_controlled_by_source": lexicon.stats.get(
                     "ext_records_controlled_by_source"),
+                "ext_top_controlled_concepts_by_source": lexicon.stats.get(
+                    "ext_top_controlled_concepts_by_source"),
                 "ext_concepts_overlapping_base": lexicon.stats.get(
                     "ext_concepts_overlapping_base"),
                 "ext_concepts_per_place": {
@@ -951,8 +957,8 @@ def _county_record(counties: gd.Counties, units: dict, index):
 def sweet_potato_case(lexicon: gd.Lexicon, aux: dict) -> dict:
     """甘薯词形是否含「番」，只在记录了「甘薯」这个概念的调查点上做。
 
-    没记录甘薯的调查点不是「不用番薯」，不能记成阴性：旧做法把 280 个扩充
-    调查点里没记录甘薯的点全部算成阴性，阳性率被稀释到随机森林退化成 0.5。
+    没记录甘薯的调查点不是「不用番薯」，不能记成阴性：旧做法把扩充语料里
+    没记录甘薯的点全部算成阴性，阳性率被稀释到随机森林退化成 0.5。
     """
     places = gl.all_places(lexicon)
     values, attested = gl.feature_word_table(lexicon, places, "甘薯", ["番"])
@@ -978,7 +984,7 @@ def sweet_potato_case(lexicon: gd.Lexicon, aux: dict) -> dict:
         for p in used
     }
 
-    # 敏感性：记录了甘薯、但受控概念记录数不到 20 的扩充调查点（目前只有 1 个）
+    # 敏感性：记录了甘薯、但没通过覆盖度门槛的扩充调查点
     comparative = set(lexicon.comparative_places)
     keep = np.array([p in comparative for p in used])
     sensitivity = None
@@ -1370,8 +1376,11 @@ def main() -> None:
         "survey_corpus_ext": (
             "data/survey-corpus-ext.json 到位后，本脚本会自动合并并重跑；"
             "下列结论的数值会随之更新。" if not lexicon.ext_used else
-            "已合并 data/survey-corpus-ext.json：280 个扩充调查点里只有 "
-            f"{lexicon.stats.get('ext_places_passing_coverage')} 个达到跨点比较的"
+            "已合并 data/survey-corpus-ext.json："
+            f"{lexicon.stats.get('ext_places')} 个扩充调查点里 "
+            f"{lexicon.stats.get('ext_places_with_records')} 个带记录、"
+            f"{lexicon.stats.get('ext_places_with_controlled_records')} 个带受控概念记录，"
+            f"只有 {lexicon.stats.get('ext_places_passing_coverage')} 个达到跨点比较的"
             "覆盖度门槛，合并同名调查点后新增 "
             f"{lexicon.stats.get('ext_places_new_comparative')} 个比较源点。"
         ),
@@ -1382,6 +1391,9 @@ def main() -> None:
             "阳性点只有 2–3 个的词形仍是方向性证据。",
             "空间约束聚类的 ARI：k=16 时词汇证据相对纯空间聚类的增益有限。",
             "历史迁徙通道检验：走廊条数少，随机对照功效有限。",
+            "字音类来源（mcpdict）的 concept 字段是字表栏目名，栏目名与受控概念名"
+            "重名时会被算进受控记录（见 ext_top_controlled_concepts_by_source）；"
+            "这些记录是单字读音而不是词形，需要逐条判断。",
         ],
     }
 
