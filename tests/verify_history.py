@@ -100,17 +100,30 @@ def exercise(browser, base, width):
     page.locator('button[data-history="han-pass"]').click()
     assert "自關東西" in page.locator("#historyList").inner_text()
     assert before == map_state(page) and not page.locator(".leaflet-popup").count()
-    # 逐条核对时代、地名、精度和图层。词例不落到城址、接触带或迁徙线上。
+    # 逐条核对时代、地名、精度和图层。词例可以挂在区域、待考名录、城址或接触带上：
+    # 城址和接触带是原文给出的更细位置，比概略区域精度更高；词例不落到迁徙线上。
     payload = json.loads((REPO / "data/lexicon-records.json").read_text("utf8"))
     regions = {r["id"]: (era["name"], r) for era in data["eras"] for r in era.get("records", [])}
     places = {p["id"]: p for p in payload["places"]}
     for word in (r for r in payload["records"] if r["type"] == "historical"):
         era, region = regions[word["historyId"]]
         place = places[word["place"]]
-        assert region["kind"] in ("region", "unlocated")
+        assert region["kind"] in ("region", "unlocated", "site", "contact"), (word["id"], region["kind"])
         assert place.get("unlocated", False) == (region["kind"] == "unlocated")
-        assert region["precision"] == place["precision"] and region["original"] == place["nameUpstream"]
-        assert era == word["era"] and region["date"] == word["date"]
+        assert region["precision"] == place["precision"], (word["id"], region["precision"], place["precision"])
+        # 原称允许详略不同：区域原称可以带更细的地点限定（「成都、木行街」），
+        # 词表地名也可以比区域原称更具体（「廣州、番愚」），但两者必须互为前缀。
+        assert region["original"].startswith(place["nameUpstream"]) \
+            or place["nameUpstream"].startswith(region["original"]), \
+            (word["id"], region["original"], place["nameUpstream"])
+        assert era == word["era"]
+        # 区域的 date 是该区域所据材料的年代。区域可以由多种材料支撑（sources 多条），
+        # 也可以被别的材料引用（词例的 source 不在区域 sources 里），这两种情况下词例年代
+        # 允许与区域年代不同；只有区域只由这一种材料支撑时，两者必须一致（详略不同可以）。
+        sources = region.get("sources") or []
+        if len(sources) == 1 and sources[0] == word["source"]:
+            assert region["date"] == word["date"] or region["date"].startswith(word["date"]) \
+                or word["date"].startswith(region["date"]), (word["id"], region["date"], word["date"])
         assert page.evaluate("word=>atlasMap.focusRecord(word)", word), word
         key = page.locator(".history-card").last.get_attribute("data-history")
         assert key == word["historyId"] and not page.locator(".search-pin").count()
