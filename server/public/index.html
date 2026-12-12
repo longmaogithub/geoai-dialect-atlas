@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方言地图后台</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div id="login" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <h1>方言地图后台</h1>
+      <p class="muted">语料库与网站文案管理</p>
+      <label>用户名
+        <input name="username" autocomplete="username" required>
+      </label>
+      <label>口令
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="primary">登录</button>
+      <p id="login-error" class="error" hidden></p>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="brand">方言地图后台</div>
+      <nav id="nav"></nav>
+      <div class="topbar-right">
+        <span id="who" class="muted"></span>
+        <button id="logout" class="ghost">退出</button>
+      </div>
+    </header>
+    <main id="main"></main>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button id="modal-close" class="ghost" aria-label="关闭">×</button>
+      </div>
+      <form id="modal-form" class="modal-body"></form>
+      <div class="modal-foot">
+        <button type="button" id="modal-cancel" class="ghost">取消</button>
+        <button type="button" id="modal-save" class="primary">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
