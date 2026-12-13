@@ -1,14 +1,17 @@
 """离线核对出处说明、覆盖清单、地图与双向检索，在桌面和手机复用相同记录 ID。"""
+import json
 import re
 
 from playwright.sync_api import sync_playwright
 
 import expected
-from verify_map import PAYLOAD, load_marks, open_page, start_server, wait_corpus, wait_points
+from verify_map import PAYLOAD, REPO, load_marks, open_page, start_server, wait_corpus, wait_points
 
 INDEX = expected.Index(PAYLOAD)
 REPORT = expected.coverage_report()
 META = PAYLOAD["meta"]
+ADMIN = json.loads((REPO / "data" / "place-admin.json").read_text(encoding="utf-8"))["places"]
+SURVEY_IDS = [place["id"] for place in PAYLOAD["places"] if place.get("kind", "survey") == "survey"]
 
 
 def locator_display(text):
@@ -74,6 +77,45 @@ def provenance(page):
     assert page.locator("#searchCount").inner_text() == str(len(INDEX.search()))
 
 
+def cascade(page, width):
+    """省 → 市 → 区县三级联动：选到区县等于选中这个调查地，#placeFilter 的取值语义不变。"""
+    assert page.locator("#placeCascade").is_visible()
+    province = page.locator("#provinceFilter")
+    city = page.locator("#cityFilter")
+    county = page.locator("#countyFilter")
+    # 隐藏起来的全量下拉必须留着：脚本照样能读写，选项一个不少。
+    assert page.locator("#placeFilter option").count() == len(SURVEY_IDS) + 1
+    assert province.locator("option").count() == len({ADMIN[pid]["province"] for pid in SURVEY_IDS}) + 1
+    assert city.is_disabled() and county.is_disabled()
+    # 窄屏上三个下拉和复位按钮都要在视口内，不产生横向滚动。
+    assert page.locator("#placeCascade").bounding_box()["width"] <= width
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+    page.select_option("#provinceFilter", "江苏省")
+    assert not city.is_disabled() and county.is_disabled()
+    assert "南京市" in city.locator("option").all_inner_texts()
+    assert page.locator("#placeFilter").input_value() == ""
+    page.select_option("#cityFilter", "南京市")
+    assert not county.is_disabled()
+    values = county.locator("option").evaluate_all("ns => ns.map(n => n.value)")
+    assert "Nanjing" in values
+    page.select_option("#countyFilter", "Nanjing")
+    assert page.locator("#placeFilter").input_value() == "Nanjing"
+    assert page.locator("#searchCount").inner_text() == str(len(INDEX.search(place_id="Nanjing")))
+
+    # 只到市一级的调查点（苏州、厦门）按市名归组，同样能选到。
+    page.select_option("#cityFilter", "苏州市")
+    assert "Suzhou" in county.locator("option").evaluate_all("ns => ns.map(n => n.value)")
+    page.select_option("#countyFilter", "Suzhou")
+    assert page.locator("#placeFilter").input_value() == "Suzhou"
+    assert page.locator("#searchCount").inner_text() == str(len(INDEX.search(place_id="Suzhou")))
+
+    page.click("#placeReset")
+    assert page.locator("#placeFilter").input_value() == ""
+    assert page.locator("#searchCount").inner_text() == str(len(INDEX.search()))
+    assert province.input_value() == "" and city.is_disabled() and county.is_disabled()
+
+
 def exercise(browser, base, width):
     context = browser.new_context(viewport={"width": width, "height": 840}, reduced_motion="reduce")
     page, log = open_page(context, base, {"mode": "ok", "requests": []}, load_marks())
@@ -81,6 +123,7 @@ def exercise(browser, base, width):
     wait_points(page)
     # 扩展语料到达后调查点、筛选项和覆盖清单都会重画，数量必须按合并后的数据核对。
     wait_corpus(page)
+    cascade(page, width)
     provenance(page)
     select = page.locator("#coverageSelect")
     page.wait_for_selector("#coverageSelect:enabled")
@@ -88,7 +131,6 @@ def exercise(browser, base, width):
     assert select.locator("optgroup").nth(1).locator("option").count() == sum(1 for n in REPORT["nodes"] if n["level"] == "area")
     detail = page.locator("#coverageDetail")
     assert expected.coverage_line(None, PAYLOAD) in detail.inner_text()
-    assert detail.locator(".added").count() == len(expected.added_places(None, PAYLOAD))
     assert page.locator("#searchCount").inner_text() == str(len(INDEX.search()))
     select.select_option("a:mandarin:兰银官话")
     assert "尚无" in detail.inner_text() and "甘肃省" in detail.inner_text()
@@ -98,7 +140,7 @@ def exercise(browser, base, width):
     assert page.locator("#searchCount").inner_text() == str(len(INDEX.search(era="近现代", area="平话")))
     select.select_option("a:mandarin:江淮官话")
     assert "2 → 3" in detail.inner_text()
-    detail.get_by_text("＋南京").click()
+    detail.get_by_text("南京", exact=True).click()
     nanjing = str(len(INDEX.search(era="近现代", place_id="Nanjing")))
     assert page.locator("#placeFilter").input_value() == "Nanjing"
     assert page.locator("#searchCount").inner_text() == nanjing
@@ -120,6 +162,10 @@ def exercise(browser, base, width):
     assert page.locator("#placeFilter").input_value() == "Nanjing"
     assert page.locator("#searchCount").inner_text() == nanjing
     page.select_option("#placeFilter", "Suzhou")
+    # 脚本直接改 #placeFilter 时三级联动要跟着回到对应的省、市、区县。
+    assert page.locator("#provinceFilter").input_value() == "江苏省"
+    assert page.locator("#cityFilter").input_value() == "苏州市"
+    assert page.locator("#countyFilter").input_value() == "Suzhou"
     page.select_option("#sourceFilter", "liu2007")
     assert page.locator("#searchCount").inner_text() == str(len(INDEX.search(era="近现代", place_id="Suzhou", source_id="liu2007")))
     page.select_option("#sourceFilter", "beida1964")
@@ -127,7 +173,7 @@ def exercise(browser, base, width):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not log["pageerrors"] and not log["errors"], log
     context.close()
-    print(f"PASS {width}px · 出处说明、两级清单、调查地、词形与地图互查")
+    print(f"PASS {width}px · 出处说明、两级清单、省市区三级联动、调查地、词形与地图互查")
 
 
 if __name__ == "__main__":

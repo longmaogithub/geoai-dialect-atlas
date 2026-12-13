@@ -168,19 +168,6 @@ button { font: inherit; }
 }
 .layer-panel-toggle[aria-expanded="false"] .layer-panel-caret { transform: rotate(45deg); }
 .layer-panel-body { min-height: 0; padding: 0 12px 12px; overflow: auto; }
-/* 分享入口放在图层面板底部，不占地图左上角的控件高度，窄屏也不会挡住地图。 */
-.layer-panel-foot { flex: none; padding: 8px 12px 10px; border-top: 1px solid var(--line); }
-.layer-panel-foot .share-link {
-  width: 100%;
-  padding: 6px 9px;
-  color: var(--green);
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 11px;
-  cursor: pointer;
-}
-.layer-panel-foot .share-link:hover { border-color: var(--green); }
 .map-shell.panel-collapsed .layer-panel { max-height: none; }
 .layer-panel-hint { margin: 0 0 8px; color: var(--muted); font-size: 10.5px; line-height: 1.6; }
 .layer-group-title {
@@ -285,6 +272,37 @@ button { font: inherit; }
 .timeline button.active { background: #f4e5da; border-color: rgba(199, 107, 75, 0.45); }
 .timeline button.active strong, .timeline button.active span { color: var(--ink); }
 
+/* 连续时间轴：滑块横跨五个时期按钮，上面的刻度是各时期的起始年 */
+.time-scrub {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.time-track { position: relative; flex: 1 1 auto; min-width: 0; }
+.time-slider {
+  display: block;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  accent-color: #f4e5da;
+  cursor: ew-resize;
+}
+.time-slider:disabled { cursor: not-allowed; opacity: 0.45; }
+.time-ticks { position: absolute; left: 8px; right: 8px; top: 50%; height: 0; pointer-events: none; }
+.time-ticks i { position: absolute; top: -8px; width: 1px; height: 16px; background: rgba(244, 229, 218, 0.45); }
+.time-readout {
+  flex: 0 0 auto;
+  min-width: 4.6em;
+  color: #f8f2e8;
+  font-size: 12px;
+  line-height: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 /* 检索结果条 */
 #resultBar {
   display: flex;
@@ -313,6 +331,36 @@ button { font: inherit; }
 .show-results .timeline { padding: 4px 14px 8px; }
 .show-results .timeline button { padding: 5px 8px; }
 .show-results .era-summary { -webkit-line-clamp: 1; }
+
+/* 检索视图里浮在地图上的退出入口：右下角的「清除检索」太不显眼 */
+.exit-search {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(var(--bar-h) + 12px);
+  display: none;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 28px);
+  padding: 9px 18px;
+  color: #fff;
+  background: var(--green);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(18, 36, 33, 0.32);
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+.exit-search::before {
+  content: "✕";
+  font-size: 12px;
+  opacity: 0.85;
+}
+.exit-search:hover { background: #275a56; }
+.exit-search:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.map-shell.show-results .exit-search { display: inline-flex; }
 
 /* 底图状态与署名 */
 .basemap-status {
@@ -609,6 +657,35 @@ button { font: inherit; }
   border-radius: 9px;
   outline: 0;
 }
+/* 调查地三级联动：省 → 市 → 区县。选到区县等于选中这个调查地。 */
+.place-cascade-hint { margin: 0; color: #b7c4c0; font-size: 12px; line-height: 1.6; }
+.search-controls .place-cascade label { margin-top: 14px; }
+.search-controls select[disabled] { color: #9fb0ab; background: #1d3936; cursor: not-allowed; }
+#placeReset {
+  width: 100%;
+  margin-top: 12px;
+  padding: 9px 12px;
+  color: #f8f2e8;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9px;
+  font-size: 12px;
+  cursor: pointer;
+}
+#placeReset:hover { color: #17312e; background: #e5b397; border-color: #e5b397; }
+/* 全量调查地下拉在界面上让位给三级联动，但仍要能被脚本读写，宽度和内边距必须收掉。 */
+.search-controls select.sr-only, .search-controls label.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 .search-stat { margin-top: 38px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
 .search-stat strong, .search-stat span { display: block; }
 .search-stat strong { color: #efb394; font-family: Georgia, serif; font-size: 38px; }
@@ -764,7 +841,6 @@ button { font: inherit; }
   cursor: pointer;
 }
 .coverage-places { margin: 12px 0; }
-.coverage-places .added { background: #dfede6; }
 .coverage-places button:hover, .coverage-places button:focus-visible { color: #fff; background: var(--green); }
 #coverageDetail p { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
 #coverageDetail p:first-child { color: var(--ink); font-size: 15px; font-weight: 600; }
@@ -823,6 +899,9 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .timeline button { padding: 6px 4px; text-align: center; }
   .timeline button strong { font-size: 13px; }
   .timeline button span { display: none; }
+  .time-scrub { gap: 6px; }
+  .time-slider { height: 24px; }
+  .time-readout { min-width: 4.2em; font-size: 11px; }
   .map-caption { right: 10px; bottom: calc(var(--bar-h) + 30px); }
   .basemap-status { left: 10px; right: 10px; max-width: none; bottom: calc(var(--bar-h) + 62px); }
   .atlas-map .leaflet-bottom.leaflet-left { left: 6px; }
@@ -843,4 +922,30 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* ---------- 图层面板：全选 / 反选 ---------- */
+
+.layer-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.layer-tool {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 26px;
+  padding: 4px 10px;
+  color: var(--ink);
+  background: #fffdf7;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.layer-tool:hover:not(:disabled) { background: #f6f1e7; border-color: var(--green); }
+.layer-tool:focus, .layer-tool:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.layer-tool:disabled { opacity: 0.45; cursor: not-allowed; }
+
+@media (max-width: 720px) {
+  .layer-tools { margin: 0 0 6px; }
+  .layer-tool { min-height: 32px; padding: 6px 10px; }
 }

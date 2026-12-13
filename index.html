@@ -45,16 +45,15 @@
                 <ul class="layer-list" id="legend"></ul>
                 <ul class="layer-list" id="legendPoints"></ul>
                 <p class="layer-note" id="legendNote"></p>
+                <p class="layer-note" id="countyNote" hidden></p>
                 <div class="layer-detail" id="historyList"></div>
                 <h2 class="layer-group-title" id="baseGroupTitle" data-copy="map.baseGroupLabel">常驻图层</h2>
                 <ul class="layer-list" id="legendBase"></ul>
               </div>
-              <div class="layer-panel-foot">
-                <button type="button" id="copyLink" class="share-link" hidden></button>
-              </div>
             </aside>
 
             <div class="basemap-status" id="basemapStatus" role="status" aria-live="polite" hidden></div>
+            <button type="button" class="exit-search" id="exitSearch" data-copy="map.exitSearchLabel" title="按 Esc 也可以退出">退出检索</button>
             <div class="map-caption"><span id="basemapCaption" data-copy="map.basemapLoading">底图载入中</span></div>
             <span id="zoomState" class="sr-only" aria-live="polite"></span>
             <span id="precisionText" class="sr-only"></span>
@@ -96,8 +95,19 @@
             <select id="eraFilter"><option value="" data-copy="search.eraAllLabel">全部时代</option></select>
             <label for="dialectFilter" data-copy="search.dialectLabel">方言或历史区域</label>
             <select id="dialectFilter"><option value="" data-copy="search.dialectAllLabel">全部区域</option></select>
-            <label for="placeFilter" data-copy="search.placeLabel">调查地</label>
-            <select id="placeFilter"><option value="" data-copy="search.placeAllLabel">全部地点</option></select>
+            <div class="place-cascade" id="placeCascade">
+              <p class="place-cascade-hint" data-copy="search.placeCascadeHint">先选省，再选市，最后选到区县；选到区县就是选中这个调查地。</p>
+              <label for="provinceFilter" data-copy="search.provinceLabel">省份</label>
+              <select id="provinceFilter"><option value="" data-copy="search.provinceAllLabel">全部省份</option></select>
+              <label for="cityFilter" data-copy="search.cityLabel">城市</label>
+              <select id="cityFilter" disabled><option value="" data-copy="search.cityAllLabel">全部城市</option></select>
+              <label for="countyFilter" data-copy="search.countyLabel">区县</label>
+              <select id="countyFilter" disabled><option value="" data-copy="search.countyAllLabel">全部区县</option></select>
+              <button type="button" id="placeReset" data-copy="search.placeResetLabel">全部调查地</button>
+            </div>
+            <!-- 全量调查地下拉留给脚本与后台逻辑，界面上由上面的三级联动取代；行政区划读不到时再显示出来。 -->
+            <label class="sr-only" id="placeFilterLabel" for="placeFilter" data-copy="search.placeLabel">调查地</label>
+            <select id="placeFilter" class="sr-only" tabindex="-1" aria-hidden="true"><option value="" data-copy="search.placeAllLabel">全部地点</option></select>
             <label for="sourceFilter" data-copy="search.sourceLabel">来源</label>
             <select id="sourceFilter">
               <option value="" data-copy="search.sourceAllLabel">全部来源</option>
@@ -162,6 +172,8 @@
     <script src="vendor/leaflet/leaflet.js"></script>
     <script src="data/atlas-data.js"></script>
     <script src="data/dialect-atlas.js"></script>
+    <script src="data/pinyin-index.js"></script>
+    <script src="data/historical-years.js"></script>
     <script src="lexicon-search.js?v=public1"></script>
     <script src="amap-base.js?v=public1"></script>
     <script src="map.js?v=public1"></script>

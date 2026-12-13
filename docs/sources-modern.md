@@ -1,10 +1,12 @@
 # 近现代语料来源清单
 
-配套 [data/survey-corpus-ext.json](../data/survey-corpus-ext.json) 与[ADR 0010](adr/0010-survey-corpus-ext.md)。共 36 个来源：3 个数字化数据集提供全部 11,139 条词条，33 部专著、学位论文与期刊论文是 MCPDict 各份字表的原始出处，只贡献调查点。「贡献」一栏的调查点数按 `places[].sourceIds` 统计，同一调查点可对应多个来源，各来源相加会大于 436。
+配套 [data/survey-corpus-ext.json](../data/survey-corpus-ext.json) 与[ADR 0010](adr/0010-survey-corpus-ext.md)。共 58 个来源：3 个数字化数据集提供全部 12,207 条词条，55 部专著、学位论文、期刊论文与字表出处是 MCPDict 各份字表的原始出处，只贡献调查点。「贡献」一栏的调查点数按 `places[].sourceIds` 统计，同一调查点可对应多个来源，各来源相加会大于 458。
+
+调查点的 `group` 是 MCPDict「地圖集二分區」原值，`atlasGroup` 才是仓库 16 大区口径，页面的大区筛选与调查点弹窗取 `atlasGroup`。本轮新增的 22 张字表里有 12 张按 `atlasGroup` 改判到儋州话、军话、疍家话、迈话（儋州白读、儋州文读；八所、宾阳、武鸣城厢、石台、祁门军话；梧州、昭平、象州、融水疍家话；三亚迈话），儋州南丰按所引题名留在客家话。各来源的调查点数与词条数不受影响。
 
 许可一栏的「引用」指只摘录词条与调查点并注明出处，不复制原文全文；MCPDict 与 fangyanzi 数字化版为 MIT，houchinese 整理版为 CC-BY-4.0。
 
-年份标「待补」的三部是未能核实出版年份的来源，见 ADR 0010「已知缺口」。
+年份标「待补」的 25 部是未能核实出版年份的来源（原有 3 部，本轮补字表新增 22 部），见 ADR 0010「已知缺口」。
 
 ## 数字化数据集（3 个，提供全部词条）
 
@@ -14,11 +16,12 @@
 - 年份：2025
 - 出版：GitHub: osfans/MCPDict
 - 类型：数据库
-- 定位：tools/tables/output/<簡稱>.tsv（逐条 URL 见 records[].locator）
+- 定位：tools/tables/output/<簡稱>.tsv（逐条 URL 与行号见 records[].locator；固定副本见 `data/upstream/mcpdict/`）
+- 版本：本轮补字表新增的 1,068 条词条与 22 个调查点取自提交 d8e44cd3 的固定副本；原有 2,330 条词条的 locator 仍指向旧提交 a448eb30，行号可回查
 - 链接：<https://github.com/osfans/MCPDict>
 - 调查年代：各字表原始调查年份不一
 - 许可：MIT
-- 贡献：327 个调查点（村 62、乡镇 217、县级 46、市级 2），2330 条词条
+- 贡献：349 个调查点（村 74、乡镇 223、县级 49、市级 3），3398 条词条
 
 ### `hou2004`　现代汉语方言音库
 
@@ -44,7 +47,7 @@
 - 许可：MIT（数字化版）
 - 贡献：94 个调查点（县级 62、市级 32），6020 条词条
 
-## 专著、学位论文与期刊论文（33 个，MCPDict 字表出处）
+## 专著、学位论文与期刊论文（55 个，MCPDict 字表出处）
 
 ### `s-anhui-huaihe`　安徽淮河流域方言语音比较研究
 
@@ -457,3 +460,271 @@
 - 调查年代：2010年代
 - 许可：引用
 - 贡献：8 个调查点（村 2、乡镇 6），0 条词条
+
+以下 22 个来源由 `analysis/build_survey_corpus_ext.py` 从 `data/upstream/mcpdict/_詳情.json` 的「字表來源」字段生成：
+MCPDict 只给题名，没有作者、年份与出版信息，`authors` 与 `year` 留空，站点按「待补」处理。
+词条仍由 `mcpdict` 数据集提供，这些来源只贡献调查点；链接指向固定提交 d8e44cd3 下该来源所引的第一份字表。
+
+### `s-mcp-danzhou-yuyin`　海南儋州话语音研究
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/儋州白讀.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E5%84%8B%E5%B7%9E%E7%99%BD%E8%AE%80.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：2 个调查点（县级 1、市级 1），0 条词条
+
+### `s-mcp-danzhou-cunhua`　儋州村话
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/儋州白讀.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E5%84%8B%E5%B7%9E%E7%99%BD%E8%AE%80.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（县级 1），0 条词条
+
+### `s-mcp-danzhou-nanfeng`　海南儋州南丰客家话语音研究
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/儋州南豐.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E5%84%8B%E5%B7%9E%E5%8D%97%E8%B1%90.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（县级 1），0 条词条
+
+### `s-mcp-yuanling-xianghua`　沅陵乡话语音研究
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/沅陵貴溪.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E6%B2%85%E9%99%B5%E8%B2%B4%E6%BA%AA.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（村 1），0 条词条
+
+### `s-mcp-yuanling-qingshuiping`　湖南沅陵淸水坪乡话同音字汇
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/沅陵清水坪.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E6%B2%85%E9%99%B5%E6%B8%85%E6%B0%B4%E5%9D%AA.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（村 1），0 条词条
+
+### `s-mcp-yuanling-sikezi`　湖南沅陵“死客子”话语音研究
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/沅陵仰溪鋪.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E6%B2%85%E9%99%B5%E4%BB%B0%E6%BA%AA%E9%8B%AA.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（村 1），0 条词条
+
+### `s-mcp-yuanling-weixi`　湖南沅陵渭溪话同音字汇
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/沅陵渭溪客話.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E6%B2%85%E9%99%B5%E6%B8%AD%E6%BA%AA%E5%AE%A2%E8%A9%B1.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（村 1），0 条词条
+
+### `s-mcp-guzhang-gaowangjie`　湖南古丈（高望界林场）乡话同音字汇
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/古丈高望界.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E5%8F%A4%E4%B8%88%E9%AB%98%E6%9C%9B%E7%95%8C.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（村 1），0 条词条
+
+### `s-mcp-luxi-liangjiatan`　湖南泸溪梁家潭乡话同音字汇
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/瀘溪梁家潭.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E7%80%98%E6%BA%AA%E6%A2%81%E5%AE%B6%E6%BD%AD.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（乡镇 1），0 条词条
+
+### `s-mcp-luxi-lijiatian`　湖南泸溪（李家田）乡话音系
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/瀘溪李家田.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E7%80%98%E6%BA%AA%E6%9D%8E%E5%AE%B6%E7%94%B0.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（村 1），0 条词条
+
+### `s-mcp-luxi-baisha`　湖南泸溪（白沙）乡话音系
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/瀘溪白沙.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E7%80%98%E6%BA%AA%E7%99%BD%E6%B2%99.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（县级 1），0 条词条
+
+### `s-mcp-luxi-xinglongchang`　湖南省泸溪县兴隆场方言语音研究
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/瀘溪興隆場.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E7%80%98%E6%BA%AA%E8%88%88%E9%9A%86%E5%A0%B4.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（乡镇 1），0 条词条
+
+### `s-mcp-binyang-nanjie`　广西宾阳新宾南街官话研究
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/賓陽軍話.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E8%B3%93%E9%99%BD%E8%BB%8D%E8%A9%B1.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（村 1），0 条词条
+
+### `s-mcp-wuming-chengxiang`　武鸣县城官话调查报告
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/武鳴城廂軍話.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E6%AD%A6%E9%B3%B4%E5%9F%8E%E5%BB%82%E8%BB%8D%E8%A9%B1.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（乡镇 1），0 条词条
+
+### `s-mcp-yubao-pingtai`　语保工程采录展示平台
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/石臺軍話.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E7%9F%B3%E8%87%BA%E8%BB%8D%E8%A9%B1.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（村 1），0 条词条
+
+### `s-mcp-qimen-junhua`　祁门军话语音研究
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/祁門軍話.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E7%A5%81%E9%96%80%E8%BB%8D%E8%A9%B1.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（村 1），0 条词条
+
+### `s-mcp-sanya-maihua-yinxi`　海南省三亚市迈话音系
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/三亞邁話.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E4%B8%89%E4%BA%9E%E9%82%81%E8%A9%B1.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（乡镇 1），0 条词条
+
+### `s-mcp-sanya-maihua-baogao`　三亚迈话调查报告
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/三亞邁話.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E4%B8%89%E4%BA%9E%E9%82%81%E8%A9%B1.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（乡镇 1），0 条词条
+
+### `s-mcp-wuzhou-danjia`　梧州疍家话语音语法研究
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/梧州疍家話.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E6%A2%A7%E5%B7%9E%E7%96%8D%E5%AE%B6%E8%A9%B1.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（乡镇 1），0 条词条
+
+### `s-mcp-zhaoping-danjia`　贺州昭平疍家话研究
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/昭平疍家話.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E6%98%AD%E5%B9%B3%E7%96%8D%E5%AE%B6%E8%A9%B1.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（乡镇 1），0 条词条
+
+### `s-mcp-xiangzhou-danjia`　广西象州县疍家话同音字汇
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/象州疍家話.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E8%B1%A1%E5%B7%9E%E7%96%8D%E5%AE%B6%E8%A9%B1.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（村 1），0 条词条
+
+### `s-mcp-rongshui-danjia`　广西融水疍家话音系
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/融水疍家話.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E8%9E%8D%E6%B0%B4%E7%96%8D%E5%AE%B6%E8%A9%B1.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（村 1），0 条词条

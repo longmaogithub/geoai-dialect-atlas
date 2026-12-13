@@ -6,7 +6,7 @@
 
 1. schema 校验：顶层与各层字段齐全、precision 与 kind 等枚举取值合法、
    records[].placeId / sourceId 与 places[].sourceIds 都能对上、id 不重复、
-   经纬度落在中国范围内。
+   经纬度落在中国范围内、places[].atlasGroup 必须是 dialect-atlas.js 的 16 个方言大区之一。
 2. 点面相交：用 data/county-geometry.json 的县级（或地级汇总）边界，
    检查每个调查点的坐标是否落在它声明的行政区划范围内；落在外面的点
    额外算离边界的距离，并找出它实际落在哪个县。
@@ -50,8 +50,22 @@ SOURCE_FIELDS = [
 PLACE_FIELDS = [
     "id", "name", "adminPath", "province", "city", "county", "town", "village",
     "latitude", "longitude", "precision", "coordSource", "group", "region",
-    "subregion", "surveyYear", "sourceIds", "notes",
+    "subregion", "atlasGroup", "surveyYear", "sourceIds", "notes",
 ]
+ATLAS_PATH = ROOT / "data" / "dialect-atlas.js"
+
+
+def atlas_group_names() -> set[str]:
+    """仓库 16 个方言大区的名称，取自 dialect-atlas.js 的图例与大区节点。"""
+    text = ATLAS_PATH.read_text(encoding="utf-8")
+    atlas = json.loads(text.split("=", 1)[1].strip().rstrip(";"))
+    names = {node["name"] for node in atlas["nodes"] if node["level"] == "group"}
+    legend = {item["name"] for item in atlas["meta"]["legend"]}
+    if names != legend:
+        raise SystemExit(f"[survey-corpus] dialect-atlas.js 的图例与大区节点不一致：{sorted(names ^ legend)}")
+    return names
+
+
 RECORD_FIELDS = [
     "id", "placeId", "concept", "word", "phonetic", "gloss",
     "sourceId", "locator", "confidence",
@@ -223,10 +237,13 @@ def check_schema(corpus: dict) -> tuple[list[str], list[str]]:
             errors.append(f"{where}：url / doi / locator 全为空，无法追溯")
 
     places = corpus.get("places", [])
+    atlas_groups = atlas_group_names()
     seen_place: set[str] = set()
     for place in places:
         where = f"places[{place.get('id')}]"
         need(place, PLACE_FIELDS, where)
+        if place.get("atlasGroup") not in atlas_groups:
+            errors.append(f"{where}：atlasGroup 取值非法 {place.get('atlasGroup')!r}")
         pid = place.get("id")
         if pid in seen_place:
             errors.append(f"{where}：id 重复")
@@ -393,6 +410,7 @@ def build_report(corpus: dict, index: CountyIndex, tolerance_km: float = 1.0) ->
         "placesByPrecision": dict(by_precision),
         "placesByCoordSource": dict(by_coord),
         "placesByGroup": dict(by_group),
+        "placesByAtlasGroup": dict(Counter(p.get("atlasGroup") for p in places)),
         "placesByProvince": dict(by_province),
         "sourcesByKind": dict(Counter(s.get("kind") for s in sources.values())),
         "recordsByLocator": dict(by_locator),
@@ -431,6 +449,10 @@ def print_report(report: dict) -> None:
 
     print("\n方言大区分布（前 12）")
     for key, value in sorted(report["placesByGroup"].items(), key=lambda kv: -kv[1])[:12]:
+        print(f"  {value:>4}  {key}")
+
+    print("\n方言大区分布（atlasGroup 口径，16 大区）")
+    for key, value in sorted(report["placesByAtlasGroup"].items(), key=lambda kv: -kv[1]):
         print(f"  {value:>4}  {key}")
 
     print("\n词条定位方式")

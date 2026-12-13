@@ -1,0 +1,3448 @@
+{
+  "version": "1",
+  "generatedBy": "analysis/build_place_admin.py",
+  "note": "调查地 id → 省 / 市 / 区县。站点用它做「省 → 市 → 区县」三级联动；本文件是 data/ 下既有数据的旁挂，不改动任何既有文件。",
+  "sources": {
+    "data": "province/city/county 逐字取自该调查地所在数据文件的同名字段。",
+    "county-table": "取值来自 data/upstream/language-atlas-county/county-records.csv（仓库内固定副本，SHA-256 见同目录 manifest.json）的指定行；basis 写明行号与匹配方式。",
+    "inferred": "县级方言表里没有可以直接对应的行，取值靠名称或定位精度判断；basis 写明理由。"
+  },
+  "counts": {
+    "places": 483,
+    "data": 434,
+    "county-table": 47,
+    "inferred": 2
+  },
+  "places": {
+    "Beijing": {
+      "province": "北京市",
+      "city": "北京市",
+      "county": "东城区",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；areaReference={row:157, unit:东城区} 指向 county-records.csv 第 157 行（省=北京市、地级市=北京市、县=东城区），据此补全 city/county。"
+    },
+    "Changsha": {
+      "province": "湖南省",
+      "city": "长沙市",
+      "county": "长沙市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；按名称在县级方言表里匹配到地级汇总记录 county-records.csv 第 1900 行（省=湖南省、地级市=长沙市、县=长沙市）（县列等于地级市名），据此补全 city/county。"
+    },
+    "Chaozhou": {
+      "province": "广东省",
+      "city": "潮州市",
+      "county": "潮州市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；按名称在县级方言表里匹配到地级汇总记录 county-records.csv 第 366 行（省=广东省、地级市=潮州市、县=潮州市）（县列等于地级市名），据此补全 city/county。"
+    },
+    "Chengdu": {
+      "province": "四川省",
+      "city": "成都市",
+      "county": "成都市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；areaReference={row:2965, unit:成都市} 指向 county-records.csv 第 2965 行（省=四川省、地级市=成都市、县=成都市），据此补全 city/county。"
+    },
+    "Fuzhou": {
+      "province": "福建省",
+      "city": "福州市",
+      "county": "福州市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；按名称在县级方言表里匹配到地级汇总记录 county-records.csv 第 174 行（省=福建省、地级市=福州市、县=福州市）（县列等于地级市名），据此补全 city/county。"
+    },
+    "Guangzhou": {
+      "province": "广东省",
+      "city": "广州市",
+      "county": "广州市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；按名称在县级方言表里匹配到地级汇总记录 county-records.csv 第 381 行（省=广东省、地级市=广州市、县=广州市）（县列等于地级市名），据此补全 city/county。"
+    },
+    "Guilin": {
+      "province": "广西壮族自治区",
+      "city": "桂林市",
+      "county": "桂林市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；按名称在县级方言表里匹配到地级汇总记录 county-records.csv 第 700 行（省=广西壮族自治区、地级市=桂林市、县=桂林市）（县列等于地级市名），据此补全 city/county。"
+    },
+    "Haerbin": {
+      "province": "黑龙江省",
+      "city": "哈尔滨市",
+      "county": "道里区",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；areaReference={row:1490, unit:道里区} 指向 county-records.csv 第 1490 行（省=黑龙江省、地级市=哈尔滨市、县=道里区），据此补全 city/county。"
+    },
+    "Hefei": {
+      "province": "安徽省",
+      "city": "合肥市",
+      "county": "庐阳区",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；areaReference={row:60, unit:庐阳区} 指向 county-records.csv 第 60 行（省=安徽省、地级市=合肥市、县=庐阳区），据此补全 city/county。"
+    },
+    "Jinan": {
+      "province": "山东省",
+      "city": "济南市",
+      "county": "济南市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；areaReference={row:2546, unit:济南市} 指向 county-records.csv 第 2546 行（省=山东省、地级市=济南市、县=济南市），据此补全 city/county。"
+    },
+    "Jixi": {
+      "province": "安徽省",
+      "city": "宣城市",
+      "county": "绩溪县",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；按名称在县级方言表里匹配到同名县级单位 county-records.csv 第 130 行（省=安徽省、地级市=宣城市、县=绩溪县），据此补全 city/county。"
+    },
+    "Kunming": {
+      "province": "云南省",
+      "city": "昆明市",
+      "county": "昆明市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；areaReference={row:3379, unit:昆明市} 指向 county-records.csv 第 3379 行（省=云南省、地级市=昆明市、县=昆明市），据此补全 city/county。"
+    },
+    "Loudi": {
+      "province": "湖南省",
+      "city": "娄底市",
+      "county": "娄底市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；按名称在县级方言表里匹配到地级汇总记录 county-records.csv 第 1774 行（省=湖南省、地级市=娄底市、县=娄底市）（县列等于地级市名），据此补全 city/county。"
+    },
+    "Meixian": {
+      "province": "广东省",
+      "city": "梅州市",
+      "county": "梅县区",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；按名称在县级方言表里匹配到同名县级单位 county-records.csv 第 441 行（省=广东省、地级市=梅州市、县=梅县区），据此补全 city/county。"
+    },
+    "Nanchang": {
+      "province": "江西省",
+      "city": "南昌市",
+      "county": "南昌市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；按名称在县级方言表里匹配到地级汇总记录 county-records.csv 第 2201 行（省=江西省、地级市=南昌市、县=南昌市）（县列等于地级市名），据此补全 city/county。"
+    },
+    "Nanjing": {
+      "province": "江苏省",
+      "city": "南京市",
+      "county": "南京市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；areaReference={row:2022, unit:南京市} 指向 county-records.csv 第 2022 行（省=江苏省、地级市=南京市、县=南京市），据此补全 city/county。"
+    },
+    "Rongcheng": {
+      "province": "山东省",
+      "city": "威海市",
+      "county": "荣成市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；areaReference={row:2617, unit:荣成市} 指向 county-records.csv 第 2617 行（省=山东省、地级市=威海市、县=荣成市），据此补全 city/county。"
+    },
+    "Shenyang": {
+      "province": "辽宁省",
+      "city": "沈阳市",
+      "county": "沈阳市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；areaReference={row:2360, unit:沈阳市} 指向 county-records.csv 第 2360 行（省=辽宁省、地级市=沈阳市、县=沈阳市），据此补全 city/county。"
+    },
+    "Suzhou": {
+      "province": "江苏省",
+      "city": "苏州市",
+      "county": "",
+      "source": "inferred",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；县级方言表里 江苏省苏州市 下没有地级汇总记录，也没有与「苏州」同名的县级单位（该市共 10 行县级记录），调查点精度是「市县级概位」，county 留空。"
+    },
+    "Taiyuan": {
+      "province": "山西省",
+      "city": "太原市",
+      "county": "太原市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；按名称在县级方言表里匹配到地级汇总记录 county-records.csv 第 2743 行（省=山西省、地级市=太原市、县=太原市）（县列等于地级市名），据此补全 city/county。"
+    },
+    "Wenzhou": {
+      "province": "浙江省",
+      "city": "温州市",
+      "county": "温州市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；按名称在县级方言表里匹配到地级汇总记录 county-records.csv 第 3592 行（省=浙江省、地级市=温州市、县=温州市）（县列等于地级市名），据此补全 city/county。"
+    },
+    "XiAn": {
+      "province": "陕西省",
+      "city": "西安市",
+      "county": "西安市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；areaReference={row:2882, unit:西安市} 指向 county-records.csv 第 2882 行（省=陕西省、地级市=西安市、县=西安市），据此补全 city/county。"
+    },
+    "Xiamen": {
+      "province": "福建省",
+      "city": "厦门市",
+      "county": "",
+      "source": "inferred",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；县级方言表里 福建省厦门市 下没有地级汇总记录，也没有与「厦门」同名的县级单位（该市共 6 行县级记录），调查点精度是「市县级概位」，county 留空。"
+    },
+    "Yangjiang": {
+      "province": "广东省",
+      "city": "阳江市",
+      "county": "阳江市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；按名称在县级方言表里匹配到地级汇总记录 county-records.csv 第 521 行（省=广东省、地级市=阳江市、县=阳江市）（县列等于地级市名），据此补全 city/county。"
+    },
+    "Yangzhou": {
+      "province": "江苏省",
+      "city": "扬州市",
+      "county": "扬州市",
+      "source": "county-table",
+      "dataset": "survey-supplement.json",
+      "basis": "survey-supplement.json 只给 province；areaReference={row:2102, unit:扬州市} 指向 county-records.csv 第 2102 行（省=江苏省、地级市=扬州市、县=扬州市），据此补全 city/county。"
+    },
+    "p-0001": {
+      "province": "安徽省",
+      "city": "亳州市",
+      "county": "利辛县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「亳州」；county-records.csv 第 19 行（省=安徽省、地级市=亳州市、县=利辛县），即「安徽省利辛县」属于「亳州市」，据此更正。"
+    },
+    "p-0002": {
+      "province": "安徽省",
+      "city": "蚌埠市",
+      "county": "固镇县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0003": {
+      "province": "安徽省",
+      "city": "阜阳市",
+      "county": "阜南县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0004": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "环县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0005": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "环县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0006": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "庆城县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0007": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "庆城县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0008": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "华池县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0009": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "合水县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0010": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "镇原县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0011": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "镇原县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0012": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0013": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0014": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "正宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0015": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "正宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0016": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "正宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0017": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "泾川县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0018": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "泾川县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0019": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "灵台县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0020": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "崇信县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0021": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "崇信县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0022": {
+      "province": "宁夏回族自治区",
+      "city": "中卫市",
+      "county": "海原县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0023": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "庄浪县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0024": {
+      "province": "甘肃省",
+      "city": "定西市",
+      "county": "陇西县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0025": {
+      "province": "甘肃省",
+      "city": "临夏回族自治州",
+      "county": "永靖县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「临夏市」；county-records.csv 第 317 行（省=甘肃省、地级市=临夏回族自治州、县=永靖县），即「甘肃省永靖县」属于「临夏回族自治州」，据此更正。"
+    },
+    "p-0026": {
+      "province": "甘肃省",
+      "city": "临夏回族自治州",
+      "county": "永靖县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「临夏市」；county-records.csv 第 317 行（省=甘肃省、地级市=临夏回族自治州、县=永靖县），即「甘肃省永靖县」属于「临夏回族自治州」，据此更正。"
+    },
+    "p-0027": {
+      "province": "甘肃省",
+      "city": "临夏回族自治州",
+      "county": "广河县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「临夏市」；county-records.csv 第 311 行（省=甘肃省、地级市=临夏回族自治州、县=广河县），即「甘肃省广河县」属于「临夏回族自治州」，据此更正。"
+    },
+    "p-0028": {
+      "province": "甘肃省",
+      "city": "临夏回族自治州",
+      "county": "和政县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「临夏市」；county-records.csv 第 312 行（省=甘肃省、地级市=临夏回族自治州、县=和政县），即「甘肃省和政县」属于「临夏回族自治州」，据此更正。"
+    },
+    "p-0029": {
+      "province": "甘肃省",
+      "city": "临夏回族自治州",
+      "county": "临夏市",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「临夏市」；county-records.csv 第 315 行（省=甘肃省、地级市=临夏回族自治州、县=临夏市），即「甘肃省临夏市」属于「临夏回族自治州」，据此更正。"
+    },
+    "p-0030": {
+      "province": "甘肃省",
+      "city": "临夏回族自治州",
+      "county": "临夏市",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「临夏市」；county-records.csv 第 315 行（省=甘肃省、地级市=临夏回族自治州、县=临夏市），即「甘肃省临夏市」属于「临夏回族自治州」，据此更正。"
+    },
+    "p-0031": {
+      "province": "甘肃省",
+      "city": "临夏回族自治州",
+      "county": "临夏县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「临夏市」；county-records.csv 第 316 行（省=甘肃省、地级市=临夏回族自治州、县=临夏县），即「甘肃省临夏县」属于「临夏回族自治州」，据此更正。"
+    },
+    "p-0032": {
+      "province": "甘肃省",
+      "city": "临夏回族自治州",
+      "county": "临夏县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「临夏市」；county-records.csv 第 316 行（省=甘肃省、地级市=临夏回族自治州、县=临夏县），即「甘肃省临夏县」属于「临夏回族自治州」，据此更正。"
+    },
+    "p-0033": {
+      "province": "青海省",
+      "city": "海南藏族自治州",
+      "county": "贵德县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「海南市」；county-records.csv 第 2497 行（省=青海省、地级市=海南藏族自治州、县=贵德县），即「青海省贵德县」属于「海南藏族自治州」，据此更正。"
+    },
+    "p-0034": {
+      "province": "山西省",
+      "city": "临汾市",
+      "county": "洪洞县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0035": {
+      "province": "山西省",
+      "city": "临汾市",
+      "county": "洪洞县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0036": {
+      "province": "山西省",
+      "city": "临汾市",
+      "county": "洪洞县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0037": {
+      "province": "山西省",
+      "city": "临汾市",
+      "county": "洪洞县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0038": {
+      "province": "山西省",
+      "city": "临汾市",
+      "county": "洪洞县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0039": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "吴堡县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0040": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "吴堡县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0041": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "吴堡县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0042": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "佳县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0043": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "佳县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0044": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "佳县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0045": {
+      "province": "陕西省",
+      "city": "延安市",
+      "county": "吴起县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0046": {
+      "province": "陕西省",
+      "city": "延安市",
+      "county": "吴起县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0047": {
+      "province": "陕西省",
+      "city": "延安市",
+      "county": "志丹县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0048": {
+      "province": "陕西省",
+      "city": "延安市",
+      "county": "志丹县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0049": {
+      "province": "陕西省",
+      "city": "延安市",
+      "county": "志丹县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0050": {
+      "province": "陕西省",
+      "city": "延安市",
+      "county": "延川县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0051": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "清涧县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0052": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "清涧县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0053": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "清涧县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0054": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "清涧县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0055": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "绥德县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0056": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "绥德县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0057": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "绥德县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0058": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "米脂县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0059": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "米脂县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0060": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "米脂县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0061": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "米脂县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0062": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "子洲县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0063": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "子洲县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0064": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "子洲县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0065": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "子洲县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0066": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "靖边县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0067": {
+      "province": "宁夏回族自治区",
+      "city": "中卫市",
+      "county": "中宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0068": {
+      "province": "四川省",
+      "city": "泸州市",
+      "county": "合江县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「泸州」；county-records.csv 第 3066 行（省=四川省、地级市=泸州市、县=合江县），即「四川省合江县」属于「泸州市」，据此更正。"
+    },
+    "p-0069": {
+      "province": "四川省",
+      "city": "泸州市",
+      "county": "合江县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「泸州」；county-records.csv 第 3066 行（省=四川省、地级市=泸州市、县=合江县），即「四川省合江县」属于「泸州市」，据此更正。"
+    },
+    "p-0070": {
+      "province": "四川省",
+      "city": "泸州市",
+      "county": "合江县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「泸州」；county-records.csv 第 3066 行（省=四川省、地级市=泸州市、县=合江县），即「四川省合江县」属于「泸州市」，据此更正。"
+    },
+    "p-0071": {
+      "province": "四川省",
+      "city": "广元市",
+      "county": "剑阁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0072": {
+      "province": "四川省",
+      "city": "广元市",
+      "county": "剑阁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0073": {
+      "province": "四川省",
+      "city": "广元市",
+      "county": "剑阁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0074": {
+      "province": "四川省",
+      "city": "广元市",
+      "county": "剑阁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0075": {
+      "province": "四川省",
+      "city": "广元市",
+      "county": "剑阁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0076": {
+      "province": "甘肃省",
+      "city": "陇南市",
+      "county": "文县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0077": {
+      "province": "陕西省",
+      "city": "安康市",
+      "county": "平利县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0078": {
+      "province": "陕西省",
+      "city": "安康市",
+      "county": "平利县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0079": {
+      "province": "陕西省",
+      "city": "商洛市",
+      "county": "镇安县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0080": {
+      "province": "安徽省",
+      "city": "安庆市",
+      "county": "宿松县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0081": {
+      "province": "陕西省",
+      "city": "商洛市",
+      "county": "山阳县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0082": {
+      "province": "安徽省",
+      "city": "池州市",
+      "county": "贵池区",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「池州」；county-records.csv 第 28 行（省=安徽省、地级市=池州市、县=贵池区），即「安徽省贵池区」属于「池州市」，据此更正。"
+    },
+    "p-0083": {
+      "province": "安徽省",
+      "city": "池州市",
+      "county": "青阳县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「池州」；county-records.csv 第 30 行（省=安徽省、地级市=池州市、县=青阳县），即「安徽省青阳县」属于「池州市」，据此更正。"
+    },
+    "p-0084": {
+      "province": "安徽省",
+      "city": "黄山市",
+      "county": "黄山区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0085": {
+      "province": "安徽省",
+      "city": "宣城市",
+      "county": "绩溪县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0086": {
+      "province": "安徽省",
+      "city": "黄山市",
+      "county": "歙县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0087": {
+      "province": "浙江省",
+      "city": "衢州市",
+      "county": "龙游县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「衢州」；county-records.csv 第 3551 行（省=浙江省、地级市=衢州市、县=龙游县），即「浙江省龙游县」属于「衢州市」，据此更正。"
+    },
+    "p-0088": {
+      "province": "浙江省",
+      "city": "衢州市",
+      "county": "龙游县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「衢州」；county-records.csv 第 3551 行（省=浙江省、地级市=衢州市、县=龙游县），即「浙江省龙游县」属于「衢州市」，据此更正。"
+    },
+    "p-0089": {
+      "province": "浙江省",
+      "city": "衢州市",
+      "county": "龙游县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「衢州」；county-records.csv 第 3551 行（省=浙江省、地级市=衢州市、县=龙游县），即「浙江省龙游县」属于「衢州市」，据此更正。"
+    },
+    "p-0090": {
+      "province": "浙江省",
+      "city": "衢州市",
+      "county": "龙游县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「衢州」；county-records.csv 第 3551 行（省=浙江省、地级市=衢州市、县=龙游县），即「浙江省龙游县」属于「衢州市」，据此更正。"
+    },
+    "p-0091": {
+      "province": "安徽省",
+      "city": "黄山市",
+      "county": "休宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0092": {
+      "province": "安徽省",
+      "city": "黄山市",
+      "county": "祁门县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0093": {
+      "province": "江西省",
+      "city": "上饶市",
+      "county": "婺源县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0094": {
+      "province": "江西省",
+      "city": "上饶市",
+      "county": "婺源县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0095": {
+      "province": "江西省",
+      "city": "上饶市",
+      "county": "婺源县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0096": {
+      "province": "江西省",
+      "city": "上饶市",
+      "county": "婺源县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0097": {
+      "province": "江西省",
+      "city": "景德镇市",
+      "county": "浮梁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0098": {
+      "province": "江西省",
+      "city": "景德镇市",
+      "county": "浮梁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0099": {
+      "province": "安徽省",
+      "city": "池州市",
+      "county": "石台县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「池州」；county-records.csv 第 34 行（省=安徽省、地级市=池州市、县=石台县），即「安徽省石台县」属于「池州市」，据此更正。"
+    },
+    "p-0100": {
+      "province": "江西省",
+      "city": "南昌市",
+      "county": "南昌县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0101": {
+      "province": "湖南省",
+      "city": "岳阳市",
+      "county": "平江县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0102": {
+      "province": "湖北省",
+      "city": "黄石市",
+      "county": "阳新县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0103": {
+      "province": "陕西省",
+      "city": "商洛市",
+      "county": "山阳县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0104": {
+      "province": "陕西省",
+      "city": "商洛市",
+      "county": "柞水县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0105": {
+      "province": "江西省",
+      "city": "吉安市",
+      "county": "吉水县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0106": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "隆回县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0107": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "隆回县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0108": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "隆回县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0109": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "隆回县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0110": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "隆回县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0111": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "隆回县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0112": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "隆回县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0113": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "隆回县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0114": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "洞口县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0115": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "洞口县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0116": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "洞口县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0117": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "洞口县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0118": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "洞口县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0119": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "绥宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0120": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "绥宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0121": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "绥宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0122": {
+      "province": "湖南省",
+      "city": "邵阳市",
+      "county": "绥宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0123": {
+      "province": "广东省",
+      "city": "韶关市",
+      "county": "仁化县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0124": {
+      "province": "广东省",
+      "city": "韶关市",
+      "county": "仁化县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0125": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "阳山县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0126": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0127": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0128": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0129": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0130": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0131": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0132": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0133": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0134": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0135": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0136": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0137": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0138": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0139": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0140": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0141": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0142": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0143": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0144": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0145": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0146": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0147": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0148": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0149": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0150": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0151": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0152": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "阳山县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0153": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "阳山县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0154": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "阳山县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0155": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "阳山县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0156": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "阳山县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0157": {
+      "province": "福建省",
+      "city": "宁德市",
+      "county": "霞浦县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0158": {
+      "province": "福建省",
+      "city": "宁德市",
+      "county": "柘荣县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0159": {
+      "province": "福建省",
+      "city": "宁德市",
+      "county": "寿宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0160": {
+      "province": "福建省",
+      "city": "漳州市",
+      "county": "诏安县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「漳州」；county-records.csv 第 279 行（省=福建省、地级市=漳州市、县=诏安县），即「福建省诏安县」属于「漳州市」，据此更正。"
+    },
+    "p-0161": {
+      "province": "江西省",
+      "city": "宜春市",
+      "county": "铜鼓县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0162": {
+      "province": "江西省",
+      "city": "宜春市",
+      "county": "铜鼓县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0163": {
+      "province": "江西省",
+      "city": "宜春市",
+      "county": "奉新县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0164": {
+      "province": "广西壮族自治区",
+      "city": "梧州市",
+      "county": "蒙山县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「梧州」；county-records.csv 第 943 行（省=广西壮族自治区、地级市=梧州市、县=蒙山县），即「广西壮族自治区蒙山县」属于「梧州市」，据此更正。"
+    },
+    "p-0165": {
+      "province": "广西壮族自治区",
+      "city": "桂林市",
+      "county": "象山区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0166": {
+      "province": "广西壮族自治区",
+      "city": "桂林市",
+      "county": "全州县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0167": {
+      "province": "广西壮族自治区",
+      "city": "桂林市",
+      "county": "全州县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0168": {
+      "province": "广西壮族自治区",
+      "city": "桂林市",
+      "county": "全州县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0169": {
+      "province": "广西壮族自治区",
+      "city": "桂林市",
+      "county": "灌阳县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0170": {
+      "province": "广西壮族自治区",
+      "city": "桂林市",
+      "county": "灌阳县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0171": {
+      "province": "广西壮族自治区",
+      "city": "桂林市",
+      "county": "资源县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0172": {
+      "province": "北京市",
+      "city": "北京市",
+      "county": "北京市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0173": {
+      "province": "湖南省",
+      "city": "长沙市",
+      "county": "长沙市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0174": {
+      "province": "四川省",
+      "city": "成都市",
+      "county": "成都市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0175": {
+      "province": "广东省",
+      "city": "广州市",
+      "county": "广州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0176": {
+      "province": "贵州省",
+      "city": "贵阳市",
+      "county": "贵阳市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0177": {
+      "province": "浙江省",
+      "city": "杭州市",
+      "county": "杭州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0178": {
+      "province": "安徽省",
+      "city": "合肥市",
+      "county": "合肥市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0179": {
+      "province": "山东省",
+      "city": "济南市",
+      "county": "济南市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0180": {
+      "province": "云南省",
+      "city": "昆明市",
+      "county": "昆明市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0181": {
+      "province": "广东省",
+      "city": "梅州市",
+      "county": "梅县区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0182": {
+      "province": "江西省",
+      "city": "南昌市",
+      "county": "南昌市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0183": {
+      "province": "上海市",
+      "city": "上海市",
+      "county": "上海市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0184": {
+      "province": "安徽省",
+      "city": "黄山市",
+      "county": "歙县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0185": {
+      "province": "山西省",
+      "city": "太原市",
+      "county": "太原市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0186": {
+      "province": "福建省",
+      "city": "厦门市",
+      "county": "厦门市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0187": {
+      "province": "福建省",
+      "city": "三明市",
+      "county": "三明市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0188": {
+      "province": "江西省",
+      "city": "赣州市",
+      "county": "上犹县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0189": {
+      "province": "广西壮族自治区",
+      "city": "桂林市",
+      "county": "临桂区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0190": {
+      "province": "江苏省",
+      "city": "镇江市",
+      "county": "丹阳市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0191": {
+      "province": "江西省",
+      "city": "赣州市",
+      "county": "于都县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0192": {
+      "province": "山西省",
+      "city": "吕梁市",
+      "county": "交城县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0193": {
+      "province": "安徽省",
+      "city": "黄山市",
+      "county": "休宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0194": {
+      "province": "江西省",
+      "city": "上饶市",
+      "county": "余干县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0195": {
+      "province": "江西省",
+      "city": "九江市",
+      "county": "修水县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0196": {
+      "province": "广西壮族自治区",
+      "city": "玉林市",
+      "county": "北流市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0197": {
+      "province": "江苏省",
+      "city": "南京市",
+      "county": "南京市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0198": {
+      "province": "江西省",
+      "city": "抚州市",
+      "county": "南城县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0199": {
+      "province": "广西壮族自治区",
+      "city": "南宁市",
+      "county": "南宁市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0200": {
+      "province": "江西省",
+      "city": "赣州市",
+      "county": "南康区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0201": {
+      "province": "江苏省",
+      "city": "南通市",
+      "county": "南通市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0202": {
+      "province": "广西壮族自治区",
+      "city": "玉林市",
+      "county": "博白县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0203": {
+      "province": "湖南省",
+      "city": "娄底市",
+      "county": "双峰县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0204": {
+      "province": "福建省",
+      "city": "宁德市",
+      "county": "古田县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0205": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "吴堡县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0206": {
+      "province": "浙江省",
+      "city": "嘉兴市",
+      "county": "嘉兴市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0207": {
+      "province": "山西省",
+      "city": "太原市",
+      "county": "太原市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0208": {
+      "province": "山西省",
+      "city": "太原市",
+      "county": "娄烦县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0209": {
+      "province": "湖南省",
+      "city": "娄底市",
+      "county": "娄底市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0210": {
+      "province": "江西省",
+      "city": "上饶市",
+      "county": "婺源县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0211": {
+      "province": "江西省",
+      "city": "赣州市",
+      "county": "宁都县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0212": {
+      "province": "湖南省",
+      "city": "郴州市",
+      "county": "宜章县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0213": {
+      "province": "广西壮族自治区",
+      "city": "玉林市",
+      "county": "容县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0214": {
+      "province": "安徽省",
+      "city": "安庆市",
+      "county": "宿松县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0215": {
+      "province": "广西壮族自治区",
+      "city": "贺州市",
+      "county": "富川瑶族自治县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0216": {
+      "province": "浙江省",
+      "city": "宁波市",
+      "county": "宁波市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0217": {
+      "province": "湖南省",
+      "city": "永州市",
+      "county": "宁远县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0218": {
+      "province": "安徽省",
+      "city": "黄山市",
+      "county": "屯溪区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0219": {
+      "province": "广东省",
+      "city": "广州市",
+      "county": "广州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0220": {
+      "province": "江苏省",
+      "city": "徐州市",
+      "county": "徐州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0221": {
+      "province": "山西省",
+      "city": "忻州市",
+      "county": "忻州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0222": {
+      "province": "山西省",
+      "city": "朔州市",
+      "county": "应县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0223": {
+      "province": "四川省",
+      "city": "成都市",
+      "county": "成都市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0224": {
+      "province": "江西省",
+      "city": "抚州市",
+      "county": "抚州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0225": {
+      "province": "广东省",
+      "city": "韶关市",
+      "county": "新丰县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0226": {
+      "province": "湖南省",
+      "city": "娄底市",
+      "county": "新化县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0227": {
+      "province": "江西省",
+      "city": "吉安市",
+      "county": "新干县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0228": {
+      "province": "江西省",
+      "city": "景德镇市",
+      "county": "景德镇市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0229": {
+      "province": "湖南省",
+      "city": "长沙市",
+      "county": "望城区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0230": {
+      "province": "浙江省",
+      "city": "杭州市",
+      "county": "杭州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0231": {
+      "province": "湖南省",
+      "city": "永州市",
+      "county": "东安县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0232": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "东莞市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0233": {
+      "province": "广西壮族自治区",
+      "city": "柳州市",
+      "county": "柳州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0234": {
+      "province": "广东省",
+      "city": "梅州市",
+      "county": "梅县区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0235": {
+      "province": "安徽省",
+      "city": "黄山市",
+      "county": "歙县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0236": {
+      "province": "湖北省",
+      "city": "武汉市",
+      "county": "武汉市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0237": {
+      "province": "福建省",
+      "city": "三明市",
+      "county": "永安市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0238": {
+      "province": "湖南省",
+      "city": "永州市",
+      "county": "江永县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0239": {
+      "province": "福建省",
+      "city": "三明市",
+      "county": "沙县区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0240": {
+      "province": "河南省",
+      "city": "洛阳市",
+      "county": "洛阳市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0241": {
+      "province": "江西省",
+      "city": "景德镇市",
+      "county": "浮梁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0242": {
+      "province": "海南省",
+      "city": "海口市",
+      "county": "海口市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0243": {
+      "province": "河北省",
+      "city": "衡水市",
+      "county": "深州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0244": {
+      "province": "福建省",
+      "city": "三明市",
+      "county": "清流县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0245": {
+      "province": "浙江省",
+      "city": "金华市",
+      "county": "婺城区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0246": {
+      "province": "浙江省",
+      "city": "温州市",
+      "county": "温州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0247": {
+      "province": "福建省",
+      "city": "漳州市",
+      "county": "漳州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0248": {
+      "province": "福建省",
+      "city": "龙岩市",
+      "county": "漳平市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0249": {
+      "province": "山东省",
+      "city": "济南市",
+      "county": "济南市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0250": {
+      "province": "湖南省",
+      "city": "长沙市",
+      "county": "浏阳市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0251": {
+      "province": "广西壮族自治区",
+      "city": "桂林市",
+      "county": "灌阳县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0252": {
+      "province": "江苏省",
+      "city": "无锡市",
+      "county": "无锡市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0253": {
+      "province": "山东省",
+      "city": "烟台市",
+      "county": "牟平区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0254": {
+      "province": "山西省",
+      "city": "阳泉市",
+      "county": "盂县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0255": {
+      "province": "湖南省",
+      "city": "益阳市",
+      "county": "益阳市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0256": {
+      "province": "安徽省",
+      "city": "黄山市",
+      "county": "祁门县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0257": {
+      "province": "湖南省",
+      "city": "永州市",
+      "county": "祁阳市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0258": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "神木市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0259": {
+      "province": "福建省",
+      "city": "福州市",
+      "county": "福州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0260": {
+      "province": "安徽省",
+      "city": "宣城市",
+      "county": "绩溪县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0261": {
+      "province": "广西壮族自治区",
+      "city": "玉林市",
+      "county": "兴业县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0262": {
+      "province": "广西壮族自治区",
+      "city": "桂林市",
+      "county": "兴安县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0263": {
+      "province": "江西省",
+      "city": "萍乡市",
+      "county": "萍乡市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0264": {
+      "province": "山西省",
+      "city": "运城市",
+      "county": "万荣县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0265": {
+      "province": "甘肃省",
+      "city": "兰州市",
+      "county": "兰州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0266": {
+      "province": "青海省",
+      "city": "西宁市",
+      "county": "西宁市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0267": {
+      "province": "贵州省",
+      "city": "贵阳市",
+      "county": "贵阳市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0268": {
+      "province": "福建省",
+      "city": "龙岩市",
+      "county": "连城县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0269": {
+      "province": "福建省",
+      "city": "南平市",
+      "county": "邵武市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0270": {
+      "province": "江西省",
+      "city": "九江市",
+      "county": "都昌县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0271": {
+      "province": "浙江省",
+      "city": "金华市",
+      "county": "金华市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0272": {
+      "province": "江西省",
+      "city": "上饶市",
+      "county": "铅山县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0273": {
+      "province": "福建省",
+      "city": "龙岩市",
+      "county": "长汀县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0274": {
+      "province": "山西省",
+      "city": "长治市",
+      "county": "长治市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0275": {
+      "province": "广东省",
+      "city": "湛江市",
+      "county": "雷州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0276": {
+      "province": "湖南省",
+      "city": "湘潭市",
+      "county": "韶山市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0277": {
+      "province": "江西省",
+      "city": "宜春市",
+      "county": "高安市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0278": {
+      "province": "安徽省",
+      "city": "黄山市",
+      "county": "黄山区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0279": {
+      "province": "江西省",
+      "city": "抚州市",
+      "county": "黎川县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0280": {
+      "province": "安徽省",
+      "city": "黄山市",
+      "county": "黟县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0281": {
+      "province": "安徽省",
+      "city": "亳州市",
+      "county": "涡阳县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0282": {
+      "province": "安徽省",
+      "city": "宿州市",
+      "county": "泗县",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「宿州」；county-records.csv 第 102 行（省=安徽省、地级市=宿州市、县=泗县），即「安徽省泗县」属于「宿州市」，据此更正。"
+    },
+    "p-0283": {
+      "province": "安徽省",
+      "city": "阜阳市",
+      "county": "界首市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0284": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "庆城县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0285": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "华池县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0286": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "合水县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0287": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "西峰区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0288": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "西峰区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0289": {
+      "province": "甘肃省",
+      "city": "庆阳市",
+      "county": "镇原县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0290": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "泾川县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0291": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "灵台县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0292": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "华亭市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0293": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "华亭市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0294": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "崇信县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0295": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "崆峒区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0296": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "崆峒区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0297": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "崆峒区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0298": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "崆峒区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0299": {
+      "province": "甘肃省",
+      "city": "平凉市",
+      "county": "静宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0300": {
+      "province": "甘肃省",
+      "city": "天水市",
+      "county": "秦州区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0301": {
+      "province": "甘肃省",
+      "city": "定西市",
+      "county": "安定区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0302": {
+      "province": "甘肃省",
+      "city": "定西市",
+      "county": "通渭县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0303": {
+      "province": "甘肃省",
+      "city": "定西市",
+      "county": "通渭县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0304": {
+      "province": "甘肃省",
+      "city": "定西市",
+      "county": "通渭县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0305": {
+      "province": "甘肃省",
+      "city": "定西市",
+      "county": "通渭县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0306": {
+      "province": "甘肃省",
+      "city": "定西市",
+      "county": "通渭县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0307": {
+      "province": "甘肃省",
+      "city": "定西市",
+      "county": "通渭县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0308": {
+      "province": "甘肃省",
+      "city": "定西市",
+      "county": "通渭县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0309": {
+      "province": "甘肃省",
+      "city": "定西市",
+      "county": "通渭县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0310": {
+      "province": "甘肃省",
+      "city": "定西市",
+      "county": "渭源县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0311": {
+      "province": "甘肃省",
+      "city": "定西市",
+      "county": "临洮县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0312": {
+      "province": "甘肃省",
+      "city": "定西市",
+      "county": "漳县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0313": {
+      "province": "甘肃省",
+      "city": "定西市",
+      "county": "岷县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0314": {
+      "province": "甘肃省",
+      "city": "甘南藏族自治州",
+      "county": "舟曲县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0315": {
+      "province": "甘肃省",
+      "city": "陇南市",
+      "county": "宕昌县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0316": {
+      "province": "甘肃省",
+      "city": "陇南市",
+      "county": "成县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0317": {
+      "province": "甘肃省",
+      "city": "陇南市",
+      "county": "徽县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0318": {
+      "province": "甘肃省",
+      "city": "陇南市",
+      "county": "两当县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0319": {
+      "province": "甘肃省",
+      "city": "陇南市",
+      "county": "康县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0320": {
+      "province": "甘肃省",
+      "city": "临夏回族自治州",
+      "county": "广河县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0321": {
+      "province": "甘肃省",
+      "city": "临夏回族自治州",
+      "county": "和政县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0322": {
+      "province": "甘肃省",
+      "city": "临夏回族自治州",
+      "county": "临夏市",
+      "source": "county-table",
+      "dataset": "survey-corpus-ext.json",
+      "basis": "survey-corpus-ext.json 的 city 原为「临夏市」；county-records.csv 第 315 行（省=甘肃省、地级市=临夏回族自治州、县=临夏市），即「甘肃省临夏市」属于「临夏回族自治州」，据此更正。"
+    },
+    "p-0323": {
+      "province": "甘肃省",
+      "city": "临夏回族自治州",
+      "county": "积石山保安族东乡族撒拉族自治县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0324": {
+      "province": "甘肃省",
+      "city": "临夏回族自治州",
+      "county": "积石山保安族东乡族撒拉族自治县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0325": {
+      "province": "青海省",
+      "city": "海东市",
+      "county": "民和回族土族自治县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0326": {
+      "province": "青海省",
+      "city": "海东市",
+      "county": "循化撒拉族自治县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0327": {
+      "province": "青海省",
+      "city": "黄南藏族自治州",
+      "county": "同仁市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0328": {
+      "province": "青海省",
+      "city": "黄南藏族自治州",
+      "county": "尖扎县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0329": {
+      "province": "山西省",
+      "city": "太原市",
+      "county": "尖草坪区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0330": {
+      "province": "山西省",
+      "city": "太原市",
+      "county": "尖草坪区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0331": {
+      "province": "山西省",
+      "city": "太原市",
+      "county": "万柏林区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0332": {
+      "province": "山西省",
+      "city": "晋中市",
+      "county": "榆次区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0333": {
+      "province": "陕西省",
+      "city": "延安市",
+      "county": "子长市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0334": {
+      "province": "陕西省",
+      "city": "延安市",
+      "county": "子长市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0335": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "神木市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0336": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "神木市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0337": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "榆阳区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0338": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "榆阳区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0339": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "榆阳区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0340": {
+      "province": "陕西省",
+      "city": "延安市",
+      "county": "安塞区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0341": {
+      "province": "陕西省",
+      "city": "延安市",
+      "county": "安塞区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0342": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "横山区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0343": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "横山区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0344": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "府谷县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0345": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "府谷县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0346": {
+      "province": "陕西省",
+      "city": "榆林市",
+      "county": "府谷县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0347": {
+      "province": "宁夏回族自治区",
+      "city": "中卫市",
+      "county": "沙坡头区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0348": {
+      "province": "宁夏回族自治区",
+      "city": "中卫市",
+      "county": "沙坡头区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0349": {
+      "province": "宁夏回族自治区",
+      "city": "中卫市",
+      "county": "沙坡头区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0350": {
+      "province": "宁夏回族自治区",
+      "city": "中卫市",
+      "county": "沙坡头区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0351": {
+      "province": "四川省",
+      "city": "攀枝花市",
+      "county": "仁和区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0352": {
+      "province": "四川省",
+      "city": "攀枝花市",
+      "county": "仁和区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0353": {
+      "province": "四川省",
+      "city": "攀枝花市",
+      "county": "仁和区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0354": {
+      "province": "四川省",
+      "city": "攀枝花市",
+      "county": "仁和区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0355": {
+      "province": "四川省",
+      "city": "宜宾市",
+      "county": "翠屏区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0356": {
+      "province": "四川省",
+      "city": "宜宾市",
+      "county": "叙州区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0357": {
+      "province": "四川省",
+      "city": "宜宾市",
+      "county": "叙州区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0358": {
+      "province": "四川省",
+      "city": "宜宾市",
+      "county": "叙州区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0359": {
+      "province": "四川省",
+      "city": "宜宾市",
+      "county": "宜宾市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0360": {
+      "province": "贵州省",
+      "city": "遵义市",
+      "county": "赤水市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0361": {
+      "province": "贵州省",
+      "city": "遵义市",
+      "county": "赤水市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0362": {
+      "province": "贵州省",
+      "city": "遵义市",
+      "county": "赤水市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0363": {
+      "province": "贵州省",
+      "city": "六盘水市",
+      "county": "钟山区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0364": {
+      "province": "贵州省",
+      "city": "六盘水市",
+      "county": "水城区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0365": {
+      "province": "贵州省",
+      "city": "六盘水市",
+      "county": "水城区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0366": {
+      "province": "贵州省",
+      "city": "六盘水市",
+      "county": "六枝特区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0367": {
+      "province": "贵州省",
+      "city": "六盘水市",
+      "county": "六枝特区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0368": {
+      "province": "贵州省",
+      "city": "六盘水市",
+      "county": "盘州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0369": {
+      "province": "贵州省",
+      "city": "六盘水市",
+      "county": "盘州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0370": {
+      "province": "安徽省",
+      "city": "池州市",
+      "county": "贵池区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0371": {
+      "province": "安徽省",
+      "city": "滁州市",
+      "county": "定远县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0372": {
+      "province": "安徽省",
+      "city": "滁州市",
+      "county": "明光市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0373": {
+      "province": "安徽省",
+      "city": "蚌埠市",
+      "county": "五河县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0374": {
+      "province": "江苏省",
+      "city": "镇江市",
+      "county": "丹阳市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0375": {
+      "province": "安徽省",
+      "city": "铜陵市",
+      "county": "义安区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0376": {
+      "province": "安徽省",
+      "city": "黄山市",
+      "county": "黄山区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0377": {
+      "province": "江苏省",
+      "city": "镇江市",
+      "county": "丹阳市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0378": {
+      "province": "江苏省",
+      "city": "镇江市",
+      "county": "丹阳市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0379": {
+      "province": "江苏省",
+      "city": "镇江市",
+      "county": "丹阳市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0380": {
+      "province": "安徽省",
+      "city": "宣城市",
+      "county": "宁国市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0381": {
+      "province": "安徽省",
+      "city": "宣城市",
+      "county": "宁国市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0382": {
+      "province": "安徽省",
+      "city": "黄山市",
+      "county": "徽州区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0383": {
+      "province": "浙江省",
+      "city": "衢州市",
+      "county": "衢江区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0384": {
+      "province": "浙江省",
+      "city": "衢州市",
+      "county": "柯城区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0385": {
+      "province": "浙江省",
+      "city": "衢州市",
+      "county": "衢江区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0386": {
+      "province": "江西省",
+      "city": "上饶市",
+      "county": "德兴市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0387": {
+      "province": "江西省",
+      "city": "上饶市",
+      "county": "德兴市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0388": {
+      "province": "江西省",
+      "city": "上饶市",
+      "county": "德兴市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0389": {
+      "province": "江西省",
+      "city": "上饶市",
+      "county": "德兴市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0390": {
+      "province": "江西省",
+      "city": "九江市",
+      "county": "共青城市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0391": {
+      "province": "江西省",
+      "city": "宜春市",
+      "county": "奉新县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0392": {
+      "province": "江西省",
+      "city": "宜春市",
+      "county": "宜丰县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0393": {
+      "province": "湖南省",
+      "city": "株洲市",
+      "county": "醴陵市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0394": {
+      "province": "江西省",
+      "city": "吉安市",
+      "county": "吉安市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0395": {
+      "province": "江西省",
+      "city": "赣州市",
+      "county": "章贡区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0396": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "连州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0397": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "连州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0398": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "连州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0399": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "连州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0400": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "连州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0401": {
+      "province": "广东省",
+      "city": "韶关市",
+      "county": "乳源瑶族自治县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0402": {
+      "province": "广东省",
+      "city": "韶关市",
+      "county": "浈江区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0403": {
+      "province": "广东省",
+      "city": "韶关市",
+      "county": "武江区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0404": {
+      "province": "广东省",
+      "city": "韶关市",
+      "county": "曲江区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0405": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "佛冈县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0406": {
+      "province": "广东省",
+      "city": "东莞市",
+      "county": "东莞市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0407": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "英德市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0408": {
+      "province": "广东省",
+      "city": "韶关市",
+      "county": "韶关市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0409": {
+      "province": "广东省",
+      "city": "韶关市",
+      "county": "曲江区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0410": {
+      "province": "广东省",
+      "city": "韶关市",
+      "county": "仁化县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0411": {
+      "province": "广东省",
+      "city": "韶关市",
+      "county": "乐昌市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0412": {
+      "province": "广东省",
+      "city": "佛山市",
+      "county": "南海区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0413": {
+      "province": "广东省",
+      "city": "佛山市",
+      "county": "南海区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0414": {
+      "province": "广东省",
+      "city": "佛山市",
+      "county": "南海区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0415": {
+      "province": "广东省",
+      "city": "佛山市",
+      "county": "南海区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0416": {
+      "province": "广东省",
+      "city": "佛山市",
+      "county": "南海区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0417": {
+      "province": "广东省",
+      "city": "佛山市",
+      "county": "南海区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0418": {
+      "province": "广东省",
+      "city": "佛山市",
+      "county": "南海区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0419": {
+      "province": "广东省",
+      "city": "佛山市",
+      "county": "南海区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0420": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "连州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0421": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "阳山县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0422": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "连山壮族瑶族自治县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0423": {
+      "province": "福建省",
+      "city": "龙岩市",
+      "county": "新罗区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0424": {
+      "province": "福建省",
+      "city": "龙岩市",
+      "county": "新罗区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0425": {
+      "province": "福建省",
+      "city": "龙岩市",
+      "county": "漳平市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0426": {
+      "province": "福建省",
+      "city": "龙岩市",
+      "county": "漳平市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0427": {
+      "province": "福建省",
+      "city": "龙岩市",
+      "county": "漳平市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0428": {
+      "province": "福建省",
+      "city": "龙岩市",
+      "county": "漳平市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0429": {
+      "province": "福建省",
+      "city": "宁德市",
+      "county": "福鼎市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0430": {
+      "province": "福建省",
+      "city": "龙岩市",
+      "county": "新罗区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0431": {
+      "province": "福建省",
+      "city": "龙岩市",
+      "county": "新罗区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0432": {
+      "province": "广东省",
+      "city": "清远市",
+      "county": "连南瑶族自治县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0433": {
+      "province": "江西省",
+      "city": "吉安市",
+      "county": "井冈山市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0434": {
+      "province": "广西壮族自治区",
+      "city": "桂林市",
+      "county": "七星区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0435": {
+      "province": "广西壮族自治区",
+      "city": "桂林市",
+      "county": "叠彩区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-0436": {
+      "province": "广西壮族自治区",
+      "city": "桂林市",
+      "county": "秀峰区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-001": {
+      "province": "海南省",
+      "city": "儋州市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-002": {
+      "province": "海南省",
+      "city": "儋州市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-003": {
+      "province": "海南省",
+      "city": "儋州市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-004": {
+      "province": "湖南省",
+      "city": "怀化市",
+      "county": "沅陵县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-005": {
+      "province": "湖南省",
+      "city": "怀化市",
+      "county": "沅陵县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-006": {
+      "province": "湖南省",
+      "city": "怀化市",
+      "county": "沅陵县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-007": {
+      "province": "湖南省",
+      "city": "怀化市",
+      "county": "沅陵县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-008": {
+      "province": "湖南省",
+      "city": "湘西土家族苗族自治州",
+      "county": "古丈县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-009": {
+      "province": "湖南省",
+      "city": "湘西土家族苗族自治州",
+      "county": "泸溪县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-010": {
+      "province": "湖南省",
+      "city": "湘西土家族苗族自治州",
+      "county": "泸溪县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-011": {
+      "province": "湖南省",
+      "city": "湘西土家族苗族自治州",
+      "county": "泸溪县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-012": {
+      "province": "湖南省",
+      "city": "湘西土家族苗族自治州",
+      "county": "泸溪县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-013": {
+      "province": "海南省",
+      "city": "东方市",
+      "county": "东方市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-014": {
+      "province": "广西壮族自治区",
+      "city": "南宁市",
+      "county": "宾阳县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-015": {
+      "province": "广西壮族自治区",
+      "city": "南宁市",
+      "county": "武鸣区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-016": {
+      "province": "安徽省",
+      "city": "池州市",
+      "county": "石台县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-017": {
+      "province": "安徽省",
+      "city": "黄山市",
+      "county": "祁门县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-018": {
+      "province": "海南省",
+      "city": "三亚市",
+      "county": "天涯区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-019": {
+      "province": "广西壮族自治区",
+      "city": "梧州市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-020": {
+      "province": "广西壮族自治区",
+      "city": "贺州市",
+      "county": "昭平县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-021": {
+      "province": "广西壮族自治区",
+      "city": "来宾市",
+      "county": "象州县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-022": {
+      "province": "广西壮族自治区",
+      "city": "柳州市",
+      "county": "融水苗族自治县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    }
+  }
+}

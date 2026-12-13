@@ -15,9 +15,17 @@
 
   const PAGE_SIZE = 40;
   const FIELD_ORDER = ["form", "concept", "place", "reading", "reference"];
+  // 拼音索引（data/pinyin-index.js）存在时才启用的检索域，顺序即 matchField 的优先级。
+  const PINYIN_FIELD_ORDER = ["formPinyin", "conceptPinyin", "placePinyin"];
+  const PINYIN_INITIAL_FIELD = "pinyinInitial";
+  const NEAR_FIELD = "readingNear";
   const MODERN_ERA = "近现代";
   // 源数据用 IDS 描述没有统一码位的字形，这些记录按「有音无字」处理。
   const IDS_PATTERN = /[\u2FF0-\u2FFF]/;
+  // 检索词含国际音标符号才走近音匹配；纯拉丁字母一律按拼音处理，含汉字的词不参与。
+  // 范围覆盖 data/ 里音标字段实际用到的符号（ŋ、ø、æ、β、θ、变音符、上标声调等）。
+  const IPA_MARK = /[\u00A0-\u00FF\u0100-\u024F\u0250-\u02FF\u0300-\u036F\u0370-\u03FF\u1D00-\u1DBF\u1DC0-\u1DFF\u1E00-\u1EFF\u2070-\u209F\u20D0-\u20FF]/;
+  const LATIN_TERM = /^[a-z]+$/;
 
   function combine(base, extra) {
     // 同一地点共用经核对的 ID。词例与概念保留来源前缀，避免同名、同编号相互覆盖。
@@ -196,6 +204,85 @@
     return String(value == null ? "" : value).toLowerCase();
   }
 
+  // 拼音索引来源：显式传入优先，否则读全局的 window.ATLAS_PINYIN；没有就整体不启用。
+  function pinyinSource(options) {
+    if (options && Object.prototype.hasOwnProperty.call(options, "pinyin")) {
+      return options.pinyin && typeof options.pinyin === "object" ? options.pinyin : null;
+    }
+    const root = typeof globalThis !== "undefined" ? globalThis
+      : (typeof self !== "undefined" ? self : null);
+    const value = root ? root.ATLAS_PINYIN : null;
+    return value && typeof value === "object" ? value : null;
+  }
+
+  // 拼音与音标近音工具。规则表（近音归并、ü 折叠、占位符）全部来自索引文件，
+  // 这里只负责照表执行，tests/expected.py 用同一份表复算。
+  function createPinyinTools(source) {
+    const chars = new Map(Object.entries(source.chars || {}));
+    const phrases = new Map(Object.entries(source.phrases || {}));
+    const skip = new Set(Array.from(source.skip || ""));
+    const pinyinFold = Array.isArray(source.pinyinFold) ? source.pinyinFold : [];
+    const minLength = Number.isFinite(source.minLength) ? source.minLength : 2;
+    const useInitials = source.initials !== false;
+    const useNear = source.near !== false;
+    const cache = new Map();
+
+    function syllables(value) {
+      if (typeof value !== "string" || value === "") return [];
+      const hit = cache.get(value);
+      if (hit) return hit;
+      let out;
+      const phrase = phrases.get(value);
+      if (Array.isArray(phrase)) out = phrase.slice();
+      else {
+        out = [];
+        for (const char of value) {
+          if (skip.has(char)) continue;
+          const reading = chars.get(char);
+          if (reading) out.push(reading);
+        }
+      }
+      cache.set(value, out);
+      return out;
+    }
+
+    function foldPinyin(value) {
+      let out = value;
+      for (const [from, to] of pinyinFold) out = out.split(from).join(to);
+      return out;
+    }
+
+    function text(value) {
+      return foldPinyin(syllables(value).join(""));
+    }
+
+    function initials(value) {
+      return foldPinyin(syllables(value).map(syllable => syllable.charAt(0)).join(""));
+    }
+
+    const strip = new Set();
+    for (const range of (source.ipa && source.ipa.strip) || []) {
+      const start = parseInt(range[0], 16);
+      const end = parseInt(range[1], 16);
+      for (let code = start; code <= end; code++) strip.add(String.fromCodePoint(code));
+    }
+    const ipaFold = (source.ipa && source.ipa.fold) || [];
+
+    // 音标近音键：先按 NFD 拆开变音符并删掉声调数字、组合符，再按规则表做整串字面替换。
+    function near(value) {
+      const text = String(value == null ? "" : value).toLowerCase();
+      const decomposed = typeof text.normalize === "function" ? text.normalize("NFD") : text;
+      let out = "";
+      for (const char of decomposed) {
+        if (!strip.has(char)) out += char;
+      }
+      for (const [from, to] of ipaFold) out = out.split(from).join(to);
+      return out;
+    }
+
+    return {text, initials, near, foldPinyin, minLength, useInitials, useNear};
+  }
+
   function queryTerms(query) {
     return normalize(query).split(/\s+/).filter(Boolean);
   }
@@ -204,13 +291,14 @@
     return values.filter(value => value !== "" && value != null).join(" ");
   }
 
-  function fieldTexts(record) {
-    // 字音的 concept 字段其实是这个字的释义，常有几十字；它不进入检索域，
-    // 否则按概念查词时会被字音条目淹没。字音只按汉字、读音、地点和出处检索。
+  // 一条记录进检索域的原始子字段。fieldTexts 与拼音索引共用这一份拆解，
+  // 两边不会各写各的。字音的 concept 字段其实是这个字的释义，常有几十字；它不进入检索域，
+  // 否则按概念查词时会被字音条目淹没。字音只按汉字、读音、地点和出处检索。
+  function fieldParts(record) {
     const character = record.entry === "character";
     return {
-      form: joinFields([record.form, record.formKey, record.sourceForm, record.formAliases?.join(" ")]),
-      concept: character ? "" : joinFields([
+      form: [record.form, record.formKey, record.sourceForm, record.formAliases?.join(" ")],
+      concept: character ? [] : [
         record.concept,
         record.conceptGloss,
         record.conceptAliases.join(" "),
@@ -218,14 +306,37 @@
         record.conceptPinyinKey,
         record.conceptEnglish,
         record.glossText
-      ]),
-      place: joinFields([record.placeName, record.placeNameUpstream, record.placeKey, record.scope,
-        record.group, record.region, record.province]),
-      reading: joinFields([record.ipa, character ? record.glossText : ""]),
+      ],
+      place: [record.placeName, record.placeNameUpstream, record.placeKey, record.scope,
+        record.group, record.region, record.province],
+      reading: [record.ipa, character ? record.glossText : ""]
+    };
+  }
+
+  function fieldTexts(record) {
+    const parts = fieldParts(record);
+    return {
+      form: joinFields(parts.form),
+      concept: joinFields(parts.concept),
+      place: joinFields(parts.place),
+      reading: joinFields(parts.reading),
       reference: record.type === "historical"
         ? joinFields([record.id, record.sourceName, record.locator, record.date])
         : record.originalId
     };
+  }
+
+  // 拼音检索域：每个子字段单独取拼音再拼接，避免不同子字段的音节连成假命中。
+  function pinyinTexts(record, tools) {
+    const parts = fieldParts(record);
+    const texts = {pinyinInitial: ""};
+    const initials = [];
+    for (const field of ["form", "concept", "place"]) {
+      texts[field + "Pinyin"] = joinFields(parts[field].map(value => tools.text(value)));
+      initials.push(joinFields(parts[field].map(value => tools.initials(value))));
+    }
+    texts[PINYIN_INITIAL_FIELD] = joinFields(initials);
+    return texts;
   }
 
   function compareRecords(a, b) {
@@ -237,7 +348,7 @@
     );
   }
 
-  function hydrate(record, seq, context) {
+  function hydrate(record, seq, context, tools) {
     const concept = (record.conceptId ? context.conceptsById.get(record.conceptId)
       : context.conceptsByName.get(record.concept)) || {};
     const place = context.placesById.get(record.place) || {};
@@ -270,7 +381,8 @@
       placeName: place.name || record.place,
       placeNameUpstream: place.nameUpstream || "",
       placeOrder: context.placeOrder.has(record.place) ? context.placeOrder.get(record.place) : context.placeCount,
-      group: place.group || "",
+      // atlasGroup 是仓库 16 大区口径；老数据没有这个字段时退回 MCPDict「地圖集二分區」原值。
+      group: place.atlasGroup || place.group || "",
       groupUpstream: place.groupUpstream || "",
       region: place.region || "",
       province: place.province || "",
@@ -304,10 +416,21 @@
     }
     const texts = fieldTexts(hydrated);
     hydrated.haystack = normalize(joinFields(FIELD_ORDER.map(field => texts[field])));
+    if (tools) {
+      // 拼音与近音是旁挂检索域：不进 haystack，索引缺席时检索行为与从前完全一致。
+      const pinyin = pinyinTexts(hydrated, tools);
+      hydrated.pinyinTools = tools;
+      hydrated.pinyinTexts = pinyin;
+      hydrated.pinyinHaystack = normalize(joinFields(PINYIN_FIELD_ORDER.map(field => pinyin[field])));
+      hydrated.initialText = normalize(pinyin[PINYIN_INITIAL_FIELD]);
+      hydrated.nearReading = tools.near(hydrated.ipa);
+    }
     return hydrated;
   }
 
-  function createIndex(payload) {
+  function createIndex(payload, options) {
+    const source = pinyinSource(options);
+    const tools = source ? createPinyinTools(source) : null;
     const context = {
       conceptsByName: new Map(payload.concepts.filter(c => !c.parameterId).map(c => [c.name, c])),
       conceptsById: new Map(payload.concepts.map(concept => [concept.id, concept])),
@@ -325,7 +448,7 @@
     };
 
     const records = payload.records
-      .map((record, seq) => hydrate(record, seq, context))
+      .map((record, seq) => hydrate(record, seq, context, tools))
       .sort(compareRecords);
 
     const groups = [...new Set(records.map(record => record.group).filter(Boolean))].sort((a, b) =>
@@ -337,8 +460,26 @@
       eras: payload.eras,
       groups,
       examples: payload.meta.examples || [],
-      records
+      records,
+      // 没加载 data/pinyin-index.js 时两者都是 null，检索退回纯子串匹配。
+      pinyin: source,
+      pinyinTools: tools
     };
+  }
+
+  // 全拼与首字母：检索词必须是纯拉丁字母且达到最小长度。
+  function matchesPinyin(record, tools, term) {
+    if (!LATIN_TERM.test(term) || term.length < tools.minLength) return false;
+    const folded = tools.foldPinyin(term);
+    if (record.pinyinHaystack.includes(folded)) return true;
+    return tools.useInitials && record.initialText.includes(folded);
+  }
+
+  // 音标近音：检索词必须带国际音标符号，折叠后的近音键也要够长。
+  function matchesNear(record, tools, term) {
+    if (!tools.useNear || !record.nearReading || !IPA_MARK.test(term)) return false;
+    const folded = tools.near(term);
+    return folded.length >= tools.minLength && record.nearReading.includes(folded);
   }
 
   function search(index, options) {
@@ -350,6 +491,7 @@
     const placeId = settings.placeId || "";
     const sourceId = settings.sourceId || "";
     const filtered = Boolean(era || group || area || placeId || sourceId);
+    const tools = index.pinyinTools || null;
     const results = [];
     for (const record of index.records) {
       if (era && record.era !== era) continue;
@@ -364,10 +506,10 @@
       }
       let matched = true;
       for (const term of terms) {
-        if (!record.haystack.includes(term)) {
-          matched = false;
-          break;
-        }
+        if (record.haystack.includes(term)) continue;
+        if (tools && (matchesPinyin(record, tools, term) || matchesNear(record, tools, term))) continue;
+        matched = false;
+        break;
       }
       if (matched) results.push(record);
     }
@@ -381,9 +523,28 @@
 
   function matchField(record, query) {
     const texts = fieldTexts(record);
-    for (const term of queryTerms(query)) {
+    const terms = queryTerms(query);
+    for (const term of terms) {
       for (const field of FIELD_ORDER) {
         if (normalize(texts[field]).includes(term)) return field;
+      }
+    }
+    // 原文命中优先；只有原文全不中时才去看拼音与近音域，卡片上据此标出「按拼音命中」。
+    const tools = record.pinyinTools;
+    if (!tools || !record.pinyinTexts) return "";
+    for (const term of terms) {
+      if (LATIN_TERM.test(term) && term.length >= tools.minLength) {
+        const folded = tools.foldPinyin(term);
+        for (const field of PINYIN_FIELD_ORDER) {
+          if (record.pinyinTexts[field].includes(folded)) return field;
+        }
+        if (tools.useInitials && record.pinyinTexts[PINYIN_INITIAL_FIELD].includes(folded)) {
+          return PINYIN_INITIAL_FIELD;
+        }
+      }
+      if (tools.useNear && record.nearReading && IPA_MARK.test(term)) {
+        const folded = tools.near(term);
+        if (folded.length >= tools.minLength && record.nearReading.includes(folded)) return NEAR_FIELD;
       }
     }
     return "";

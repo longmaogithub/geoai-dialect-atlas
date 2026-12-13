@@ -121,7 +121,10 @@ def test_deeplink(context, base, state, marks, report):
 
     # 3. 操作地图后地址栏跟着变，且不产生历史记录。
     before = hash_state(page)
-    page.evaluate("() => window.atlasMap.map.setView([30.5, 114.2], window.atlasMap.map.getZoom(), { animate: false })")
+    # 不返回 map 对象：县级图层载入后对象图太大，Playwright 序列化会报 object reference chain is too long。
+    page.evaluate(
+        "() => { window.atlasMap.map.setView([30.5, 114.2], window.atlasMap.map.getZoom(), { animate: false }); }"
+    )
     page.wait_for_timeout(400)
     panned = hash_state(page)
     report.check(
@@ -139,7 +142,7 @@ def test_deeplink(context, base, state, marks, report):
     report.check("深链接：切换时期后地址栏时期跟着变", "era=%E5%AE%8B%E4%BB%A3" in era_changed["hash"] or "era=宋代" in era_changed["hash"], era_changed["hash"])
     page.locator(".timeline button").nth(0).click()
     page.wait_for_timeout(400)
-    page.evaluate("() => window.atlasMap.map.setView([34.3, 108.9], 7, { animate: false })")
+    page.evaluate("() => { window.atlasMap.map.setView([34.3, 108.9], 7, { animate: false }); }")
     wait_idle(page)
     page.locator('.evidence-dot[aria-label^="长安，"]').first.click(timeout=5000)
     page.wait_for_timeout(500)
@@ -170,16 +173,11 @@ def test_deeplink(context, base, state, marks, report):
         f"era={manual['era']} 中心=({manual['lat']:.4f},{manual['lon']:.4f}) 倍数={manual['times']:.2f}",
     )
 
-    # 5. 复制链接按钮。
-    context.grant_permissions(["clipboard-read", "clipboard-write"])
-    page.locator("#copyLink").click()
-    page.wait_for_timeout(300)
-    copied = page.evaluate("() => navigator.clipboard.readText()")
-    label = page.locator("#copyLink").inner_text()
+    # 5. 分享入口已去掉：地址栏照样随视图更新，读者自己复制即可。
     report.check(
-        "深链接：复制链接按钮把当前地址写进剪贴板",
-        copied.endswith(page.evaluate("location.hash")) and "链接已复制" in label,
-        f"{label}｜{copied[-60:]}",
+        "深链接：不再提供复制链接按钮",
+        page.locator("#copyLink, .share-link").count() == 0,
+        f"分享节点 {page.locator('#copyLink, .share-link').count()} 个",
     )
     report.check("深链接：全程没有脚本错误", not log["pageerrors"] and not log["errors"], "；".join(log["pageerrors"] + log["errors"])[:300])
 
@@ -338,15 +336,11 @@ def test_mobile(browser, base, state, marks, report):
     wait_idle(page)
     box = page.evaluate(
         """() => {
-            const button = document.getElementById('copyLink');
             const panel = document.getElementById('layerPanel');
-            const rect = button.getBoundingClientRect();
             const panelRect = panel.getBoundingClientRect();
             const mapRect = document.getElementById('atlasMap').getBoundingClientRect();
             return {
-                hidden: button.hidden,
-                text: button.textContent,
-                inside: rect.top >= panelRect.top - 1 && rect.bottom <= panelRect.bottom + 1,
+                share: document.querySelectorAll('#copyLink, .share-link').length,
                 panelBottom: panelRect.bottom,
                 viewport: innerHeight,
                 mapWidth: mapRect.width,
@@ -355,9 +349,8 @@ def test_mobile(browser, base, state, marks, report):
         }"""
     )
     report.check(
-        "移动端：复制链接按钮在图层面板内，不遮挡地图",
-        not box["hidden"] and box["text"] == "复制链接" and box["inside"]
-        and box["panelBottom"] <= box["viewport"] and abs(box["mapWidth"] - box["viewportWidth"]) < 2,
+        "移动端：图层面板不超出视口，地图仍占满宽度",
+        box["share"] == 0 and box["panelBottom"] <= box["viewport"] and abs(box["mapWidth"] - box["viewportWidth"]) < 2,
         f"面板底 {box['panelBottom']:.0f}/{box['viewport']} 地图宽 {box['mapWidth']:.0f}",
     )
     page.fill("#wordSearch", "老虎")

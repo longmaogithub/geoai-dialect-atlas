@@ -22,7 +22,7 @@
 - 还原顺序固定为时期 → 选中要素 → 中心与倍数，避免选中要素自带的自动缩放盖掉分享时的视图。
 - 调查点要等语料载入后才出现，选中项最多重试约 10 秒；仍找不到就放弃选中，只还原视图。
 - 用户操作地图（平移、缩放、切换时期、点选要素、关闭气泡）后以 `history.replaceState` 更新地址栏，不新增历史记录。
-- 「复制链接」按钮在图层面板底部，文案取 `map.copyLink`，复制成功显示 `map.copyLinkDone`，失败显示 `map.copyLinkFailed` 并提示手动复制地址栏。
+- 图层面板不再提供「复制链接」按钮：地址栏始终是当前视图的完整链接，读者直接复制地址栏即可。
 
 **为什么用 hash 而不是 query**：站点是无构建的静态站，GitHub Pages 按路径直接返回文件。query 会随请求发给服务器和各级缓存，hash 只在浏览器里解析，镜像站、离线副本、本地直接打开文件都不丢参数；`replaceState` 改 hash 也不产生历史记录、不触发跳转。
 
@@ -66,7 +66,6 @@ https://github.com/{feedback.repo}/issues/new?title={标题}&body={正文}
 
 | 键 | 用途 |
 | --- | --- |
-| `map.copyLink`、`map.copyLinkDone`、`map.copyLinkFailed` | 复制链接按钮及其成功、失败提示 |
 | `search.exportCsv.label` | 导出按钮文案 |
 | `search.exportCsv.filenamePrefix`、`allLabel`、`pageLabel` | 文件名前缀、无查询词时的文件名主体、页码定位文案（`{page}`） |
 | `search.exportCsv.headers.*` | CSV 13 个表头的中文名，键与 `app.js` 的 `CSV_COLUMNS` 一一对应 |
