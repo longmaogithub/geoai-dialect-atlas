@@ -37,10 +37,10 @@ def exercise(browser, base, width, shared=False, automatic=False):
     # 旧的多页入口 classroom.html 已随改版删除；两种模式都走同一个单页。
     page.goto(base+("/#atlas" if shared else "/?configure=1#atlas"))
     wait_points(page)
-    # 深链接会把时期、中心和倍数写进地址栏，锚点 #atlas 被状态参数取代；
+    # 深链接会把期次、中心和倍数写进地址栏，锚点 #atlas 被状态参数取代；
     # 这里只要求仍停在同一个单页上，没有跳到别的页面。
     root, _, anchor = page.url.partition("#")
-    assert root.endswith(("/","/?configure=1")) and (anchor=="atlas" or anchor.startswith("era=")), page.url
+    assert root.endswith(("/","/?configure=1")) and (anchor=="atlas" or anchor.startswith(("period=","era="))), page.url
     assert not page.locator("iframe,.standard-map,#basemapSwitcher").count()
     if not shared:
         assert not [url for url in requests if url.startswith("https:")]
@@ -92,6 +92,7 @@ def exercise(browser, base, width, shared=False, automatic=False):
     assert float(geo.get_attribute("data-z")) == 11.5
     lng,lat=[float(geo.get_attribute("data-"+k)) for k in ("lng","lat")]
     assert 118.782<lng<118.788 and 32.034<lat<32.041, (lng,lat)
+    # 离散时间轴的 11 期按钮：切到东汉，底图视野不动。
     page.locator("#timeline button").nth(1).click()
     assert float(geo.get_attribute("data-lng"))==lng
     assert not errors,errors

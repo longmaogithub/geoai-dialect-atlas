@@ -11,6 +11,44 @@ from verify_map import (
 )
 
 
+def load_js_json(path, prefix):
+    text = (REPO / path).read_text(encoding="utf-8")
+    body = text[text.index(prefix) + len(prefix):].strip()
+    if body.endswith(";"):
+        body = body[:-1]
+    return json.loads(body)
+
+
+# 离散时间轴的 11 期：地图上画的是「截至本期期末仍显示」的累积要素。
+PERIODS = load_js_json("data/historical-periods.js", "window.ATLAS_PERIODS = ")
+PERIOD_LIST = PERIODS["periods"]
+PERIOD_INDEX = {period["id"]: index for index, period in enumerate(PERIOD_LIST)}
+RECORD_PERIOD = PERIODS["records"]
+MODERN_ERA = "近现代"
+
+
+def shown_ids(page):
+    """地图上此刻真的显示着的历史要素（不显示的只是 display:none）。"""
+    return set(page.evaluate(
+        """() => [...document.querySelectorAll('#atlasMap [data-history]')]
+              .filter(node => node.style.display !== 'none')
+              .map(node => node.dataset.history)"""
+    ))
+
+
+def shown_count(page, selector):
+    return page.evaluate(
+        """(selector) => [...document.querySelectorAll(selector)]
+              .filter(node => node.style.display !== 'none').length""",
+        selector,
+    )
+
+
+def period_button(page, record_id):
+    """该记录所属期的时间轴按钮。"""
+    return page.locator("#timeline button").nth(PERIOD_INDEX[RECORD_PERIOD[record_id]["periodId"]])
+
+
 def pick_cases(data):
     """每个时期挑一条能定位、有原称和来源链接的资料，用来核对气泡内容。"""
     cases = []
@@ -37,30 +75,19 @@ def exercise(browser, base, width):
     era_weijin = next(era["name"] for era in data["eras"] if era["id"] == "weijin")
     era_song = next(era["name"] for era in data["eras"] if era["id"] == "song")
     ids = set()
+    records_by_id = {record["id"]: record for era in data["eras"] for record in era.get("records", [])}
+    drawn = {rid for rid, record in records_by_id.items() if record.get("coordinates")}
     page.evaluate("() => { atlasMap.map.setView([32,112], 5.15, {animate:false}); }")
     before = map_state(page)
-    for index, (era, _, _, _) in enumerate(CASES):
-        group = data["eras"][index]
-        assert group["id"] == era
-        records = group["records"]
+    # 数据层：四个历史时期的每条记录都要有年代、原称、精度、依据和可核对的来源。
+    for group in data["eras"]:
+        records = group.get("records") or []
+        if not records:
+            continue
         assert {"site", "contact", "region", "migration"} <= {r["kind"] for r in records}
-        page.locator("#timeline button").nth(index).click()
-        assert before == map_state(page)
-        assert "现代地名" in page.locator("#basemapCaption").inner_text()
-        assert not page.locator(".contact-site,.contact-shape,.dialect-range,.point-label,.search-pin").count()
-        shapes = page.locator("#atlasMap path[data-history]")
-        assert set(shapes.evaluate_all("paths=>paths.map(n=>n.dataset.history)")) == {
-            record["id"] for record in records if record.get("coordinates")
-        }
-        migrations = sum(1 for record in records if record["kind"] == "migration" and record.get("coordinates"))
-        belts = sum(1 for record in records if record["kind"] == "contact" and record.get("coordinates"))
-        sites = sum(1 for record in records if record["kind"] == "site" and record.get("coordinates"))
-        assert page.locator(".migration-line").count() == page.locator(".migration-arrow").count() == migrations
-        assert page.locator(".history-belt").count() == belts
-        assert page.locator(".evidence-dot").count() == sites
         for record in records:
             key = record["id"]
-            assert key.startswith(era + "-") and key not in ids
+            assert key.startswith(group["id"] + "-") and key not in ids
             ids.add(key)
             assert all(record[k] for k in ("date", "original", "precision", "basis", "sources"))
             assert all(data["sources"][k][1].startswith("https://") for k in record["sources"])
@@ -71,10 +98,27 @@ def exercise(browser, base, width):
                 assert polygon.is_valid and polygon.area > 0
             elif record["kind"] in {"contact", "migration"}:
                 assert record["direction"] and len(record["coordinates"]) >= 2
+    # 地图层：点 11 期里的每一期，画面都是该期的累积要素，切换时期不动视野。
+    for period in PERIOD_LIST:
+        page.locator("#timeline button").nth(PERIOD_INDEX[period["id"]]).click()
+        assert before == map_state(page)
+        assert "现代地名" in page.locator("#basemapCaption").inner_text()
+        if period["name"] == MODERN_ERA:
+            assert shown_ids(page) == set(), period["id"]
+            continue
+        assert not page.locator(".contact-site,.contact-shape,.dialect-range,.point-label,.search-pin").count()
+        shown = shown_ids(page)
+        expected_ids = {rid for rid in period["visible"] if rid in drawn}
+        assert shown == expected_ids, (period["id"], sorted(shown ^ expected_ids)[:6])
+        kinds = [records_by_id[rid]["kind"] for rid in expected_ids]
+        assert shown_count(page, "#atlasMap .migration-line") == shown_count(page, "#atlasMap .migration-arrow") \
+            == kinds.count("migration")
+        assert shown_count(page, "#atlasMap .history-belt") == kinds.count("contact")
+        assert shown_count(page, "#atlasMap .evidence-dot") == kinds.count("site")
     # 在汉代区域内部点击，不触发其他时期和词表的定位点。
     # 同一处可能叠着几条汉代图形，弹出的是压在最上面的一条；这里按数据核对它确实盖住点击点。
     click_lat, click_lng = 34, 114
-    page.evaluate(f"() => {{ atlasMap.setEra(0); atlasMap.map.setView([{click_lat},{click_lng}],7,{{animate:false}}); }}")
+    page.evaluate(f"() => {{ atlasMap.setPeriod('xihan'); atlasMap.map.setView([{click_lat},{click_lng}],7,{{animate:false}}); }}")
     page.locator("#atlasMap").click()
     opened = page.locator(".history-card")
     assert opened.count() == 1, opened.evaluate_all("ns => ns.map(n => n.dataset.history)")
@@ -84,8 +128,8 @@ def exercise(browser, base, width):
     assert Polygon([(lng, lat) for lat, lng in hit["coordinates"]]).contains(Point(click_lng, click_lat)), hit["id"]
     assert data["sources"][hit["sources"][0]][0] in opened.first.inner_text()
     assert not page.locator(".search-pin").count()
-    for i, (_, key, original, source) in enumerate(CASES):
-        page.locator("#timeline button").nth(i).click()
+    for _, key, original, source in CASES:
+        period_button(page, key).click()
         page.locator(f'button[data-history="{key}"]').click()
         card = page.locator(f'.history-card[data-history="{key}"]')
         card.wait_for()
@@ -94,7 +138,8 @@ def exercise(browser, base, width):
         page.wait_for_timeout(320)
         rect = page.locator(".leaflet-popup").bounding_box()
         assert rect["x"] >= 0 and rect["x"] + rect["width"] <= width, rect
-    page.evaluate("atlasMap.setEra(0)")
+    # han-pass 是东汉期的新增条目，位置待考，点了只进名录、不弹气泡。
+    page.evaluate("atlasMap.setPeriod('donghan')")
     page.wait_for_selector(".history-card", state="detached")
     before = map_state(page)
     page.locator('button[data-history="han-pass"]').click()
@@ -129,11 +174,12 @@ def exercise(browser, base, width):
         assert key == word["historyId"] and not page.locator(".search-pin").count()
         page.evaluate("() => { atlasMap.map.closePopup(); }")
         page.wait_for_selector(".leaflet-popup .history-card", state="detached")
-    page.evaluate("() => { atlasMap.setEra(1); atlasMap.map.setZoom(13,{animate:false}); }")
+    page.evaluate("() => { atlasMap.setPeriod('nanbeichao'); atlasMap.map.setZoom(13,{animate:false}); }")
     assert page.locator(".point-historical:visible, .history-belt:visible, .region-shape:visible").count() == 0
     page.evaluate("() => { atlasMap.map.setZoom(5,{animate:false}); atlasMap.setEra(4); }")
     accounting = point_accounting(page)
-    assert accounting["total"] == SURVEY_POINTS and not page.locator(".history-key,.history-card,.migration-line").count()
+    assert accounting["total"] == SURVEY_POINTS \
+        and not shown_count(page, ".history-key,.history-card,#atlasMap .migration-line")
     page.select_option("#eraFilter", era_weijin)
     page.fill("#wordSearch", "外公")
     cards = page.locator("#searchResults article")
@@ -174,7 +220,7 @@ def exercise(browser, base, width):
     page.wait_for_load_state("networkidle")
     assert not log["pageerrors"] and not log["errors"], log
     context.close()
-    print(f"PASS {width}px · 四期同视野，{len(ids)} 条资料，四类图形、待考名录和词表联动")
+    print(f"PASS {width}px · 11 期累积同视野，{len(ids)} 条资料，四类图形、待考名录和词表联动")
 
 
 if __name__ == "__main__":

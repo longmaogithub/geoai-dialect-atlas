@@ -1,10 +1,12 @@
 # 0005 按文献时期和空间精度分别表示历史资料
 
 > 2026-12-13 更新：历史四期要素已由 25 项扩充到 163 项（汉代 59、魏晋南北朝 41、宋代 26、明清 37），新增来源见 [docs/sources-historical-a.md](../sources-historical-a.md) 与 [docs/sources-historical-b.md](../sources-historical-b.md)。[0004](0004-contact-study.md) 的交界调查已从网站下线，下文提到的「回到近现代时恢复交界调查」不再适用。
+>
+> 2026-12 更新：时间轴由五个大时期改为离散 11 期（`data/historical-periods.js`）。切换期次时不再清除上期形状，而是显示「截至本期期末仍然存在」的全部要素（累积），本期新增排在图例前面的两组列表（`#legend` 与 `#legendPoints`，没有单独的小标题），此前各期延续进 `#legendInherited`（仍带「此前各期延续」标题）；近现代期不画历史要素。分期口径见 [docs/historical-periods.md](../historical-periods.md)，验收见 `tests/verify_periods.py`。
 
 ## 决策
 
-沿用 [0002](0002-interactive-basemap-leaflet-osm.md) 的现代底图和同视野时间轴。历史层过去共用三条接触曲线、三条迁徙线和旧词表的区域中心，容易把跨世纪事件或宽泛地名误读为同一时点的调查记录。现在每期由独立清单驱动，切换时清除上期形状、标签、检索标记和气泡，保持中心、缩放和底图。回到近现代时恢复 [0003](0003-dialect-evidence-layers.md) 的分区与县级归属和 [0004](0004-contact-study.md) 的交界调查。
+沿用 [0002](0002-interactive-basemap-leaflet-osm.md) 的现代底图和同视野时间轴。历史层过去共用三条接触曲线、三条迁徙线和旧词表的区域中心，容易把跨世纪事件或宽泛地名误读为同一时点的调查记录。现在每期由独立清单驱动，切换时清除上期形状、标签、检索标记和气泡，保持中心、缩放和底图（形状与标签的清除已被文首的 11 期累积显示取代）。回到近现代时恢复 [0003](0003-dialect-evidence-layers.md) 的分区与县级归属和 [0004](0004-contact-study.md) 的交界调查。
 
 ## 来源与回查清单
 
@@ -23,4 +25,4 @@
 - 4 个接触带按文献或研究所述相邻地段概示，屏幕线宽保持可见，不表示公里数。4 条箭头连接起讫地域的示意位置，不复原中转路线。接触和迁徙各有独立的年代、方向说明、释地及出处。9 级起隐藏区域、线带，12 级起收起城址。
 - “自關東西”“江、湖、閩中”“海外”三条缺少可核的范围或位置，名录保留原称与出处，不赋坐标。记录时代按材料或事件分别标明，追述和转引在卡片中说明。
 - `ATLAS_DATA.eras[].records[]` 提供 `id`、`kind`、`original`、`date`、`precision`、`basis`、`sources` 及可选的 `coordinates`、`direction`、`placeId`。新词条可用 `historyId` 关联 `id`，旧词条按时期加 `placeId` 回查。`atlasMap.focusRecord(record)` 与 `atlasMap.focusHistory(id, word)` 共享面板。无法匹配时不借同名现代点定位。
-- `python tests/verify_history.py` 在 1440 与 390 像素视口连续切换四期，检查中心、缩放、每期对象和点位集合、全部来源键及形状有效性，逐期打开表中资料并检查旧词表回跳。测试使用本地模拟瓦片，文献链接按上述清单人工核对。
+- `python tests/verify_history.py` 在 1440 与 390 像素视口连续切换离散时间轴的 11 期，检查中心、缩放、每期累积要素和点位集合、全部来源键及形状有效性，逐期打开表中资料并检查旧词表回跳。测试使用本地模拟瓦片，文献链接按上述清单人工核对。`python tests/verify_periods.py` 另核对分期、图例分组与深链接。

@@ -42,10 +42,11 @@ def check(condition, message):
 
 def source_catalog(manifest, baseline):
     original = manifest["original"]
+    # short 直接用文献全称：调查点清单、地图气泡都写「机构或作者《书名》」，不再用简称。
     return {
-        BEIDA: dict(baseline["sources"][BEIDA], origin="Cihui", short="北大"),
+        BEIDA: dict(baseline["sources"][BEIDA], origin="Cihui", short=baseline["sources"][BEIDA]["name"]),
         LIU: {
-            "name": original["name"], "short": "刘等", "origin": original["sourceKey"],
+            "name": original["name"], "short": original["name"], "origin": original["sourceKey"],
             "detail": original["citationZh"], "url": manifest["doiUrl"],
             "surveyPeriod": original["surveyPeriod"], "publishedYear": original["publishedYear"],
             "edition": f"{manifest['name']} {manifest['version']}", "license": manifest["license"],
@@ -243,14 +244,16 @@ def markdown(payload, report):
         "# 近现代词表调查点覆盖清单", "",
         f"两部词表共 {after['records']:,} 条调查记录。独立地点 {pair(total, 'points')}，"
         f"概念 {pair(total, 'concepts')}，原始来源 {pair(total, 'sources')}。新增{names(added)}。", "",
-        "箭头左侧为北大词表，右侧为两部词表合并结果。一个地点有多种说法或多部著作都计一处。"
+        "箭头左侧为北京大学《汉语方言词汇》，右侧为两部词表合并结果。一个地点有多种说法或多部著作都计一处。"
         "概念按校订后的简体中文检索名去重。待补省区指地图集该节点下没有对应词表地点的省级单位，"
         "已有点也不代表全省或全区的说法。官话细分采用地图集地理参照，桂林按上游 Pinghua 归入平话。", "",
-        "来源简称见下。按地点、来源和记录回查的方法见[调查点口径](adr/0006-survey-coverage.md)。"
+        "来源见下。按地点、来源和记录回查的方法见[调查点口径](adr/0006-survey-coverage.md)。"
         "另有[机器可读清单](../data/survey-coverage.json)和[词例增量](../data/survey-supplement.json)。", "",
     ]
     for s in sources.values():
-        lines.append(f"- {s['short']}为{s['name']}，{s['publishedYear']} 年出版，调查年代 {s['surveyPeriod']}。"
+        # short 已是文献全称，不再重复写成「X为X」。
+        head = f"{s['short']}为{s['name']}" if s["short"] != s["name"] else s["name"]
+        lines.append(f"- {head}，{s['publishedYear']} 年出版，调查年代 {s['surveyPeriod']}。"
                      f"[{s['edition']}]({s['url']})，{s['license']}。")
     for level, title in (("group", "方言大区"), ("area", "方言区")):
         nodes = [n for n in report["nodes"] if n["level"] == level]

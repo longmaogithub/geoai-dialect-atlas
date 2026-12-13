@@ -6,8 +6,10 @@
 
 底图使用 verify_map.py 里的本机 JS API 测试替身，不访问在线服务，也不保存截图。
 覆盖：按钮文案与位置、全选后图层真的显示、反选逐个取反、时期切换后仍然可用、
-没有可选图层时按钮禁用、名称点击聚焦与复位不受影响、390px 窄屏可点、全程无脚本错误。
+「此前各期延续」分组同样可勾选、没有可选图层时按钮禁用、名称点击聚焦与复位不受影响、
+390px 窄屏可点、全程无脚本错误。
 """
+import json
 import sys
 from pathlib import Path
 
@@ -17,16 +19,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import expected
 from playwright.sync_api import sync_playwright
 from verify_map import (
-    ERAS, Report, load_marks, open_page, start_server, wait_corpus, wait_points,
+    ERAS, REPO, Report, load_marks, open_page, start_server, wait_corpus, wait_points,
 )
 
 SELECT_ALL = "#legendSelectAll"
 INVERT = "#legendInvertSelection"
 
+
+def load_js_json(path, prefix):
+    text = (REPO / path).read_text(encoding="utf-8")
+    body = text[text.index(prefix) + len(prefix):].strip()
+    if body.endswith(";"):
+        body = body[:-1]
+    return json.loads(body)
+
+
+# 离散时间轴：清期同时有本期图例和「此前各期延续」两组。
+PERIODS = load_js_json("data/historical-periods.js", "window.ATLAS_PERIODS = ")
+PERIOD_INDEX = {period["id"]: index for index, period in enumerate(PERIODS["periods"])}
+
 # 三组图例里的每一项：所在列表、图层 id、选框状态、是否禁用。
 PANEL_STATE = """() => {
     const rows = [];
-    ["legend", "legendPoints", "legendBase"].forEach(id => {
+    ["legendCounty", "legend", "legendPoints", "legendInherited", "legendBase"].forEach(id => {
         const list = document.getElementById(id);
         if (!list) return;
         list.querySelectorAll(".layer-item").forEach(node => {
@@ -101,7 +116,7 @@ def feature_visible(state, layer_id):
 
 
 def wait_county(page):
-    """全选会把「县级归属」重新打开，县级边界是懒加载的，等它落定再继续。"""
+    """全选会把「县级行政区分布」重新打开，县级边界是懒加载的，等它落定再继续。"""
     page.wait_for_function("() => window.atlasMap.dialect.state.countyStatus !== 'loading'", timeout=20000)
     page.wait_for_timeout(200)
 
@@ -183,7 +198,7 @@ def test_desktop(browser, base, state, marks, report):
                  "、".join(sorted({row["list"] for row in selectable(initial)})))
 
     # 手动各取消一项，确认按钮走的是和手动点击一样的变更逻辑。
-    for list_id in ("legend", "legendPoints", "legendBase"):
+    for list_id in ("legend", "legendPoints", "legendCounty"):
         page.locator(f"#{list_id} .layer-check:not(:disabled)").first.click()
     page.wait_for_timeout(200)
     mixed = panel_state(page)
@@ -243,11 +258,17 @@ def test_desktop(browser, base, state, marks, report):
                  named["selected"] == [target_id] and by_id(named)[target_id]["checked"],
                  f"选中 {named['selected']}")
 
-    # 切换时期后图例重绘，按钮必须重新可用。
-    page.locator(".timeline button").nth(0).click()
+    # 切换时期后图例重绘，按钮必须重新可用。清期同时有本期图例和「此前各期延续」两组。
+    page.locator(".timeline button").nth(PERIOD_INDEX["qing"]).click()
     page.wait_for_timeout(300)
     era_before = panel_state(page)
     era_tools = tools_state(page)
+    report.check(
+        "桌面：切换到清期后三组图例都有可勾选的图层",
+        {"legend", "legendPoints", "legendInherited"}
+        <= {row["list"] for row in selectable(era_before)},
+        "、".join(sorted({row["list"] for row in selectable(era_before)})),
+    )
     report.check("桌面：切换时期后按钮仍可用",
                  bool(era_tools) and not era_tools["allDisabled"] and not era_tools["invertDisabled"]
                  and era_tools["aboveLegend"],

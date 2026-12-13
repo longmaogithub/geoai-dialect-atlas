@@ -9,6 +9,7 @@ import csv
 import hashlib
 import json
 import unittest
+from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -138,6 +139,51 @@ class DialectArtifactTests(unittest.TestCase):
         self.assertEqual(sum(1 for unit in no_geometry if unit["province"] == "台湾省"), 22)
         self.assertEqual({unit["province"] for unit in no_geometry if unit["province"] != "台湾省"}, {"香港特别行政区", "新疆维吾尔自治区"})
         self.assertTrue(all(unit["records"] for unit in no_geometry))
+
+    def test_no_two_units_share_one_county_polygon(self):
+        # 原始表里有 7 个县把县码抄成了同省另一个同名县的码；匹配必须按省+市+县名
+        # 落到各自的多边形上，不能让两个单位共用同一块 DataV 多边形。
+        codes = Counter(feature["properties"]["code"] for feature in self.geometry["features"])
+        self.assertEqual({code for code, count in codes.items() if count > 1}, set())
+
+        geometry_by_unit = {feature["properties"]["unitId"]: feature for feature in self.geometry["features"]}
+        repaired = {
+            "d:河北省:张家口市:桥西区": "130703",
+            "d:河北省:沧州市:新华区": "130902",
+            "d:山西省:晋城市:城区": "140502",
+            "d:辽宁省:鞍山市:铁西区": "210303",
+            "d:黑龙江省:佳木斯市:向阳区": "230803",
+            "d:江苏省:徐州市:鼓楼区": "320302",
+            "d:山东省:枣庄市:市中区": "370402",
+        }
+        for unit_id, code in repaired.items():
+            unit = self.units[unit_id]
+            self.assertEqual(unit["code"], code, unit_id)
+            self.assertEqual(unit["matchMode"], "name", unit_id)
+            self.assertIn("code-mismatch", unit["flags"], unit_id)
+            self.assertEqual(geometry_by_unit[unit_id]["properties"]["code"], code, unit_id)
+
+        counterparts = {
+            "d:河北省:石家庄市:桥西区": "130104",
+            "d:河北省:石家庄市:新华区": "130105",
+            "d:山西省:阳泉市:城区": "140302",
+            "d:辽宁省:沈阳市:铁西区": "210106",
+            "d:黑龙江省:鹤岗市:向阳区": "230402",
+            "d:江苏省:南京市:鼓楼区": "320106",
+            "d:山东省:济南市:市中区": "370103",
+        }
+        for unit_id, code in counterparts.items():
+            unit = self.units[unit_id]
+            self.assertEqual(unit["code"], code, unit_id)
+            self.assertEqual(unit["matchMode"], "code", unit_id)
+            self.assertNotIn("code-mismatch", unit["flags"], unit_id)
+
+        for repaired_id, counterpart_id in zip(repaired, counterparts):
+            self.assertNotEqual(
+                self.units[repaired_id]["geometry"],
+                self.units[counterpart_id]["geometry"],
+                f"{repaired_id} 与 {counterpart_id} 仍然共用同一块多边形",
+            )
 
     def test_precision_follows_the_county_code_rule(self):
         for unit in self.atlas["units"]:

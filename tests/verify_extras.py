@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from playwright.sync_api import sync_playwright
 
+import expected
 from verify_map import REPO, load_marks, open_page, start_server, wait_idle, wait_points
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -24,6 +25,8 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 OUT = REPO / "output" / "extras-verify"
+# 离散时间轴的 11 期按钮顺序，测试按期次 id 找按钮。
+PERIOD_INDEX = {period["id"]: index for index, period in enumerate(expected.historical_periods()["periods"])}
 
 
 class Report:
@@ -63,8 +66,8 @@ def read_csv(path):
 
 
 def test_deeplink(context, base, state, marks, report):
-    # 1. 带参数冷启动：时期、中心、倍数、选中的历史要素都要还原。
-    params = "era=汉代&lat=34.32&lon=108.89&x=8&sel=history:han-changan"
+    # 1. 带参数冷启动：期次、中心、倍数、选中的历史要素都要还原。
+    params = "period=xihan&lat=34.32&lon=108.89&x=8&sel=history:han-changan"
     page, log = open_with_hash(context, base, state, marks, params)
     wait_points(page)
     wait_idle(page)
@@ -74,6 +77,7 @@ def test_deeplink(context, base, state, marks, report):
             const center = map.getCenter();
             return {
                 era: window.atlasMap.era,
+                periodId: window.atlasMap.periodId,
                 title: document.getElementById('eraTitle').textContent,
                 lat: center.lat, lon: center.lng,
                 times: window.atlasMap.times,
@@ -83,14 +87,16 @@ def test_deeplink(context, base, state, marks, report):
         }"""
     )
     report.check(
-        "深链接：冷启动还原时期、中心、倍数并弹出历史要素气泡",
+        "深链接：冷启动还原期次、中心、倍数并弹出历史要素气泡",
         restored["era"] == "汉代"
-        and restored["title"] == "汉代"
+        and restored["periodId"] == "xihan"
+        and restored["title"] == "西汉"
         and abs(restored["lat"] - 34.32) < 0.01
         and abs(restored["lon"] - 108.89) < 0.01
         and abs(restored["times"] - 8) < 0.6
         and restored["popup"],
-        f"era={restored['era']} 中心=({restored['lat']:.4f},{restored['lon']:.4f}) 倍数={restored['times']:.2f} 气泡={restored['popup']}",
+        f"period={restored['periodId']} era={restored['era']} 中心=({restored['lat']:.4f},{restored['lon']:.4f}) "
+        f"倍数={restored['times']:.2f} 气泡={restored['popup']}",
     )
     page.close()
 
@@ -136,10 +142,14 @@ def test_deeplink(context, base, state, marks, report):
     page.wait_for_timeout(400)
     zoomed = hash_state(page)
     report.check("深链接：改倍数后地址栏倍数跟着变", "x=16" in zoomed["hash"], zoomed["hash"])
-    page.locator(".timeline button").nth(2).click()
+    page.locator(".timeline button").nth(PERIOD_INDEX["nansong"]).click()
     page.wait_for_timeout(400)
     era_changed = hash_state(page)
-    report.check("深链接：切换时期后地址栏时期跟着变", "era=%E5%AE%8B%E4%BB%A3" in era_changed["hash"] or "era=宋代" in era_changed["hash"], era_changed["hash"])
+    report.check(
+        "深链接：切换期次后地址栏期次跟着变",
+        "period=nansong" in era_changed["hash"],
+        era_changed["hash"],
+    )
     page.locator(".timeline button").nth(0).click()
     page.wait_for_timeout(400)
     page.evaluate("() => { window.atlasMap.map.setView([34.3, 108.9], 7, { animate: false }); }")
@@ -158,19 +168,23 @@ def test_deeplink(context, base, state, marks, report):
         f"history.length {before['length']} → {selected['length']}",
     )
 
-    # 4. 手动改 hash（不重新加载）同样还原。
+    # 4. 手动改 hash（不重新加载）同样还原；旧链接的 era= 仍按五个大时期兼容。
     page.evaluate("() => { location.hash = 'era=明清&lat=23.1&lon=113.3&x=4'; }")
     page.wait_for_timeout(600)
     manual = page.evaluate(
         """() => {
             const center = window.atlasMap.map.getCenter();
-            return { era: window.atlasMap.era, lat: center.lat, lon: center.lng, times: window.atlasMap.times };
+            return {
+                era: window.atlasMap.era, periodId: window.atlasMap.periodId,
+                lat: center.lat, lon: center.lng, times: window.atlasMap.times
+            };
         }"""
     )
     report.check(
         "深链接：手动改地址栏参数后还原",
-        manual["era"] == "明清" and abs(manual["lat"] - 23.1) < 0.02 and abs(manual["times"] - 4) < 0.4,
-        f"era={manual['era']} 中心=({manual['lat']:.4f},{manual['lon']:.4f}) 倍数={manual['times']:.2f}",
+        manual["era"] == "明清" and manual["periodId"] == "qing"
+        and abs(manual["lat"] - 23.1) < 0.02 and abs(manual["times"] - 4) < 0.4,
+        f"era={manual['era']} period={manual['periodId']} 中心=({manual['lat']:.4f},{manual['lon']:.4f}) 倍数={manual['times']:.2f}",
     )
 
     # 5. 分享入口已去掉：地址栏照样随视图更新，读者自己复制即可。

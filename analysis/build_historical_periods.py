@@ -1,0 +1,420 @@
+"""生成浏览器端的历史分期旁挂表。
+
+运行方式（仓库根目录）::
+
+    python analysis/build_historical_periods.py           # 重新生成 data/historical-periods.js
+    python analysis/build_historical_periods.py --check   # 只核对已提交产物，不写文件
+
+产物：``data/historical-periods.js``（``window.ATLAS_PERIODS = {...};``），在 ``map.js``
+之前由 ``index.html`` 加载。**不修改** ``data/atlas-data.js`` 与
+``data/historical-years.js``：分期只读这两份源数据，页面按记录 id 取值。
+
+输入：
+
+* ``data/atlas-data.js``          163 条历史要素（只读，只取记录 id 与先后顺序）
+* ``data/historical-years.js``    每条记录的出现年 ``appearYear`` 与溯源配对 ``lineage``（只读）
+
+分期边界按「记录的出现年」切分，不是按文献成书年代：出现年落在哪一期，这条记录就
+归哪一期（``own``）。页面点某一期时画的是「截至本期期末仍然存在的全部要素」
+（``visible``，累积），所以直接点「明清」不会只剩本期新增。
+
+``visible`` 的判定规则：出现年 ≤ 本期期末，且没有被后继在期末之前替换——后继的
+出现年（``lineage`` 里 ``to`` 的 ``appearYear``）≤ 本期期末时，前身本期不画。
+
+分期表（``PERIODS``）与各期说明（``SUMMARIES``）都写死在本文件顶部，方便复核与修改；
+改完重新运行本脚本即可。``summary`` 必须基于该期 ``own`` 记录的实际内容（读了哪些
+文献、记了哪些区域/城址/接触带/迁徙方向），不得写记录里没有的东西。
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+ATLAS_JS = DATA / "atlas-data.js"
+YEARS_JS = DATA / "historical-years.js"
+PERIODS_JS = DATA / "historical-periods.js"
+
+ATLAS_PREFIX = "window.ATLAS_DATA = "
+YEARS_PREFIX = "window.ATLAS_YEARS = "
+PERIODS_PREFIX = "window.ATLAS_PERIODS = "
+
+# ---------------------------------------------------------------------------
+# 分期表：11 期，按记录出现年切分。首尾相接，正好覆盖 data/historical-years.js 的轴
+# （前 202 — 2026）。eraId/eraName 是所属的五个大时期，检索筛选与旧深链接仍按大时期。
+# gap=True 的两期（隋唐五代、元）没有新增要素，画面与上一期相同。
+# ---------------------------------------------------------------------------
+PERIODS: list[dict] = [
+    {"id": "xihan", "name": "西汉", "years": "前202年至8年",
+     "yearStart": -202, "yearEnd": 8, "eraId": "han", "eraName": "汉代", "gap": False},
+    {"id": "donghan", "name": "东汉", "years": "9年至220年",
+     "yearStart": 9, "yearEnd": 220, "eraId": "han", "eraName": "汉代", "gap": False},
+    {"id": "weijin", "name": "魏晋", "years": "221年至316年",
+     "yearStart": 221, "yearEnd": 316, "eraId": "weijin", "eraName": "魏晋南北朝", "gap": False},
+    {"id": "nanbeichao", "name": "南北朝", "years": "317年至589年",
+     "yearStart": 317, "yearEnd": 589, "eraId": "weijin", "eraName": "魏晋南北朝", "gap": False},
+    {"id": "suitang", "name": "隋唐五代", "years": "590年至959年",
+     "yearStart": 590, "yearEnd": 959, "eraId": "weijin", "eraName": "魏晋南北朝", "gap": True},
+    {"id": "beisong", "name": "北宋", "years": "960年至1126年",
+     "yearStart": 960, "yearEnd": 1126, "eraId": "song", "eraName": "宋代", "gap": False},
+    {"id": "nansong", "name": "南宋", "years": "1127年至1279年",
+     "yearStart": 1127, "yearEnd": 1279, "eraId": "song", "eraName": "宋代", "gap": False},
+    {"id": "yuan", "name": "元", "years": "1280年至1367年",
+     "yearStart": 1280, "yearEnd": 1367, "eraId": "song", "eraName": "宋代", "gap": True},
+    {"id": "ming", "name": "明", "years": "1368年至1643年",
+     "yearStart": 1368, "yearEnd": 1643, "eraId": "mingqing", "eraName": "明清", "gap": False},
+    {"id": "qing", "name": "清", "years": "1644年至1911年",
+     "yearStart": 1644, "yearEnd": 1911, "eraId": "mingqing", "eraName": "明清", "gap": False},
+    {"id": "modern", "name": "近现代", "years": "1912年至今",
+     "yearStart": 1912, "yearEnd": 2026, "eraId": "modern", "eraName": "近现代", "gap": False},
+]
+
+# ---------------------------------------------------------------------------
+# 各期说明（1—2 句）。只写该期 own 记录里真实存在的文献、区域、城址、接触带与迁徙方向；
+# 地名与文献一律能在该期记录里查到。gap 期写明暂无资料、沿用上一期状态。
+# ---------------------------------------------------------------------------
+SUMMARIES: dict[str, str] = {
+    "xihan": (
+        "扬雄《方言》与班固《汉书·地理志下》构成本期主干：前者记秦晋之间、东齐海岱、赵魏之间、"
+        "梁益之间、吴扬之间、南楚、中夏等地域限定，后者记长安、临淄、邯郸、蓟、番禺等都会，"
+        "以及关中陵邑、临淄五民杂处等接触带。"
+        "另有齐人西迁、楚昭屈景西迁长陵、关东下贫徙河西四郡等西汉初至武帝时的迁徙方向。"
+    ),
+    "donghan": (
+        "本期含新莽（9—23 年）。"
+        "新增要素仍出自扬雄《方言》与《汉书·地理志下》：凉州、三辅、自关而东三片区域，"
+        "以及关东西、桂林之中、西甌、毒屋、黄石野、朝鲜洌水之间四条只留原称、未画界的条目。"
+    ),
+    "weijin": (
+        "郭璞《方言注》以江东、关西立说，并记长沙、建平、汝南三地的晋人说法。"
+        "沈约《宋书·州郡志一》记永嘉南渡与京口，标出侨郡县与流民杂处的接触带。"
+    ),
+    "nanbeichao": (
+        "颜之推《颜氏家训》以金陵、洛下、邺、江陵比较南北语音，记下河北、江南、山东、北土、"
+        "关中等人群与吴越与金陵、北杂夷虏等接触带，另有北魏迁都洛阳与“江陵陷没，音被关中”两条迁徙。"
+        "陆法言《切韵序》并列吴楚、燕赵、秦陇、梁益四区，郭璞《方言注》补出陇右、淮南，"
+        "《魏书》记平城，《宋书》记山阴与江北侨立四州。"
+    ),
+    "suitang": "本期暂无资料，地图沿用上一期状态。",
+    "beisong": (
+        "《东京梦华录》记汴京诸门俗呼，朱彧《萍洲可谈》记广州市舶亭与“住唐”，"
+        "苏轼《东坡志林》记眉州青神县与黄州的俗名。"
+        "王辟之《渑水燕谈录》追述钱塘一带称茄为“落苏”的旧事，陆游《老学庵笔记》对避讳说存疑。"
+    ),
+    "nansong": (
+        "陆游《老学庵笔记》记吴地、闽、秦地、蜀地与北人、南人之别，并记洛阳、成都、南郑的方音；"
+        "周去非《岭外代答》记广西，庄绰《鸡肋编》记浙人、江南、西北，赵彦卫《云麓漫钞》记平江府。"
+        "靖康之难后宋室南渡，临安城内外成为北来官话与吴语相遇的接触带。"
+    ),
+    "yuan": "本期暂无资料，地图沿用上一期状态。",
+    "ming": (
+        "顾起元《客座赘语》以留都南京为主，记吴人、闽人、齐人的父母称谓；田汝成《西湖游览志余》"
+        "记杭州市井说法，郎瑛《七修类稿》记汴音入杭州城，谢肇淛《五杂俎》记福州。"
+        "徐光启《农政全书》记番藷移植到闽地并列出江、湖、闽中三处产地，另有湖广填四川的西迁方向。"
+    ),
+    "qing": (
+        "屈大均《广东新语》“土言”条记广州、东莞、阳春、高明、新会、惠州、香山、顺德等县的称谓与语讹，"
+        "并记广州茄又称“矮瓜”。"
+        "蒋毓英《台湾府志》记台湾府与漳、泉言语入台湾，周亮工《闽小记》记乐清、延平府、京师与江南，"
+        "周及徐所述成都与川西交界则是清前期移民的接触带。"
+    ),
+    "modern": "本期暂无新增历史要素，地图不绘制历史要素，只显示调查点、方言区与县级行政区分布。",
+}
+
+HEADER = """// 历史分期旁挂表，由 analysis/build_historical_periods.py 生成，请勿手工修改。
+// 分期边界按记录的出现年（data/historical-years.js）切分；页面按记录 id 取值，
+// data/atlas-data.js 的五个时期照旧用于检索筛选与深链接。
+"""
+
+
+class SourceError(RuntimeError):
+    """源数据读不出来或自相矛盾。"""
+
+
+def say(text: str) -> None:
+    """控制台可能是 GBK：打不出来的字符换成问号，不要因为打印而崩掉。"""
+    try:
+        print(text)
+    except UnicodeEncodeError:
+        encoding = sys.stdout.encoding or "utf-8"
+        print(text.encode(encoding, "replace").decode(encoding))
+
+
+def load_js(path: Path, prefix: str) -> dict:
+    text = path.read_text(encoding="utf-8")
+    index = text.index(prefix)
+    body = text[index + len(prefix):].strip()
+    if body.endswith(";"):
+        body = body[:-1]
+    return json.loads(body)
+
+
+def record_order(atlas: dict) -> list[str]:
+    """atlas-data.js 里记录的先后顺序，own / visible 都按它排。"""
+    return [record["id"] for era in atlas["eras"] for record in era.get("records", [])]
+
+
+def hide_years(years: dict) -> dict[str, int]:
+    """前身被后继替换的年份 = 后继的出现年。"""
+    records = years["records"]
+    table: dict[str, int] = {}
+    for pair in years.get("lineage", []):
+        source, target = pair["from"], pair["to"]
+        if source not in records or target not in records:
+            raise SourceError(f"溯源配对 {source} → {target} 里有记录不在年代表里")
+        if source in table:
+            raise SourceError(f"{source} 是两组配对的前身，区域只能一对一")
+        table[source] = int(records[target]["appearYear"])
+    return table
+
+
+def period_of(year: int, periods: list[dict]) -> list[str]:
+    return [period["id"] for period in periods
+            if period["yearStart"] <= year <= period["yearEnd"]]
+
+
+def build(atlas: dict, years: dict) -> dict:
+    order = record_order(atlas)
+    years_records = years["records"]
+    missing = [rid for rid in order if rid not in years_records]
+    if missing:
+        raise SourceError(f"年代表里缺少记录：{'、'.join(missing[:8])}")
+    hide = hide_years(years)
+
+    periods = []
+    records: dict[str, dict] = {}
+    for spec in PERIODS:
+        start, end = spec["yearStart"], spec["yearEnd"]
+        own = [rid for rid in order if start <= years_records[rid]["appearYear"] <= end]
+        visible = [rid for rid in order
+                   if years_records[rid]["appearYear"] <= end
+                   and (rid not in hide or hide[rid] > end)]
+        summary = SUMMARIES.get(spec["id"])
+        if summary is None:
+            raise SourceError(f"分期 {spec['id']} 没有写 summary，请补进 SUMMARIES")
+        periods.append({
+            "id": spec["id"],
+            "name": spec["name"],
+            "years": spec["years"],
+            "yearStart": start,
+            "yearEnd": end,
+            "eraId": spec["eraId"],
+            "eraName": spec["eraName"],
+            "gap": bool(spec["gap"]),
+            "summary": summary,
+            "own": own,
+            "visible": visible,
+        })
+
+    for rid in order:
+        hits = period_of(int(years_records[rid]["appearYear"]), PERIODS)
+        if len(hits) != 1:
+            raise SourceError(f"{rid} 的出现年 {years_records[rid]['appearYear']} 落在 {len(hits)} 期里")
+        records[rid] = {
+            "periodId": hits[0],
+            "appearYear": int(years_records[rid]["appearYear"]),
+            "hideYear": hide.get(rid),
+        }
+
+    return {
+        "version": 1,
+        "generatedBy": "analysis/build_historical_periods.py",
+        "source": {"atlas": "data/atlas-data.js", "years": "data/historical-years.js"},
+        "axis": {"yearStart": min(spec["yearStart"] for spec in PERIODS),
+                 "yearEnd": max(spec["yearEnd"] for spec in PERIODS)},
+        "periods": periods,
+        "records": records,
+    }
+
+
+def validate(payload: dict, atlas: dict, years: dict) -> list[str]:
+    """按分期规则复核一份分期数据（生成的或文件里读出来的），返回问题列表。"""
+    problems: list[str] = []
+    order = record_order(atlas)
+    years_records = years["records"]
+    hide = hide_years(years)
+    periods = payload.get("periods", [])
+    records = payload.get("records", {})
+    axis = payload.get("axis", {})
+
+    # 1. 分期首尾相接，正好覆盖轴
+    if not periods:
+        return ["periods 为空"]
+    if periods[0]["yearStart"] != axis.get("yearStart"):
+        problems.append(f"首期起点 {periods[0]['yearStart']} 不等于轴起点 {axis.get('yearStart')}")
+    if periods[-1]["yearEnd"] != axis.get("yearEnd"):
+        problems.append(f"末期终点 {periods[-1]['yearEnd']} 不等于轴终点 {axis.get('yearEnd')}")
+    for previous, current in zip(periods, periods[1:]):
+        if current["yearStart"] != previous["yearEnd"] + 1:
+            problems.append(
+                f"{previous['id']} 期末 {previous['yearEnd']} 与 {current['id']} 期首 "
+                f"{current['yearStart']} 没有首尾相接"
+            )
+    era_names = {era["id"]: era["name"] for era in atlas["eras"]}
+    seen_ids: set[str] = set()
+    for period in periods:
+        if period["id"] in seen_ids:
+            problems.append(f"分期 id 重复：{period['id']}")
+        seen_ids.add(period["id"])
+        if period["eraId"] not in era_names:
+            problems.append(f"{period['id']} 的 eraId {period['eraId']} 不在 atlas-data.js 的五个大时期里")
+        elif period["eraName"] != era_names[period["eraId"]]:
+            problems.append(f"{period['id']} 的 eraName「{period['eraName']}」与 atlas-data.js 的"
+                            f"「{era_names[period['eraId']]}」不一致")
+        if not isinstance(period.get("summary"), str):
+            problems.append(f"{period['id']} 缺少 summary")
+
+    # 2. 每条记录恰好落在一期
+    for rid in order:
+        hits = period_of(int(years_records[rid]["appearYear"]), periods)
+        if len(hits) != 1:
+            problems.append(f"{rid} 的出现年 {years_records[rid]['appearYear']} 落在 {len(hits)} 期里，"
+                            "每条记录必须恰好落在一期")
+        if rid not in records:
+            problems.append(f"records 里缺少 {rid}")
+            continue
+        item = records[rid]
+        if len(hits) == 1 and item.get("periodId") != hits[0]:
+            problems.append(f"{rid} 的 periodId 是 {item.get('periodId')}，按出现年应为 {hits[0]}")
+        if item.get("appearYear") != int(years_records[rid]["appearYear"]):
+            problems.append(f"{rid} 的 appearYear 是 {item.get('appearYear')}，"
+                            f"年代表里是 {years_records[rid]['appearYear']}")
+        if item.get("hideYear") != hide.get(rid):
+            problems.append(f"{rid} 的 hideYear 是 {item.get('hideYear')}，按溯源配对应为 {hide.get(rid)}")
+    for rid in records:
+        if rid not in order:
+            problems.append(f"records 里多出 atlas-data.js 没有的记录 {rid}")
+
+    # 3. own / visible 符合「出现年 ≤ 期末且未被后继在期末前替换」
+    for period in periods:
+        start, end = period["yearStart"], period["yearEnd"]
+        own = [rid for rid in order if start <= years_records[rid]["appearYear"] <= end]
+        visible = [rid for rid in order
+                   if years_records[rid]["appearYear"] <= end
+                   and (rid not in hide or hide[rid] > end)]
+        if period.get("own") != own:
+            problems.append(f"{period['id']} 的 own 与出现年区间不符：应有 {len(own)} 条，"
+                            f"现有 {len(period.get('own', []))} 条")
+        if period.get("visible") != visible:
+            problems.append(f"{period['id']} 的 visible 与「出现年 ≤ 期末且未被后继在期末前替换」不符："
+                            f"应有 {len(visible)} 条，现有 {len(period.get('visible', []))} 条")
+        # 4. gap 期没有新增要素
+        if period.get("gap") and period.get("own"):
+            problems.append(f"{period['id']} 是空档期，own 必须为空，现有 {len(period['own'])} 条")
+        # 5. 近现代期不参与历史要素绘制
+        if period["eraId"] == "modern" and period.get("own"):
+            problems.append(f"{period['id']} 属于近现代，own 必须为空，现有 {len(period['own'])} 条")
+
+    return problems
+
+
+def describe_differences(actual: dict, expected: dict) -> list[str]:
+    """文件里的分期数据与重新生成的结果差在哪，一条一条说清楚。"""
+    notes: list[str] = []
+    for key in ("version", "generatedBy", "source", "axis"):
+        if actual.get(key) != expected.get(key):
+            notes.append(f"{key} 不一致：文件里是 {actual.get(key)!r}，重新生成是 {expected.get(key)!r}")
+
+    actual_periods = {period.get("id"): period for period in actual.get("periods", [])}
+    expected_periods = {period["id"]: period for period in expected["periods"]}
+    for pid in sorted(set(actual_periods) | set(expected_periods)):
+        if pid not in actual_periods:
+            notes.append(f"文件里缺少分期 {pid}")
+            continue
+        if pid not in expected_periods:
+            notes.append(f"文件里多出分期 {pid}")
+            continue
+        for field in ("name", "years", "yearStart", "yearEnd", "eraId", "eraName", "gap", "summary"):
+            if actual_periods[pid].get(field) != expected_periods[pid].get(field):
+                notes.append(f"{pid}.{field} 不一致：文件里是 {actual_periods[pid].get(field)!r}，"
+                             f"重新生成是 {expected_periods[pid].get(field)!r}")
+        for field in ("own", "visible"):
+            if actual_periods[pid].get(field) != expected_periods[pid].get(field):
+                notes.append(f"{pid}.{field} 不一致：文件里 {len(actual_periods[pid].get(field, []))} 条，"
+                             f"重新生成 {len(expected_periods[pid].get(field, []))} 条")
+
+    actual_records = actual.get("records", {})
+    expected_records = expected["records"]
+    for rid in sorted(set(actual_records) | set(expected_records)):
+        if rid not in actual_records:
+            notes.append(f"records 里缺少 {rid}")
+        elif rid not in expected_records:
+            notes.append(f"records 里多出 {rid}")
+        elif actual_records[rid] != expected_records[rid]:
+            notes.append(f"records.{rid} 不一致：文件里是 {actual_records[rid]!r}，"
+                         f"重新生成是 {expected_records[rid]!r}")
+    return notes
+
+
+def render(payload: dict) -> str:
+    return (HEADER + PERIODS_PREFIX
+            + json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+            + ";\n")
+
+
+def counts_line(payload: dict) -> str:
+    return "、".join(f"{period['name']} {len(period['own'])}/{len(period['visible'])}"
+                     for period in payload["periods"])
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="生成或核对历史分期旁挂表")
+    parser.add_argument("--check", action="store_true", help="只核对已提交产物，不写文件")
+    args = parser.parse_args(argv)
+
+    try:
+        atlas = load_js(ATLAS_JS, ATLAS_PREFIX)
+        years = load_js(YEARS_JS, YEARS_PREFIX)
+        payload = build(atlas, years)
+    except (SourceError, ValueError, KeyError, OSError) as error:
+        say(f"✗ 源数据有问题：{error}")
+        return 1
+
+    problems = validate(payload, atlas, years)
+    if problems:
+        for problem in problems:
+            say(f"✗ {problem}")
+        return 1
+
+    expected = render(payload)
+
+    if args.check:
+        if not PERIODS_JS.exists():
+            say(f"✗ 缺少 {PERIODS_JS.relative_to(ROOT)}")
+            return 1
+        text = PERIODS_JS.read_text(encoding="utf-8")
+        if text == expected:
+            say(f"✓ {PERIODS_JS.relative_to(ROOT)} 与源数据一致（记录 {len(payload['records'])}、"
+                f"分期 {len(payload['periods'])}、轴 {payload['axis']['yearStart']}—"
+                f"{payload['axis']['yearEnd']}）")
+            return 0
+        try:
+            actual = load_js(PERIODS_JS, PERIODS_PREFIX)
+        except (ValueError, OSError) as error:
+            say(f"✗ {PERIODS_JS.relative_to(ROOT)} 读不出来：{error}")
+            return 1
+        notes = describe_differences(actual, payload)
+        for problem in validate(actual, atlas, years):
+            say(f"✗ 文件本身不合规则：{problem}")
+        for note in notes[:40]:
+            say(f"✗ {note}")
+        if len(notes) > 40:
+            say(f"…… 另有 {len(notes) - 40} 处差异")
+        say("✗ data/historical-periods.js 与源数据不一致，"
+            "请重新运行 python analysis/build_historical_periods.py")
+        return 1
+
+    PERIODS_JS.write_text(expected, encoding="utf-8")
+    say(f"已写入 {PERIODS_JS.relative_to(ROOT)}：记录 {len(payload['records'])}、"
+        f"分期 {len(payload['periods'])}、轴 {payload['axis']['yearStart']}—"
+        f"{payload['axis']['yearEnd']}，{PERIODS_JS.stat().st_size} 字节")
+    say(f"各期 own/visible：{counts_line(payload)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

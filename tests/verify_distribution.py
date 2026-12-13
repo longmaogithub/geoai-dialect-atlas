@@ -9,6 +9,8 @@ from verify_map import (
 
 INDEX = expected.Index(PAYLOAD)
 ERAS = expected.atlas_data()["eras"]
+# 离散时间轴的 11 期；检索视图里点期次按钮，仍把 #eraFilter 设成所属大时期名。
+PERIODS = expected.historical_periods()["periods"]
 
 
 def expected_distribution(**filters):
@@ -55,7 +57,10 @@ def exercise(browser, base, width):
         assert page.locator("#atlasMap [data-result-key].is-selected").count() == 1
 
     def timeline(era_id):
-        index = next(i for i, era in enumerate(ERAS) if era["id"] == era_id)
+        """该大时期的最后一期（与 setEra 同口径，gap 期不算）。"""
+        name = era_name(era_id)
+        index = max(i for i, period in enumerate(PERIODS)
+                    if period["eraName"] == name and not period["gap"])
         button = page.locator("#timeline button").nth(index)
         button.tap() if mobile else button.click()
 

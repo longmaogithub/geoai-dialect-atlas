@@ -5,7 +5,7 @@
     C:\\Python\\python.exe tests/verify_map.py [--headed] [--skip-slow]
 
 覆盖的内容：滚轮缩放与拖动、双指缩放与平移、全国/城区/街巷三个尺度、
-点位与高德视野的叠加位置、点击资料点的气泡、五个时期切换、底图署名和唯一性、
+点位与高德视野的叠加位置、点击资料点的气泡、离散时间轴 11 期切换、底图署名和唯一性、
 断网和加载失败时的状态、从词语检索定位到地图。
 
 以本地 JS API 测试替身模拟高德视野，核对视野参数与独立投影结果，不访问在线服务。
@@ -38,9 +38,16 @@ VIEW_RE = re.compile(r"https://webapi\.amap\.com/maps\?")
 
 # 期望值全部从 data/ 推导：调查点数量、每个时期的区域与图例条目。
 PAYLOAD = expected.load_payload()
-SURVEY_POINTS = len(expected.survey_place_ids(PAYLOAD))
+# 同名同坐标的调查点在地图上合成一个标记：483 条地点记录 → 472 个标记。
+MARKERS = expected.survey_markers(PAYLOAD)
+SURVEY_POINTS = len(MARKERS)
+MERGED_MARKERS = [marker for marker in MARKERS if len(marker["placeIds"]) > 1]
+LINK_RECORDS = expected.modern_links()
 ERAS = expected.era_expectations()
+PERIODS = expected.period_expectations()
 ATLAS_ERAS = expected.atlas_data()["eras"]
+# map.js 的 markCoincident 用同一个阈值找出「合并后仍然几乎重合的异名点」。
+COINCIDENT_M = 25
 
 SDK = """
 window.AMap={Map:class {
@@ -220,6 +227,8 @@ def point_accounting(page):
             Object.values(map._layers).forEach(layer => {
                 const node = layer.getElement && layer.getElement();
                 if (!node || !node.classList || !node.classList.contains('evidence-dot')) return;
+                // 历史城址常驻 DOM，切回近现代后只是 display:none，不算调查点。
+                if (node.style && node.style.display === 'none') return;
                 const tip = layer.getTooltip && layer.getTooltip();
                 const hit = tip ? String(tip.getContent()).match(/^(\\d+) 个调查点$/) : null;
                 if (hit) { clusters += 1; clustered += Number(hit[1]); } else unclustered += 1;
@@ -245,8 +254,11 @@ def map_box(page):
 
 
 def point_selector(place_id):
-    """调查点按 ID 定位：补充语料里有同名地点，按名称会点到别的点。"""
-    return f'.evidence-dot[data-place-id="{place_id}"]'
+    """调查点按 ID 定位：补充语料里有同名地点，按名称会点到别的点。
+
+    同名同坐标的点合并成一个标记后，节点上带 data-place-ids，任何一个地点 id 都能定位到它。
+    """
+    return f'.evidence-dot[data-place-id="{place_id}"], .evidence-dot[data-place-ids~="{place_id}"]'
 
 
 def history_selector(record_id):
@@ -273,9 +285,12 @@ def popup_text(page):
             return {
                 text: node.innerText,
                 kind: node.dataset.kind,
+                placeId: node.dataset.placeId || "",
+                placeIds: (node.dataset.placeIds || "").split(/\\s+/).filter(Boolean),
                 links: [...node.querySelectorAll('a')].map(a => a.href),
                 focused: [...node.querySelectorAll('li.is-focus')].map(li => li.innerText),
-                rows: [...node.querySelectorAll('dt')].map(dt => dt.textContent)
+                rows: [...node.querySelectorAll('dt')].map(dt => dt.textContent),
+                cells: [...node.querySelectorAll('dd')].map(dd => dd.textContent)
             };
         }"""
     )
@@ -527,7 +542,7 @@ def test_desktop(context, base, state, marks, report):
     # 广域记录不再使用中心点。按城址点击长安。
     changan = next(record["id"] for record in ATLAS_ERAS[0]["records"]
                    if record.get("kind") == "site" and record.get("name") == "长安" and record.get("coordinates"))
-    page.evaluate("atlasMap.setEra(0)")
+    page.evaluate("() => { atlasMap.setPeriod('xihan'); }")
     page.evaluate("() => { window.atlasMap.map.setView([34.32, 108.89], 7, { animate: false }); }")
     wait_idle(page)
     click_point(page, history_selector(changan))
@@ -545,48 +560,60 @@ def test_desktop(context, base, state, marks, report):
     )
     page.screenshot(path=str(OUT / "desktop-popup-historical.png"))
 
-    # 切换五个时期
+    # 切换离散时间轴的 11 期：视野和比例尺不动，标题、图形与图例跟着换。
     before = map_state(page)
-    era_rows = []
-    era_ok = True
-    for index, era in enumerate(ERAS):
+    period_rows = []
+    period_ok = True
+    for index, period in enumerate(PERIODS):
         page.locator(".timeline button").nth(index).click()
         page.wait_for_timeout(120)
         after = map_state(page)
         detail = page.evaluate(
             """() => ({
                 title: document.getElementById('eraTitle').textContent,
-                regions: document.querySelectorAll('.region-shape').length,
-                current: document.querySelectorAll('.evidence-dot.is-current').length,
-                legend: document.querySelectorAll('#legend .legend-item, #legend .history-region').length
+                years: document.getElementById('eraYears').textContent,
+                regions: [...document.querySelectorAll('#atlasMap .region-shape')]
+                    .filter(node => node.style.display !== 'none').length,
+                current: [...document.querySelectorAll('#atlasMap .evidence-dot.is-current')]
+                    .filter(node => node.style.display !== 'none').length,
+                legend: document.querySelectorAll('#legend .legend-item, #legend .history-region').length,
+                legendPoints: document.querySelectorAll('#legendPoints .layer-item').length,
+                inherited: document.querySelectorAll('#legendInherited .layer-item').length
             })"""
         )
-        expected_regions = era["dialectRanges"] or era["regions"]
-        expected_legend = era["dialectRanges"] or era["legend"]
-        if era["dialectRanges"]:
+        if period["dialectRanges"]:
             # 近现代的调查点在低级别下会聚合，当期资料点按聚合后的总数核对。
             current = point_accounting(page)
             current_ok = current["total"] == SURVEY_POINTS and detail["current"] == current["unclustered"]
             current_note = f"{current['unclustered']} 单点 + {current['clustered']} 聚合内 = {current['total']}/{SURVEY_POINTS}"
+            legend_ok = detail["legend"] == period["dialectRanges"] and detail["inherited"] == 0
         else:
-            current_ok = detail["current"] == era["sites"]
-            current_note = f"{detail['current']}/{era['sites']}"
+            current_ok = detail["current"] == period["sites"]
+            current_note = f"{detail['current']}/{period['sites']}"
+            legend_ok = (
+                detail["legend"] == period["ownLegend"]
+                and detail["legendPoints"] == period["ownPoints"]
+                and detail["inherited"] == period["inherited"]
+            )
         ok = (
             abs(after["zoom"] - before["zoom"]) < 1e-9
             and abs(after["lat"] - before["lat"]) < 1e-9
             and abs(after["lng"] - before["lng"]) < 1e-9
-            and detail["title"] == era["name"]
-            and detail["regions"] == expected_regions
-            and detail["legend"] == expected_legend
+            and detail["title"] == period["name"]
+            and detail["years"] == period["years"]
+            and detail["regions"] == (period["dialectRanges"] or period["regions"])
+            and legend_ok
             and current_ok
         )
-        era_ok = era_ok and ok
-        era_rows.append(
-            f"{era['name']} 区域{detail['regions']} 图例{detail['legend']} 当期资料点 {current_note} "
-            f"Δ中心({after['lat'] - before['lat']:.2e},{after['lng'] - before['lng']:.2e}) Δ缩放{after['zoom'] - before['zoom']:.2e}"
+        period_ok = period_ok and ok
+        period_rows.append(
+            f"{period['name']} 区域{detail['regions']} 本期图例{detail['legend']}+{detail['legendPoints']} "
+            f"延续{detail['inherited']} 当期资料点 {current_note} "
+            f"Δ中心({after['lat'] - before['lat']:.2e},{after['lng'] - before['lng']:.2e}) "
+            f"Δ缩放{after['zoom'] - before['zoom']:.2e}"
             + ("" if ok else " ✗")
         )
-    report.check("桌面：切换五个时期保持中心与比例尺", era_ok, "；".join(era_rows))
+    report.check("桌面：切换 11 期保持中心与比例尺", period_ok, "；".join(period_rows))
 
     # 投影与叠加位置
     proj = page.evaluate(
@@ -619,7 +646,8 @@ def test_desktop(context, base, state, marks, report):
                     const frame = document.querySelector('#geoBase[data-ready]');
                     if (!frame) return null;
                     const params = frame.dataset, r = frame.getBoundingClientRect();
-                    const dots = [...document.querySelectorAll('.evidence-dot[data-place-id]')]
+                    // 坐标几乎重合的异名点在屏幕上被错开，量到的是错开后的位置，不参与核对。
+                    const dots = [...document.querySelectorAll('.evidence-dot[data-place-id]:not(.point-offset)')]
                         .map(node => { const b = node.getBoundingClientRect(); return [node.dataset.placeId, b.left + b.width / 2 - r.left - r.width / 2, b.top + b.height / 2 - r.top - r.height / 2]; });
                     return {
                         lng: +params.lng, lat: +params.lat, z: +params.z,
@@ -714,7 +742,15 @@ def test_desktop(context, base, state, marks, report):
     page.screenshot(path=str(OUT / "desktop-basemap-failed.png"))
     click_point(page, point_selector(beijing["id"]))
     offline_popup = popup_text(page)
-    report.check("桌面：底图失败时资料点仍可查看", offline_popup is not None and "北京" in offline_popup["text"])
+    # 北京是合并标记，按 placeId 断言点到的确实是它，不再靠气泡文字里有没有「北京」来判断。
+    report.check(
+        "桌面：底图失败时资料点仍可查看",
+        offline_popup is not None
+        and offline_popup["placeId"] == beijing["id"]
+        and set(offline_popup["placeIds"]) == set(beijing["placeIds"]),
+        f"placeId={offline_popup['placeId'] if offline_popup else None}"
+        f" placeIds={offline_popup['placeIds'] if offline_popup else None}",
+    )
     page.evaluate("() => { window.atlasMap.map.closePopup(); }")
     state["mode"] = "ok"
     page.click("#basemapStatus button:has-text('重试')")
@@ -832,6 +868,419 @@ def test_legacy(context, base, state, marks, report):
             f"{len(points)} 个资料点",
         )
         report.check("桌面：旧版数据下没有脚本错误", not log["pageerrors"], "；".join(log["pageerrors"])[:200])
+    finally:
+        page.close()
+
+
+# ---------------------------------------------------------------- 「今多属」
+
+def history_labels(page):
+    """每条历史记录在地图上的地名标签文字。
+
+    历史要素只建一次、常驻 DOM，换期只改 display，所以一次就能取到全部记录的标签。
+    """
+    return page.evaluate(
+        """() => {
+            const map = window.atlasMap.map;
+            const out = {};
+            Object.values(map._layers).forEach(layer => {
+                const node = layer.getElement && layer.getElement();
+                if (!node || !node.dataset || !node.dataset.history) return;
+                const tip = layer.getTooltip && layer.getTooltip();
+                const box = tip && (tip.getElement ? tip.getElement() : tip._container);
+                if (box) out[node.dataset.history] = box.textContent;
+            });
+            return out;
+        }"""
+    )
+
+
+def legend_notes(page):
+    """图例里带「今多属」括注的历史记录；没有括注的不列。"""
+    return {rid: note for rid, note in page.evaluate(
+        """() => [...document.querySelectorAll('.layer-item[data-layer-id^="history:"]')]
+              .map(li => [li.dataset.layerId.slice(8), (li.querySelector('.legend-modern-link') || {}).textContent || ''])"""
+    ) if note}
+
+
+def test_modern_links(context, base, state, marks, report):
+    """「今多属」只给 A/B 档：地图标签、气泡和图例各加一处，C 档一个字都不加。"""
+    page, log = open_page(context, base, state, marks)
+    try:
+        wait_points(page)
+        wait_corpus(page)
+        wait_idle(page)
+        items = expected.history_items()
+        drawn = {rid: record for rid, record in items.items() if record.get("coordinates")}
+        periods = expected.historical_periods()
+
+        # 11 期逐期核对图例括注。note 里的防御句和「不代表承袭关系」这类说明句一律不许上屏。
+        bad = []
+        notes_total = 0
+        for index, period in enumerate(periods["periods"]):
+            page.locator(".timeline button").nth(index).click()
+            page.wait_for_function("id => atlasMap.periodId === id", arg=period["id"], timeout=5000)
+            page.wait_for_timeout(160)
+            got = legend_notes(page)
+            # 近现代期不画历史要素，图例里一条历史条目都不该有。
+            want = {} if period["name"] == expected.MODERN_ERA else {
+                rid: f"（{LINK_RECORDS[rid]['label']}）"
+                for rid in period["visible"] if LINK_RECORDS.get(rid, {}).get("show")
+            }
+            notes_total += len(want)
+            if got != want:
+                bad.append(f"{period['name']} 括注 {sorted(set(got) ^ set(want))[:4]}")
+            body = page.evaluate("() => document.body.innerText")
+            for phrase in ("不表示承袭", "不往前推", "永不加注", "不代表承袭关系"):
+                if phrase in body:
+                    bad.append(f"{period['name']} 出现禁用句「{phrase}」")
+            if period["name"] == "近现代" and "今多属" in body:
+                bad.append("近现代期出现「今多属」")
+            if period["name"] != expected.MODERN_ERA:
+                # 多了「今多属」这一行，标签变高变宽：避让之后不能互相压住。
+                rects = page.evaluate(
+                    """() => [...document.querySelectorAll('.leaflet-tooltip.region-label')]
+                          .filter(node => node.offsetParent !== null && node.style.visibility !== 'hidden')
+                          .map(node => { const r = node.getBoundingClientRect();
+                                         return { text: node.textContent, left: r.left, top: r.top, right: r.right, bottom: r.bottom }; })"""
+                )
+                clashes = [f"{rects[i]['text']}×{rects[j]['text']}"
+                           for i in range(len(rects)) for j in range(i + 1, len(rects))
+                           if rects[i]["left"] < rects[j]["right"] and rects[i]["right"] > rects[j]["left"]
+                           and rects[i]["top"] < rects[j]["bottom"] and rects[i]["bottom"] > rects[j]["top"]]
+                if clashes:
+                    bad.append(f"{period['name']} 标签重叠 {clashes[:3]}")
+        report.check(
+            "今多属：图例只给 A/B 档加括注，C 档不加",
+            not bad,
+            "；".join(bad[:4]) or f"11 期共 {notes_total} 条括注，与数据一致",
+        )
+
+        # 地图标签：只有 A/B 档在地名后面多一行「 · 今多属…」。
+        labels = history_labels(page)
+        bad = []
+        for rid, record in drawn.items():
+            link = LINK_RECORDS.get(rid)
+            want = record["name"] + (" · " + link["label"] if link and link.get("show") else "")
+            if labels.get(rid) != want:
+                bad.append(f"{rid} 标签 {labels.get(rid)!r} ≠ {want!r}")
+        report.check(
+            "今多属：地图标签只在 A/B 档记录上多「今多属」",
+            not bad and len(labels) == len(drawn),
+            "；".join(bad[:4]) or f"{len(labels)} 条标签，其中 "
+            f"{sum(1 for link in LINK_RECORDS.values() if link.get('show'))} 条带「今多属」",
+        )
+
+        # 汉代一期：吴扬之间是 A 档，标签、气泡两处都要有。
+        page.evaluate("() => { atlasMap.setPeriod('xihan'); }")
+        page.evaluate("() => { atlasMap.map.fitBounds([[29.9, 118.2], [32.2, 121.8]], { animate: false }); }")
+        wait_idle(page)
+        page.wait_for_timeout(600)
+        tip = page.evaluate(
+            """() => {
+                const map = window.atlasMap.map;
+                for (const layer of Object.values(map._layers)) {
+                    const node = layer.getElement && layer.getElement();
+                    if (!node || !node.dataset || node.dataset.history !== 'han-wuyang') continue;
+                    const t = layer.getTooltip();
+                    const box = t && (t.getElement ? t.getElement() : t._container);
+                    if (!box) return null;
+                    const rect = box.getBoundingClientRect();
+                    return {
+                        text: box.textContent, hidden: box.style.visibility === 'hidden',
+                        shown: box.style.display !== 'none',
+                        width: Math.round(rect.width), height: Math.round(rect.height)
+                    };
+                }
+                return null;
+            }"""
+        )
+        report.check(
+            "今多属：汉代「吴扬之间」地图标签为「吴扬之间 · 今多属吴语」且没被挤掉",
+            tip is not None and tip["text"] == "吴扬之间 · 今多属吴语" and tip["shown"] and not tip["hidden"],
+            str(tip),
+        )
+        page.screenshot(path=str(OUT / "modern-link-han-wuyang.png"))
+
+        page.locator('button[data-history="han-wuyang"]').click()
+        card = page.locator('.history-card[data-history="han-wuyang"]')
+        card.wait_for()
+        pair = card.evaluate(
+            """node => {
+                const dt = [...node.querySelectorAll('.popup-meta dt')].find(item => item.textContent === '今多属');
+                if (!dt) return null;
+                const dd = dt.nextElementSibling;
+                return {
+                    value: dd.textContent, cls: dd.className,
+                    note: (node.querySelector('.popup-note') || {}).textContent || ''
+                };
+            }"""
+        )
+        report.check(
+            "今多属：汉代「吴扬之间」气泡写「今多属 吴语（承袭）」",
+            pair is not None
+            and pair["value"] == "吴语（承袭）"
+            and "history-modern-link--a" in pair["cls"]
+            and "承袭关系" not in pair["note"],
+            str(pair),
+        )
+        page.evaluate("() => { atlasMap.map.closePopup(); }")
+
+        # C 档：南人（song-nan）什么都不加。
+        page.evaluate("id => { atlasMap.setPeriod(id); }", periods['records']['song-nan']['periodId'])
+        page.wait_for_timeout(240)
+        page.locator('button[data-history="song-nan"]').click()
+        card = page.locator('.history-card[data-history="song-nan"]')
+        card.wait_for()
+        text = card.inner_text()
+        notes = legend_notes(page)
+        report.check(
+            "今多属：C 档「南人」的气泡、标签和图例都不含「今多属」",
+            "今多属" not in text
+            and card.locator(".history-modern-link").count() == 0
+            and labels.get("song-nan") == "南人"
+            and notes.get("song-nan", "") == "",
+            f"标签={labels.get('song-nan')!r} 图例括注={notes.get('song-nan', '')!r}",
+        )
+        page.evaluate("() => { atlasMap.map.closePopup(); }")
+        report.check("今多属：全程没有脚本错误", not log["pageerrors"] and not log["errors"],
+                     "；".join(log["pageerrors"] + log["errors"])[:300])
+    finally:
+        page.close()
+
+
+# ---------------------------------------------------------------- 重叠调查点
+
+def marker_sources(marker):
+    """合并标记上应当列出的全部来源 id：两处地点的词条来源与字表出处取并集。"""
+    ids = set(marker["placeIds"])
+    keys = set()
+    for record in PAYLOAD["records"]:
+        if record.get("place") not in ids:
+            continue
+        if record.get("type") == "historical" or record.get("recordType") == "历史文献":
+            continue
+        if record.get("source"):
+            keys.add(record["source"])
+    for place in PAYLOAD["places"]:
+        if place["id"] in ids:
+            for key in place.get("sourceIds") or []:
+                if key in PAYLOAD["sources"]:
+                    keys.add(key)
+    return keys
+
+
+def haversine_m(lat1, lon1, lat2, lon2):
+    """与 map.js 的 haversineKm 同一套公式，返回米。"""
+    radius = 6371.0
+    d_lat = math.radians(lat2 - lat1)
+    d_lon = math.radians(lon2 - lon1)
+    a = (math.sin(d_lat / 2) ** 2
+         + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(d_lon / 2) ** 2)
+    return 2 * radius * math.asin(math.sqrt(a)) * 1000
+
+
+def test_merged_points(context, base, state, marks, report):
+    """同名同坐标的调查点合成一个标记；异名重合点只错开屏幕位置，数据坐标不动。"""
+    page, log = open_page(context, base, state, marks)
+    try:
+        wait_points(page)
+        wait_corpus(page)
+        wait_idle(page)
+        live = page.evaluate("() => window.atlasMap.points")
+        report.check(
+            "重叠点：483 条地点记录合成 472 个标记",
+            [point["id"] for point in live] == [marker["id"] for marker in MARKERS]
+            and [sorted(point["placeIds"]) for point in live] == [sorted(marker["placeIds"]) for marker in MARKERS],
+            f"页面 {len(live)} 个标记；期望 {len(MARKERS)} 个，其中 {len(MERGED_MARKERS)} 个是合并标记",
+        )
+
+        # 逐个合并标记：放大到不聚合的级别，核对节点带齐全部地点 id，且只有一个节点。
+        bad = []
+        for marker in MERGED_MARKERS:
+            page.evaluate("([lat, lng]) => { atlasMap.map.setView([lat, lng], 12, { animate: false }); }",
+                          [marker["latitude"], marker["longitude"]])
+            wait_idle(page)
+            page.wait_for_timeout(260)
+            found = page.evaluate(
+                """(ids) => {
+                    const selector = ids
+                        .map(id => '.evidence-dot[data-place-id="' + id + '"], .evidence-dot[data-place-ids~="' + id + '"]')
+                        .join(',');
+                    return [...document.querySelectorAll(selector)].map(node => ({
+                        id: node.dataset.placeId,
+                        ids: (node.dataset.placeIds || '').split(/\\s+/).filter(Boolean)
+                    }));
+                }""",
+                marker["placeIds"],
+            )
+            if len(found) != 1 or sorted(found[0]["ids"]) != sorted(marker["placeIds"]):
+                bad.append(f"{marker['name']} 命中 {len(found)} 个节点")
+        report.check(
+            "重叠点：每个合并标记只有一个节点，且带齐全部地点 id",
+            not bad,
+            "；".join(bad[:4]) or f"{len(MERGED_MARKERS)} 个合并标记："
+            + "、".join(f"{marker['name']}×{len(marker['placeIds'])}" for marker in MERGED_MARKERS),
+        )
+
+        # 北京：点合并后的标记，气泡带齐全部 id 并列出两处地点的来源。
+        beijing = next(marker for marker in MERGED_MARKERS if marker["name"] == "北京")
+        secondary = beijing["placeIds"][-1]
+        page.evaluate("([lat, lng]) => { atlasMap.map.setView([lat, lng], 12, { animate: false }); }",
+                      [beijing["latitude"], beijing["longitude"]])
+        wait_idle(page)
+        click_point(page, point_selector(secondary))
+        popup = popup_text(page)
+        keys = marker_sources(beijing)
+        names = {PAYLOAD["sources"][key].get("name") or key for key in keys}
+        shown = popup["text"] if popup else ""
+        missing = sorted(name for name in names if name not in shown)
+        source_rows = [row for row in (popup["rows"] if popup else []) if row in ("来源", "字表出处")]
+        report.check(
+            "重叠点：点合并标记弹出的气泡列出各来源",
+            popup is not None
+            and set(popup["placeIds"]) == set(beijing["placeIds"])
+            and not missing
+            and len(source_rows) == len(keys),
+            f"placeIds={popup['placeIds'] if popup else None} 来源行={len(source_rows)}/{len(keys)} 缺={missing}",
+        )
+        page.screenshot(path=str(OUT / "merged-beijing-popup.png"))
+        page.evaluate("() => { atlasMap.map.closePopup(); }")
+
+        # 检索定位与深链接仍按原来的地点 id 落到同一个标记上。
+        located = page.evaluate("id => atlasMap.focusPoint(id)", secondary)
+        page.wait_for_timeout(500)
+        focused = popup_text(page)
+        record = next(item for item in PAYLOAD["records"]
+                      if item.get("place") == secondary
+                      and item.get("type") != "historical"
+                      and item.get("recordType") != "历史文献")
+        jumped = page.evaluate("item => atlasMap.focusRecord(item)", record)
+        page.wait_for_timeout(2200)
+        wait_idle(page)
+        after = popup_text(page)
+        report.check(
+            "重叠点：检索定位和深链接按被合并的地点 id 仍落到同一个标记",
+            located and jumped
+            and focused is not None and set(focused["placeIds"]) == set(beijing["placeIds"])
+            and after is not None and set(after["placeIds"]) == set(beijing["placeIds"]),
+            f"focusPoint({secondary})={located} focusRecord={jumped}"
+            f" placeIds={after['placeIds'] if after else None}",
+        )
+        page.evaluate("() => { atlasMap.map.closePopup(); }")
+
+        # 合并之后仍然几乎重合的异名点：map.js 的 markCoincident 只把后一个标记在屏幕上错开，
+        # 数据坐标不动，两个标记都点得到。
+        current = page.evaluate("() => window.atlasMap.points")
+        coincident = []
+        for index, first in enumerate(current):
+            for second in current[index + 1:]:
+                if first.get("name") == second.get("name"):
+                    continue
+                distance = haversine_m(first["latitude"], first["longitude"],
+                                       second["latitude"], second["longitude"])
+                if distance <= COINCIDENT_M:
+                    coincident.append((first, second, distance))
+        expected_coords = {marker["id"]: (marker["latitude"], marker["longitude"]) for marker in MARKERS}
+        untouched = all(
+            point["id"] in expected_coords
+            and abs(point["latitude"] - expected_coords[point["id"]][0]) < 1e-9
+            and abs(point["longitude"] - expected_coords[point["id"]][1]) < 1e-9
+            for pair in coincident for point in pair[:2]
+        )
+        report.check(
+            "重叠点：合并后仍相距 25 米以内且显示名不同的点对只有一对，数据坐标不动",
+            len(coincident) == 1 and untouched,
+            "；".join(
+                f"{first['id']}({first['name']}) / {second['id']}({second['name']}) 相距 {distance:.2f} 米"
+                for first, second, distance in coincident
+            ) or "页面数据里没有找到这样的点对",
+        )
+
+        if not coincident:
+            report.check(
+                "重叠点：异名重合点只错开屏幕位置，两个标记各开各的气泡",
+                False,
+                "页面数据里没有相距 25 米以内且显示名不同的点对，无法核对错开",
+            )
+        else:
+            problems = []
+            details = []
+            for first, second, distance in coincident:
+                ids = [first["id"], second["id"]]
+                page.evaluate("([lat, lng]) => { atlasMap.map.setView([lat, lng], 12, { animate: false }); }",
+                              [first["latitude"], first["longitude"]])
+                wait_idle(page)
+                page.wait_for_timeout(260)
+                nodes = page.evaluate(
+                    """(ids) => ids.map(id => {
+                        const selector = '.evidence-dot[data-place-id="' + id + '"], .evidence-dot[data-place-ids~="' + id + '"]';
+                        const found = [...document.querySelectorAll(selector)];
+                        if (found.length !== 1) return { id, count: found.length };
+                        const node = found[0];
+                        const box = node.getBoundingClientRect();
+                        return {
+                            id,
+                            count: 1,
+                            offset: node.classList.contains('point-offset'),
+                            transform: node.style.transform || '',
+                            rect: [box.left, box.top, box.right, box.bottom]
+                        };
+                    })""",
+                    ids,
+                )
+                if any(node.get("count") != 1 for node in nodes):
+                    problems.append(f"{'/'.join(ids)} 命中节点数 "
+                                    + "、".join(f"{node['id']}={node.get('count')}" for node in nodes))
+                    continue
+                shifted = [node for node in nodes if node["offset"]]
+                if len(shifted) != 1:
+                    problems.append(f"{'/'.join(ids)} 带 point-offset 的节点 {len(shifted)} 个")
+                    continue
+                moved = shifted[0]
+                rest = next(node for node in nodes if node["id"] != moved["id"])
+                hit = re.search(r"translate\(\s*(-?[\d.]+)px\s*,\s*(-?[\d.]+)px\s*\)", moved["transform"])
+                if not hit:
+                    problems.append(f"{moved['id']} 的 transform 不含 translate：{moved['transform']!r}")
+                    continue
+                dx = (moved["rect"][0] + moved["rect"][2]) / 2 - (rest["rect"][0] + rest["rect"][2]) / 2
+                dy = (moved["rect"][1] + moved["rect"][3]) / 2 - (rest["rect"][1] + rest["rect"][3]) / 2
+                if moved["rect"] == rest["rect"] or abs(dx) < 0.5 or abs(dy) < 0.5:
+                    problems.append(f"{'/'.join(ids)} 两个节点的 bounding rect 重合：{moved['rect']} / {rest['rect']}")
+                    continue
+                if abs(dx - float(hit.group(1))) > 0.5 or abs(dy - float(hit.group(2))) > 0.5:
+                    problems.append(f"{moved['id']} 实际错开 ({dx:.2f},{dy:.2f})，样式写的是 {moved['transform']}")
+                    continue
+                details.append(f"{moved['id']} 带 point-offset 且 transform={moved['transform']}，"
+                               f"两个节点中心相错 ({dx:.1f},{dy:.1f}) 像素")
+
+                # 两个节点各点一次：各自弹出自己的气泡，地点 id 与被点的标记对应。
+                popups = {}
+                for point in (first, second):
+                    page.evaluate("() => { atlasMap.map.closePopup(); }")
+                    page.evaluate("([lat, lng]) => { atlasMap.map.setView([lat, lng], 12, { animate: false }); }",
+                                  [first["latitude"], first["longitude"]])
+                    wait_idle(page)
+                    page.wait_for_timeout(200)
+                    click_point(page, point_selector(point["id"]))
+                    popups[point["id"]] = popup_text(page)
+                page.evaluate("() => { atlasMap.map.closePopup(); }")
+                for point in (first, second):
+                    popup = popups[point["id"]]
+                    if popup is None or set(popup["placeIds"]) != set(point["placeIds"]):
+                        problems.append(f"点 {point['id']} 的气泡 placeIds="
+                                        f"{popup['placeIds'] if popup else None}，期望 {point['placeIds']}")
+                opened = [popups[point["id"]] for point in (first, second)]
+                if all(popup is not None for popup in opened) and opened[0]["placeId"] == opened[1]["placeId"]:
+                    problems.append(f"两个气泡的地点 id 相同：{opened[0]['placeId']}")
+            report.check(
+                "重叠点：异名重合点只错开屏幕位置，两个标记各开各的气泡",
+                not problems,
+                "；".join(problems[:4]) or "；".join(details),
+            )
+
+        report.check("重叠点：全程没有脚本错误", not log["pageerrors"] and not log["errors"],
+                     "；".join(log["pageerrors"] + log["errors"])[:300])
     finally:
         page.close()
 
@@ -999,6 +1448,8 @@ def main():
             context = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
             try:
                 test_desktop(context, base, state, marks, report)
+                test_modern_links(context, base, state, marks, report)
+                test_merged_points(context, base, state, marks, report)
                 test_engine_missing(context, base, state, marks, report)
                 test_data_missing(context, base, state, marks, report)
                 test_legacy(context, base, state, marks, report)

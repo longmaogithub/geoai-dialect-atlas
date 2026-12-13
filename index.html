@@ -41,13 +41,15 @@
               </button>
               <div class="layer-panel-body" id="layerPanelBody">
                 <p class="layer-panel-hint" data-copy="map.layersHint">勾选决定地图上是否显示，点名称可以定位到对应内容</p>
-                <h2 class="layer-group-title" id="eraGroupTitle" data-copy="map.eraGroupLabel">本期内容</h2>
+                <ul class="layer-list" id="legendCounty"></ul>
                 <ul class="layer-list" id="legend"></ul>
                 <ul class="layer-list" id="legendPoints"></ul>
+                <h2 class="layer-group-title" id="inheritedGroupTitle" data-copy="map.inheritedGroupLabel" hidden>此前各期延续</h2>
+                <ul class="layer-list" id="legendInherited" hidden></ul>
                 <p class="layer-note" id="legendNote"></p>
+                <p class="layer-note" id="unlocatedNote" hidden></p>
                 <p class="layer-note" id="countyNote" hidden></p>
                 <div class="layer-detail" id="historyList"></div>
-                <h2 class="layer-group-title" id="baseGroupTitle" data-copy="map.baseGroupLabel">常驻图层</h2>
                 <ul class="layer-list" id="legendBase"></ul>
               </div>
             </aside>
@@ -90,19 +92,19 @@
               <input id="wordSearch" type="search" data-copy-placeholder="search.placeholder" placeholder="例如：茄子、落苏、番薯" autocomplete="off" />
               <button id="clearSearch" type="button" data-copy="search.clearLabel">清除</button>
             </div>
+            <p class="search-hint" data-copy="search.queryHint">支持汉字、全拼、拼音首字母和音标，例如：茄子、qiezi、qz、tʰu。</p>
             <div class="quick-words" id="quickWords" aria-label="常用词语"></div>
             <label for="eraFilter" data-copy="search.eraLabel">时代</label>
             <select id="eraFilter"><option value="" data-copy="search.eraAllLabel">全部时代</option></select>
-            <label for="dialectFilter" data-copy="search.dialectLabel">方言或历史区域</label>
-            <select id="dialectFilter"><option value="" data-copy="search.dialectAllLabel">全部区域</option></select>
+            <label for="dialectFilter" data-copy="search.dialectLabel">方言类别</label>
+            <select id="dialectFilter"><option value="" data-copy="search.dialectAllLabel">全部</option></select>
             <div class="place-cascade" id="placeCascade">
-              <p class="place-cascade-hint" data-copy="search.placeCascadeHint">先选省，再选市，最后选到区县；选到区县就是选中这个调查地。</p>
               <label for="provinceFilter" data-copy="search.provinceLabel">省份</label>
               <select id="provinceFilter"><option value="" data-copy="search.provinceAllLabel">全部省份</option></select>
               <label for="cityFilter" data-copy="search.cityLabel">城市</label>
-              <select id="cityFilter" disabled><option value="" data-copy="search.cityAllLabel">全部城市</option></select>
+              <select id="cityFilter" disabled></select>
               <label for="countyFilter" data-copy="search.countyLabel">区县</label>
-              <select id="countyFilter" disabled><option value="" data-copy="search.countyAllLabel">全部区县</option></select>
+              <select id="countyFilter" disabled></select>
               <button type="button" id="placeReset" data-copy="search.placeResetLabel">全部调查地</button>
             </div>
             <!-- 全量调查地下拉留给脚本与后台逻辑，界面上由上面的三级联动取代；行政区划读不到时再显示出来。 -->
@@ -111,12 +113,12 @@
             <label for="sourceFilter" data-copy="search.sourceLabel">来源</label>
             <select id="sourceFilter">
               <option value="" data-copy="search.sourceAllLabel">全部来源</option>
-              <option value="beida1964">北大（1964 年出版）</option>
-              <option value="liu2007">刘俐李等（2007 年出版）</option>
+              <option value="beida1964">北京大学《汉语方言词汇》（1964）</option>
+              <option value="liu2007">刘俐李等《现代汉语方言核心词·特征词集》（2007）</option>
             </select>
             <div class="search-stat">
               <strong id="searchCount">0</strong>
-              <span data-copy="search.countLabel">条可追溯记录</span>
+              <span data-copy="search.countLabel">条记录</span>
             </div>
           </aside>
           <div class="search-results-wrap">
@@ -171,9 +173,11 @@
 
     <script src="vendor/leaflet/leaflet.js"></script>
     <script src="data/atlas-data.js"></script>
+    <script src="data/historical-modern-links.js"></script>
     <script src="data/dialect-atlas.js"></script>
     <script src="data/pinyin-index.js"></script>
     <script src="data/historical-years.js"></script>
+    <script src="data/historical-periods.js"></script>
     <script src="lexicon-search.js?v=public1"></script>
     <script src="amap-base.js?v=public1"></script>
     <script src="map.js?v=public1"></script>

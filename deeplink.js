@@ -1,8 +1,8 @@
 /*
  * 深链接：把时期、地图中心、放大倍数和选中的要素写进地址栏，打开带参数的链接时还原。
  *
- * 参数放在 hash 里，形如 #era=汉代&lat=34.261&lon=108.9423&x=12.5&sel=history:han-chen
- *   era  时期名（与 data/atlas-data.js 的时期同名）
+ * 参数放在 hash 里，形如 #period=qing&lat=34.261&lon=108.9423&x=12.5&sel=history:han-chen
+ *   period  分期 id 或名称（data/historical-periods.js 的十一期）；旧的 era=大时期名仍然能读
  *   lat  地图中心纬度，lon 地图中心经度
  *   x    放大倍数，口径同左上角输入框（1 倍为全国视图），不存 Leaflet 的 zoom level
  *   sel  选中的要素：history:文献要素ID、point:调查点ID、dialect:方言节点或县级单元ID
@@ -11,7 +11,7 @@
  * query 会随请求发给服务器和各级缓存，hash 只在浏览器里解析——镜像站、离线副本、
  * 本地直接打开文件都不会丢参数；replaceState 改 hash 也不产生历史记录、不触发跳转。
  *
- * 地图在 map.js，选中的要素由它通过 atlas-select / atlas-era 事件告知本文件。
+ * 地图在 map.js，选中的要素由它通过 atlas-select / atlas-era / atlas-period 事件告知本文件。
  */
 (() => {
   "use strict";
@@ -71,7 +71,7 @@
     if (!instance || !instanceMap) return null;
     const center = instanceMap.getCenter();
     return {
-      era: instance.era || "",
+      period: instance.periodId || "",
       lat: formatCoord(center.lat),
       lon: formatCoord(center.lng),
       times: formatTimes(instance.times)
@@ -82,7 +82,7 @@
     const state = currentState();
     if (!state) return "";
     const parts = [];
-    if (state.era) parts.push("era=" + encodeValue(state.era));
+    if (state.period) parts.push("period=" + encodeValue(state.period));
     if (state.lat && state.lon) parts.push("lat=" + encodeValue(state.lat), "lon=" + encodeValue(state.lon));
     if (state.times) parts.push("x=" + encodeValue(state.times));
     if (selection.kind && selection.id) parts.push("sel=" + encodeValue(selection.kind + ":" + selection.id));
@@ -133,6 +133,13 @@
     holdTimer = 0;
   }
 
+  // 气泡节点是否属于链接里写的那个调查点。同名同坐标的点合并成一个标记后，
+  // 节点上的 data-place-ids 列出全部地点 id。
+  function ownsPlaceId(node, placeId) {
+    if (node.dataset.placeId === placeId) return true;
+    return String(node.dataset.placeIds || "").split(/\s+/).includes(placeId);
+  }
+
   // 还原顺序是时期 → 选中要素 → 中心与倍数，但气泡可能晚于第一次套用视图再弹开
   // （扩展语料到达后调查点重画），所以这里盯着气泡：同一个调查点再弹开就把视图补回去。
   // 读者已经动过地图就不再抢视野。
@@ -148,7 +155,8 @@
       }
       const popup = event && event.popup;
       const node = popup && popup.getElement ? popup.getElement().querySelector(".point-popup") : null;
-      if (!node || node.dataset.placeId !== placeId) return;
+      // 合并后的标记带全部地点 id：链接里的 id 只要是其中之一就算同一个点。
+      if (!node || !ownsPlaceId(node, placeId)) return;
       applyView(view);
     };
     hold = { map: instanceMap, handler };
@@ -204,6 +212,7 @@
     const instance = atlas();
     if (!instance || !map()) return false;
     const params = readParams();
+    const period = params.get("period") || "";
     const era = params.get("era") || "";
     const lat = Number(params.get("lat"));
     const lon = Number(params.get("lon"));
@@ -216,11 +225,17 @@
       times
     };
     const selected = params.get("sel") || "";
-    if (!era && !selected && !view.hasCenter && !view.hasTimes) return false;
+    if (!period && !era && !selected && !view.hasCenter && !view.hasTimes) return false;
     restoring = true;
     try {
-      const index = eraNames().indexOf(era);
-      if (index >= 0) instance.setEra(index);
+      // period 优先；只有旧链接的 era 时按五个大时期还原。
+      const setPeriod = typeof instance.setPeriod === "function" ? instance.setPeriod.bind(instance) : null;
+      if (period && setPeriod && setPeriod(period)) {
+        // 已按分期还原。
+      } else {
+        const index = eraNames().indexOf(era);
+        if (index >= 0) instance.setEra(index);
+      }
       selection = { kind: "", id: "" };
       applySelection(selected, view);
       // 选中要素可能自带定位，最后再套用链接里的中心和倍数，视图才和分享时一致。
@@ -246,6 +261,7 @@
     instanceMap.on("moveend", schedule);
     instanceMap.on("zoomend", schedule);
     document.addEventListener("atlas-era", schedule);
+    document.addEventListener("atlas-period", schedule);
     document.addEventListener("atlas-select", onSelect);
     const host = document.getElementById("atlasMap");
     if (host) {

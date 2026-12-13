@@ -22,11 +22,13 @@
     "expandLabel": "展开",
     "selectAllLabel": "全选",
     "invertSelectionLabel": "反选",
-    "eraGroupLabel": "本期内容",
-    "baseGroupLabel": "常驻图层",
-    "countyOnlyNote": "{names}这 {count} 种方言没有整片的范围，要放大到县级才看得到它们分布在哪些县",
-    "countyLoadFailed": "县级边界载入失败，先按示意范围显示；点「县级归属」可以重试",
-    "unlocatedHint": "文献有记载，位置无法确定，不在地图上标出",
+    "inheritedGroupLabel": "此前各期延续",
+    "countyOnlyNote": "儋州话、乡话、军话、长流土话、疍家话、迈话等没有整片的范围，只存在县级行政区分布，请在搜索栏中查询",
+    "countyLoadFailed": "县级边界载入失败，先按示意范围显示；点「县级行政区分布」可以重试",
+    "unlocatedHint": "位置待考，只保留原称与出处",
+    "unlocatedNote": "另有 {count} 条位置待考，见搜索列表",
+    "modernLinkLabel": "今多属",
+    "modernLinkContinuity": "（承袭）",
     "levelNotes": {
       "nation": "显示方言分区和资料点",
       "city": "显示资料点名称",
@@ -46,7 +48,7 @@
     },
     {
       "id": "county",
-      "label": "县级归属",
+      "label": "县级行政区分布",
       "hint": "放大到城区后按县显示方言归属"
     },
     {
@@ -57,7 +59,7 @@
     {
       "id": "history-region",
       "label": "文献区域",
-      "hint": "文献提到的地域，位置为示意"
+      "hint": "文献提到的地域"
     },
     {
       "id": "history-site",
@@ -77,7 +79,7 @@
     {
       "id": "history-unlocated",
       "label": "位置待考",
-      "hint": "文献有记载，位置无法确定"
+      "hint": "位置待考，只保留原称与出处"
     },
     {
       "id": "search-results",
@@ -96,28 +98,24 @@
       "波罗盖"
     ],
     "queryLabel": "搜索概念、称谓或地区",
+    "queryHint": "支持汉字、全拼、拼音首字母和音标，例如：茄子、qiezi、qz、tʰu。",
     "clearLabel": "清除",
     "eraLabel": "时代",
     "eraAllLabel": "全部时代",
-    "dialectLabel": "方言或历史区域",
-    "dialectAllLabel": "全部区域",
+    "dialectLabel": "方言类别",
+    "dialectAllLabel": "全部",
     "placeLabel": "调查地",
     "placeAllLabel": "全部地点",
-    "placeCascadeHint": "先选省，再选市，最后选到区县；选到区县就是选中这个调查地。",
     "provinceLabel": "省份",
     "provinceAllLabel": "全部省份",
     "cityLabel": "城市",
-    "cityAllLabel": "全部城市",
     "countyLabel": "区县",
-    "countyAllLabel": "全部区县",
     "placeResetLabel": "全部调查地",
     "placeUnknownAdmin": "未注明行政区划",
     "sourceLabel": "来源",
     "sourceAllLabel": "全部来源",
-    "historicalWorksLabel": "历史文献",
-    "modernWorksLabel": "近现代补充语料",
     "noResults": "没有符合条件的记录",
-    "countLabel": "条可追溯记录",
+    "countLabel": "条记录",
     "allTitle": "全部词语记录",
     "resultTitle": "“{query}”的记录",
     "metaLine": "{concepts} 个概念，已显示 {shown} 条，每页 {page} 条",
@@ -154,8 +152,8 @@
     "coverageMandarin": "官话按通行范围细分，完整清单里列出了参考行号。",
     "coverageSearchArea": "检索全区",
     "coverageNone": "无",
-    "coverageFootnote": "同一个地点的多个词、多个来源合在一起算一个调查点。调查点只代表这个地点，不代表整个省区。",
-    "coverageExtNote": "另有 {points} 个近现代补充语料调查点只在地图和检索里，不计入这份清单。",
+    "coverageFootnote": "同一个地点的多个词、多个来源合在一起算一个调查点。调查点只代表这个地点。",
+    "coverageExtNote": "另有 {points} 个近现代补充语料调查点只在地图和检索里。",
     "provenancePrefix": "共 {records} 条记录（现代调查 {survey} 条，历史文献 {historical} 条）。",
     "provenanceExt": "另有近现代补充语料 {records} 条、{places} 个调查点，已并入检索与地图。",
     "placeOption": "{name}（{province}）",
@@ -226,7 +224,7 @@
     "paragraphs": [
       "这张地图把汉代、魏晋南北朝、宋代、明清和近现代五个时期放在一起看。切换时期时，底图始终是今天的地理环境，变化的只是叠加在上面的方言资料。",
       "近现代这一期，方言分区来自公开的示意图，调查点来自两部词表。放大到城区之后，地图会改按县显示各地方言的归属。",
-      "历史各期用色块表示文献提到的地域，用圆点表示可以定位的城址，用线带表示接触地带和迁徙方向。位置无法确定的条目只保留原称和出处，不在地图上标出。",
+      "历史各期用色块表示文献提到的地域，用圆点表示可以定位的城址，用线带表示接触地带和迁徙方向。位置待考的条目只保留原称与出处。",
       "底图是高德地图，显示的是现代地名和道路。资料本身的经纬度按 WGS84 保存，显示时统一换算到高德的坐标。"
     ],
     "sourcesTitle": "资料来源"
