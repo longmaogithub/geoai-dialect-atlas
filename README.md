@@ -1,12 +1,12 @@
 # 中国方言地图
 
-同一个词，各地怎么说，从什么时候开始这么说。这张地图把汉代到近现代五个时期的方言格局，和可以逐条查证的词语记录放在一起。
+同一个词，各地怎么说，从什么时候开始这么说。这张地图把汉代到近现代 11 期（西汉、东汉、魏晋、南北朝、隋唐五代、北宋、南宋、元、明、清、近现代）的方言格局，和可以逐条查证的词语记录放在一起。
 
 [打开在线地图](https://longmaogithub.github.io/geoai-dialect-atlas/)
 
 ## 能做什么
 
-- 切换汉代、魏晋南北朝、宋代、明清和近现代五个时期，看文献记载的方言区域、城址、接触带和迁徙方向怎样变化。
+- 切换离散时间轴上的 11 期（西汉、东汉、魏晋、南北朝、隋唐五代、北宋、南宋、元、明、清、近现代），看文献记载的方言区域、城址、接触带和迁徙方向怎样变化。每一期显示的是「截至本期期末仍然存在」的全部要素；本期新增排在图例前面，此前各期延续单列一组。
 - 查一个词：输入一个概念或说法（茄子、落苏、番薯、外公），看它在哪些地方这样说、在古代怎样称呼。每条记录都写明出处，可以回到原文核对。
 - 一直放大到县、乡镇甚至村一级，看资料点的定位精度。地图上的圈越大，表示这个地点定位越粗。
 - 核对近现代方言分区：全国尺度看十个方言大区的大致范围，放大后按县显示归属。
@@ -106,11 +106,11 @@ python tests/verify_distribution.py
 python tests/verify_extras.py
 python tests/verify_dialect_focus.py
 python tests/verify_legend_select.py
-python tests/verify_time_scrub.py
+python tests/verify_periods.py
 python tests/verify_atlas_group.py
 ```
 
-截图写入 `output/map-verify/`；`--skip-slow` 跳过需要等待 12 秒的超时测试。`verify_map.py` 覆盖滚轮缩放与拖动、双指缩放与平移、三个尺度、点位与高德视野的叠加位置、资料点气泡、五个时期切换、底图署名与唯一性、断网与加载失败状态，共 43 项检查。`verify_amap.py` 用模拟 SDK 核对首次连接、空值、清除、重载、代理注入、运行时下发及唯一实例。`verify_history.py`、`verify_surveys.py`、`verify_distribution.py` 分别核对历史分期与词例、调查点覆盖清单、检索结果与地图分布，它们的期望值都由 `tests/expected.py` 从 `data/` 推出，不写死数字。`verify_extras.py` 核对深链接还原、CSV 导出与纠错反馈入口，说明见 [docs/deeplink-and-export.md](docs/deeplink-and-export.md)。`verify_dialect_focus.py` 核对县级尺度的自动加载、县级边界载入失败时的提示、图例点击聚焦与退出检索，共 4 项检查，不保存截图。`verify_legend_select.py` 核对图例的全选与反选（走与手动勾选相同的变更路径、时期切换后仍可用、禁用项不参与、窄屏可点），共 27 项检查，不保存截图。`verify_time_scrub.py` 核对连续时间轴：滑块可拖、拖动时要素集合逐帧等于按年代旁挂表推导的结果、地图容器不新增文字、不做淡化、同源区域形变与迁徙线生长，截图写到仓库外。`verify_atlas_group.py` 核对补充语料的 `atlasGroup` 口径进了界面：改判过的四个大区在筛选里出现、条数与 `tests/expected.py` 复算一致、调查点弹窗写出字表原标的大区。
+截图写入 `output/map-verify/`；`--skip-slow` 跳过需要等待 12 秒的超时测试。`verify_map.py` 覆盖滚轮缩放与拖动、双指缩放与平移、三个尺度、点位与高德视野的叠加位置、资料点气泡、离散时间轴 11 期切换、底图署名与唯一性、断网与加载失败状态，共 43 项检查。`verify_amap.py` 用模拟 SDK 核对首次连接、空值、清除、重载、代理注入、运行时下发及唯一实例。`verify_history.py`、`verify_surveys.py`、`verify_distribution.py` 分别核对历史分期与词例、调查点覆盖清单、检索结果与地图分布，它们的期望值都由 `tests/expected.py` 从 `data/` 推出，不写死数字。`verify_extras.py` 核对深链接还原、CSV 导出与纠错反馈入口，说明见 [docs/deeplink-and-export.md](docs/deeplink-and-export.md)。`verify_dialect_focus.py` 核对县级尺度的自动加载、县级边界载入失败时的提示、图例点击聚焦与退出检索，共 4 项检查，不保存截图。`verify_legend_select.py` 核对图例的全选与反选（走与手动勾选相同的变更路径、时期切换后仍可用、禁用项不参与、窄屏可点），共 27 项检查，不保存截图。`verify_periods.py` 核对离散时间轴：`#timeline` 恰好 11 个带 `data-period` 的按钮、没有滑块、点每一期后地图上显示的要素集合等于 `data/historical-periods.js` 推导的累积结果、「本期新增」的两组图例列表（`#legend` 与 `#legendPoints`）与「此前各期延续」分组的条目数、空档期画面与上一期相同、图例条目能定位、`period=` 与 `era=` 深链接还原、`atlasMap.period / periodId / periods / setPeriod / setEra` 行为，截图写到仓库外。`verify_atlas_group.py` 核对补充语料的 `atlasGroup` 口径进了界面：改判过的四个大区在筛选里出现、条数与 `tests/expected.py` 复算一致、调查点弹窗写出字表原标的大区。
 
 ## 后台
 

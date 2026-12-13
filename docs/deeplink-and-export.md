@@ -7,21 +7,23 @@
 `deeplink.js` 把当前视图写进地址栏的 hash，并在打开带参数的链接时还原。
 
 ```
-#era=汉代&lat=34.261&lon=108.9423&x=12.5&sel=history:han-changan
+#period=xihan&lat=34.261&lon=108.9423&x=12.5&sel=history:han-changan
 ```
 
 | 参数 | 含义 | 取值 |
 | --- | --- | --- |
-| `era` | 时期名 | 与 `data/atlas-data.js` 的时期同名：汉代、魏晋南北朝、宋代、明清、近现代 |
+| `period` | 期次 | `data/historical-periods.js` 的期次 `id`（`xihan`、`donghan`、`weijin`、`nanbeichao`、`suitang`、`beisong`、`nansong`、`yuan`、`ming`、`qing`、`modern`）或期次名（西汉、东汉、魏晋、南北朝、隋唐五代、北宋、南宋、元、明、清、近现代） |
+| `era` | 大时期名（兼容旧链接） | 与 `data/atlas-data.js` 的时期同名：汉代、魏晋南北朝、宋代、明清、近现代；还原到该大时期的最后一期，与 `atlasMap.setEra(index)` 同口径 |
 | `lat`、`lon` | 地图中心纬度、经度 | 十进制度，最多 4 位小数 |
 | `x` | 放大倍数 | 1–100000，口径同左上角输入框（1 倍为全国视图），不存 Leaflet 的 zoom level |
 | `sel` | 选中的要素 | `history:文献要素ID`（`data.eras[].records[].id`）、`point:调查点ID`（地点 id）、`dialect:方言节点或县级单元ID`（`g:大区` 或 `d:省:市:县`） |
 
+- 地址栏只写 `period=<id>`；旧链接的 `era=` 仍能还原，两者同时出现时 `period=` 优先。
 - 参数值只转义 `& = + # %` 和空白，中文与冒号保持原样，地址栏里能直接读、能手改。
-- 缺参数时该项不还原；参数非法（例如 `x=0`、未知时期）时忽略该项，其余照常还原。
-- 还原顺序固定为时期 → 选中要素 → 中心与倍数，避免选中要素自带的自动缩放盖掉分享时的视图。
+- 缺参数时该项不还原；参数非法（例如 `x=0`、未知期次或未知大时期）时忽略该项，其余照常还原。
+- 还原顺序固定为期次 → 选中要素 → 中心与倍数，避免选中要素自带的自动缩放盖掉分享时的视图。
 - 调查点要等语料载入后才出现，选中项最多重试约 10 秒；仍找不到就放弃选中，只还原视图。
-- 用户操作地图（平移、缩放、切换时期、点选要素、关闭气泡）后以 `history.replaceState` 更新地址栏，不新增历史记录。
+- 用户操作地图（平移、缩放、切换期次、点选要素、关闭气泡）后以 `history.replaceState` 更新地址栏，不新增历史记录。
 - 图层面板不再提供「复制链接」按钮：地址栏始终是当前视图的完整链接，读者直接复制地址栏即可。
 
 **为什么用 hash 而不是 query**：站点是无构建的静态站，GitHub Pages 按路径直接返回文件。query 会随请求发给服务器和各级缓存，hash 只在浏览器里解析，镜像站、离线副本、本地直接打开文件都不丢参数；`replaceState` 改 hash 也不产生历史记录、不触发跳转。
@@ -71,9 +73,11 @@ https://github.com/{feedback.repo}/issues/new?title={标题}&body={正文}
 | `search.exportCsv.headers.*` | CSV 13 个表头的中文名，键与 `app.js` 的 `CSV_COLUMNS` 一一对应 |
 | `feedback.repo` | 反馈链接指向的 GitHub 仓库（`owner/name` 或完整地址） |
 | `feedback.label`、`feedback.title`、`feedback.body` | 入口文案与 Issue 标题、正文模板 |
+| `map.inheritedGroupLabel` | 图例「此前各期延续」分组的标题，键与 `server/app/copy_schema.py` 的 `STRING_KEYS` 一致 |
 
 缺少其中任何一个键时，对应入口不显示，页面其余功能不受影响。
 
 ## 5. 校验脚本
 
 `tests/verify_extras.py` 用 Playwright 逐项核对上面三项功能（`C:\Python\python.exe tests/verify_extras.py`）。
+`tests/verify_periods.py` 另行核对离散时间轴本身：11 个 `data-period` 按钮、`period=` 与 `era=` 两条还原路径、`atlasMap.period / periodId / periods / setPeriod / setEra` 的行为。

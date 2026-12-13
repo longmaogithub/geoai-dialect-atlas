@@ -11,8 +11,10 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import unicodedata
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from urllib.parse import quote
 
@@ -288,6 +290,50 @@ def survey_place_ids(payload: dict) -> set:
     }
 
 
+def _to_fixed(value: float, digits: int = 6) -> str:
+    """与 JS 的 Number.prototype.toFixed 相同的四舍五入，用来拼合并用的键。"""
+    quantum = Decimal(1).scaleb(-digits)
+    return str(Decimal(repr(float(value))).quantize(quantum, rounding=ROUND_HALF_UP))
+
+
+def survey_markers(payload: dict) -> list:
+    """地图上的调查点标记：同名同坐标的地点合成一个标记。
+
+    map.js 的 buildPoints 按「显示名 + 6 位小数的经纬度」去重，先出现的那条当主 id，
+    其余地点 id 留在 data-place-ids 里。数据坐标本身不动。
+    """
+    order: list = []
+    index: dict = {}
+    for place in payload["places"]:
+        if place.get("kind", "survey") != "survey":
+            continue
+        if place.get("longitude") is None or place.get("latitude") is None:
+            continue
+        longitude = float(place["longitude"])
+        latitude = float(place["latitude"])
+        if not (math.isfinite(longitude) and math.isfinite(latitude)):
+            continue
+        key = f"{place.get('name')}|{_to_fixed(latitude)}|{_to_fixed(longitude)}"
+        if key in index:
+            index[key]["placeIds"].append(place["id"])
+            continue
+        marker = {
+            "id": place["id"],
+            "placeIds": [place["id"]],
+            "name": place.get("name") or "",
+            "longitude": longitude,
+            "latitude": latitude,
+        }
+        index[key] = marker
+        order.append(marker)
+    return order
+
+
+def modern_links() -> dict:
+    """data/historical-modern-links.js 的 records：按记录 id 给出「今多属」旁注。"""
+    return load_js_object("historical-modern-links.js")["records"]
+
+
 class Index:
     """lexicon-search.js 的 createIndex/search/distribution 的等价实现。"""
 
@@ -449,9 +495,17 @@ class Index:
         return ""
 
     def search(self, query: str = "", era: str = "", group: str = "", area: str = "",
-               place_id: str = "", source_id: str = "") -> list:
+               place_id: str = "", source_id="") -> list:
         terms = [term for term in _normalize(query).split() if term]
-        filtered = bool(era or group or area or place_id or source_id)
+        # 来源：传字符串是按单个来源筛；传一组 id 是按这一组的并集筛（同名书合并成一项），
+        # 空序列等于没筛。规则与 lexicon-search.js 的 search 相同。
+        if isinstance(source_id, str):
+            source_ids = None
+            single_source = source_id
+        else:
+            source_ids = {value for value in source_id if value} or None
+            single_source = ""
+        filtered = bool(era or group or area or place_id or single_source or source_ids)
         tools = self.pinyin_tools
         results = []
         for record in self.records:
@@ -463,7 +517,10 @@ class Index:
                 continue
             if place_id and record["placeId"] != place_id:
                 continue
-            if source_id and record["sourceId"] != source_id:
+            if source_ids is not None:
+                if record["sourceId"] not in source_ids:
+                    continue
+            elif single_source and record["sourceId"] != single_source:
                 continue
             if record["entry"] == "character":
                 # 字音只在检索词等于字形、或读者已经筛过一遍时出现。
@@ -526,7 +583,10 @@ def summarize(records: list) -> dict:
 
 
 def era_expectations() -> list:
-    """每个时期的图例条目、区域图形和当期资料点数量。"""
+    """每个大时期的图例条目、区域图形和当期资料点数量。
+
+    检索筛选（#eraFilter）和旧深链接仍按这五个大时期；地图时间轴按 11 期，见 period_expectations()。
+    """
     data = atlas_data()
     atlas = dialect_atlas()
     rows = []
@@ -543,6 +603,49 @@ def era_expectations() -> list:
             "migrations": sum(1 for record in records if record.get("kind") == "migration" and record.get("coordinates")),
             "belts": sum(1 for record in records if record.get("kind") == "contact" and record.get("coordinates")),
             "dialectRanges": len(atlas["ranges"]["features"]) if not records else 0,
+        })
+    return rows
+
+
+def historical_periods() -> dict:
+    """离散时间轴的 11 期旁挂表（data/historical-periods.js）。
+
+    own = 出现年落在本期的记录；visible = 截至本期期末仍显示的记录（累积）。
+    """
+    return load_js_object("historical-periods.js")
+
+
+def period_expectations() -> list:
+    """11 期里每一期的图例条目与图形数量。
+
+    本期图例（#legend / #legendPoints）只放 own；「此前各期延续」（#legendInherited）
+    放 visible - own。近现代期不画历史要素，图形数量按方言分区计。
+    """
+    data = atlas_data()
+    atlas = dialect_atlas()
+    records = {item["id"]: item for era in data["eras"] for item in era.get("records") or []}
+    rows = []
+    for period in historical_periods()["periods"]:
+        own = [records[rid] for rid in period["own"]]
+        visible = [records[rid] for rid in period["visible"]]
+        drawn = [record for record in visible if record.get("coordinates")]
+        modern = period["name"] == MODERN_ERA
+        rows.append({
+            "id": period["id"],
+            "name": period["name"],
+            "years": period["years"],
+            "eraName": period["eraName"],
+            "gap": period["gap"],
+            "own": len(own),
+            "ownLegend": sum(1 for record in own if record["kind"] == "region"),
+            "ownPoints": sum(1 for record in own if record["kind"] != "region"),
+            "inherited": len(period["visible"]) - len(period["own"]),
+            "visible": len(period["visible"]),
+            "regions": sum(1 for record in drawn if record["kind"] == "region"),
+            "sites": sum(1 for record in drawn if record["kind"] == "site"),
+            "belts": sum(1 for record in drawn if record["kind"] == "contact"),
+            "migrations": sum(1 for record in drawn if record["kind"] == "migration"),
+            "dialectRanges": len(atlas["ranges"]["features"]) if modern else 0,
         })
     return rows
 

@@ -198,6 +198,9 @@ button { font: inherit; }
 .layer-name:hover, .layer-name:focus-visible { background: #f6f1e7; border-color: var(--line); }
 .layer-item.is-selected .layer-name { background: #f4e5da; border-color: rgba(199, 107, 75, 0.35); }
 .layer-name-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 带「今多属」括注的图例条目允许换行，括注不会被省略号截掉。 */
+.layer-name-text.has-note { overflow: visible; text-overflow: clip; white-space: normal; }
+.legend-modern-link { color: var(--muted); font-size: 11px; }
 .legend-swatch { flex: none; width: 10px; height: 10px; border-radius: 3px; }
 .layer-name .legend-swatch.point-survey { border-radius: 50%; background: #fffaf0; border: 2px solid var(--coral); }
 .layer-name .legend-swatch.history-site { border-radius: 50%; background: transparent; border: 2px dashed #7b594d; }
@@ -251,7 +254,7 @@ button { font: inherit; }
 }
 .timeline {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(11, minmax(0, 1fr));
   gap: 6px;
   padding: 6px 14px 11px;
 }
@@ -265,43 +268,13 @@ button { font: inherit; }
   text-align: left;
   cursor: pointer;
 }
-.timeline button strong, .timeline button span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.timeline button strong, .timeline button span, .timeline button em { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .timeline button strong { color: #fff; font-family: SimSun, "Songti SC", serif; font-size: 15px; }
 .timeline button span { margin-top: 2px; font-size: 10px; }
+.timeline button em { margin-top: 2px; color: #f2c5af; font-size: 10px; font-style: normal; }
 .timeline button:hover { background: rgba(255, 255, 255, 0.14); }
 .timeline button.active { background: #f4e5da; border-color: rgba(199, 107, 75, 0.45); }
-.timeline button.active strong, .timeline button.active span { color: var(--ink); }
-
-/* 连续时间轴：滑块横跨五个时期按钮，上面的刻度是各时期的起始年 */
-.time-scrub {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-.time-track { position: relative; flex: 1 1 auto; min-width: 0; }
-.time-slider {
-  display: block;
-  width: 100%;
-  height: 20px;
-  margin: 0;
-  background: transparent;
-  accent-color: #f4e5da;
-  cursor: ew-resize;
-}
-.time-slider:disabled { cursor: not-allowed; opacity: 0.45; }
-.time-ticks { position: absolute; left: 8px; right: 8px; top: 50%; height: 0; pointer-events: none; }
-.time-ticks i { position: absolute; top: -8px; width: 1px; height: 16px; background: rgba(244, 229, 218, 0.45); }
-.time-readout {
-  flex: 0 0 auto;
-  min-width: 4.6em;
-  color: #f8f2e8;
-  font-size: 12px;
-  line-height: 1;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
+.timeline button.active strong, .timeline button.active span, .timeline button.active em { color: var(--ink); }
 
 /* 检索结果条 */
 #resultBar {
@@ -485,6 +458,23 @@ button { font: inherit; }
   font-weight: 700;
   text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff;
 }
+/* 区域名下面的一行「今多属」：字号小一档、最宽 14 个字，超出才换行，不把地图挤坏。
+   width: max-content 让这一行按自己的内容定宽，气泡不会因为区域名窄就把它折断；
+   overflow-wrap 用 break-word（不改固有宽度），超长标注仍能在 14em 处换行。 */
+.leaflet-tooltip.region-label .map-label-name { display: block; }
+.leaflet-tooltip.region-label .map-label-modern {
+  display: block;
+  width: max-content;
+  max-width: 14em;
+  margin-top: 1px;
+  color: #3d5a56;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
 .leaflet-tooltip.map-note {
   padding: 0;
   color: #344b47;
@@ -591,6 +581,9 @@ button { font: inherit; }
 .popup-meta { display: grid; grid-template-columns: 38px 1fr; gap: 3px 8px; margin: 0 0 10px; }
 .popup-meta dt { color: var(--muted); }
 .popup-meta dd { margin: 0; }
+/* 气泡里的「今多属」一行：只写今日构成，不加任何解释句。 */
+.popup-meta dd.history-modern-link { color: #1d302e; font-weight: 700; }
+.popup-meta dd.history-modern-link--b { font-weight: 400; }
 .popup-meta dd p { margin: 0 0 3px; }
 .popup-meta a { color: var(--green); text-decoration: underline; }
 .history-card .popup-meta a { display: block; margin-bottom: 4px; line-height: 1.45; }
@@ -658,7 +651,7 @@ button { font: inherit; }
   outline: 0;
 }
 /* 调查地三级联动：省 → 市 → 区县。选到区县等于选中这个调查地。 */
-.place-cascade-hint { margin: 0; color: #b7c4c0; font-size: 12px; line-height: 1.6; }
+.search-hint { margin: 8px 0 0; color: #b7c4c0; font-size: 12px; line-height: 1.6; }
 .search-controls .place-cascade label { margin-top: 14px; }
 .search-controls select[disabled] { color: #9fb0ab; background: #1d3936; cursor: not-allowed; }
 #placeReset {
@@ -874,6 +867,10 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .lexicon-workspace { grid-template-columns: 260px minmax(0, 1fr); }
   .search-results { grid-template-columns: 1fr; }
   .lexicon-heading { grid-template-columns: 1fr; gap: 16px; }
+  /* 十一期按钮在中屏换行成两排，名称不再被挤掉。 */
+  .timeline { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .timeline button { padding: 6px 6px; }
+  .timeline button strong { font-size: 14px; }
 }
 
 @media (max-width: 720px) {
@@ -895,13 +892,10 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .map-shell.panel-collapsed .layer-panel-toggle { padding: 8px 11px; }
   .era-card { grid-template-columns: auto minmax(0, 1fr); padding: 7px 12px 3px; }
   .era-summary { grid-column: 1 / -1; -webkit-line-clamp: 2; }
-  .timeline { gap: 4px; padding: 5px 10px 9px; }
-  .timeline button { padding: 6px 4px; text-align: center; }
-  .timeline button strong { font-size: 13px; }
+  .timeline { gap: 4px; padding: 5px 10px 9px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .timeline button { padding: 6px 2px; text-align: center; }
+  .timeline button strong { font-size: 12px; }
   .timeline button span { display: none; }
-  .time-scrub { gap: 6px; }
-  .time-slider { height: 24px; }
-  .time-readout { min-width: 4.2em; font-size: 11px; }
   .map-caption { right: 10px; bottom: calc(var(--bar-h) + 30px); }
   .basemap-status { left: 10px; right: 10px; max-width: none; bottom: calc(var(--bar-h) + 62px); }
   .atlas-map .leaflet-bottom.leaflet-left { left: 6px; }

@@ -133,11 +133,15 @@ function backToResults() {
 }
 
 function addOption(select, value, text) {
-  // 「来源」筛选项按历史文献/近现代语料分成两个 optgroup，这里要同时兼容 select 与 optgroup。
+  // 「来源」筛选项已经平铺成一层；这里仍然兼容 select 与 optgroup 两种容器。
   const options = select.options ? [...select.options] : [...select.children].filter(node => node.tagName === "OPTION");
   if (options.some(option => option.value === value)) return;
   select.append(new Option(text, value));
 }
+
+/* 「来源」下拉：同一部书按卷/条拆成多个 sourceId，选项只留一项，value 取这一组里的第一个 id，
+   选中时按整组 id 的并集筛选。历史文献在前、近现代补充语料在后，不再分小标题。 */
+let sourceOptionGroups = new Map();
 
 /* 筛选项可以重复调用：扩展语料到达后只补新的选项，读者已有的选择不动。 */
 function populateSearchFilters(places, sources) {
@@ -150,26 +154,27 @@ function populateSearchFilters(places, sources) {
     ? fill(copyText("search.placeOption", "{name}（{province}）"), { name: place.name, province: place.province })
     : place.name));
   const sourceFilter = document.getElementById("sourceFilter");
-  const group = (key, label) => {
-    let node = sourceFilter.querySelector(`optgroup[data-group="${key}"]`);
-    if (!node) {
-      node = document.createElement("optgroup");
-      node.dataset.group = key;
-      node.label = label;
-      sourceFilter.append(node);
-    }
-    return node;
-  };
-  const works = group("historical", copyText("search.historicalWorksLabel", "历史文献"));
-  const modern = group("modern", copyText("search.modernWorksLabel", "近现代补充语料"));
   // 只有真正带记录的来源进「来源」筛选项；只提供调查点坐标的专著在地图气泡里列出。
   const withRecords = new Set(lexiconIndex.records.map(record => record.sourceId));
-  for (const [key, source] of Object.entries(sources)) {
-    if (source.modern) {
-      if (withRecords.has(key)) addOption(modern, key, source.name);
-    } else if (source.locator) {
-      addOption(works, key, source.name);
+  // 按书名归并：同名的一组 sourceId 共用一个选项。两遍遍历保证历史文献在前、近现代在后。
+  const groups = new Map();
+  for (const modern of [false, true]) {
+    for (const [key, source] of Object.entries(sources)) {
+      if (Boolean(source.modern) !== modern) continue;
+      if (modern ? !withRecords.has(key) : !source.locator) continue;
+      const ids = groups.get(source.name);
+      if (ids) ids.push(key);
+      else groups.set(source.name, [key]);
     }
+  }
+  sourceOptionGroups = new Map();
+  for (const [name, ids] of groups) {
+    // 近现代项写成「机构或作者《书名》（年份）」：年份只加在下拉文案里，数据 name 不带年份，
+    // 记录卡片另有「{年份} 年出版」一行，不重复。
+    const source = sources[ids[0]] || {};
+    const label = source.modern && source.publishedYear ? `${name}（${source.publishedYear}）` : name;
+    addOption(sourceFilter, ids[0], label);
+    sourceOptionGroups.set(ids[0], ids);
   }
   renderQuickWords(copyQuickWords.length ? copyQuickWords : lexiconIndex.examples);
   renderPlaceCascade(places, sources);
@@ -215,18 +220,20 @@ function buildPlaceTree(places) {
   return tree;
 }
 
-/* 只清掉动态补进去的选项，第一个「全部…」占位项连同它的 data-copy 保留。 */
-function clearSelectOptions(select) {
-  const first = select.options[0];
+/* 只清掉动态补进去的选项。省份保留第一个「全部省份」占位项连同它的 data-copy；
+   城市和区县没有占位项，选中之前一律留空，避免第一项被浏览器自动选中后看着像已经筛选。 */
+function clearSelectOptions(select, keepPlaceholder = false) {
+  const first = keepPlaceholder ? select.options[0] : null;
   [...select.children].forEach(node => { if (node !== first) node.remove(); });
-  select.value = "";
+  if (keepPlaceholder) select.value = "";
+  else select.selectedIndex = -1;
 }
 
 function renderPlaceProvinces() {
   const select = document.getElementById("provinceFilter");
   if (!select || !placeTree) return;
   const current = select.value;
-  clearSelectOptions(select);
+  clearSelectOptions(select, true);
   for (const province of sortByName(placeTree.keys())) select.append(new Option(province, province));
   select.value = placeTree.has(current) ? current : "";
 }
@@ -239,6 +246,8 @@ function renderPlaceCities() {
   clearSelectOptions(select);
   select.disabled = !cities;
   if (cities) for (const city of sortByName(cities.keys())) select.append(new Option(city, city));
+  // 追加选项会让浏览器选中第一项，这里再清一次，保持「没选就是没选」。
+  select.selectedIndex = -1;
 }
 
 /* 同一座城市里出现同名调查地（不同调查来源各记一个点）时，用来源出版年份区分，
@@ -271,6 +280,7 @@ function renderPlaceCounties() {
     for (const place of places) group.append(new Option(placeOptionLabel(place, times.get(place.name) > 1), place.id));
     select.append(group);
   }
+  select.selectedIndex = -1;
 }
 
 /* 选中调查地：仍然写 #placeFilter 并派发 change，取值语义和后台逻辑都不变。
@@ -287,6 +297,48 @@ function applyPlaceFilter(placeId) {
   } finally {
     cascadeDriving = false;
   }
+}
+
+/* 改动省或市时，调查地的选择要作废：范围已经变了，再留着某个具体调查点会和新的范围打架。
+   这里只改值不派发 change，重画交给调用方，免得一次操作渲染两遍。 */
+function clearPlaceSelection() {
+  const placeFilter = document.getElementById("placeFilter");
+  if (!placeFilter.value) return;
+  cascadeDriving = true;
+  try {
+    placeFilter.value = "";
+  } finally {
+    cascadeDriving = false;
+  }
+}
+
+/* 省、市本身也是筛选条件：选到省就按全省的调查点筛，选到市就按全市的调查点筛，
+   选到调查地仍按这一个点筛。返回 null 表示没有范围筛选（单个调查地由 placeId 负责）。 */
+function placeScopeIds() {
+  if (document.getElementById("placeFilter").value) return null;
+  if (!placeTree) return null;
+  const province = document.getElementById("provinceFilter").value;
+  if (!province || !placeTree.has(province)) return null;
+  const cities = placeTree.get(province);
+  const city = document.getElementById("cityFilter").value;
+  const scoped = city && cities.has(city) ? [cities.get(city)] : [...cities.values()];
+  const ids = [];
+  for (const counties of scoped) {
+    for (const list of counties.values()) for (const place of list) ids.push(place.id);
+  }
+  return ids;
+}
+
+/* 结果栏里显示的范围名：选中调查地时显示调查地名，否则显示省、市。 */
+function placeScopeTags() {
+  const placeFilter = document.getElementById("placeFilter");
+  if (placeFilter.value) {
+    const option = placeFilter.selectedOptions[0];
+    return [option ? option.text : placeFilter.value];
+  }
+  const province = document.getElementById("provinceFilter").value;
+  const city = document.getElementById("cityFilter").value;
+  return [province, city].filter(Boolean);
 }
 
 /* 调查地被别处改写时（覆盖清单、地图气泡、深链接），三级联动跟着回到对应的省、市、区县。 */
@@ -327,6 +379,20 @@ function renderPlaceCascade(places, sources) {
   cascade.hidden = false;
   renderPlaceProvinces();
   syncPlaceCascade();
+  // 扩展语料晚到时不要把读者刚选好的省、市清掉：没有选中调查地就沿用原来的选择。
+  const provinceSelect = document.getElementById("provinceFilter");
+  const citySelect = document.getElementById("cityFilter");
+  const province = provinceSelect ? provinceSelect.value : "";
+  const city = citySelect ? citySelect.value : "";
+  if (!placeFilter.value && placeTree.has(province)) {
+    provinceSelect.value = province;
+    renderPlaceCities();
+    const cities = placeTree.get(province);
+    if (cities && cities.has(city)) {
+      citySelect.value = city;
+      renderPlaceCounties();
+    }
+  }
 }
 
 function renderProvenance() {
@@ -361,8 +427,8 @@ function selectSurvey({placeId = "", region = ""}) {
   document.getElementById("dialectFilter").value = region;
   document.getElementById("placeFilter").value = placeId;
   document.getElementById("sourceFilter").value = "";
-  renderSearchResults();
   syncPlaceCascade();
+  renderSearchResults();
   document.getElementById("lexiconWorkspace").scrollIntoView({block: "start"});
 }
 
@@ -451,10 +517,10 @@ function renderCoverage() {
     if (after.places.includes("Guilin")) line(copyText("search.coverageGuilin", "桂林的调查点按 Pinghua 归入平话。"));
     if (node.id.includes(":mandarin")) line(copyText("search.coverageMandarin", "官话按通行范围细分，完整清单里列出了参考行号。"));
   }
-  line(copyText("search.coverageFootnote", "同一个地点的多个词、多个来源合在一起算一个调查点。调查点只代表这个地点，不代表整个省区。"));
+  line(copyText("search.coverageFootnote", "同一个地点的多个词、多个来源合在一起算一个调查点。调查点只代表这个地点。"));
   const ext = lexiconIndex.meta && lexiconIndex.meta.ext;
   if (ext) {
-    line(fill(copyText("search.coverageExtNote", "另有 {points} 个近现代补充语料调查点只在地图和检索里，不计入这份清单。"), { points: ext.places }));
+    line(fill(copyText("search.coverageExtNote", "另有 {points} 个近现代补充语料调查点只在地图和检索里。"), { points: ext.places }));
   }
 }
 
@@ -751,10 +817,13 @@ function renderSearchResults() {
   const group = document.getElementById("dialectFilter").value;
   const placeId = document.getElementById("placeFilter").value;
   const sourceId = document.getElementById("sourceFilter").value;
+  // 选中的是合并后的一项：按这一组 sourceId 的并集筛；静态的单个来源仍是原来的单 id。
+  const sourceFilter = sourceId ? (sourceOptionGroups.get(sourceId) || [sourceId]) : sourceId;
+  const placeIds = placeScopeIds();
   const region = group.startsWith("a:") ? {area: group.split(":")[2]} : {group};
-  currentSearchResults = LexiconSearch.search(lexiconIndex, { query, era, placeId, sourceId, ...region });
+  currentSearchResults = LexiconSearch.search(lexiconIndex, { query, era, placeId, placeIds, sourceId: sourceFilter, ...region });
   resetSearchPage(0);
-  const active = Boolean(query || era || group || placeId || sourceId);
+  const active = Boolean(query || era || group || placeId || placeIds || sourceId);
   distribution = active ? LexiconSearch.distribution(currentSearchResults, window.ATLAS_DATA?.eras || []) : null;
   document.getElementById("resultLink").hidden = !active;
   if (active) {
@@ -763,9 +832,12 @@ function renderSearchResults() {
       { total, points, regions, unmapped: unmapped.size });
     document.getElementById("resultCounts").textContent = count;
     document.getElementById("resultSummary").textContent = count + copyText("search.resultCountsNote", "同一个地点的多条记录合在一起显示。");
-    const tags = ["eraFilter", "dialectFilter", "placeFilter", "sourceFilter"]
-      .map(id => document.getElementById(id)).filter(node => node.value)
-      .map(node => node.selectedOptions[0].text);
+    const pick = id => {
+      const node = document.getElementById(id);
+      const option = node && node.value ? node.selectedOptions[0] : null;
+      return option ? option.text : "";
+    };
+    const tags = [pick("eraFilter"), pick("dialectFilter"), ...placeScopeTags(), pick("sourceFilter")].filter(Boolean);
     document.getElementById("resultQuery").textContent = [query && `“${query}”`, ...tags].filter(Boolean).join("，");
     document.getElementById("showDistribution").hidden = !distribution.groups.size || !window.atlasMap?.map;
   }
@@ -857,25 +929,29 @@ document.getElementById("wordSearch").addEventListener("input", renderSearchResu
 document.getElementById("eraFilter").addEventListener("change", renderSearchResults);
 document.getElementById("dialectFilter").addEventListener("change", renderSearchResults);
 document.getElementById("placeFilter").addEventListener("change", () => {
-  renderSearchResults();
+  // 先让三级联动回到与调查地一致的位置，再重画：省、市也是筛选条件，顺序反了会按旧范围筛一遍。
   if (!cascadeDriving) syncPlaceCascade();
+  renderSearchResults();
 });
 document.getElementById("sourceFilter").addEventListener("change", renderSearchResults);
 document.getElementById("provinceFilter").addEventListener("change", () => {
   renderPlaceCities();
   renderPlaceCounties();
-  applyPlaceFilter("");
+  clearPlaceSelection();
+  renderSearchResults();
 });
 document.getElementById("cityFilter").addEventListener("change", () => {
   renderPlaceCounties();
-  applyPlaceFilter("");
+  clearPlaceSelection();
+  renderSearchResults();
 });
 document.getElementById("countyFilter").addEventListener("change", event => applyPlaceFilter(event.target.value));
 document.getElementById("placeReset").addEventListener("click", () => {
   document.getElementById("provinceFilter").value = "";
   renderPlaceCities();
   renderPlaceCounties();
-  applyPlaceFilter("");
+  clearPlaceSelection();
+  renderSearchResults();
 });
 document.addEventListener("survey-place", event => selectSurvey(event.detail));
 document.getElementById("clearSearch").addEventListener("click", () => {
@@ -884,8 +960,8 @@ document.getElementById("clearSearch").addEventListener("click", () => {
   document.getElementById("dialectFilter").value = "";
   document.getElementById("placeFilter").value = "";
   document.getElementById("sourceFilter").value = "";
-  renderSearchResults();
   syncPlaceCascade();
+  renderSearchResults();
 });
 document.getElementById("loadMore").addEventListener("click", () => appendSearchResults());
 document.getElementById("loadEarlier").addEventListener("click", () => appendSearchResults(true));

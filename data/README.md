@@ -2,7 +2,9 @@
 
 | 文件 | 生成方式 | 内容 |
 | --- | --- | --- |
-| `atlas-data.js` | 手工维护 + `python analysis/merge_historical_ext.py` | 地图叠加层：五个时期、方言区域、接触带、迁徙线、证据点；历史四期共 163 条要素、107 个来源 |
+| `atlas-data.js` | 手工维护 + `python analysis/merge_historical_ext.py` | 地图叠加层：五个大时期、方言区域、接触带、迁徙线、证据点；历史四期共 163 条要素、107 个来源 |
+| `historical-periods.js` | `python analysis/build_historical_periods.py` | 离散时间轴的 11 期分期表：每期 `own`（本期新增）与 `visible`（截至本期期末仍显示，累积）、所属大时期 `eraId`/`eraName`、`gap`（空档期）、`summary`；`records` 给出每条记录的出现年、退场年与所属期。说明见 [docs/historical-periods.md](../docs/historical-periods.md) |
+| `historical-years.js` | `python analysis/build_historical_years.py` | 年代旁挂表：每条历史记录的出现年、到达年与同源替换关系（`lineage`），分期脚本据此切分 11 期 |
 | `historical-ext-han-weijin.json`、`historical-ext-song-mingqing.json`、`historical-ext-mingqing.json` | 按文献逐条整理 | 历史扩充数据，结构见 [工单附录](../docs/work-order-2026-12.md)；由 `analysis/merge_historical_ext.py` 幂等合并进 `atlas-data.js` 与 `historical-lexicon.json` |
 | `survey-corpus-ext.json` | 按来源逐条整理 + `python analysis/build_survey_corpus_ext.py`（MCPDict 字表部分） | 近现代补充语料：58 个来源、458 个调查点、12,207 条记录，见 [来源清单](../docs/sources-modern.md) 与 [ADR 0010](../docs/adr/0010-survey-corpus-ext.md) |
 | `site-copy.json` | 手工维护，后台可改 | 站点文案与图例说明；`extensions` 列出站点额外载入的语料文件 |
@@ -35,7 +37,7 @@
 | 字段 | 说明 |
 | --- | --- |
 | `meta` | `title`、`generatedBy`、上游版本与 DOI、许可、原始著录、调查年代、出版年份、`counts`（概念、地点、记录数）和 `examples`（侧栏常用概念） |
-| `eras` | 五个时期的名称，顺序即时间顺序 |
+| `eras` | 检索「时代」筛选用的五个大时期名称，顺序即时间顺序；地图时间轴的 11 期见 `historical-periods.js` |
 | `concepts` | 概念表：`id`、`number`、`name`（检索用名）、`gloss`（上游释义）、`english`、`pinyin`、`pinyinKey`，可选 `aliases` |
 | `places` | 地点表：`id`、`name`（简体显示名）、`nameUpstream`（上游写法）、`group`（方言分区或历史层）、`groupUpstream`（上游分区标签）、`longitude`、`latitude`、`kind`（`survey` 或 `historical`），经纬度用于调查点。文献区域以 `id` 关联历史图层，保留 `nameUpstream` 原称和 `precision`，范围待考标 `unlocated` |
 | `sources` | 出处表：现代调查和历史著作分别建键，含 `name`、`url`、`edition`。调查另有 `surveyPeriod`、`publishedYear`、`license`，文献含篇卷 `locator` 和可选的对读本 `parallels` |
@@ -89,6 +91,8 @@ python analysis/build_surveys.py          # 生成补充词表和覆盖清单，
 python analysis/build_surveys.py --check
 python analysis/build_pinyin.py --check        # 核对拼音索引是否与源数据一致（机器上没有 pypinyin 时只核对结构）
 python analysis/build_place_admin.py --check   # 核对调查地行政区划旁挂表是否与源数据一致
+python analysis/build_historical_periods.py          # 按出现年重新切分 11 期，写出 data/historical-periods.js
+python analysis/build_historical_periods.py --check  # 只核对已提交分期表是否与 atlas-data.js、historical-years.js 一致
 python analysis/build_survey_corpus_ext.py          # 按 data/upstream/mcpdict/ 重建扩充语料里 MCPDict 字表部分（幂等）
 python analysis/build_survey_corpus_ext.py --check  # 只核对已提交产物与固定副本是否逐字节一致，不联网
 ```
