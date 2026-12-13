@@ -15,6 +15,9 @@ commit 的归档，也可以传入本地 zip：
 
     python analysis/build_dialect_regions.py --datav-zip /path/ChinaGeoJson.zip
     python analysis/build_dialect_regions.py --check     # 只核对已提交产物
+
+重建时用归档里全部行政多边形的并集做陆地掩膜，把示意范围裁回中国陆地（去掉
+海面与国界外的部分）；``--check`` 离线核对不读归档，因此只核对范围数量。
 """
 
 from __future__ import annotations
@@ -62,6 +65,8 @@ REPORT_MD = DOCS / "language-atlas-import-report.md"
 BUILD_DATE = "2026-12-12"
 COUNTY_TOLERANCE = 0.008  # 约 0.9 km；局部图在 z7+ 显示，足够表达县级轮廓
 RANGE_TOLERANCE = 0.02
+# 范围按陆地掩膜裁掉海面之后，低于该面积的碎片（岛礁、沿岸碎屑）不再保留。
+LAND_MASK_MIN_PART = 5e-4  # 平方度，约 5 km²
 
 LEVELS = [
     ("group", "方言大区", "大区"),
@@ -573,6 +578,58 @@ def build_county_geometry(units: list[Unit]) -> tuple[dict, dict]:
     return {"type": "FeatureCollection", "features": features}, {"skipped": skipped, "summaries": summaries}
 
 
+# ---------- 陆地掩膜：把范围裁回中国陆地 ----------
+
+def build_land_mask(features: dict[int, dict]):
+    """全国陆地掩膜：归档里全部行政多边形转 WGS84 后取并集，只保留各部件的外环。
+
+    县界之间有极细的缝（GCJ-02 → WGS84 逐点换算后，共享边界上顶点数不同的相邻县
+    会留下宽约 1 m 的缝；实测约 3 万个细长孔，合计约 0.004 平方度）。直接用带孔的
+    并集裁剪会在范围内部留下裂缝，所以这里只取外环把缝补上。
+    """
+    shapes = []
+    for feature in features.values():
+        try:
+            geom = transform_geometry(feature["geometry"])
+        except Exception:  # noqa: BLE001 - 单个几何失败不应中断全量构建
+            continue
+        if geom.is_empty:
+            continue
+        shapes.append(geom)
+    if not shapes:
+        raise SystemExit("归档中没有可用于陆地掩膜的多边形")
+    merged = unary_union(shapes)
+    if not merged.is_valid:
+        merged = merged.buffer(0)
+    parts = [
+        Polygon(poly.exterior)
+        for poly in getattr(merged, "geoms", [merged])
+        if not poly.is_empty and poly.geom_type == "Polygon"
+    ]
+    if not parts:
+        raise SystemExit("陆地掩膜为空")
+    land = unary_union(parts)
+    if not land.is_valid:
+        land = land.buffer(0)
+    return land
+
+
+def clip_to_land(geom, land, min_part: float = LAND_MASK_MIN_PART):
+    """用陆地掩膜裁掉范围里落在海面（以及国界外）的部分，内陆轮廓保持不变。"""
+    clipped = geom.intersection(land)
+    if not clipped.is_valid:
+        clipped = clipped.buffer(0)
+    if clipped.is_empty:
+        return None
+    parts = [poly for poly in getattr(clipped, "geoms", [clipped]) if poly.geom_type == "Polygon"]
+    if not parts:
+        return None
+    kept = [poly for poly in parts if poly.area >= min_part]
+    if not kept:
+        kept = [max(parts, key=lambda poly: poly.area)]
+    return MultiPolygon(kept)
+
+
 # ---------- 范围几何：从 Wikimedia SVG 配准 ----------
 
 SVG_NS = "{http://www.w3.org/2000/svg}"
@@ -681,7 +738,12 @@ def _flatten_path(path: str, steps: int = 8):
     return rings
 
 
-def build_ranges() -> tuple[dict, dict]:
+def build_ranges(land=None) -> tuple[dict, dict]:
+    """解析 SVG 并配准出 10 个大区的示意范围。
+
+    ``land`` 给定时用陆地掩膜裁剪（重建产物时传入）；``--check`` 离线核对时不读
+    DataV 归档，因此不传掩膜，只核对范围数量与配准统计。
+    """
     tree = ET.parse(SINITIC_SVG)
     root = tree.getroot()
     dots = []
@@ -747,6 +809,7 @@ def build_ranges() -> tuple[dict, dict]:
         return list(zip(rbf_lon(array), rbf_lat(array)))
 
     polygons = {}
+    clip_rows = []
     for group, rings in colors.items():
         shapes = []
         for ring in rings:
@@ -762,6 +825,24 @@ def build_ranges() -> tuple[dict, dict]:
         cleaned = clean_polygon(merged, RANGE_TOLERANCE)
         if cleaned is None:
             raise SystemExit(f"范围 {group} 简化后为空")
+        if land is not None:
+            area_before = cleaned.area
+            clipped = clip_to_land(cleaned, land)
+            if clipped is None:
+                raise SystemExit(f"范围 {group} 裁剪后为空")
+            final = clean_polygon(clipped, 0.0)
+            if final is None:
+                raise SystemExit(f"范围 {group} 裁剪后规范化失败")
+            clip_rows.append({
+                "id": group,
+                "areaBefore": round(area_before, 4),
+                "areaAfter": round(final.area, 4),
+                "removedArea": round(area_before - final.area, 4) + 0.0,
+                "removedShare": round((area_before - final.area) / area_before, 4) + 0.0,
+                "partsBefore": len(cleaned.geoms),
+                "partsAfter": len(final.geoms),
+            })
+            cleaned = final
         polygons[group] = cleaned
 
     feature_list = []
@@ -813,7 +894,20 @@ def build_ranges() -> tuple[dict, dict]:
         "citiesOutsideAll": [row["city"] for row in city_rows if not row["ranges"]],
         "citiesInMultiple": [{"city": row["city"], "ranges": row["ranges"]} for row in city_rows if len(row["ranges"]) > 1],
     }
-    return {"type": "FeatureCollection", "features": feature_list}, {"registration": stats, "cities": city_rows}
+    clip = None
+    if land is not None:
+        clip = {
+            "applied": True,
+            "mask": "ChinaGeoJson 归档内全部行政多边形（GCJ-02→WGS84）的并集，只取外环",
+            "minPartArea": LAND_MASK_MIN_PART,
+            "removedAreaTotal": round(sum(row["removedArea"] for row in clip_rows), 4),
+            "groups": clip_rows,
+        }
+    return {"type": "FeatureCollection", "features": feature_list}, {
+        "registration": stats,
+        "cities": city_rows,
+        "clip": clip,
+    }
 
 
 # ---------- 组装 ----------
@@ -1132,7 +1226,7 @@ def build_payload(units: list[Unit], nodes: dict[str, dict], ranges: dict, range
             "license": "CC BY 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
             "url": "https://commons.wikimedia.org/wiki/File:Map_of_sinitic_languages_full-en.svg",
-            "note": "英文示意图。解析 SVG 后用 22 个城市点做薄板样条配准到 WGS84；范围按 0.02° 简化，属于示意级，不是调查边界。派生范围按 CC BY 3.0 提供。",
+            "note": "英文示意图。解析 SVG 后用 22 个城市点做薄板样条配准到 WGS84；范围按 0.02° 简化，再用行政边界并集裁掉海面，属于示意级，不是调查边界。派生范围按 CC BY 3.0 提供。",
         },
         "datav": {
             "name": "ChinaGeoJson / DataV.GeoAtlas 行政边界",
@@ -1161,6 +1255,7 @@ def build_payload(units: list[Unit], nodes: dict[str, dict], ranges: dict, range
         "crs": "WGS84 / EPSG:4326",
         "counts": counts,
         "rangeRegistration": range_meta["registration"],
+        "rangeClip": range_meta.get("clip"),
         "controlCities": range_meta["cities"],
         "geometry": {
             "toleranceDegrees": COUNTY_TOLERANCE,
@@ -1174,6 +1269,7 @@ def build_payload(units: list[Unit], nodes: dict[str, dict], ranges: dict, range
             "同一县的多条记录并列保留，不按县名把县内村镇分配给某一种方言。",
             "多方言大区县在地图上使用中性填充；地级汇总记录使用空心虚线，不能落到县。",
             "点证据只有 18 个现代调查点；县级记录不生成点标记。",
+            "示意范围用全国陆地掩膜裁掉了海面与国界外的部分；内陆轮廓仍是 2011 年示意图的平滑边界，不是调查边界。",
         ],
         "sources": sources,
         "legend": [
@@ -1280,7 +1376,7 @@ def check_committed() -> None:
     print("OK 已提交产物与固定源表、范围 SVG 和报告一致（未读取 DataV 归档）")
 
 
-def check_artifacts(payload: dict, ranges: dict, geometry: dict) -> None:
+def check_artifacts(payload: dict, ranges: dict, geometry: dict, land=None) -> None:
     committed = load_committed_atlas()
     if committed["meta"]["counts"] != payload["meta"]["counts"]:
         raise SystemExit("dialect-atlas.js 的计数与重新计算不一致")
@@ -1293,6 +1389,15 @@ def check_artifacts(payload: dict, ranges: dict, geometry: dict) -> None:
     committed_geo = read_json(COUNTY_GEOJSON)
     if len(committed_geo["features"]) != len(geometry["features"]):
         raise SystemExit("county-geometry.json 的要素数量不一致")
+    if land is not None:
+        # 坐标保留 4 位小数时每个顶点最多移动 0.5e-4 度，裁剪后的边界会带上同量级的
+        # 舍入残留（实测官话约 0.001 平方度），所以按周长给一个舍入上限而不是要求 0。
+        for name, collection in (("dialect-atlas.js", committed["ranges"]), ("dialect-ranges.geojson", read_json(GEOJSON))):
+            for feature in collection["features"]:
+                geom = shape(feature["geometry"])
+                outside = geom.difference(land).area
+                if outside > 0.5e-4 * geom.length:
+                    raise SystemExit(f"{name} 的范围 {feature['properties']['id']} 仍有 {outside} 平方度落在陆地掩膜之外")
     print("OK 已提交产物与源数据、配准统计一致")
 
 
@@ -1337,6 +1442,32 @@ def write_report(payload: dict, range_meta: dict) -> None:
         "",
         "配准是示意级：范围来自 2011 年英文 SVG，不是调查边界；不要用边界争议或精确面积解释。",
         "",
+        "## 陆地掩膜裁剪",
+        "",
+    ]
+    clip = meta.get("rangeClip")
+    if clip:
+        lines += [
+            f"- 掩膜：{clip['mask']}；小于 {clip['minPartArea']} 平方度的碎屑不保留。",
+            "- 示意图本身把海岸画得比实际粗，加上薄板样条在缺少控制点的沿海地区外推，范围会鼓出海岸线；裁剪只切掉海面与国界外的部分，内陆仍是示意图的平滑轮廓。",
+            f"- 合计裁掉 {clip['removedAreaTotal']} 平方度。",
+            "",
+            "| 大区 | 裁剪前（平方度） | 裁剪后（平方度） | 裁掉 | 占比 | 部件数 |",
+            "| --- | --- | --- | --- | --- | --- |",
+        ]
+        for row in clip["groups"]:
+            lines.append(
+                f"| {GROUP_NAME[row['id']]} | {row['areaBefore']} | {row['areaAfter']} | "
+                f"{row['removedArea']} | {row['removedShare'] * 100:.2f}% | {row['partsBefore']} → {row['partsAfter']} |"
+            )
+        lines += [
+            "",
+            "裁剪只修正“范围画到了海面/境外”这一类配准外推误差，不改变示意图在内陆的相对位置；范围仍不是调查边界。",
+            "",
+        ]
+    else:
+        lines += ["- 本次构建没有传入陆地掩膜，范围未裁剪（只有 `--check` 离线核对走这条路径）。", ""]
+    lines += [
         "## 质量标记",
         "",
         f"- {counts['duplicateRows']} 条归属记录完全重复：同一县、同一方言路径重复出现，合并为一条记录并保留全部原始行号。",
@@ -1363,10 +1494,9 @@ def write_report(payload: dict, range_meta: dict) -> None:
     REPORT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def build(datav_zip: Path | None = None) -> tuple[dict, dict, dict, dict]:
+def build(datav_zip: Path | None = None) -> tuple[dict, dict, dict, dict, object]:
     verify_pinned_sources()
     units = read_county_units()
-    ranges, range_meta = build_ranges()
     if datav_zip is None:
         manifest = read_json(DATAV_MANIFEST)
         archive_path = Path(tempfile.gettempdir()) / "geoai-dialect-chinageojson.zip"
@@ -1375,11 +1505,13 @@ def build(datav_zip: Path | None = None) -> tuple[dict, dict, dict, dict]:
             urllib.request.urlretrieve(manifest["files"][0]["url"], archive_path)
         datav_zip = archive_path
     features, city_names = load_datav_index(datav_zip)
+    land = build_land_mask(features)
+    ranges, range_meta = build_ranges(land)
     match_geometry(units, features, city_names)
     geometry, geometry_report = build_county_geometry(units)
     nodes, _ = build_nodes(units)
     payload = build_payload(units, nodes, ranges, range_meta, geometry_report)
-    return payload, ranges, geometry, range_meta
+    return payload, ranges, geometry, range_meta, land
 
 
 def main() -> None:
@@ -1390,9 +1522,9 @@ def main() -> None:
     if args.check and args.datav_zip is None:
         check_committed()
         return
-    payload, ranges, geometry, range_meta = build(args.datav_zip)
+    payload, ranges, geometry, range_meta, land = build(args.datav_zip)
     if args.check:
-        check_artifacts(payload, ranges, geometry)
+        check_artifacts(payload, ranges, geometry, land)
         return
     ATLAS_JS.write_text(
         "window.DIALECT_ATLAS = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",

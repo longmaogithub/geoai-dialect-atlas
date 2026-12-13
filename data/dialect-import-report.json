@@ -65,6 +65,104 @@
    "citiesOutsideAll": [],
    "citiesInMultiple": []
   },
+  "rangeClip": {
+   "applied": true,
+   "mask": "ChinaGeoJson 归档内全部行政多边形（GCJ-02→WGS84）的并集，只取外环",
+   "minPartArea": 0.0005,
+   "removedAreaTotal": 58.8439,
+   "groups": [
+    {
+     "id": "mandarin",
+     "areaBefore": 532.4048,
+     "areaAfter": 478.1569,
+     "removedArea": 54.2479,
+     "removedShare": 0.1019,
+     "partsBefore": 3,
+     "partsAfter": 7
+    },
+    {
+     "id": "jin",
+     "areaBefore": 40.7112,
+     "areaAfter": 40.7112,
+     "removedArea": 0.0,
+     "removedShare": 0.0,
+     "partsBefore": 1,
+     "partsAfter": 1
+    },
+    {
+     "id": "wu",
+     "areaBefore": 16.6677,
+     "areaAfter": 16.3778,
+     "removedArea": 0.2899,
+     "removedShare": 0.0174,
+     "partsBefore": 1,
+     "partsAfter": 6
+    },
+    {
+     "id": "hui",
+     "areaBefore": 2.1416,
+     "areaAfter": 2.1416,
+     "removedArea": 0.0,
+     "removedShare": 0.0,
+     "partsBefore": 1,
+     "partsAfter": 1
+    },
+    {
+     "id": "gan",
+     "areaBefore": 10.7747,
+     "areaAfter": 10.7747,
+     "removedArea": 0.0,
+     "removedShare": 0.0,
+     "partsBefore": 2,
+     "partsAfter": 2
+    },
+    {
+     "id": "xiang",
+     "areaBefore": 9.2304,
+     "areaAfter": 9.2304,
+     "removedArea": 0.0,
+     "removedShare": 0.0,
+     "partsBefore": 1,
+     "partsAfter": 1
+    },
+    {
+     "id": "min",
+     "areaBefore": 14.9644,
+     "areaAfter": 12.1777,
+     "removedArea": 2.7867,
+     "removedShare": 0.1862,
+     "partsBefore": 4,
+     "partsAfter": 12
+    },
+    {
+     "id": "yue",
+     "areaBefore": 13.94,
+     "areaAfter": 12.7989,
+     "removedArea": 1.1411,
+     "removedShare": 0.0819,
+     "partsBefore": 2,
+     "partsAfter": 7
+    },
+    {
+     "id": "hakka",
+     "areaBefore": 17.0341,
+     "areaAfter": 16.699,
+     "removedArea": 0.3351,
+     "removedShare": 0.0197,
+     "partsBefore": 7,
+     "partsAfter": 7
+    },
+    {
+     "id": "ping",
+     "areaBefore": 3.0852,
+     "areaAfter": 3.042,
+     "removedArea": 0.0432,
+     "removedShare": 0.014,
+     "partsBefore": 2,
+     "partsAfter": 2
+    }
+   ]
+  },
   "controlCities": [
    {
     "city": "Harbin",
@@ -254,7 +352,8 @@
    "范围与县级归属是两类证据：范围来自 2011 年示意图，归属来自 2012 年地图集/2025 年数据集。",
    "同一县的多条记录并列保留，不按县名把县内村镇分配给某一种方言。",
    "多方言大区县在地图上使用中性填充；地级汇总记录使用空心虚线，不能落到县。",
-   "点证据只有 18 个现代调查点；县级记录不生成点标记。"
+   "点证据只有 18 个现代调查点；县级记录不生成点标记。",
+   "示意范围用全国陆地掩膜裁掉了海面与国界外的部分；内陆轮廓仍是 2011 年示意图的平滑边界，不是调查边界。"
   ],
   "sources": {
    "atlas2012": {
@@ -285,7 +384,7 @@
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
     "url": "https://commons.wikimedia.org/wiki/File:Map_of_sinitic_languages_full-en.svg",
-    "note": "英文示意图。解析 SVG 后用 22 个城市点做薄板样条配准到 WGS84；范围按 0.02° 简化，属于示意级，不是调查边界。派生范围按 CC BY 3.0 提供。"
+    "note": "英文示意图。解析 SVG 后用 22 个城市点做薄板样条配准到 WGS84；范围按 0.02° 简化，再用行政边界并集裁掉海面，属于示意级，不是调查边界。派生范围按 CC BY 3.0 提供。"
    },
    "datav": {
     "name": "ChinaGeoJson / DataV.GeoAtlas 行政边界",
@@ -653,7 +752,105 @@
      "mandarin"
     ]
    }
-  ]
+  ],
+  "clip": {
+   "applied": true,
+   "mask": "ChinaGeoJson 归档内全部行政多边形（GCJ-02→WGS84）的并集，只取外环",
+   "minPartArea": 0.0005,
+   "removedAreaTotal": 58.8439,
+   "groups": [
+    {
+     "id": "mandarin",
+     "areaBefore": 532.4048,
+     "areaAfter": 478.1569,
+     "removedArea": 54.2479,
+     "removedShare": 0.1019,
+     "partsBefore": 3,
+     "partsAfter": 7
+    },
+    {
+     "id": "jin",
+     "areaBefore": 40.7112,
+     "areaAfter": 40.7112,
+     "removedArea": 0.0,
+     "removedShare": 0.0,
+     "partsBefore": 1,
+     "partsAfter": 1
+    },
+    {
+     "id": "wu",
+     "areaBefore": 16.6677,
+     "areaAfter": 16.3778,
+     "removedArea": 0.2899,
+     "removedShare": 0.0174,
+     "partsBefore": 1,
+     "partsAfter": 6
+    },
+    {
+     "id": "hui",
+     "areaBefore": 2.1416,
+     "areaAfter": 2.1416,
+     "removedArea": 0.0,
+     "removedShare": 0.0,
+     "partsBefore": 1,
+     "partsAfter": 1
+    },
+    {
+     "id": "gan",
+     "areaBefore": 10.7747,
+     "areaAfter": 10.7747,
+     "removedArea": 0.0,
+     "removedShare": 0.0,
+     "partsBefore": 2,
+     "partsAfter": 2
+    },
+    {
+     "id": "xiang",
+     "areaBefore": 9.2304,
+     "areaAfter": 9.2304,
+     "removedArea": 0.0,
+     "removedShare": 0.0,
+     "partsBefore": 1,
+     "partsAfter": 1
+    },
+    {
+     "id": "min",
+     "areaBefore": 14.9644,
+     "areaAfter": 12.1777,
+     "removedArea": 2.7867,
+     "removedShare": 0.1862,
+     "partsBefore": 4,
+     "partsAfter": 12
+    },
+    {
+     "id": "yue",
+     "areaBefore": 13.94,
+     "areaAfter": 12.7989,
+     "removedArea": 1.1411,
+     "removedShare": 0.0819,
+     "partsBefore": 2,
+     "partsAfter": 7
+    },
+    {
+     "id": "hakka",
+     "areaBefore": 17.0341,
+     "areaAfter": 16.699,
+     "removedArea": 0.3351,
+     "removedShare": 0.0197,
+     "partsBefore": 7,
+     "partsAfter": 7
+    },
+    {
+     "id": "ping",
+     "areaBefore": 3.0852,
+     "areaAfter": 3.042,
+     "removedArea": 0.0432,
+     "removedShare": 0.014,
+     "partsBefore": 2,
+     "partsAfter": 2
+    }
+   ]
+  }
  },
  "geometry": {
   "features": 2957,
