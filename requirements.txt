@@ -4,3 +4,4 @@ scikit-learn>=1.4
 scipy>=1.11
 shapely>=2.0
 json5>=0.9
+pypinyin>=0.55

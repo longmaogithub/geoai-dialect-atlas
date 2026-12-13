@@ -325,7 +325,7 @@ python -m unittest discover -s server/tests
 
 结果：
 
-- 初始化导入：`sources=242，places=747，concepts=1379，records=33880，historicalWords=380，historicalFeatures=163，copyEntries=153`
+- 初始化导入：`sources=264，places=769，concepts=1379，records=34948，historicalWords=380，historicalFeatures=163，copyEntries=169`
 - 端到端验证：**80 项全部通过**
 - 导出自检：**七个目标全部与仓库文件一致**（`site-config.js` 按接口地址生成，未配置公开地址时与仓库里的 `enabled: false` 一致）
 - 自动化测试：**16 个用例全部通过**（含外键留空的回归用例）
@@ -364,12 +364,12 @@ TOKEN=$(curl -s -X POST -H 'Content-Type: application/json' \
 
 curl -s -H "Authorization: Bearer $TOKEN" \
   "http://127.0.0.1:8000/api/records?concept=%E5%91%95%E5%90%90&limit=2"
-# {"total":24,"items":[{"id":"liu2007:Beijing-91_vomit-1","concept":"呕吐","word":"吐","phonetic":"tʰu⁵¹","placeId":"Beijing","sourceId":"liu2007"}, ...]}
+# {"items":[{"id":"survey-supplement:liu2007:Beijing-91_vomit-1","placeId":"survey-supplement:Beijing","placeRef":"Beijing","concept":"呕吐","word":"吐","phonetic":"tʰu⁵¹","sourceId":"survey-supplement:liu2007", ...}],"total":24,"limit":2,"offset":0,"resource":"records"}
 
 # 公开接口
-curl -s -o /dev/null -w "%{http_code} %{size_download}\n" http://127.0.0.1:8000/api/public/corpus      # 200 1382230
-curl -s -o /dev/null -w "%{http_code} %{size_download}\n" http://127.0.0.1:8000/api/public/historical  # 200 21722
-curl -s http://127.0.0.1:8000/api/public/copy | head -c 120                                                # {"about":{"title":"关于这张地图",...
+curl -s -o /dev/null -w "%{http_code} %{size_download}\n" http://127.0.0.1:8000/api/public/corpus      # 200 1343547
+curl -s -o /dev/null -w "%{http_code} %{size_download}\n" http://127.0.0.1:8000/api/public/historical  # 200 217843
+curl -s http://127.0.0.1:8000/api/public/copy | head -c 120                                                # {"version":"1","site":{"title":"中国方言地图","tagline":"同一个词，各地怎么说，从什么时候开始这
 ```
 
 另外用 TestClient 验证了 Cookie 会话：登录后不带 `Authorization` 也能读取身份；

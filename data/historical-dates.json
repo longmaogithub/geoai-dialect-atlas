@@ -1,0 +1,609 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-13",
+  "scope": {
+    "mapRecords": 163,
+    "mapDistinctDates": 43,
+    "passages": 136,
+    "passageDistinctDates": 19,
+    "lexiconHistoricalRecords": 380,
+    "lexiconDistinctDates": 19,
+    "unionDistinctDates": 47,
+    "note": "43 个取值来自 data/atlas-data.js 的历史要素；另有 4 个取值只出现在 historical-lexicon.json 的引文或 lexicon-records.json 的历史词条中（北宋末 / 北宋末（追述崇宁至宣和年间）/ 六世纪末至七世纪初（序作于隋仁寿元年 601，记开皇初论音）/ 四世纪初（晋，郭璞 276–324）），一并归一，inMap=false。"
+  },
+  "conventions": {
+    "yearNumbering": "公元年，公元前用负数（如西汉初 = -202）。无公元 0 年，跨公元前的区间按算术差计算宽度。",
+    "interval": "闭区间 [yearStart, yearEnd]，表示该 date 字符串所指的年代范围；宁可宽，不假装精确。",
+    "precisionRule": {
+      "year": "宽度 ≤ 5 年，且两端为确切纪年",
+      "decade": "宽度 6–20 年",
+      "century": "宽度 21–100 年",
+      "dynasty": "宽度 > 100 年"
+    },
+    "centuryThirds": "「N 世纪前期 / 中期 / 后期」统一按三分法取整：前期 = 前 33 年，中期 = 中间 34 年，后期 = 后 34 年。例：六世纪前期 501–533、中期 534–566、后期 567–600。",
+    "attestation": "attestation 字段给出「文献见证年代」（该说法被写下来的时间），与 date 标签所指的「内容年代」区分。追述类（北宋笔记追述五代、南宋追述、北宋末（追述崇宁至宣和年间）、西汉（追述战国魏都）、明末转引《图经》）两者相差可达数百年，界面必须分别呈现。",
+    "openEnded": "true 表示原字符串含「以后 / 以来 / 及其后」等无上限说法，yearEnd 为人为截断，需在界面注明「下限」。",
+    "labelAmbiguous": "true 表示原字符串同时指内容年代与成书年代（或为两个不相连时间窗的并集），归一区间已取宽口径。",
+    "confidence": "high = 有明确纪年或权威书目著录；medium = 依朝代/年号起止推得；low = 学界有争议或原文未系年。",
+    "fieldNameWarning": "仓库 data/atlas-data.js 已有 record.precision 表示空间精度（城址级 / 县级 / 跨地域示意…），analysis/validate_historical_ext_b.py 以 PRECISIONS 枚举校验。时间精度字段必须另起名（建议 datePrecision），不可复用 precision。"
+  },
+  "entries": [
+    {
+      "date": "东晋",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 317, "yearEnd": 420,
+      "precision": "dynasty", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 492, "yearEnd": 513, "note": "所据《宋书·州郡志》由沈约（441—513）在南齐撰成，属追述。" },
+      "anchors": [],
+      "basis": "东晋起于晋元帝建武元年（317），止于宋武帝永初元年（420）刘裕代晋，宽度 103 年，仅朝代级。原文「江北又僑立幽、冀、青、并四州」出自《宋书·州郡志一》南徐州条，沈约书成于南齐（约 492—513），所记侨州沿革自西晋永嘉南渡至南朝宋。",
+      "links": []
+    },
+    {
+      "date": "五世纪后期（北魏）",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 450, "yearEnd": 499,
+      "precision": "century", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 551, "yearEnd": 554, "note": "《魏书》由魏收（505—572）在北齐撰成，高祖纪部分记太和年间事。" },
+      "anchors": [
+        { "scope": "record:weijin-pingcheng", "yearStart": 494, "yearEnd": 494, "note": "《魏书·高祖纪下》太和十八年（494）「壬申，至平城宮」「辛亥，車駕發平城宮」，该要素所指即 494 年迁都事，可精确到年。" }
+      ],
+      "basis": "「五世纪后期」按三分法取 450—499。锚点：北魏太和十八年（494）孝文帝自平城发驾迁洛，平城作为北魏前期都城（代京）止于此年。",
+      "links": []
+    },
+    {
+      "date": "六世纪中期（梁）",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 4,
+      "yearStart": 534, "yearEnd": 566,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 589, "yearEnd": 604, "note": "《颜氏家训》约成书于隋开皇九年（589）平陈之后、隋炀帝即位（604）之前；颜之推 531—约 595（一说 597）。" },
+      "anchors": [
+        { "scope": "record:weijin-jiangling", "yearStart": 554, "yearEnd": 554, "note": "《音辞》「江陵陷沒」即梁承圣三年（554）西魏破江陵。" },
+        { "scope": "record:weijin-jiangzhou", "yearStart": 552, "yearEnd": 554, "note": "《风操》记梁孝元在江州，梁元帝在位 552—554。" },
+        { "scope": "record:weijin-yingzhou", "yearStart": null, "yearEnd": null, "note": "《音辞》仅称「梁世有一侯」，未系年。" },
+        { "scope": "record:weijin-liangshiyihou", "yearStart": null, "yearEnd": null, "note": "同上，原文未系年。" }
+      ],
+      "basis": "梁 502—557；「六世纪中期」按三分法取 534—566。四条要素同出《颜氏家训》，其中两条可锚定到 552—554，两条原文未系年。",
+      "links": ["https://baike.baidu.com/item/颜氏家训/191467", "https://bkso.baidu.com/item/颜氏家训/62395242"]
+    },
+    {
+      "date": "六世纪前期（梁初）",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 502, "yearEnd": 533,
+      "precision": "century", "confidence": "low",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 589, "yearEnd": 604, "note": "同《颜氏家训》成书年代。" },
+      "anchors": [
+        { "scope": "record:weijin-taishan", "yearStart": null, "yearEnd": null, "note": "《风操》「太山羊侃，梁初入南」未系年；羊侃（518—548）入梁的具体年份待核（史传与「梁初」说或有出入）。" }
+      ],
+      "basis": "梁 502—557，「梁初」取三分法前期 502—533。原文仅作「梁初」，无纪年，故标低置信度。",
+      "links": []
+    },
+    {
+      "date": "六世纪北朝",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 501, "yearEnd": 581,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 589, "yearEnd": 604, "note": "同《颜氏家训》成书年代。" },
+      "anchors": [],
+      "basis": "北朝自北魏太延五年（439）统一北方，至隋开皇元年（581）代周；与六世纪取交集得 501—581。《音辞》以「洛下」为北方都邑参校之地。",
+      "links": []
+    },
+    {
+      "date": "六世纪南朝",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 501, "yearEnd": 589,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 589, "yearEnd": 604, "note": "同《颜氏家训》成书年代。" },
+      "anchors": [],
+      "basis": "南朝自宋永初元年（420）至陈祯明三年（589）；与六世纪取交集得 501—589。《音辞》所举南方都邑即金陵（建康）。",
+      "links": []
+    },
+    {
+      "date": "六世纪后期",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 14,
+      "yearStart": 567, "yearEnd": 600,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 589, "yearEnd": 604, "note": "《颜氏家训》约成书于 589—604；所记多为颜之推亲历（历梁、西魏、北齐、北周、隋），事件年代实际可宽至约 550—604。" },
+      "anchors": [],
+      "basis": "「六世纪后期」按三分法取 567—600。14 条要素均出《颜氏家训·风操》《音辞》，属作者亲历见闻，事件年代跨度大于标签区间，界面应按宽区间处理。",
+      "links": ["https://baike.baidu.com/item/颜氏家训/191467"]
+    },
+    {
+      "date": "六世纪末至七世纪初（《切韵序》记开皇初论音）",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 4,
+      "yearStart": 581, "yearEnd": 601,
+      "precision": "decade", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 601, "yearEnd": 601, "note": "陆法言《切韵序》作于隋仁寿元年（601）。" },
+      "anchors": [
+        { "scope": "source:qieyun-xu", "yearStart": 581, "yearEnd": 600, "note": "所记为开皇初年（581 年后）刘臻、颜之推等南北朝人论音之语，反映南北朝方音格局。" }
+      ],
+      "basis": "开皇（581—600）加仁寿元年（601）作序，宽度 20 年。四条要素（吴楚 / 燕赵 / 秦陇 / 梁益）为《切韵序》并列的四个方音区。",
+      "links": ["https://zh.wikisource.org/wiki/全隋文/卷二十七#切韻序"]
+    },
+    {
+      "date": "北宋",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 6,
+      "yearStart": 960, "yearEnd": 1127,
+      "precision": "dynasty", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1078, "yearEnd": 1119, "note": "本组来源的成书年：苏轼《东坡志林》所收为元丰至元符（1078—1100）间笔记（书为后人所辑）；朱彧《萍洲可谈》撰成于宣和元年（1119）。" },
+      "anchors": [
+        { "scope": "source:song-pingzhou-2", "yearStart": 1119, "yearEnd": 1119, "note": "《萍洲可谈》撰成于宣和元年（1119）。" },
+        { "scope": "source:song-dongpo-3", "yearStart": 1078, "yearEnd": 1100, "note": "《东坡志林》所载为苏轼自元丰至元符二十年间杂说；书为后人所辑（一卷本 / 三卷本 / 五卷本赵开美万历刊本 / 十二卷本）。" },
+        { "scope": "source:song-dongpo-4", "yearStart": 1078, "yearEnd": 1100, "note": "同上。" }
+      ],
+      "basis": "北宋自建隆元年（960）至靖康二年（1127），宽度 167 年，仅朝代级。来源成书年可进一步收窄，但标签本身只到朝代。",
+      "links": ["https://baike.baidu.com/item/东坡先生志林/61390300", "https://m.baike.com/wikiid/1062456423867908510"]
+    },
+    {
+      "date": "北宋笔记追述五代",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 1,
+      "yearStart": 907, "yearEnd": 960,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": true,
+      "attestation": { "yearStart": 1095, "yearEnd": 1095, "note": "王辟之《渑水燕谈录》序作于绍圣二年（1095）；王辟之 1031—？，绍圣四年（1097）致仕。" },
+      "anchors": [
+        { "scope": "record:song-qiantang", "yearStart": 907, "yearEnd": 960, "note": "所记为钱镠据钱塘（五代吴越）时事。" }
+      ],
+      "basis": "标签同时含「北宋」（成书）与「五代」（内容）。归一区间取内容年代五代 907—960；成书见 attestation（1095）。陆游《老学庵笔记》对同一避讳说存疑，词源不可视为定论。",
+      "links": ["https://zh.wikisource.org/wiki/澠水燕談録_(四庫全書本)/卷10"]
+    },
+    {
+      "date": "北魏太和十七年至十九年（493–495）",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 493, "yearEnd": 495,
+      "precision": "year", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 551, "yearEnd": 554, "note": "《魏书》由魏收在北齐撰成。" },
+      "anchors": [
+        { "scope": "record:weijin-qianluo", "yearStart": 493, "yearEnd": 494, "note": "太和十七年（493）九月定迁都之计、十月经始洛京；太和十八年（494）自平城发驾。" }
+      ],
+      "basis": "太和十七年至十九年为 493—495，两端均为确切纪年，宽度 2 年。原标签已自带公元年，可直接采用。",
+      "links": []
+    },
+    {
+      "date": "南宋",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 17,
+      "yearStart": 1127, "yearEnd": 1279,
+      "precision": "dynasty", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1133, "yearEnd": 1206, "note": "本组来源成书年跨度：庄绰《鸡肋编》自序绍兴三年（1133）、赵彦卫《云麓漫钞》开禧二年（1206）自序、陆游《老学庵笔记》约成书于淳熙末至绍熙初（约 1189—1190）、周去非《岭外代答》成书淳熙五年（1178）。" },
+      "anchors": [
+        { "scope": "source:lu", "yearStart": 1189, "yearEnd": 1194, "note": "陆游《老学庵笔记》成书于淳熙末至绍熙初；陆游 1125—1210，其子陆子遹称「先太史淳熙、绍熙间所著也」，绍定元年（1228）始刻。" },
+        { "scope": "source:lingwai", "yearStart": 1178, "yearEnd": 1178, "note": "周去非《岭外代答》成书于淳熙五年（1178）；周去非约 1134—1189。" },
+        { "scope": "source:song-yunlu", "yearStart": 1206, "yearEnd": 1206, "note": "赵彦卫《云麓漫钞》有开禧二年（1206）自序；初名《拥炉闲话》十卷，后增补为十五卷改名。" },
+        { "scope": "source:song-jilei-xia", "yearStart": 1133, "yearEnd": 1139, "note": "庄绰《鸡肋编》自序绍兴三年（1133）二月五日，书中记绍兴九年（1139）事，成书后有增补；庄绰生卒无考（一说 1079 年生）。" }
+      ],
+      "basis": "南宋自建炎元年（1127）至祥兴二年（1279），宽度 152 年，仅朝代级。17 条要素来自四部笔记，成书年可分别收窄（见 anchors），但标签本身只到朝代。",
+      "links": ["https://baike.baidu.com/item/老学庵笔记/0", "https://bkso.baidu.com/item/老学庵笔记/1271651"]
+    },
+    {
+      "date": "南宋追述",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 1127, "yearEnd": 1279,
+      "precision": "dynasty", "confidence": "low",
+      "openEnded": false, "labelAmbiguous": true,
+      "attestation": { "yearStart": 1189, "yearEnd": 1210, "note": "陆游《老学庵笔记》卷十，约成书于淳熙末至绍熙初（1189—1194）；陆游 1125—1210。" },
+      "anchors": [
+        { "scope": "record:song-jingshi", "yearStart": 1100, "yearEnd": 1127, "note": "所记为北宋东京大相国寺（相蓝）事；原文未明所指为东京或临安相国寺，故要素本身保留为「范围待考」。" }
+      ],
+      "basis": "标签「南宋追述」同时指成书朝代（南宋）与所记内容（北宋京师）。归一区间取南宋 1127—1279，内容年代另列 anchors。原文「俗謂南人入京師，效北語，過相藍」中「京師」所指存疑。",
+      "links": []
+    },
+    {
+      "date": "四世纪初（晋）",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 7,
+      "yearStart": 301, "yearEnd": 320,
+      "precision": "decade", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 318, "yearEnd": 320, "note": "郭璞《方言注》成书约 318—320 年（据维基百科郭璞条，待核）；郭璞 276—324，311 年南渡定居暨阳。" },
+      "anchors": [
+        { "scope": "source:guopu", "yearStart": 317, "yearEnd": 324, "note": "郭璞注中「今江東」「今關西」「今長沙人」等语，均以东晋初年活语言立说。" }
+      ],
+      "basis": "「四世纪初」取 301—320，宽度 19 年。7 条要素均出郭璞《方言注》，以晋代方言与扬雄所记汉代方言作历时对比。",
+      "links": ["https://zh.wikipedia.org/zh-cn/郭璞", "https://baike.baidu.com/item/方言注/11030480"]
+    },
+    {
+      "date": "四世纪至五世纪",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 2,
+      "yearStart": 301, "yearEnd": 500,
+      "precision": "dynasty", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 492, "yearEnd": 513, "note": "《宋书·州郡志》由沈约（441—513）在南齐撰成。" },
+      "anchors": [
+        { "scope": "record:weijin-jingkou", "yearStart": 431, "yearEnd": 431, "note": "《宋书·州郡志一》南徐州条「文帝元嘉八年，更以江北為南兗州，江南為南徐州，治京口」，元嘉八年即 431 年。" },
+        { "scope": "record:weijin-shanyin", "yearStart": null, "yearEnd": null, "note": "会稽郡移治山阴在汉顺帝永建四年（129），远早于本标签；此条实为沿革追述，年代需另行标注。" }
+      ],
+      "basis": "取 301—500，宽度 199 年，仅朝代级。两条要素均出《宋书·州郡志》，所记为侨郡县沿革，跨度自西晋末至南朝宋。",
+      "links": []
+    },
+    {
+      "date": "明万历至天启年间",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 1,
+      "yearStart": 1573, "yearEnd": 1627,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1615, "yearEnd": 1616, "note": "谢肇淛《五杂俎》约成书于万历四十三年（1615），初刊于万历四十四年（1616）如韦馆刻本；谢肇淛 1567—1624。" },
+      "anchors": [],
+      "basis": "万历（1573—1620）至天启（1621—1627），宽度 54 年。来源成书年（1615—1616）远窄于标签区间，界面宜显示成书年。",
+      "links": ["https://baike.baidu.com/item/五杂俎/1302681", "https://baike.sogou.com/v56401572.htm"]
+    },
+    {
+      "date": "明万历（1617 年前后）",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 3,
+      "yearStart": 1617, "yearEnd": 1617,
+      "precision": "year", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1617, "yearEnd": 1618, "note": "顾起元《客座赘语》撰于万历四十五年（1617），万历四十六年（1618）自刻；顾起元 1565—1628。" },
+      "anchors": [],
+      "basis": "原标签已自带公元年 1617，与《客座赘语》成书年一致，可精确到年。",
+      "links": ["https://baike.baidu.com/item/客座赘语/61430690", "https://baike.quark.cn/baike?id=80c478caa2e64468a64b390d9fb45bf7"]
+    },
+    {
+      "date": "明万历（1617 年前后）至清初",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 1617, "yearEnd": 1661,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": true,
+      "attestation": { "yearStart": 1617, "yearEnd": 1666, "note": "两个来源：《客座赘语》（1617 撰、1618 刻）与《闽小记》（卷前有康熙五年 1666 汪楫序）。" },
+      "anchors": [],
+      "basis": "取《客座赘语》成书 1617 至清初（顺治末 1661），宽度 44 年。该条合并了两部书的同类记载，区间为并集，界面应提示「两条来源年代不同」。",
+      "links": ["https://baike.baidu.com/item/闽小记", "https://www.shicihui.com/zh-tw/book/xijiandifangzhitiyao/310671"]
+    },
+    {
+      "date": "明初及清前期",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 1368, "yearEnd": 1735,
+      "precision": "dynasty", "confidence": "low",
+      "openEnded": false, "labelAmbiguous": true,
+      "attestation": { "yearStart": null, "yearEnd": null, "note": "来源为现代研究（周及徐关于「湖广填四川」的论述），无古代成书年可填。" },
+      "anchors": [],
+      "basis": "「明初」取 1368—1424（洪武至永乐），「清前期」取 1644—1735（顺治至雍正），并集为 1368—1735，宽度 367 年。这是两个不相连时间窗的并集，标签本身不具备单一时间语义；实际研究多指清前期。建议在数据层拆为两段或改用「清前期」单值。",
+      "links": []
+    },
+    {
+      "date": "明嘉靖（1547 年前后）",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 1,
+      "yearStart": 1547, "yearEnd": 1547,
+      "precision": "year", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1547, "yearEnd": 1547, "note": "田汝成《西湖游览志》二十四卷、《西湖游览志余》二十六卷，均初刻于嘉靖二十六年（1547），前有嘉靖二十六年自序；田汝成 1503—1557，嘉靖五年（1526）进士。" },
+      "anchors": [],
+      "basis": "原标签已自带公元年 1547，与初刻年一致，可精确到年。",
+      "links": ["https://bkso.baidu.com/item/西湖游览志余/0", "https://baike.quark.cn/baike?id=4b47ec6707e14a34bdb00a64fc4e077e"]
+    },
+    {
+      "date": "明嘉靖（郎瑛 1487—1566）",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 1,
+      "yearStart": 1522, "yearEnd": 1566,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": true,
+      "attestation": { "yearStart": 1522, "yearEnd": 1566, "note": "郎瑛（1487—1566）《七修类稿》五十一卷、续稿七卷，成书于嘉靖年间；卷四十《待友厚薄》提到「嘉靖末」，可知成书不早于嘉靖末年。" },
+      "anchors": [],
+      "basis": "标签的年代断言是「嘉靖」（1522—1566，宽度 44 年），括号内「1487—1566」是作者生卒年，与「清初（周亮工 1612—1672）」同一写法，故按朝代窗口归一。郎瑛《七修类稿》卷二十六「杭音」条即本要素来源。",
+      "links": ["https://baike.baidu.com/item/七修类稿/3861634", "https://baike.baidu.com/item/郎瑛/1709333"]
+    },
+    {
+      "date": "明末",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 2,
+      "yearStart": 1628, "yearEnd": 1644,
+      "precision": "decade", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1628, "yearEnd": 1639, "note": "徐光启《农政全书》初稿完成于万历至崇祯年间，徐光启 1562—1633 卒；遗稿由陈子龙整理，崇祯十二年（1639）以平露堂本刊行。" },
+      "anchors": [],
+      "basis": "「明末」取崇祯朝 1628—1644，宽度 16 年；宽口径可取天启至崇祯 1621—1644。来源成书/刊行 1639 年，在区间内。",
+      "links": ["https://baike.baidu.com/item/农政全书（上下）/12303768", "https://baike.quark.cn/baike?id=c84fbc4551ed49cb87240250c4a78437"]
+    },
+    {
+      "date": "明末转引《图经》",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 1,
+      "yearStart": 1628, "yearEnd": 1644,
+      "precision": "decade", "confidence": "low",
+      "openEnded": false, "labelAmbiguous": true,
+      "attestation": { "yearStart": 1628, "yearEnd": 1639, "note": "同上，《农政全书》1639 年刊行。" },
+      "anchors": [],
+      "basis": "转引时点同「明末」，取 1628—1644。所转引的《图经》原书年代不可考（唐宋图经），内容年代与转引年代相差可达数百年，界面必须区分「转引」与「原文」。",
+      "links": []
+    },
+    {
+      "date": "梁初（六世纪前期）",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 502, "yearEnd": 533,
+      "precision": "century", "confidence": "low",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 589, "yearEnd": 604, "note": "同《颜氏家训》成书年代。" },
+      "anchors": [
+        { "scope": "record:weijin-yangkan", "yearStart": null, "yearEnd": null, "note": "《风操》「太山羊侃，梁初入南」未系年；羊侃（518—548）入梁年份待核。" }
+      ],
+      "basis": "与「六世纪前期（梁初）」同值，取梁三分法前期 502—533。",
+      "links": []
+    },
+    {
+      "date": "梁承圣三年（554）以后",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 554, "yearEnd": 600,
+      "precision": "century", "confidence": "low",
+      "openEnded": true, "labelAmbiguous": false,
+      "attestation": { "yearStart": 589, "yearEnd": 604, "note": "同《颜氏家训》成书年代。" },
+      "anchors": [
+        { "scope": "record:weijin-jiangling-guanzhong", "yearStart": 554, "yearEnd": 557, "note": "西魏破江陵在梁承圣三年（554），江陵士人多被迁入关中；西魏 557 年亡于北周。" }
+      ],
+      "basis": "原标签含「以后」，无上限；人为截断至 600（六世纪末），实际内容集中在 554—557。界面须注明「下限」。",
+      "links": []
+    },
+    {
+      "date": "汉代",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": -202, "yearEnd": 220,
+      "precision": "dynasty", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1, "yearEnd": 92, "note": "来源《汉书·地理志下》，班固（32—92）撰，志成于东汉初。" },
+      "anchors": [],
+      "basis": "汉自高祖五年（前 202）称帝至献帝延康元年（220）禅魏，宽度 422 年，仅朝代级。该条为《汉书·地理志下》所述移民，事件年代跨度极宽。",
+      "links": []
+    },
+    {
+      "date": "汉武帝时及其后",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": -141, "yearEnd": -87,
+      "precision": "century", "confidence": "medium",
+      "openEnded": true, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1, "yearEnd": 92, "note": "来源《汉书·地理志下》，班固（32—92）撰。" },
+      "anchors": [
+        { "scope": "record:han-guan dong-hexi", "yearStart": -121, "yearEnd": -104, "note": "河西四郡设置年：武威、酒泉约元狩二年（前 121），张掖、敦煌约元鼎六年（前 111）至太初元年（前 104）；具体年份学界有出入，标待核。" }
+      ],
+      "basis": "汉武帝在位前 141—前 87；「及其后」无上限，人为截断至 -87（武帝末年）。原文「武帝時攘之，初置四郡」的实际设置年见 anchors。",
+      "links": []
+    },
+    {
+      "date": "清初",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 1,
+      "yearStart": 1644, "yearEnd": 1687,
+      "precision": "century", "confidence": "low",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1678, "yearEnd": 1687, "note": "屈大均《广东新语》成书于康熙十七年（1678，一说 1674 起撰、1680 编成），康熙二十六年（1687）初刻；屈大均 1630—1696。" },
+      "anchors": [],
+      "basis": "严格「清初」可取顺治朝 1644—1661；但该要素来源《广东新语》成书于康熙年间，故取宽口径 1644—1687（宽度 43 年）。建议数据层改用成书年 1678。",
+      "links": ["https://baike.baidu.com/item/广东新语"]
+    },
+    {
+      "date": "清初（周亮工 1612—1672）",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 4,
+      "yearStart": 1644, "yearEnd": 1687,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": true,
+      "attestation": { "yearStart": 1647, "yearEnd": 1666, "note": "周亮工（1612—1672）顺治四年（1647）擢福建按察使，在闽约十二年；《闽小记》卷前有康熙五年（1666）汪楫序。" },
+      "anchors": [],
+      "basis": "标签的年代断言是「清初」，括号内「1612—1672」是作者生卒年，与「明嘉靖（郎瑛 1487—1566）」同一写法，故按朝代窗口归一（与「清初」同值，1644—1687，宽度 43 年），作者生卒与在闽见闻年代另列 attestation。若按「字符串里出现的最宽区间」归一，则为 1612—1672；本表统一取朝代窗口口径。",
+      "links": ["https://baike.baidu.com/item/闽小记", "https://www.shicihui.com/zh-tw/book/xijiandifangzhitiyao/310671"]
+    },
+    {
+      "date": "清前期",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 1644, "yearEnd": 1735,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": null, "yearEnd": null, "note": "来源为现代研究（周及徐关于成都话形成的论述），无古代成书年可填。" },
+      "anchors": [],
+      "basis": "「清前期」取顺治至雍正 1644—1735，宽度 91 年。宽口径可延至乾隆末 1795（宽度 151 年，将降为 dynasty 级）。",
+      "links": []
+    },
+    {
+      "date": "清前期以来",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 1644, "yearEnd": 2026,
+      "precision": "dynasty", "confidence": "low",
+      "openEnded": true, "labelAmbiguous": false,
+      "attestation": { "yearStart": null, "yearEnd": null, "note": "来源为现代研究，无古代成书年可填。" },
+      "anchors": [],
+      "basis": "「以来」无上限，yearEnd 取生成年份 2026 作为人为截断，宽度 382 年。界面必须按「下限起点」处理（只显示起点，不显示终点），否则会被误读为「持续到今天」。",
+      "links": []
+    },
+    {
+      "date": "清康熙二十四年（1685）",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 2,
+      "yearStart": 1685, "yearEnd": 1685,
+      "precision": "year", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1685, "yearEnd": 1687, "note": "蒋毓英《台湾府志》康熙二十四年（1685）始修，约成书于康熙二十六年（1687），记事止于康熙二十五年（1686，卷十《灾祥》载丙寅年地震）；刊行时间有争议（康熙三十年 1691 之后 / 蒋氏家刻）。蒋毓英生卒不详，康熙二十三年（1684）任首任台湾知府，二十八年（1689）升江西按察使。" },
+      "anchors": [],
+      "basis": "原标签已自带公元年 1685，与修志起始年一致，可精确到年。",
+      "links": ["https://baike.baidu.com/item/蒋毓英", "https://zh.wikipedia.org/zh-cn/重修臺灣府志?oldformat=true", "https://www.360doc.cn/article/10886293_1135639334.html"]
+    },
+    {
+      "date": "清康熙年间",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 17,
+      "yearStart": 1662, "yearEnd": 1722,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1678, "yearEnd": 1687, "note": "屈大均《广东新语》成书于康熙十七年（1678），康熙二十六年（1687）初刻；屈大均 1630—1696。" },
+      "anchors": [],
+      "basis": "康熙（1662—1722），宽度 60 年。17 条要素均出《广东新语》卷十一「土言」，成书年 1678 可进一步收窄。",
+      "links": ["https://baike.baidu.com/item/广东新语"]
+    },
+    {
+      "date": "秦灭韩后（前三世纪末）",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": -233, "yearEnd": -201,
+      "precision": "century", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1, "yearEnd": 92, "note": "来源《汉书·地理志下》，班固（32—92）撰。" },
+      "anchors": [
+        { "scope": "record:han-qinmiehan", "yearStart": -230, "yearEnd": -230, "note": "秦王政十七年（前 230）灭韩。" }
+      ],
+      "basis": "「前三世纪末」按三分法取前 233—前 201，宽度 32 年；锚点为秦灭韩的前 230 年。",
+      "links": []
+    },
+    {
+      "date": "西晋永嘉年间以后（四世纪初起）",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 307, "yearEnd": 479,
+      "precision": "dynasty", "confidence": "medium",
+      "openEnded": true, "labelAmbiguous": false,
+      "attestation": { "yearStart": 492, "yearEnd": 513, "note": "《宋书·州郡志》由沈约在南齐撰成。" },
+      "anchors": [],
+      "basis": "永嘉元年（307）起；「以后」无上限，人为截断至南朝宋末（479），宽度 172 年。实际侨郡县沿革下限即《宋书》所载南朝宋。",
+      "links": []
+    },
+    {
+      "date": "西晋永嘉年间及其后（四世纪初）",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 307, "yearEnd": 479,
+      "precision": "dynasty", "confidence": "medium",
+      "openEnded": true, "labelAmbiguous": false,
+      "attestation": { "yearStart": 492, "yearEnd": 513, "note": "《宋书·州郡志》由沈约在南齐撰成。" },
+      "anchors": [],
+      "basis": "与「西晋永嘉年间以后（四世纪初起）」同值，取 307—479。",
+      "links": []
+    },
+    {
+      "date": "西汉",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 13,
+      "yearStart": -202, "yearEnd": 8,
+      "precision": "dynasty", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1, "yearEnd": 92, "note": "来源《汉书》与《汉书·地理志下》，班固（32—92）撰，志成于东汉初。" },
+      "anchors": [],
+      "basis": "西汉自高祖五年（前 202）至孺子婴初始元年（8）王莽代汉，宽度 210 年，仅朝代级。13 条要素均据《汉书·地理志下》所述都会与风俗。",
+      "links": []
+    },
+    {
+      "date": "西汉初",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 2,
+      "yearStart": -202, "yearEnd": -141,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1, "yearEnd": 92, "note": "来源《汉书》与《汉书·地理志下》，班固（32—92）撰。" },
+      "anchors": [
+        { "scope": "record:han-qiren-xiqian", "yearStart": -202, "yearEnd": -141, "note": "《汉书》记迁往长陵的齐地田氏等人，属高祖至景帝时期。" },
+        { "scope": "record:han-chuzhao", "yearStart": -202, "yearEnd": -141, "note": "《汉书·地理志下》秦地条「漢興，立都長安，徙齊諸田，楚昭、屈、景及諸功臣家於長陵」。" }
+      ],
+      "basis": "「西汉初」取高祖至景帝末（前 202—前 141），宽度 61 年。宽口径可延至武帝末（前 87）。",
+      "links": []
+    },
+    {
+      "date": "西汉初至其后诸朝",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": -202, "yearEnd": 220,
+      "precision": "dynasty", "confidence": "low",
+      "openEnded": true, "labelAmbiguous": true,
+      "attestation": { "yearStart": 1, "yearEnd": 92, "note": "来源《汉书》，班固（32—92）撰。" },
+      "anchors": [],
+      "basis": "「其后诸朝」无上限，人为截断至东汉末（220），宽度 422 年。该条为关中陵邑的聚居过程概述，实质是「西汉初起、延续数朝」的连续统，标签无单一时间语义。",
+      "links": []
+    },
+    {
+      "date": "西汉末前后",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 3,
+      "yearStart": -50, "yearEnd": 20,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": -13, "yearEnd": 15, "note": "扬雄（前 53—18）约前 13 年后游京师；应劭《风俗通义序》称其「二十七年尔乃治正，凡九千字」，据此推算《方言》约成于前 13 至 15 年之间。" },
+      "anchors": [],
+      "basis": "「西汉末前后」取前 1 世纪中后期至 1 世纪初（前 50—20），宽度 70 年。3 条要素出《方言》正文的地域限定（陈魏宋楚 / 江淮南楚 / 关东西）。",
+      "links": ["https://baike.baidu.com/item/扬雄/1218028"]
+    },
+    {
+      "date": "西汉末前后（扬雄《方言》成书）",
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 36,
+      "yearStart": -50, "yearEnd": 20,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": -13, "yearEnd": 15, "note": "扬雄（前 53—18）约前 13 年后游京师，历成、哀、平三朝；应劭《风俗通义序》称「二十七年尔乃治正」，据此推算《方言》约成于前 13 至 15 年之间。" },
+      "anchors": [],
+      "basis": "与「西汉末前后」同值，取前 50—20。本条为全库最大的一组（36 条地图要素 + 77 条历史词条），全部依《方言》正文的地域限定。",
+      "links": ["https://baike.baidu.com/item/扬雄/1218028", "https://zh.wikisource.org/wiki/方言/卷八"]
+    },
+    {
+      "date": "西汉（追述战国魏都）",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": -202, "yearEnd": 8,
+      "precision": "dynasty", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": true,
+      "attestation": { "yearStart": 1, "yearEnd": 92, "note": "来源《汉书·地理志下》，班固（32—92）撰。" },
+      "anchors": [
+        { "scope": "record:han-daliang", "yearStart": -364, "yearEnd": -364, "note": "《汉书·地理志下》魏地条「至孫稱王，徙都大梁」，魏惠王迁都大梁约在前 364 年（待核）。" }
+      ],
+      "basis": "标签为「西汉」（成书朝代）加「追述战国魏都」（内容年代）。归一区间取西汉前 202—8；内容年代约前 364 年，另列 anchors。",
+      "links": []
+    },
+    {
+      "date": "靖康之难后（十二世纪）",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 1,
+      "yearStart": 1127, "yearEnd": 1200,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": null, "yearEnd": null, "note": "来源为南宋以降关于宋室南渡的叙述，无单一成书年。" },
+      "anchors": [
+        { "scope": "record:song-nandu", "yearStart": 1126, "yearEnd": 1138, "note": "靖康之难 1126—1127；南宋定都临安在建炎三年（1129）至绍兴八年（1138）间。" }
+      ],
+      "basis": "靖康之难 1126—1127；与十二世纪（1101—1200）取交集得 1127—1200，宽度 73 年。",
+      "links": []
+    },
+    {
+      "date": "北宋末",
+      "inMap": false, "inPassages": true, "inLexicon": true, "recordCount": 0,
+      "yearStart": 1101, "yearEnd": 1127,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1113, "yearEnd": 1121, "note": "释惠洪《冷斋夜话》约成书于政和三年（1113）自崖州赦还之后；国家图书馆书志称最终成书于北宋末年、底本在政和七年（1117）之后，宣和三年（1121）迁居水西南台寺时有删订。惠洪 1071—1128，政和元年（1111）配朱崖军。" },
+      "anchors": [],
+      "basis": "「北宋末」取徽宗朝 1101—1127，宽度 26 年。晁公武《郡斋读书志》称该书「崇、观间记一时杂事」（崇宁至大观 1102—1110），可作内容年代参考。",
+      "links": ["https://www.nlc.cn/pcab/zy/pxjz/20260708_2653837.shtml", "https://baike.quark.cn/baike?id=cb810ea66aa84a6f9aa23aa153ce2e92"]
+    },
+    {
+      "date": "北宋末（追述崇宁至宣和年间）",
+      "inMap": false, "inPassages": true, "inLexicon": true, "recordCount": 0,
+      "yearStart": 1102, "yearEnd": 1125,
+      "precision": "century", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": true,
+      "attestation": { "yearStart": 1147, "yearEnd": 1187, "note": "孟元老《东京梦华录》序末署「绍兴丁卯岁除日」即绍兴十七年（1147）；约 1187 年初刊。孟元老生卒不详。" },
+      "anchors": [],
+      "basis": "崇宁（1102—1106）至宣和（1119—1125），宽度 23 年，为所记内容年代。成书/作序在 1147 年，属南宋追述，界面须区分两者。",
+      "links": ["https://zh.wikisource.org/wiki/東京夢華錄/卷一"]
+    },
+    {
+      "date": "六世纪末至七世纪初（序作于隋仁寿元年 601，记开皇初论音）",
+      "inMap": false, "inPassages": true, "inLexicon": true, "recordCount": 0,
+      "yearStart": 581, "yearEnd": 601,
+      "precision": "decade", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 601, "yearEnd": 601, "note": "陆法言《切韵序》作于隋仁寿元年（601）。" },
+      "anchors": [],
+      "basis": "与地图要素标签「六世纪末至七世纪初（《切韵序》记开皇初论音）」同值，取 581—601；本变体只出现在引文与词条中。",
+      "links": ["https://zh.wikisource.org/wiki/全隋文/卷二十七#切韻序"]
+    },
+    {
+      "date": "四世纪初（晋，郭璞 276–324）",
+      "inMap": false, "inPassages": true, "inLexicon": true, "recordCount": 0,
+      "yearStart": 301, "yearEnd": 324,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": true,
+      "attestation": { "yearStart": 318, "yearEnd": 320, "note": "郭璞《方言注》成书约 318—320 年（据维基百科郭璞条，待核）；郭璞 276—324。" },
+      "anchors": [],
+      "basis": "与地图要素标签「四世纪初（晋）」同值，括号内补了作者生卒年，故区间放宽至 301—324（宽度 23 年）。本变体只出现在引文与词条中。",
+      "links": ["https://zh.wikipedia.org/zh-cn/郭璞"]
+    }
+  ],
+  "stats": {
+    "byPrecisionAll47": { "year": 4, "decade": 5, "century": 25, "dynasty": 13 },
+    "byPrecisionMap43": { "year": 4, "decade": 4, "century": 22, "dynasty": 13 },
+    "byPrecisionRecords163": { "year": 7, "decade": 14, "century": 95, "dynasty": 47 },
+    "byConfidenceAll47": { "high": 13, "medium": 25, "low": 9 },
+    "openEnded": 6,
+    "labelAmbiguous": 11,
+    "notes": [
+      "163 条地图要素中只有 7 条（4.3%）能精确到年，14 条（8.6%）到年代，95 条（58.3%）到世纪，47 条（28.8%）仅朝代。",
+      "朝代级的 47 条集中在「南宋」17、「西汉」13、「北宋」6 三项，合计 36 条，占 76.6%。",
+      "区间重叠普遍：「南宋」与「南宋追述」完全重合；「六世纪后期」567—600 与「六世纪末至七世纪初」581—601 重叠 20 年；「西汉」-202—8 完全包含「西汉末前后」-50—20；「四世纪初（晋）」301—320 与「四世纪初（晋，郭璞 276–324）」301—324 重叠。区间显示模式会产生大量重复。",
+      "11 个取值同时携带「内容年代」与「成书年代」两层语义，必须分列字段，界面不得只显示一个年份。"
+    ]
+  }
+}

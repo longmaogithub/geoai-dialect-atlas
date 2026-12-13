@@ -299,3 +299,133 @@ test("历史词例按同一时期的区域归集，待考、城址和异期同�
   assert.deepEqual([...view.unmapped].map(r => r.form).sort(), ["伯都", "李父"]);
   assert.equal(lexiconSearch.distribution(records, [{...eras[0], name: "宋代"}]).unmapped.size, 4);
 });
+
+// —— 拼音与音标近音检索：旁挂索引 data/pinyin-index.js，由 analysis/build_pinyin.py 生成 ——
+// 索引缺席（或显式传 pinyin: null）时，检索行为必须与从前逐字一致。
+const pinyinSource = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "..", "data", "pinyin-index.js"), "utf8")
+    .split("=", 2)[1]
+    .trim()
+    .replace(/;$/, "")
+);
+const combinedPayload = lexiconSearch.combine(payload, supplement);
+const pinyinIndex = lexiconSearch.createIndex(combinedPayload, {pinyin: pinyinSource});
+const pinyinTools = pinyinIndex.records.find(record => record.pinyinTools).pinyinTools;
+
+test("没有拼音索引时检索行为与从前完全一致", () => {
+  assert.equal("pinyinTexts" in merged.records[0], false);
+  assert.equal(lexiconSearch.search(merged, {query: "qiezi"}).length, 0);
+  assert.equal(lexiconSearch.matchField(merged.records[0], "luosu"), "");
+  // 有索引时原始检索域一个字都不变，拼音只做旁挂。
+  assert.ok(merged.records.every((record, i) => record.haystack === pinyinIndex.records[i].haystack));
+  // 显式关闭与没有索引等价。
+  const off = lexiconSearch.createIndex(combinedPayload, {pinyin: null});
+  assert.equal(lexiconSearch.search(off, {query: "qiezi"}).length, 0);
+});
+
+test("词形拼音：luosu 命中落蘇、囉唆、包羅粟", () => {
+  const plain = lexiconSearch.search(merged, {query: "luosu"});
+  const hits = lexiconSearch.search(pinyinIndex, {query: "luosu"});
+  assert.equal(plain.length, 2);
+  assert.equal(hits.length, 4);
+  assert.deepEqual(hits.map(record => `${record.form}@${record.placeName}`), [
+    "落蘇@杭州一带",
+    "落蘇@吴地",
+    "囉唆@梅县",
+    "包羅粟@温州"
+  ]);
+  const byPinyin = hits.filter(record => lexiconSearch.matchField(record, "luosu") === "formPinyin");
+  assert.equal(byPinyin.length, 2);
+  assert.ok(byPinyin.every(record => record.pinyinTexts.formPinyin.includes("luosu")));
+});
+
+test("概念拼音：qiezi 命中各地对「茄子」的说法", () => {
+  assert.equal(lexiconSearch.search(merged, {query: "qiezi"}).length, 0);
+  const hits = lexiconSearch.search(pinyinIndex, {query: "qiezi"});
+  assert.equal(hits.length, 24);
+  const guangzhou = hits.find(record => record.id === "Guangzhou-159_eggplant-1");
+  assert.equal(guangzhou.form, "矮瓜");
+  assert.equal(lexiconSearch.matchField(guangzhou, "qiezi"), "conceptPinyin");
+  assert.ok(guangzhou.pinyinTexts.conceptPinyin.includes("qiezi"));
+});
+
+test("调查地拼音：nanjing 只靠拼音多出 34 条", () => {
+  const hits = lexiconSearch.search(pinyinIndex, {query: "nanjing"});
+  assert.equal(hits.length, 267);
+  const byPlace = hits.filter(record => lexiconSearch.matchField(record, "nanjing") === "placePinyin");
+  assert.equal(byPlace.length, 34);
+  assert.ok(byPlace.every(record => record.pinyinTexts.placePinyin.includes("nanjing")));
+  assert.ok(byPlace.some(record => record.placeName === "南京"));
+});
+
+test("首字母：nj 命中拼音首字母串", () => {
+  const hits = lexiconSearch.search(pinyinIndex, {query: "nj"});
+  const byInitial = hits.filter(record => lexiconSearch.matchField(record, "nj") === "pinyinInitial");
+  assert.ok(byInitial.length > 0);
+  assert.ok(byInitial.every(record => record.initialText.includes("nj")));
+  assert.equal(pinyinTools.initials("南京"), "nj");
+  assert.equal(pinyinTools.useInitials, true);
+});
+
+test("ü 折叠：lusu 命中綠素", () => {
+  assert.deepEqual(pinyinSource.pinyinFold, [["v", "u"]]);
+  assert.equal(pinyinTools.text("綠素"), "lusu");
+  const hits = lexiconSearch.search(pinyinIndex, {query: "lusu"});
+  assert.deepEqual(hits.map(record => record.id), ["Suzhou-159_eggplant-1"]);
+  assert.equal(lexiconSearch.matchField(hits[0], "lusu"), "formPinyin");
+});
+
+test("占位符 囗□ 不产生读音", () => {
+  assert.equal(pinyinSource.skip, "囗□");
+  assert.equal(pinyinTools.text("囗"), "");
+  assert.equal(pinyinTools.text("□"), "");
+  assert.equal("囗" in pinyinSource.chars, false);
+  assert.equal("□" in pinyinSource.chars, false);
+});
+
+test("音标近音规则表：送气、卷舌、清浊、前后鼻音一律归并", () => {
+  assert.equal(pinyinTools.useNear, true);
+  const table = [
+    ["tʂʰi", "ti"],       // 送气 + 卷舌并入 t
+    ["tɕʰi", "ti"],       // 送气 + 舌面并入 t
+    ["naŋ", "nan"],       // 后鼻音并入前鼻音
+    ["tʰu⁵¹", "tu"],      // 送气与五度声调全部丢弃
+    ["ʂʅ", "sɨ"],         // 卷舌擦音与舌尖元音归一
+    ["kʰu³¹", "ku"],
+    ["nan³⁵ʐən⁰", "nansən"],
+    ["ɕi", "si"],
+    ["ʦɿ", "tɨ"],
+    ["ʔ", "ʔ"]            // 喉塞音单字不进近音检索
+  ];
+  for (const [input, expected] of table) {
+    assert.equal(pinyinTools.near(input), expected, input);
+  }
+});
+
+test("音标近音：naŋ 命中北京「男人」", () => {
+  const hits = lexiconSearch.search(pinyinIndex, {query: "naŋ"});
+  const man = hits.find(record => record.id === "Beijing-401_man-1");
+  assert.ok(man);
+  assert.equal(man.ipa, "nan³⁵ʐən⁰");
+  assert.equal(man.placeName, "北京");
+  assert.equal(lexiconSearch.matchField(man, "naŋ"), "readingNear");
+  assert.equal(lexiconSearch.search(merged, {query: "naŋ"}).some(record => record.id === man.id), false);
+});
+
+test("过短的检索词不启用拼音与近音", () => {
+  assert.equal(pinyinTools.minLength, 2);
+  assert.equal(lexiconSearch.search(merged, {query: "z"}).length, lexiconSearch.search(pinyinIndex, {query: "z"}).length);
+  assert.equal(lexiconSearch.search(merged, {query: "ʔ"}).length, lexiconSearch.search(pinyinIndex, {query: "ʔ"}).length);
+});
+
+test("默认读取全局 ATLAS_PINYIN", () => {
+  const previous = globalThis.ATLAS_PINYIN;
+  try {
+    globalThis.ATLAS_PINYIN = pinyinSource;
+    const auto = lexiconSearch.createIndex(combinedPayload);
+    assert.equal(lexiconSearch.search(auto, {query: "qiezi"}).length, 24);
+  } finally {
+    if (previous === undefined) delete globalThis.ATLAS_PINYIN;
+    else globalThis.ATLAS_PINYIN = previous;
+  }
+});

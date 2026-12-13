@@ -18,9 +18,13 @@
       zoomInLabel: "放大地图", zoomOutLabel: "缩小地图", resetLabel: "复位", allLabel: "全部",
       layersTitle: "图层与图例", layersHint: "勾选决定地图上是否显示，点名称可以定位到对应内容",
       collapseLabel: "收起", expandLabel: "展开",
+      selectAllLabel: "全选", invertSelectionLabel: "反选",
       eraGroupLabel: "本期内容", baseGroupLabel: "常驻图层",
       countyOnlyNote: "{names}这 {count} 种方言没有整片的范围，要放大到县级才看得到它们分布在哪些县",
       unlocatedHint: "文献有记载，位置无法确定，不在地图上标出",
+      countyLoadFailed: "县级边界载入失败，先按示意范围显示；点「县级归属」可以重试",
+      exitSearchLabel: "退出检索",
+      exitSearchHint: "按 Esc 也可以退出",
       levelNotes: {
         nation: "显示方言分区和资料点",
         city: "显示资料点名称",
@@ -125,6 +129,9 @@
   const atlas = window.DIALECT_ATLAS || null;
   const MODERN_ERA = "近现代";
   const DIALECT_LOCAL_ZOOM = 7;
+  // 点图例聚焦某个方言时允许放大到的级别。上限写死 5 时，闽语这类范围较大的分区
+  // 拟合完仍是一整张全国图，看起来像没有反应。
+  const DIALECT_FOCUS_MAX_ZOOM = 8;
   const COUNTY_GEOJSON_URL = "data/county-geometry.json";
   const PRECISION_MIN_ZOOM = 9;
   const CLUSTER_MIN_POINTS = 60;
@@ -331,12 +338,31 @@
     }
   }
 
+  let countyNoteText = "";
+
+  // 县级边界读不到时说明原因，并说明地图仍在按示意范围显示。
+  function renderCountyNote() {
+    const note = document.getElementById("countyNote");
+    if (!note) return;
+    const text = countyLoadError && isModernEra()
+      ? copyText("map.countyLoadFailed", "县级边界载入失败，先按示意范围显示；点「县级归属」可以重试")
+      : "";
+    if (text === countyNoteText) return;
+    countyNoteText = text;
+    note.textContent = text;
+    note.hidden = !text;
+  }
+
   function applyLevel() {
     if (!map) return;
     const zoom = map.getZoom();
     const level = LEVELS.reduce((current, item) => (zoom >= item.min ? item : current), LEVELS[0]);
     const wasLocal = shell.classList.contains("dialect-local");
-    const local = countyEnabled && isModernEra() && zoom >= DIALECT_LOCAL_ZOOM;
+    // 县级边界是懒加载的：进入县级尺度就发起请求，但画出来之前先留着示意范围，
+    // 否则加载那几秒地图上一块方言边界都没有。
+    const wanted = countyEnabled && isModernEra() && zoom >= DIALECT_LOCAL_ZOOM;
+    if (wanted && !countyLayer) ensureCountyLayer();
+    const local = wanted && Boolean(countyLayer);
     shell.dataset.level = level.id;
     shell.classList.toggle("hide-historical-sites", zoom >= 12);
     shell.classList.toggle("show-notes", zoom >= NOTE_MIN_ZOOM);
@@ -349,7 +375,8 @@
     precisionText.textContent = `${level.label}：${copyText(`map.levelNotes.${level.id}`, "")}`;
     if (local) dialectScale = "county";
     else if (isModernEra()) dialectScale = "range";
-    setCountyVisible(local && Boolean(countyLayer));
+    setCountyVisible(local);
+    renderCountyNote();
     if (local !== wasLocal) updateDialectRangeStyles();
   }
 
@@ -593,7 +620,7 @@
       if (owner && owner.bounds) {
         map.fitBounds([[owner.bounds[1], owner.bounds[0]], [owner.bounds[3], owner.bounds[2]]], {
           paddingTopLeft: [30, topInset() + 10], paddingBottomRight: [30, bottomInset() + 10],
-          maxZoom: Math.max(5, HOME_MAX_ZOOM - 1), animate: false
+          maxZoom: DIALECT_FOCUS_MAX_ZOOM, animate: false
         });
         return;
       }
@@ -694,11 +721,13 @@
           }
         });
         countyLayer.addTo(map);
-        setCountyVisible(countyEnabled && isModernEra() && map.getZoom() >= DIALECT_LOCAL_ZOOM);
+        // 边界画出来之后才收起示意范围：applyLevel 按当前级别重新决定显示哪一层。
+        applyLevel();
       })
       .catch(error => {
         countyLoadError = String(error && error.message ? error.message : error);
-        setCountyVisible(false);
+        console.warn("[atlas] 县级边界载入失败，继续显示示意范围", error);
+        applyLevel();
       })
       .finally(() => {
         countyLoadPromise = null;
@@ -837,12 +866,15 @@
     item.visible = visible;
     if (visible) hiddenFeatures.delete(id);
     else hiddenFeatures.add(id);
+    syncLayerCheck(id, visible);
     item.layers.forEach(({ layer, parent }) => {
       if (!parent) return;
       if (visible) parent.addLayer(layer);
       else parent.removeLayer(layer);
     });
     if (typeof item.onVisibility === "function") item.onVisibility(visible);
+    // 累积模式下图层重新上图会换掉节点，年份决定的显示状态要跟着重算。
+    if (scrub.active) applyScrubFrame(scrub.year);
   }
 
   function applyFeatureVisibility() {
@@ -907,6 +939,104 @@
     return li;
   }
 
+  /* ---------- 全选 / 反选 ---------- */
+
+  // 图例重绘后状态以 features 为准：applyFeatureVisibility 只改图层不改选框，
+  // 这里补一次同步，免得选框还停在上一期的样子。
+  function syncLayerCheck(id, visible) {
+    panelLists().forEach(list => {
+      list.querySelectorAll(`.layer-item[data-layer-id="${CSS.escape(id)}"] .layer-check`)
+        .forEach(box => { box.checked = visible; });
+    });
+  }
+
+  function panelLists() {
+    return [legend, legendPoints, legendBase].filter(Boolean);
+  }
+
+  // 面板里此刻真正能勾的图层。禁用项（位置待考这类没有图形可画的条目）点了也没有反应，
+  // 所以既不参与全选也不参与反选。
+  function selectableLayerItems() {
+    const rows = [];
+    panelLists().forEach(list => {
+      if (list.hidden) return;
+      list.querySelectorAll(".layer-item").forEach(node => {
+        const box = node.querySelector(".layer-check");
+        if (!box || box.disabled) return;
+        rows.push({ id: node.dataset.layerId || "", box });
+      });
+    });
+    return rows;
+  }
+
+  // 逐个改写选框并派发 change，走的是和手动勾选完全相同的 setFeatureVisible。
+  function applyLayerSelection(selectAll) {
+    let changed = 0;
+    selectableLayerItems().forEach(({ id, box }) => {
+      const item = features.get(id);
+      const current = item ? Boolean(item.visible) : box.checked;
+      const next = selectAll ? true : !current;
+      // 状态和选框都已经是目标值时不必再触发，免得重复拉取县级边界这类副作用。
+      if (next === current && box.checked === next) return;
+      box.checked = next;
+      box.dispatchEvent(new Event("change", { bubbles: true }));
+      changed += 1;
+    });
+    syncSelectionTools();
+    return changed;
+  }
+
+  const selectionTools = { bar: null, all: null, invert: null };
+
+  function mountSelectionTools() {
+    const bar = selectionTools.bar;
+    if (!bar || bar.isConnected || !layerPanelBody) return;
+    const anchor = eraGroupTitle && eraGroupTitle.parentNode === layerPanelBody
+      ? eraGroupTitle
+      : layerPanelBody.firstChild;
+    layerPanelBody.insertBefore(bar, anchor || null);
+  }
+
+  function syncSelectionTools() {
+    const { bar, all, invert } = selectionTools;
+    if (!bar) return;
+    mountSelectionTools();
+    const allLabel = copyText("map.selectAllLabel", COPY_FALLBACK.map.selectAllLabel);
+    const invertLabel = copyText("map.invertSelectionLabel", COPY_FALLBACK.map.invertSelectionLabel);
+    if (all.textContent !== allLabel) all.textContent = allLabel;
+    if (invert.textContent !== invertLabel) invert.textContent = invertLabel;
+    all.setAttribute("aria-label", allLabel);
+    invert.setAttribute("aria-label", invertLabel);
+    const empty = selectableLayerItems().length === 0;
+    all.disabled = empty;
+    invert.disabled = empty;
+  }
+
+  function buildSelectionTools() {
+    if (selectionTools.bar || !layerPanelBody) return;
+    const bar = el("div", "layer-tools");
+    bar.id = "layerTools";
+    const make = (id, key, fallback) => {
+      const button = el("button", "layer-tool", copyText(key, fallback));
+      button.type = "button";
+      button.id = id;
+      button.dataset.copy = key;
+      button.dataset.copyAria = key;
+      button.setAttribute("aria-label", button.textContent);
+      return button;
+    };
+    const all = make("legendSelectAll", "map.selectAllLabel", COPY_FALLBACK.map.selectAllLabel);
+    const invert = make("legendInvertSelection", "map.invertSelectionLabel", COPY_FALLBACK.map.invertSelectionLabel);
+    all.addEventListener("click", () => applyLayerSelection(true));
+    invert.addEventListener("click", () => applyLayerSelection(false));
+    bar.append(all, invert);
+    selectionTools.bar = bar;
+    selectionTools.all = all;
+    selectionTools.invert = invert;
+    mountSelectionTools();
+    syncSelectionTools();
+  }
+
   function renderPanel() {
     legend.replaceChildren();
     legendPoints.replaceChildren();
@@ -934,6 +1064,7 @@
           .replace("{names}", countyOnly.join("、"));
       }
     }
+    syncSelectionTools();
   }
 
   /* ---------- 历史地理：按期重建，区域和名录不生成资料点 ---------- */
@@ -942,8 +1073,14 @@
   const HISTORY_COLORS = ["#397c77", "#b55b32", "#92618d"];
   let historyPopup = null;
 
+  function eraIndexOfRecord(record) {
+    const index = data.eras.findIndex(era => (era.records || []).some(item => item.id === record.id));
+    return index < 0 ? currentEra : index;
+  }
+
   function historyContent(record, word) {
-    const era = data.eras[currentEra];
+    // 气泡写记录自己所属的时期：累积模式下当前时期可能已经走到后面去了。
+    const era = data.eras[eraIndexOfRecord(record)];
     const card = el("article", "point-popup history-card");
     card.dataset.kind = "historical";
     card.dataset.history = record.id;
@@ -1166,7 +1303,7 @@
       onFocus: () => {
         if (!map) return;
         if (hiddenFeatures.has("county")) setFeatureVisible("county", true);
-        ensureCountyLayer();
+        ensureCountyLayer(true);
         if (map.getZoom() < DIALECT_LOCAL_ZOOM) map.setZoom(DIALECT_LOCAL_ZOOM + 1, { animate: false });
         applyLevel();
       }
@@ -1181,7 +1318,416 @@
     return true;
   }
 
+  /* ---------- 连续时间轴：拖动滑块按年份累积显示 ---------- */
+
+  // 年代旁挂表由 analysis/build_historical_years.py 生成；缺了它就只剩五个时期按钮。
+  const scrubYears = window.ATLAS_YEARS || null;
+  const modernIndex = data.eras.findIndex(era => era.name === MODERN_ERA);
+  const scrub = {
+    active: false,   // 累积模式：图层由年份决定，不由时期决定
+    driving: false,  // 这次 setEra 由滑块触发，滑块位置不再回写
+    year: 0,
+    frame: 0,
+    pending: null,
+    entries: new Map(),
+    slider: null,
+    readout: null
+  };
+
+  function eraSpan(index) {
+    const era = data.eras[index];
+    if (!era || !scrubYears) return null;
+    return scrubYears.eras.find(item => item.id === era.id) || null;
+  }
+
+  // 年份归哪一期：落在区间里就归那一期；交界年归前一期；落在两期之间的空档里
+  // 就停在已经开始了的最后一期（魏晋 589 年到宋 960 年之间没有任何新要素）。
+  function eraIndexForYear(year) {
+    let index = 0;
+    for (let i = 1; i < data.eras.length; i++) {
+      const span = eraSpan(i);
+      const previous = eraSpan(i - 1);
+      if (!span || !previous) continue;
+      if (year >= span.yearStart && year > previous.yearEnd) index = i;
+    }
+    return index;
+  }
+
+  function formatYear(year) {
+    return year < 0 ? `前${-year}年` : `${year}年`;
+  }
+
+  function updateScrubReadout(year) {
+    if (scrub.readout) scrub.readout.textContent = formatYear(year);
+    if (scrub.slider) scrub.slider.setAttribute("aria-valuetext", formatYear(year));
+  }
+
+  // 时期按钮是预设：点一下就把滑块拨到这一期的末尾。
+  function syncSliderToEra(index) {
+    if (!scrub.slider || scrub.driving) return;
+    const span = eraSpan(index);
+    if (!span) return;
+    scrub.slider.value = String(span.yearEnd);
+    updateScrubReadout(span.yearEnd);
+  }
+
+  function scheduleScrub(year) {
+    scrub.pending = year;
+    if (scrub.frame) return;
+    // 快速拖动时一帧里会来好几个 input，合并成一次重绘。
+    scrub.frame = window.requestAnimationFrame(() => {
+      scrub.frame = 0;
+      const value = scrub.pending;
+      scrub.pending = null;
+      applyScrub(value);
+    });
+  }
+
+  function setScrubYear(year) {
+    if (!scrub.slider) return;
+    scrub.slider.value = String(Math.round(year));
+    applyScrub(year);
+  }
+
+  function applyScrub(year) {
+    if (!map || !scrubYears || searchView || !Number.isFinite(year)) return;
+    const axis = scrubYears.axis;
+    const value = Math.max(axis.yearStart, Math.min(axis.yearEnd, Math.round(year)));
+    scrub.year = value;
+    const index = eraIndexForYear(value);
+    if (index === modernIndex) {
+      // 近现代没有历史要素可以累积，整层换回调查点与方言范围。
+      const wasScrubbing = scrub.active;
+      scrub.active = false;
+      if (wasScrubbing || currentEra !== index) {
+        scrub.driving = true;
+        try { setEra(index); } finally { scrub.driving = false; }
+      }
+      updateScrubReadout(value);
+      return;
+    }
+    if (!scrub.active) enterScrub();
+    if (currentEra !== index) applyScrubEra(index);
+    applyScrubFrame(value);
+    updateScrubReadout(value);
+  }
+
+  /* ---------- 形变与生长的几何 ---------- */
+
+  // 统一绕向与起点，再按弧长参数把两条环对齐：p=0 精确等于前身，p=1 精确等于后继，
+  // 交接那一帧不会因为顶点错位而跳一下。
+  function normalizeRing(points) {
+    const ring = points.map(point => [point[0], point[1]]);
+    const last = ring[ring.length - 1];
+    if (ring.length > 2 && Math.abs(ring[0][0] - last[0]) < 1e-9 && Math.abs(ring[0][1] - last[1]) < 1e-9) ring.pop();
+    let area = 0;
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i];
+      const b = ring[(i + 1) % ring.length];
+      area += a[1] * b[0] - b[1] * a[0];
+    }
+    if (area < 0) ring.reverse();
+    const cx = ring.reduce((sum, point) => sum + point[1], 0) / ring.length;
+    const cy = ring.reduce((sum, point) => sum + point[0], 0) / ring.length;
+    let start = 0;
+    let best = Infinity;
+    ring.forEach((point, i) => {
+      const angle = Math.atan2(point[0] - cy, point[1] - cx);
+      if (angle < best) { best = angle; start = i; }
+    });
+    return ring.slice(start).concat(ring.slice(0, start));
+  }
+
+  function ringParams(ring) {
+    const scale = Math.cos(ring[0][0] * Math.PI / 180);
+    const lengths = [0];
+    let total = 0;
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i];
+      const b = ring[(i + 1) % ring.length];
+      total += Math.hypot((b[1] - a[1]) * scale, b[0] - a[0]);
+      lengths.push(total);
+    }
+    return { lengths, total: total || 1 };
+  }
+
+  function sampleRing(ring, params, targets) {
+    const { lengths, total } = params;
+    return targets.map(target => {
+      if (target <= 0 || target >= 1) return ring[0];
+      const distance = target * total;
+      let i = 0;
+      while (i < ring.length - 1 && lengths[i + 1] < distance) i += 1;
+      const a = ring[i];
+      const b = ring[(i + 1) % ring.length];
+      const span = lengths[i + 1] - lengths[i];
+      const ratio = span > 0 ? (distance - lengths[i]) / span : 0;
+      if (ratio <= 0) return a;
+      if (ratio >= 1) return b;
+      return [a[0] + (b[0] - a[0]) * ratio, a[1] + (b[1] - a[1]) * ratio];
+    });
+  }
+
+  function morphPair(from, to) {
+    const a = normalizeRing(from);
+    const b = normalizeRing(to);
+    const pa = ringParams(a);
+    const pb = ringParams(b);
+    const merged = pa.lengths.map(value => value / pa.total)
+      .concat(pb.lengths.map(value => value / pb.total))
+      .sort((x, y) => x - y);
+    const targets = [];
+    merged.forEach(value => {
+      if (!targets.length || value - targets[targets.length - 1] > 1e-9) targets.push(value);
+    });
+    return { start: sampleRing(a, pa, targets), end: sampleRing(b, pb, targets) };
+  }
+
+  function ringAt(pair, p) {
+    if (p <= 0) return pair.start;
+    if (p >= 1) return pair.end;
+    return pair.start.map((point, i) => {
+      const target = pair.end[i];
+      return [point[0] + (target[0] - point[0]) * p, point[1] + (target[1] - point[1]) * p];
+    });
+  }
+
+  // 折线的前 p 部分：迁徙线按年份从起点长到讫点，箭头跟着线头走。
+  function partialLine(points, p) {
+    if (p >= 1) return points;
+    const scale = Math.cos(points[0][0] * Math.PI / 180);
+    const lengths = [0];
+    let total = 0;
+    for (let i = 1; i < points.length; i++) {
+      total += Math.hypot((points[i][1] - points[i - 1][1]) * scale, points[i][0] - points[i - 1][0]);
+      lengths.push(total);
+    }
+    if (total <= 0) return [points[0], points[0]];
+    const distance = Math.max(0, p) * total;
+    const result = [points[0]];
+    for (let i = 1; i < points.length; i++) {
+      if (lengths[i] <= distance) { result.push(points[i]); continue; }
+      const span = lengths[i] - lengths[i - 1];
+      const ratio = span > 0 ? (distance - lengths[i - 1]) / span : 0;
+      result.push([
+        points[i - 1][0] + (points[i][0] - points[i - 1][0]) * ratio,
+        points[i - 1][1] + (points[i][1] - points[i - 1][1]) * ratio
+      ]);
+      return result;
+    }
+    return result;
+  }
+
+  /* ---------- 累积图层 ---------- */
+
+  function buildScrubLayers() {
+    if (scrub.entries.size || !map || !scrubYears) return;
+    data.eras.forEach((era, eraIndex) => {
+      let index = 0;
+      (era.records || []).forEach(record => {
+        const region = record.kind === "region";
+        const color = region ? HISTORY_COLORS[index++ % HISTORY_COLORS.length] : "";
+        const item = scrubYears.records[record.id];
+        if (!item || !record.coordinates) return;
+        const options = { bubblingMouseEvents: false };
+        const entry = {
+          record,
+          eraIndex,
+          kind: record.kind,
+          appearYear: item.appearYear,
+          arriveYear: item.arriveYear === undefined ? item.appearYear : item.arriveYear,
+          hideYear: Infinity,
+          morph: null,
+          lastP: -1,
+          layer: null,
+          parent: region ? layers.regions : layers.context,
+          arrow: null
+        };
+        if (record.kind === "site") {
+          entry.layer = L.circleMarker(record.coordinates, {
+            ...options, pane: "pointsPane", radius: 7, className: "evidence-dot point-historical is-current"
+          });
+        } else if (region) {
+          entry.layer = L.polygon(record.coordinates, {
+            ...options, pane: "regionsPane", className: "region-shape history-area", color
+          });
+        } else {
+          entry.layer = L.polyline(record.coordinates, {
+            ...options, pane: "contextPane",
+            className: record.kind === "migration" ? "migration-line" : "history-belt", smoothFactor: 0
+          });
+        }
+        entry.layer.on("click", event => inspectHistory(record, event.latlng));
+        if (record.kind === "migration") {
+          const [start, end] = record.coordinates.map(point => map.project(point));
+          const head = el("i");
+          head.style.transform = "rotate(" + Math.atan2(end.y - start.y, end.x - start.x) + "rad)";
+          entry.arrow = L.marker(record.coordinates[1], {
+            pane: "contextPane", interactive: false, keyboard: false,
+            icon: L.divIcon({ className: "migration-arrow", html: head, iconSize: [0, 0] })
+          });
+        }
+        scrub.entries.set(record.id, entry);
+      });
+    });
+    scrubYears.lineage.forEach(pair => {
+      const from = scrub.entries.get(pair.from);
+      const to = scrub.entries.get(pair.to);
+      if (!from || !to) return;
+      const span = eraSpan(to.eraIndex);
+      // 后继所在的时期一开始，前身就朝它变形，到后继出现的那一年正好变成它。
+      from.hideYear = to.appearYear;
+      from.morph = {
+        start: Math.max(from.appearYear, span ? span.yearStart : to.appearYear),
+        end: to.appearYear,
+        pair: morphPair(from.record.coordinates, to.record.coordinates)
+      };
+    });
+  }
+
+  function enterScrub() {
+    if (scrub.active || !map || !scrubYears) return;
+    buildScrubLayers();
+    clearFocus();
+    map.closePopup();
+    historyList.replaceChildren();
+    historyList.hidden = true;
+    layers.regions.clearLayers();
+    layers.context.clearLayers();
+    layers.precision.clearLayers();
+    regionLabels = [];
+    contextLabels = [];
+    dialectRangeLayers = new Map();
+    layers.points.remove();
+    scrub.entries.forEach(entry => {
+      if (!entry.parent.hasLayer(entry.layer)) entry.parent.addLayer(entry.layer);
+      if (entry.arrow && !entry.parent.hasLayer(entry.arrow)) entry.parent.addLayer(entry.arrow);
+    });
+    scrub.entries.forEach(entry => {
+      const node = entry.layer.getElement();
+      if (!node) return;
+      node.dataset.history = entry.record.id;
+      node.setAttribute("aria-label", [entry.record.name, HISTORY_KIND[entry.kind], entry.record.date].join("，"));
+    });
+    scrub.active = true;
+  }
+
+  // 累积模式下的图例：仍按当前时期列出条目，地图上画的是「截至这一年」的全部要素。
+  function renderScrubPanel(era) {
+    historyList.replaceChildren();
+    historyList.hidden = true;
+    features.clear();
+    selectedFeatureId = "";
+    let index = 0;
+    era.records.forEach(record => {
+      const region = record.kind === "region";
+      const color = region ? HISTORY_COLORS[index++ % HISTORY_COLORS.length] : "";
+      const entry = scrub.entries.get(record.id);
+      const id = `history:${record.id}`;
+      addFeature({
+        id,
+        kind: `history-${record.kind}`,
+        group: "era",
+        list: region ? "legend" : "legendPoints",
+        label: `${HISTORY_KIND[record.kind]} ${record.name}`,
+        hint: record.kind === "unlocated" ? copyText("map.unlocatedHint", "") : "",
+        swatchColor: color,
+        swatchClass: historySwatchClass(record.kind),
+        extraClass: region ? "history-region" : "",
+        nameClass: "history-key",
+        dataset: { history: record.id },
+        disabled: !entry,
+        layers: entry ? [{ layer: entry.layer, parent: entry.parent }] : [],
+        onFocus: () => {
+          if (hiddenFeatures.has(id)) setFeatureVisible(id, true);
+          if (entry && scrub.year < entry.appearYear) setScrubYear(entry.appearYear);
+          inspectHistory(record);
+        }
+      });
+    });
+    renderPanel();
+    applyFeatureVisibility();
+  }
+
+  function applyScrubEra(index) {
+    currentEra = index;
+    const era = data.eras[index];
+    document.getElementById("eraYears").textContent = era.years;
+    document.getElementById("eraTitle").textContent = era.name;
+    document.getElementById("eraSummary").textContent = era.summary;
+    timeline.querySelectorAll("button").forEach((button, i) => {
+      button.classList.toggle("active", i === index);
+      button.setAttribute("aria-pressed", String(i === index));
+    });
+    renderScrubPanel(era);
+    syncInsets();
+    applyLevel();
+    scheduleDeclutter();
+    notifyEra(index);
+  }
+
+  function applyScrubFrame(year) {
+    scrub.entries.forEach(entry => {
+      // 读者在图例里取消勾选的条目已经不在图上，不必再管它的显示。
+      if (!entry.parent.hasLayer(entry.layer)) return;
+      const visible = year >= entry.appearYear && year < entry.hideYear;
+      const node = entry.layer.getElement();
+      // 只切换 display：要素要么按年代出现，要么不出现，不做透明度淡化。
+      if (node) node.style.display = visible ? "" : "none";
+      const arrowNode = entry.arrow && entry.arrow.getElement();
+      if (arrowNode) arrowNode.style.display = visible ? "" : "none";
+      if (!visible) return;
+      if (entry.morph) {
+        const span = entry.morph.end - entry.morph.start;
+        const p = span > 0 ? Math.min(1, Math.max(0, (year - entry.morph.start) / span)) : 1;
+        if (p !== entry.lastP) {
+          entry.layer.setLatLngs(ringAt(entry.morph.pair, p));
+          entry.lastP = p;
+        }
+        return;
+      }
+      if (entry.kind === "migration") {
+        const span = entry.arriveYear - entry.appearYear;
+        const p = span > 0 ? Math.min(1, Math.max(0, (year - entry.appearYear) / span)) : 1;
+        if (p !== entry.lastP) {
+          const line = partialLine(entry.record.coordinates, p);
+          entry.layer.setLatLngs(line);
+          if (entry.arrow) entry.arrow.setLatLng(line[line.length - 1]);
+          entry.lastP = p;
+        }
+      }
+    });
+  }
+
   function buildTimeline() {
+    if (scrubYears && scrubYears.axis) {
+      const axis = scrubYears.axis;
+      const track = el("div", "time-track");
+      const slider = el("input", "time-slider");
+      slider.type = "range";
+      slider.id = "timeSlider";
+      slider.min = String(axis.yearStart);
+      slider.max = String(axis.yearEnd);
+      slider.step = "1";
+      slider.value = String(axis.yearEnd);
+      slider.setAttribute("aria-label", "按年份拖动，查看截至某一年出现的方言要素");
+      slider.addEventListener("input", () => scheduleScrub(Number(slider.value)));
+      const ticks = el("div", "time-ticks");
+      scrubYears.eras.forEach(span => {
+        const mark = el("i");
+        mark.style.left = ((span.yearStart - axis.yearStart) / (axis.yearEnd - axis.yearStart) * 100) + "%";
+        ticks.append(mark);
+      });
+      const readout = el("span", "time-readout");
+      readout.id = "timeReadout";
+      track.append(slider, ticks);
+      const row = el("div", "time-scrub");
+      row.append(track, readout);
+      timeline.append(row);
+      scrub.slider = slider;
+      scrub.readout = readout;
+      updateScrubReadout(axis.yearEnd);
+    }
     data.eras.forEach((era, index) => {
       const button = el("button");
       button.type = "button";
@@ -1199,6 +1745,8 @@
       filter.dispatchEvent(new Event("change"));
       return;
     }
+    // 时期按钮与外部调用一律回到「按时期重建」，累积模式只由滑块维持。
+    scrub.active = false;
     if (map) {
       clearFocus();
       map.closePopup();
@@ -1216,10 +1764,9 @@
     updatePointLayers();
     syncInsets();
     applyLevel();
-    if (isModernEra() && countyEnabled && map && map.getZoom() >= DIALECT_LOCAL_ZOOM) ensureCountyLayer();
-    setCountyVisible(countyEnabled && isModernEra() && Boolean(countyLayer) && map && map.getZoom() >= DIALECT_LOCAL_ZOOM);
     scheduleDeclutter();
     notifyEra(index);
+    syncSliderToEra(index);
   }
 
   function scheduleDeclutterAfterFonts() {
@@ -1284,7 +1831,9 @@
         id: place.id,
         name: place.name,
         kind: "survey",
-        group: place.group || "",
+        // atlasGroup 是仓库 16 大区口径；老数据没有这个字段时退回原值。
+        group: place.atlasGroup || place.group || "",
+        groupSource: place.group || "",
         region: place.region || "",
         subregion: place.subregion || "",
         adminPath: place.adminPath || "",
@@ -1529,8 +2078,11 @@
     };
     row("时期", [...point.eras].join("、") || "近现代");
     if (point.adminPath) row("行政路径", point.adminPath);
+    const dialectParts = [...new Set([point.group, point.region, point.subregion])].filter(Boolean);
+    // 改判过大区的点，把字表原标的大区一并写出，免得大区与区对不上。
+    if (point.groupSource && point.groupSource !== point.group) dialectParts[0] += `（原标${point.groupSource}）`;
     row("方言", point.groupUpstream === "Pinghua" ? "平话（整理版 Pinghua）" :
-      [...new Set([point.group, point.region, point.subregion])].filter(Boolean).join("，") || "—");
+      dialectParts.join("，") || "—");
     point.sources.forEach(source => {
       const period = source.surveyPeriod === "未注明" ? "，调查年代未注明"
         : source.surveyPeriod ? `，${source.surveyPeriod}调查` : "";
@@ -1676,6 +2228,16 @@
     if (scroll) shell.scrollIntoView({block: "start", behavior: "instant"});
   }
 
+  // 退出检索视图：清空检索词和筛选条件，地图回到检索前的视野。
+  // 走「清除」按钮是为了让搜索面板、计数和地图三处状态一次对齐。
+  function exitSearchView() {
+    if (!searchView) return false;
+    const clear = document.getElementById("clearSearch");
+    if (clear) clear.click();
+    else showResults(null);
+    return true;
+  }
+
   function showResults(distribution, era, select) {
     if (!map || (!distribution && !searchView)) return;
     if (!searchView) originalView = {center: map.getCenter(), zoom: map.getZoom()};
@@ -1691,6 +2253,7 @@
     map.invalidateSize({animate: false, pan: false});
     if (!distribution) {
       searchView = null;
+      if (scrub.slider) scrub.slider.disabled = false;
       layers.regions.addTo(map);
       layers.context.addTo(map);
       if (pointsVisible && isModernEra()) {
@@ -1709,6 +2272,8 @@
       layers.precision.remove();
     }
     searchView = {...distribution, era, select, layers: new Map()};
+    // 检索视图下历史图层已经撤出地图，滑块再拖会把它拉回来并冲掉检索图例，先关掉。
+    if (scrub.slider) scrub.slider.disabled = true;
     features.clear();
     selectedFeatureId = "";
     document.getElementById("eraYears").textContent = "词语检索 " + (era || "全部时代");
@@ -1916,6 +2481,7 @@
   /* ---------- 启动 ---------- */
 
   function bindControls() {
+    buildSelectionTools();
     zoomForm.addEventListener("submit", event => {
       event.preventDefault();
       applyTimes(zoomInput.value);
@@ -1934,6 +2500,13 @@
       notifySelection("", "");
       goHome();
       applyLevel();
+    });
+    const exitSearch = document.getElementById("exitSearch");
+    if (exitSearch) exitSearch.addEventListener("click", exitSearchView);
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || !searchView) return;
+      event.preventDefault();
+      exitSearchView();
     });
     layerPanelToggle.addEventListener("click", () => {
       setPanelOpen(layerPanelToggle.getAttribute("aria-expanded") !== "true");
@@ -1994,6 +2567,8 @@
     });
     const reset = document.getElementById("resetMap");
     if (reset) reset.textContent = searchView ? copyText("map.allLabel", "全部") : copyText("map.resetLabel", "复位");
+    const exitSearch = document.getElementById("exitSearch");
+    if (exitSearch) exitSearch.title = copyText("map.exitSearchHint", exitSearch.title);
     document.title = copyText("site.title", document.title);
   }
 

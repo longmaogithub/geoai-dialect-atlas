@@ -22,20 +22,20 @@
   const WRITE_DELAY = 120;
   const RETRY_MS = 250;
   const RETRY_LIMIT = 40;
+  // 调查点会随扩展语料重画并再弹一次气泡，气泡自带的 autoPan 会把中心推离分享时的位置。
+  // 还原后的这段时间里，同一个调查点的气泡每次弹开都按参数把中心与倍数再施加一次。
+  const HOLD_MS = 15000;
 
   let restoring = false;
   let userMoved = false;
   let timer = 0;
   let lastHash = "";
   let selection = { kind: "", id: "" };
+  let holdTimer = 0;
+  let hold = null;
 
   const atlas = () => window.atlasMap || null;
   const map = () => (window.atlasMap && window.atlasMap.map) || null;
-
-  function copyText(path) {
-    const value = window.SiteCopy ? window.SiteCopy.path(path) : undefined;
-    return typeof value === "string" && value !== "" ? value : "";
-  }
 
   function eraNames() {
     const eras = window.ATLAS_DATA && Array.isArray(window.ATLAS_DATA.eras) ? window.ATLAS_DATA.eras : [];
@@ -124,6 +124,38 @@
     if (view.hasCenter) instanceMap.setView([view.lat, view.lon], instanceMap.getZoom(), { animate: false });
   }
 
+  function releaseView() {
+    if (hold) {
+      hold.map.off("popupopen", hold.handler);
+      hold = null;
+    }
+    window.clearTimeout(holdTimer);
+    holdTimer = 0;
+  }
+
+  // 还原顺序是时期 → 选中要素 → 中心与倍数，但气泡可能晚于第一次套用视图再弹开
+  // （扩展语料到达后调查点重画），所以这里盯着气泡：同一个调查点再弹开就把视图补回去。
+  // 读者已经动过地图就不再抢视野。
+  function holdView(view, placeId) {
+    const instanceMap = map();
+    releaseView();
+    if (!instanceMap || !placeId || (!view.hasCenter && !view.hasTimes)) return;
+    const deadline = Date.now() + HOLD_MS;
+    const handler = event => {
+      if (userMoved || Date.now() > deadline) {
+        releaseView();
+        return;
+      }
+      const popup = event && event.popup;
+      const node = popup && popup.getElement ? popup.getElement().querySelector(".point-popup") : null;
+      if (!node || node.dataset.placeId !== placeId) return;
+      applyView(view);
+    };
+    hold = { map: instanceMap, handler };
+    instanceMap.on("popupopen", handler);
+    holdTimer = window.setTimeout(releaseView, HOLD_MS);
+  }
+
   function applySelection(value, view) {
     const parsed = parseSelection(value);
     if (!parsed) return;
@@ -193,6 +225,7 @@
       applySelection(selected, view);
       // 选中要素可能自带定位，最后再套用链接里的中心和倍数，视图才和分享时一致。
       applyView(view);
+      if (selection.kind === "point" && selection.id) holdView(view, selection.id);
     } finally {
       restoring = false;
     }
@@ -205,58 +238,6 @@
     const detail = (event && event.detail) || {};
     selection = { kind: detail.kind || "", id: detail.id || "" };
     schedule();
-  }
-
-  function legacyCopy(text) {
-    const area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.append(area);
-    area.select();
-    let ok = false;
-    try {
-      ok = document.execCommand("copy");
-    } catch (error) {
-      ok = false;
-    }
-    area.remove();
-    return ok;
-  }
-
-  function setupShare() {
-    const button = document.getElementById("copyLink");
-    if (!button) return;
-    const label = copyText("map.copyLink");
-    if (!label || !map()) {
-      button.hidden = true;
-      return;
-    }
-    button.hidden = false;
-    if (button.dataset.ready === "yes") return;
-    button.dataset.ready = "yes";
-    button.textContent = label;
-    button.addEventListener("click", async () => {
-      window.clearTimeout(timer);
-      write();
-      const url = window.location.href;
-      let ok = false;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(url);
-          ok = true;
-        }
-      } catch (error) {
-        ok = false;
-      }
-      if (!ok) ok = legacyCopy(url);
-      button.dataset.copied = ok ? "yes" : "no";
-      const done = copyText(ok ? "map.copyLinkDone" : "map.copyLinkFailed");
-      if (!done) return;
-      button.textContent = done;
-      window.setTimeout(() => { button.textContent = label; }, 2000);
-    });
   }
 
   function bind() {
@@ -280,8 +261,6 @@
   function init() {
     if (!bind()) return;
     restore();
-    setupShare();
-    if (window.SiteCopy && window.SiteCopy.load) window.SiteCopy.load().then(setupShare);
     // 没带参数打开时也把当前视图写进地址栏，读者随时可以直接复制。
     write();
   }

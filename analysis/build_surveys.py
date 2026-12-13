@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 if __package__:
     from . import build_lexicon as base
@@ -12,6 +12,7 @@ else:
     import build_lexicon as base
 
 UPSTREAM = base.DATA / "upstream" / "liusinitic"
+CORPUS = base.DATA / "survey-corpus-ext.json"
 LIU = "liu2007"
 BEIDA = base.SURVEY_SOURCE
 GROUPS = dict(base.DIALECT_GROUP_ZH, Jin="晋语", Hui="徽语", Pinghua="平话和土话")
@@ -172,6 +173,35 @@ def coverage(atlas, places, sources, records):
             "sites": {p: compare([p], set()) for p in places}}
 
 
+def corpus_coverage(atlas):
+    """补充语料按 atlasGroup 口径的 16 大区分布；`group` 原值分布一并保留。"""
+    corpus = json.loads(CORPUS.read_text("utf8"))
+    places = corpus["places"]
+    names = {node["name"] for node in atlas["nodes"] if node["level"] == "group"}
+    check(all(place["atlasGroup"] in names for place in places), "atlasGroup 出现 16 大区之外的取值")
+    records = Counter(record["placeId"] for record in corpus["records"])
+    groups = []
+    for node in atlas["nodes"]:
+        if node["level"] != "group":
+            continue
+        rows = [place for place in places if place["atlasGroup"] == node["name"]]
+        groups.append({
+            "id": node["id"], "name": node["name"], "groupId": node["groupId"],
+            "points": len(rows), "places": sorted(place["name"] for place in rows),
+            "records": sum(records[place["id"]] for place in rows),
+            "provinces": sorted({place["province"] for place in rows}),
+        })
+    check(sum(group["points"] for group in groups) == len(places), "补充语料的大区归属不完整")
+    legacy = Counter(place["group"] for place in places)
+    return {
+        "file": "data/survey-corpus-ext.json",
+        "points": len(places), "records": len(corpus["records"]),
+        "groups": groups,
+        "legacyGroups": [{"name": name, "points": count} for name, count
+                         in sorted(legacy.items(), key=lambda kv: (-kv[1], kv[0]))],
+    }
+
+
 def build():
     manifest = base.load_manifest(UPSTREAM)
     base.verify_files(UPSTREAM, manifest)
@@ -184,6 +214,7 @@ def build():
     sources = source_catalog(manifest, baseline)
     concepts, records = supplement(places, variants)
     report = coverage(atlas, places, sources, baseline["records"] + records)
+    report["corpus"] = corpus_coverage(atlas)
     payload = {"sources": sources, "places": list(places.values()), "concepts": concepts, "records": records}
     return payload, report
 
@@ -242,6 +273,27 @@ def markdown(payload, report):
         n = report["sites"][p["id"]]
         lines.append(f"| {p['province']} {p['name']} | {p['id']} | {p['glottocode']} | {p['region']} | {citation} | "
                      f"{pair(n, 'records')} | {pair(n, 'concepts')} | {labels(p['sourceIds'])} |")
+    corpus = report["corpus"]
+    legacy = {item["name"]: item["points"] for item in corpus["legacyGroups"]}
+    lines += ["", "## 补充语料的大区映射（atlasGroup）", "",
+              f"近现代补充语料 {corpus['points']} 个调查点、{corpus['records']:,} 条词条按仓库 16 大区口径统计，"
+              "取 `places[].atlasGroup`；`group` 仍保留 MCPDict「地圖集二分區」原值。"
+              "补充语料不计入上面两部词表的清单。", "",
+              "页面的大区筛选、检索结果里的「大区」与调查点弹窗都取 `atlasGroup`；"
+              "改判过的点在弹窗里附带写出字表原标的大区。", "",
+              "| 方言大区 | 调查点 | 词条 | 覆盖省级单位 |", "| --- | --- | --- | --- |"]
+    for group in corpus["groups"]:
+        lines.append("| " + " | ".join([group["name"], str(group["points"]), str(group["records"]),
+                                        joined(group["provinces"])]) + " |")
+    empty = [group["name"] for group in corpus["groups"] if not group["points"]]
+    lines += ["", f"仍无调查点的大区：{joined(empty)}。", ""]
+    filled = [group for group in corpus["groups"] if group["points"] and not legacy.get(group["name"])]
+    if filled:
+        lines.append("按 `atlasGroup` 口径从 0 变成有点的大区（`group` 原值口径下为 0）：")
+        lines += [f"- {group['name']}：{'、'.join(group['places'])}" for group in filled]
+        lines.append("")
+    lines.append("`group` 原值分布：" + "、".join(
+        f"{item['name']} {item['points']}" for item in corpus["legacyGroups"]) + "。")
     return "\n".join(lines) + "\n"
 
 

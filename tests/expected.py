@@ -4,11 +4,15 @@
 合并、检索和分布规则直接读 data/ 里的 JSON 算出期望值，页面与数据不一致时
 校验就会失败。规则本身（哪些字段进检索域、字音何时出现）在这里独立实现一份，
 不调用页面里的脚本。
+
+拼音与音标近音是旁挂检索域：只有 index.html 引入 data/pinyin-index.js 时页面才启用，
+这里的 Index 也只在同一条件下才加载索引，两边始终同步。
 """
 from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 from urllib.parse import quote
 
@@ -18,9 +22,19 @@ MODERN_ERA = "近现代"
 # 每页条数是界面常量（lexicon-search.js 的 PAGE_SIZE），不是数据。
 PAGE_SIZE = 40
 FIELD_ORDER = ("form", "concept", "place", "reading", "reference")
+# 拼音索引启用时追加的检索域，顺序即 matchField 的优先级。
+PINYIN_FIELD_ORDER = ("formPinyin", "conceptPinyin", "placePinyin")
+PINYIN_INITIAL_FIELD = "pinyinInitial"
+NEAR_FIELD = "readingNear"
 # 源数据用 IDS 描述没有统一码位的字形，这些记录按「有音无字」处理。
 IDS_PATTERN = re.compile(r"[\u2FF0-\u2FFF]")
 URL_PATTERN = re.compile(r"https?://\S+")
+# 与 lexicon-search.js 的 IPA_MARK / LATIN_TERM 相同：只有带国际音标符号的词才走近音匹配。
+IPA_MARK = re.compile(
+    "[\u00A0-\u00FF\u0100-\u024F\u0250-\u02FF\u0300-\u036F"
+    "\u0370-\u03FF\u1D00-\u1DBF\u1DC0-\u1DFF\u1E00-\u1EFF\u2070-\u209F\u20D0-\u20FF]"
+)
+LATIN_TERM = re.compile(r"^[a-z]+$")
 
 
 def load_json(name: str):
@@ -39,6 +53,82 @@ def atlas_data() -> dict:
 
 def dialect_atlas() -> dict:
     return load_js_object("dialect-atlas.js")
+
+
+def pinyin_index():
+    """页面在 index.html 里引入 data/pinyin-index.js 时才启用拼音与近音检索。"""
+    html_path = REPO / "index.html"
+    if not html_path.exists() or "data/pinyin-index.js" not in html_path.read_text(encoding="utf-8"):
+        return None
+    path = DATA / "pinyin-index.js"
+    return load_js_object("pinyin-index.js") if path.exists() else None
+
+
+class PinyinTools:
+    """lexicon-search.js 的 createPinyinTools 的等价实现，规则表全部取自索引文件。"""
+
+    def __init__(self, source: dict):
+        self.chars = source.get("chars") or {}
+        self.phrases = source.get("phrases") or {}
+        self.skip = set(source.get("skip") or "")
+        self.pinyin_fold = source.get("pinyinFold") or []
+        self.min_length = source.get("minLength") if isinstance(source.get("minLength"), int) else 2
+        self.use_initials = source.get("initials") is not False
+        self.use_near = source.get("near") is not False
+        ipa = source.get("ipa") or {}
+        self.strip: set = set()
+        for start, end in ipa.get("strip") or []:
+            self.strip.update(chr(code) for code in range(int(start, 16), int(end, 16) + 1))
+        self.ipa_fold = ipa.get("fold") or []
+        self._cache: dict = {}
+
+    def syllables(self, value) -> list:
+        if not isinstance(value, str) or value == "":
+            return []
+        hit = self._cache.get(value)
+        if hit is not None:
+            return hit
+        phrase = self.phrases.get(value)
+        if isinstance(phrase, list):
+            out = list(phrase)
+        else:
+            out = [self.chars[char] for char in value
+                   if char not in self.skip and self.chars.get(char)]
+        self._cache[value] = out
+        return out
+
+    def fold_pinyin(self, value: str) -> str:
+        for source, target in self.pinyin_fold:
+            value = value.replace(source, target)
+        return value
+
+    def text(self, value) -> str:
+        return self.fold_pinyin("".join(self.syllables(value)))
+
+    def initials(self, value) -> str:
+        return self.fold_pinyin("".join(syllable[:1] for syllable in self.syllables(value)))
+
+    def near(self, value) -> str:
+        text = str("" if value is None else value).lower()
+        out = "".join(char for char in unicodedata.normalize("NFD", text)
+                      if char not in self.strip)
+        for source, target in self.ipa_fold:
+            out = out.replace(source, target)
+        return out
+
+    def matches_pinyin(self, record: dict, term: str) -> bool:
+        if not LATIN_TERM.match(term) or len(term) < self.min_length:
+            return False
+        folded = self.fold_pinyin(term)
+        if folded in record["pinyinHaystack"]:
+            return True
+        return self.use_initials and folded in record["initialText"]
+
+    def matches_near(self, record: dict, term: str) -> bool:
+        if not self.use_near or not record["nearReading"] or not IPA_MARK.search(term):
+            return False
+        folded = self.near(term)
+        return len(folded) >= self.min_length and folded in record["nearReading"]
 
 
 def site_copy() -> dict:
@@ -207,6 +297,9 @@ class Index:
         self.concepts_by_id = {c["id"]: c for c in payload.get("concepts", [])}
         self.places_by_id = {place["id"]: place for place in payload["places"]}
         self.sources = payload.get("sources") or {}
+        source = pinyin_index()
+        self.pinyin = source
+        self.pinyin_tools = PinyinTools(source) if source else None
         self.records = [self._hydrate(record, seq) for seq, record in enumerate(payload["records"])]
 
     def _hydrate(self, record: dict, seq: int) -> dict:
@@ -241,7 +334,7 @@ class Index:
             "placeId": record.get("place"),
             "placeName": place.get("name") or record.get("place"),
             "placeNameUpstream": place.get("nameUpstream") or "",
-            "group": place.get("group") or "",
+            "group": place.get("atlasGroup") or place.get("group") or "",
             "region": place.get("region") or "",
             "province": place.get("province") or "",
             "precision": place.get("precision") or "",
@@ -276,32 +369,90 @@ class Index:
                 # 原文链接带上文本片段高亮，规则与 encodeURIComponent 一致。
                 hydrated["sourceUrl"] += ":~:text=" + quote(record["anchor"], safe="!'()*")
         hydrated["haystack"] = _normalize(_join([self._field_texts(hydrated)[field] for field in FIELD_ORDER]))
+        if self.pinyin_tools:
+            # 拼音与近音是旁挂检索域：不进 haystack，索引缺席时检索行为与从前完全一致。
+            pinyin = self._pinyin_texts(hydrated)
+            hydrated["pinyinTools"] = self.pinyin_tools
+            hydrated["pinyinTexts"] = pinyin
+            hydrated["pinyinHaystack"] = _normalize(_join([pinyin[field] for field in PINYIN_FIELD_ORDER]))
+            hydrated["initialText"] = _normalize(pinyin[PINYIN_INITIAL_FIELD])
+            hydrated["nearReading"] = self.pinyin_tools.near(hydrated["ipa"])
         return hydrated
 
     @staticmethod
-    def _field_texts(record: dict) -> dict:
+    def _field_parts(record: dict) -> dict:
+        """进检索域的原始子字段，fieldTexts 与拼音索引共用这一份拆解。"""
         character = record["entry"] == "character"
         aliases = record.get("conceptAliases") or []
         form_aliases = record.get("formAliases") or []
         return {
-            "form": _join([record["form"], record["formKey"], record["sourceForm"], " ".join(form_aliases)]),
-            "concept": "" if character else _join([
+            "form": [record["form"], record["formKey"], record["sourceForm"], " ".join(form_aliases)],
+            "concept": [] if character else [
                 record["concept"], record["conceptGloss"], " ".join(aliases),
                 record["conceptPinyin"], record["conceptPinyinKey"], record["conceptEnglish"], record["glossText"],
-            ]),
-            "place": _join([
+            ],
+            "place": [
                 record["placeName"], record["placeNameUpstream"], record["placeKey"], record["scope"],
                 record["group"], record["region"], record["province"],
-            ]),
-            "reading": _join([record["ipa"], record["glossText"] if character else ""]),
+            ],
+            "reading": [record["ipa"], record["glossText"] if character else ""],
+        }
+
+    @staticmethod
+    def _field_texts(record: dict) -> dict:
+        parts = Index._field_parts(record)
+        return {
+            "form": _join(parts["form"]),
+            "concept": _join(parts["concept"]),
+            "place": _join(parts["place"]),
+            "reading": _join(parts["reading"]),
             "reference": _join([record["id"], record["sourceName"], record["locator"], record["date"]])
             if record["type"] == "historical" else record["originalId"],
         }
+
+    def _pinyin_texts(self, record: dict) -> dict:
+        """每个子字段单独取拼音再拼接，避免不同子字段的音节连成假命中。"""
+        tools = self.pinyin_tools
+        parts = self._field_parts(record)
+        texts = {}
+        initials = []
+        for field in ("form", "concept", "place"):
+            texts[field + "Pinyin"] = _join([tools.text(value) for value in parts[field]])
+            initials.append(_join([tools.initials(value) for value in parts[field]]))
+        texts[PINYIN_INITIAL_FIELD] = _join(initials)
+        return texts
+
+    def match_field(self, record: dict, query: str) -> str:
+        """与 lexicon-search.js 的 matchField 相同：原文命中优先，其次拼音，最后近音。"""
+        texts = self._field_texts(record)
+        terms = [term for term in _normalize(query).split() if term]
+        for term in terms:
+            for field in FIELD_ORDER:
+                if term in _normalize(texts[field]):
+                    return field
+        tools = record.get("pinyinTools")
+        pinyin = record.get("pinyinTexts")
+        if not tools or not pinyin:
+            return ""
+        for term in terms:
+            if LATIN_TERM.match(term) and len(term) >= tools.min_length:
+                folded = tools.fold_pinyin(term)
+                for field in PINYIN_FIELD_ORDER:
+                    if folded in pinyin[field]:
+                        return field
+                if tools.use_initials and folded in pinyin[PINYIN_INITIAL_FIELD]:
+                    return PINYIN_INITIAL_FIELD
+            if record.get("nearReading") and tools.use_near and IPA_MARK.search(term):
+                folded = tools.near(term)
+                if len(folded) >= tools.min_length and folded in record["nearReading"]:
+                    return NEAR_FIELD
+        return ""
 
     def search(self, query: str = "", era: str = "", group: str = "", area: str = "",
                place_id: str = "", source_id: str = "") -> list:
         terms = [term for term in _normalize(query).split() if term]
         filtered = bool(era or group or area or place_id or source_id)
+        tools = self.pinyin_tools
         results = []
         for record in self.records:
             if era and record["era"] != era:
@@ -321,7 +472,10 @@ class Index:
                         continue
                 elif not filtered:
                     continue
-            if all(term in record["haystack"] for term in terms):
+            if all(term in record["haystack"]
+                   or (tools is not None
+                       and (tools.matches_pinyin(record, term) or tools.matches_near(record, term)))
+                   for term in terms):
                 results.append(record)
         return results
 
@@ -456,13 +610,4 @@ def coverage_line(node: dict, payload: dict) -> str:
     }
     template = copy_text("search.coverageNode") if node else copy_text("search.coverageTotal")
     return fill(template, values)
-
-
-def added_places(node: dict, payload: dict) -> list:
-    """覆盖清单里标 ＋ 的调查地。"""
-    report = coverage_report()
-    before = node["before"] if node else report["total"]["before"]
-    after = node["after"] if node else report["total"]["after"]
-    places = {place["id"]: place for place in payload["places"]}
-    return [places[key] for key in after["places"] if key not in before["places"] and key in places]
 

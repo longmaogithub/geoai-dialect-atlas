@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | `atlas-data.js` | 手工维护 + `python analysis/merge_historical_ext.py` | 地图叠加层：五个时期、方言区域、接触带、迁徙线、证据点；历史四期共 163 条要素、107 个来源 |
 | `historical-ext-han-weijin.json`、`historical-ext-song-mingqing.json`、`historical-ext-mingqing.json` | 按文献逐条整理 | 历史扩充数据，结构见 [工单附录](../docs/work-order-2026-12.md)；由 `analysis/merge_historical_ext.py` 幂等合并进 `atlas-data.js` 与 `historical-lexicon.json` |
-| `survey-corpus-ext.json` | 按来源逐条整理 | 近现代补充语料：36 个来源、436 个调查点、11,139 条记录，见 [来源清单](../docs/sources-modern.md) 与 [ADR 0010](../docs/adr/0010-survey-corpus-ext.md) |
+| `survey-corpus-ext.json` | 按来源逐条整理 + `python analysis/build_survey_corpus_ext.py`（MCPDict 字表部分） | 近现代补充语料：58 个来源、458 个调查点、12,207 条记录，见 [来源清单](../docs/sources-modern.md) 与 [ADR 0010](../docs/adr/0010-survey-corpus-ext.md) |
 | `site-copy.json` | 手工维护，后台可改 | 站点文案与图例说明；`extensions` 列出站点额外载入的语料文件 |
 | `site-config.js` | 后台发布接口生成 | 站点是否优先请求后台 API；`enabled` 为 `false` 时回退到仓库内的 JSON，请勿手工修改 |
 | `languages.csv` | 手工维护 | 18 个调查点的坐标与方言分区，`analysis/run_analysis.py` 的输入 |
@@ -15,8 +15,9 @@
 | `upstream/sinitic-map/` | 从上游取回 | 2011 年 Wikimedia 英文方言示意图 SVG 固定副本（CC BY 3.0）；说明见 `upstream/sinitic-map/SOURCE.md` |
 | `upstream/datav-counties/` | 从上游取回 | DataV.GeoAtlas 边界的固定 commit 清单与来源说明；约 25 MB 归档不入库 |
 | `upstream/liusinitic/` | 从上游取回 | 刘俐李等 2007 年词表整理版 v1.4，见 [副本说明](upstream/liusinitic/SOURCE.md) |
+| `upstream/mcpdict/` | 从上游取回 | MCPDict 漢字音典提交 d8e44cd3 的固定副本：`_詳情.json` 与 113 份字表 TSV（MIT），扩充语料里 MCPDict 字表部分的唯一来源，说明见 `upstream/mcpdict/SOURCE.md` |
 | `survey-supplement.json` | `python analysis/build_surveys.py` | 两表 25 个调查地、两种来源、刘等 203 个概念和 4,302 条词例 |
-| `survey-coverage.json` | 同上 | 按 16 个方言大区、24 个方言区和各调查地分列扩充前后覆盖，见[可读清单](../docs/survey-coverage.md) |
+| `survey-coverage.json` | 同上 | 按 16 个方言大区、24 个方言区和各调查地分列扩充前后覆盖，见[可读清单](../docs/survey-coverage.md)；另有 `corpus` 一节按 `atlasGroup` 统计补充语料的 16 大区分布 |
 | `historical-lexicon.json` | 按原文逐段核对 + `python analysis/merge_historical_ext.py` | 四期文献的底本、对读本、历史地名和 380 条词例（48 种来源、136 段引文、134 个地名），见[逐期核对清单](../docs/adr/0008-historical-lexicon.md) |
 | `lexicon-records.json` | `python analysis/build_lexicon.py` | 词语时空检索数据 |
 | `lexicon-import-report.json` | `python analysis/build_lexicon.py` | 导入数量、合并、无法索引和清理记录 |
@@ -24,6 +25,8 @@
 | `county-geometry.json` | 同上 | 2,957 个简化县/市边界，按 `unitId` 懒加载 |
 | `dialect-ranges.geojson` | 同上 | 10 个示意范围，供 GIS 复用 |
 | `dialect-import-report.json` | 同上 | 机器可读的数量、质量标记和范围配准统计 |
+| `pinyin-index.js` | `python analysis/build_pinyin.py` | 拼音与音标近音检索索引：按字存读音、词级消歧串、多音字标记与折叠规则；页面在 `lexicon-search.js` 之前加载，缺席时检索行为与从前一致 |
+| `place-admin.json` | `python analysis/build_place_admin.py` | 483 个调查地的省／市／区县三级归属，供「调查地」联动筛选使用；每条带 `source`（`data`／`county-table`／`inferred`）与依据 |
 
 ## lexicon-records.json
 
@@ -48,7 +51,9 @@
 
 ## survey-corpus-ext.json
 
-顶层是 `meta`、`sources`、`places`、`records`。记录字段为 `id`、`placeId`、`concept`、`word`、`phonetic`、`gloss`、`sourceId`、`locator`、`confidence`，`locator` 指向原始表格的具体位置（URL 与行号）。
+顶层是 `meta`、`sources`、`places`、`records`。调查点另有 `atlasGroup`，取值是 `data/dialect-atlas.js` 的 16 个方言大区之一，供覆盖清单按仓库口径统计；`group` 仍是 MCPDict「地圖集二分區」原值，两者都保留。记录字段为 `id`、`placeId`、`concept`、`word`、`phonetic`、`gloss`、`sourceId`、`locator`、`confidence`，`locator` 指向原始表格的具体位置（URL 与行号）。
+
+MCPDict 字表部分由 `analysis/build_survey_corpus_ext.py` 从 `data/upstream/mcpdict/` 的固定副本生成：脚本先剥掉自己前缀的 `p-mcp-`（调查点）、`r-mcp-`（词条）、`s-mcp-`（来源）条目再重建，幂等，`--check` 离线逐字节核对；每点最多 15 条，缺字行（首列是 `□`）丢弃，`locator` 指向固定提交与字表行号。其余条目仍是逐条整理。
 
 三个数字化数据集的记录口径不同：`hou2004`（现代汉语方言音库）是词条；`yongziguifan2017`（语保工程用字规范）与 `mcpdict`（漢字音典）是字音，`word` 为单字，`concept` 实际是该字的释义，`gloss` 记严式或宽式标音。站点通过 `site-copy.json` 的 `extensions` 载入本文件，适配层把 `placeId`→`place`、`sourceId`→`source`、`word`→`form`、`phonetic`→`ipa`，并按来源把字音标记为 `character`，字音的释义不进入检索域。
 
@@ -82,6 +87,10 @@ python analysis/build_lexicon.py          # 重新生成检索数据与导入报
 python analysis/build_lexicon.py --check  # 只核对已提交产物是否与源数据一致
 python analysis/build_surveys.py          # 生成补充词表和覆盖清单，读取已有的近现代分区产物
 python analysis/build_surveys.py --check
+python analysis/build_pinyin.py --check        # 核对拼音索引是否与源数据一致（机器上没有 pypinyin 时只核对结构）
+python analysis/build_place_admin.py --check   # 核对调查地行政区划旁挂表是否与源数据一致
+python analysis/build_survey_corpus_ext.py          # 按 data/upstream/mcpdict/ 重建扩充语料里 MCPDict 字表部分（幂等）
+python analysis/build_survey_corpus_ext.py --check  # 只核对已提交产物与固定副本是否逐字节一致，不联网
 ```
 
 历史扩充数据：

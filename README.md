@@ -30,10 +30,10 @@
 | 地图来源 | 107 个 |
 | 北大《汉语方言词汇》 | 18 个调查点、18,059 条记录 |
 | 刘俐李等《现代汉语方言核心词·特征词集》 | 25 个调查地、203 个概念、4,302 条记录 |
-| 近现代补充语料 | 36 个来源、436 个调查点、11,139 条记录 |
+| 近现代补充语料 | 58 个来源、458 个调查点、12,207 条记录，按 `atlasGroup` 覆盖 15 个方言大区 |
 | 近现代分区 | 16 个方言大区、10 个示意范围、2,982 个县级单位，其中 2,957 个有行政边界 |
 
-站内可检索的记录合计 33,880 条。历史要素和词例都能回到文献原文；位置无法确定的条目单列在「位置待考」名录里，不在地图上标出。
+站内可检索的记录合计 34,948 条。历史要素和词例都能回到文献原文；位置无法确定的条目单列在「位置待考」名录里，不在地图上标出。
 
 ## 本地运行
 
@@ -48,7 +48,7 @@ python -m http.server 8000
 ## 数据从哪来
 
 - 历史四期：逐条来源与回查方式见 [docs/sources-historical-a.md](docs/sources-historical-a.md) 和 [docs/sources-historical-b.md](docs/sources-historical-b.md)，分期与口径见 [docs/adr/0005-historical-geography.md](docs/adr/0005-historical-geography.md) 与 [docs/adr/0008-historical-lexicon.md](docs/adr/0008-historical-lexicon.md)。
-- 近现代补充语料：36 个来源的作者、年份、定位与许可见 [docs/sources-modern.md](docs/sources-modern.md)。
+- 近现代补充语料：58 个来源的作者、年份、定位与许可见 [docs/sources-modern.md](docs/sources-modern.md)。
 - 词表调查点覆盖：见 [docs/survey-coverage.md](docs/survey-coverage.md)。
 - 近现代分区：数量与质量标记见 [docs/language-atlas-import-report.md](docs/language-atlas-import-report.md)。
 - 每个数据文件由谁生成、怎么生成，见 [data/README.md](data/README.md)。
@@ -83,11 +83,15 @@ node --test tests/amap-proxy.test.js
 python analysis/build_lexicon.py --check
 python analysis/build_surveys.py --check
 python analysis/build_dialect_regions.py --check
+python analysis/build_pinyin.py --check
+python analysis/build_place_admin.py --check
+python analysis/build_survey_corpus_ext.py --check
+python analysis/build_historical_years.py --check
 python analysis/merge_historical_ext.py --check
 python analysis/validate_historical_merged.py
 ```
 
-第一项核对导入结果、县级分区与已提交产物，第二、三项核对浏览器端检索模块与高德代理函数（代理不得把安全密钥写进响应）；三个 `--check` 只核对已提交数据与固定源表是否一致，不访问网络；最后两项核对历史扩充数据合并后各期要素与词例数量、词形是否见于引文、来源与地名能否回查。
+第一项核对导入结果、县级分区与已提交产物，第二、三项核对浏览器端检索模块与高德代理函数（代理不得把安全密钥写进响应）；这些 `--check` 只核对已提交数据与固定源表是否一致，不访问网络（`build_pinyin.py` 在机器上没有 pypinyin 时只核对索引结构，不核对汉字覆盖）；`build_historical_years.py` 核对时间轴用的年代旁挂表与 `data/atlas-data.js`、`data/historical-dates.json` 是否一致；最后两项核对历史扩充数据合并后各期要素与词例数量、词形是否见于引文、来源与地名能否回查。
 
 地图功能用 Playwright 核对，高德视野由脚本在本地模拟，不访问在线底图服务：
 
@@ -100,9 +104,13 @@ python tests/verify_history.py
 python tests/verify_surveys.py
 python tests/verify_distribution.py
 python tests/verify_extras.py
+python tests/verify_dialect_focus.py
+python tests/verify_legend_select.py
+python tests/verify_time_scrub.py
+python tests/verify_atlas_group.py
 ```
 
-截图写入 `output/map-verify/`；`--skip-slow` 跳过需要等待 12 秒的超时测试。`verify_map.py` 覆盖滚轮缩放与拖动、双指缩放与平移、三个尺度、点位与高德视野的叠加位置、资料点气泡、五个时期切换、底图署名与唯一性、断网与加载失败状态，共 43 项检查。`verify_amap.py` 用模拟 SDK 核对首次连接、空值、清除、重载、代理注入、运行时下发及唯一实例。`verify_history.py`、`verify_surveys.py`、`verify_distribution.py` 分别核对历史分期与词例、调查点覆盖清单、检索结果与地图分布，它们的期望值都由 `tests/expected.py` 从 `data/` 推出，不写死数字。`verify_extras.py` 核对深链接还原、CSV 导出与纠错反馈入口，说明见 [docs/deeplink-and-export.md](docs/deeplink-and-export.md)。
+截图写入 `output/map-verify/`；`--skip-slow` 跳过需要等待 12 秒的超时测试。`verify_map.py` 覆盖滚轮缩放与拖动、双指缩放与平移、三个尺度、点位与高德视野的叠加位置、资料点气泡、五个时期切换、底图署名与唯一性、断网与加载失败状态，共 43 项检查。`verify_amap.py` 用模拟 SDK 核对首次连接、空值、清除、重载、代理注入、运行时下发及唯一实例。`verify_history.py`、`verify_surveys.py`、`verify_distribution.py` 分别核对历史分期与词例、调查点覆盖清单、检索结果与地图分布，它们的期望值都由 `tests/expected.py` 从 `data/` 推出，不写死数字。`verify_extras.py` 核对深链接还原、CSV 导出与纠错反馈入口，说明见 [docs/deeplink-and-export.md](docs/deeplink-and-export.md)。`verify_dialect_focus.py` 核对县级尺度的自动加载、县级边界载入失败时的提示、图例点击聚焦与退出检索，共 4 项检查，不保存截图。`verify_legend_select.py` 核对图例的全选与反选（走与手动勾选相同的变更路径、时期切换后仍可用、禁用项不参与、窄屏可点），共 27 项检查，不保存截图。`verify_time_scrub.py` 核对连续时间轴：滑块可拖、拖动时要素集合逐帧等于按年代旁挂表推导的结果、地图容器不新增文字、不做淡化、同源区域形变与迁徙线生长，截图写到仓库外。`verify_atlas_group.py` 核对补充语料的 `atlasGroup` 口径进了界面：改判过的四个大区在筛选里出现、条数与 `tests/expected.py` 复算一致、调查点弹窗写出字表原标的大区。
 
 ## 后台
 

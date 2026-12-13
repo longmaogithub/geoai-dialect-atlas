@@ -6,6 +6,11 @@ let firstResult = 0;
 let distribution = null;
 let copyQuickWords = [];
 let coverageContext = null;
+/* 调查地行政区划（data/place-admin.json）与「省 → 市 → 区县」三级联动的树。 */
+let placeAdmin = null;
+let placeTree = null;
+/* 来源表只用来给同名调查地加年份后缀，不参与筛选逻辑。 */
+let placeSources = {};
 
 /* 页面文案一律来自 data/site-copy.json；读不到时用这里的默认值，站点照常工作。 */
 function copyText(path, fallback = "") {
@@ -167,6 +172,161 @@ function populateSearchFilters(places, sources) {
     }
   }
   renderQuickWords(copyQuickWords.length ? copyQuickWords : lexiconIndex.examples);
+  renderPlaceCascade(places, sources);
+}
+
+/* ---------- 调查地：省 → 市 → 区县三级联动 ---------- */
+
+/* data/place-admin.json 是行政区划旁挂表；读不到时退回原来的全量下拉，站点照常工作。 */
+async function loadPlaceAdmin() {
+  try {
+    const response = await fetch("data/place-admin.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("place-admin HTTP " + response.status);
+    const payload = await response.json();
+    if (!payload || typeof payload.places !== "object" || !payload.places) throw new Error("place-admin 结构不对");
+    return payload.places;
+  } catch (error) {
+    console.warn("[place-admin] 行政区划未载入，调查地退回全量下拉", error);
+    return null;
+  }
+}
+
+function sortByName(values) {
+  return [...values].sort((a, b) => String(a).localeCompare(String(b), "zh-CN"));
+}
+
+/* 省 → 市 → 区县（区县下挂调查地）。没有行政区划的调查地归到「未注明」，不会悄悄消失。 */
+function buildPlaceTree(places) {
+  const unknown = copyText("search.placeUnknownAdmin", "未注明行政区划");
+  const tree = new Map();
+  for (const place of places) {
+    const admin = placeAdmin[place.id] || {};
+    const province = admin.province || unknown;
+    const city = admin.city || province;
+    // 东莞这类不设区的市、以及只到市一级的调查点，区县留空，联动里按市名归组。
+    const county = admin.county || city;
+    if (!tree.has(province)) tree.set(province, new Map());
+    const cities = tree.get(province);
+    if (!cities.has(city)) cities.set(city, new Map());
+    const counties = cities.get(city);
+    if (!counties.has(county)) counties.set(county, []);
+    counties.get(county).push(place);
+  }
+  return tree;
+}
+
+/* 只清掉动态补进去的选项，第一个「全部…」占位项连同它的 data-copy 保留。 */
+function clearSelectOptions(select) {
+  const first = select.options[0];
+  [...select.children].forEach(node => { if (node !== first) node.remove(); });
+  select.value = "";
+}
+
+function renderPlaceProvinces() {
+  const select = document.getElementById("provinceFilter");
+  if (!select || !placeTree) return;
+  const current = select.value;
+  clearSelectOptions(select);
+  for (const province of sortByName(placeTree.keys())) select.append(new Option(province, province));
+  select.value = placeTree.has(current) ? current : "";
+}
+
+function renderPlaceCities() {
+  const select = document.getElementById("cityFilter");
+  if (!select || !placeTree) return;
+  const province = document.getElementById("provinceFilter").value;
+  const cities = province ? placeTree.get(province) : null;
+  clearSelectOptions(select);
+  select.disabled = !cities;
+  if (cities) for (const city of sortByName(cities.keys())) select.append(new Option(city, city));
+}
+
+/* 同一座城市里出现同名调查地（不同调查来源各记一个点）时，用来源出版年份区分，
+   否则下拉里会出现两个一模一样的选项，读者无从分辨。 */
+function placeOptionLabel(place, duplicated) {
+  if (!duplicated) return place.name;
+  const years = [...new Set((place.sourceIds || [])
+    .map(id => (placeSources[id] || {}).publishedYear)
+    .filter(Boolean))].sort((a, b) => Number(a) - Number(b));
+  return years.length ? `${place.name}（${years.join("、")}）` : `${place.name}（${place.id}）`;
+}
+
+function renderPlaceCounties() {
+  const select = document.getElementById("countyFilter");
+  if (!select || !placeTree) return;
+  const province = document.getElementById("provinceFilter").value;
+  const city = document.getElementById("cityFilter").value;
+  const counties = province && city ? (placeTree.get(province) || new Map()).get(city) : null;
+  clearSelectOptions(select);
+  select.disabled = !counties;
+  if (!counties) return;
+  const times = new Map();
+  for (const list of counties.values()) {
+    for (const place of list) times.set(place.name, (times.get(place.name) || 0) + 1);
+  }
+  for (const county of sortByName(counties.keys())) {
+    const group = document.createElement("optgroup");
+    group.label = county;
+    const places = [...counties.get(county)].sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
+    for (const place of places) group.append(new Option(placeOptionLabel(place, times.get(place.name) > 1), place.id));
+    select.append(group);
+  }
+}
+
+/* 选中调查地：仍然写 #placeFilter 并派发 change，取值语义和后台逻辑都不变。
+   联动自己发起的改动不再回头同步，否则刚选好的省会被清掉。 */
+let cascadeDriving = false;
+
+function applyPlaceFilter(placeId) {
+  const placeFilter = document.getElementById("placeFilter");
+  if (placeFilter.value === placeId) return;
+  cascadeDriving = true;
+  try {
+    placeFilter.value = placeId;
+    placeFilter.dispatchEvent(new Event("change", { bubbles: true }));
+  } finally {
+    cascadeDriving = false;
+  }
+}
+
+/* 调查地被别处改写时（覆盖清单、地图气泡、深链接），三级联动跟着回到对应的省、市、区县。 */
+function syncPlaceCascade() {
+  if (!placeTree) return;
+  const provinceSelect = document.getElementById("provinceFilter");
+  const citySelect = document.getElementById("cityFilter");
+  const countySelect = document.getElementById("countyFilter");
+  if (!provinceSelect || !citySelect || !countySelect) return;
+  const placeId = document.getElementById("placeFilter").value;
+  const admin = placeId ? (placeAdmin[placeId] || {}) : {};
+  const province = placeTree.has(admin.province) ? admin.province : "";
+  provinceSelect.value = province;
+  renderPlaceCities();
+  const cities = province ? placeTree.get(province) : null;
+  const city = cities && cities.has(admin.city) ? admin.city : "";
+  citySelect.value = city;
+  renderPlaceCounties();
+  countySelect.value = [...countySelect.options].some(option => option.value === placeId) ? placeId : "";
+}
+
+function renderPlaceCascade(places, sources) {
+  const cascade = document.getElementById("placeCascade");
+  const placeFilter = document.getElementById("placeFilter");
+  const label = document.getElementById("placeFilterLabel");
+  if (!cascade || !placeFilter) return;
+  placeSources = sources || {};
+  if (!placeAdmin) {
+    // 没有行政区划数据就退回原来的全量下拉，三级联动整块收起。
+    cascade.hidden = true;
+    placeFilter.classList.remove("sr-only");
+    placeFilter.removeAttribute("aria-hidden");
+    placeFilter.removeAttribute("tabindex");
+    if (label) label.classList.remove("sr-only");
+    return;
+  }
+  placeTree = buildPlaceTree(places);
+  cascade.hidden = false;
+  renderPlaceProvinces();
+  syncPlaceCascade();
 }
 
 function renderProvenance() {
@@ -202,6 +362,7 @@ function selectSurvey({placeId = "", region = ""}) {
   document.getElementById("placeFilter").value = placeId;
   document.getElementById("sourceFilter").value = "";
   renderSearchResults();
+  syncPlaceCascade();
   document.getElementById("lexiconWorkspace").scrollIntoView({block: "start"});
 }
 
@@ -263,26 +424,24 @@ function renderCoverage() {
     : fill(copyText("search.coverageTotal", "一共 {points} 个调查点（{beforePoints} → {points}），{concepts} 个概念（{beforeConcepts} → {concepts}），资料来自 {names}。"), values));
   const links = document.createElement("div");
   links.className = "coverage-places";
-  function button(text, filter, added) {
+  function button(text, filter) {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = text;
-    b.classList.toggle("added", added);
     b.onclick = () => selectSurvey(filter);
     links.append(b);
   }
   if (node && after.points) {
     const region = node.level === "group" || lexiconIndex.groups.includes(node.name) ? node.name : node.id;
-    button(copyText("search.coverageSearchArea", "检索全区"), { region }, false);
+    button(copyText("search.coverageSearchArea", "检索全区"), { region });
   }
-  let addedCount = 0;
+  let placeButtons = 0;
   for (const place of places.filter(p => after.places.includes(p.id))) {
-    const added = !before.places.includes(place.id);
-    if (added) addedCount += 1;
-    button((added ? "＋" : "") + place.name, { placeId: place.id }, added);
+    button(place.name, { placeId: place.id });
+    placeButtons += 1;
   }
   output.append(links);
-  if (addedCount) line(copyText("search.coverageAdded", "标 ＋ 的是新加的调查地，点一下可以看这个地方的词例。"));
+  if (placeButtons) line(copyText("search.coverageAdded", "点一下调查地，可以看这个地方的词例。"));
   if (!node) {
     const pending = report.nodes.filter(n => n.level === "area" && !n.after.points);
     if (pending.length) line(fill(copyText("search.coveragePendingAreas", "还没有调查点的方言区：{names}。"), { names: join(pending.map(n => n.name)) }));
@@ -669,7 +828,8 @@ async function initializeLexicon() {
   const results = document.getElementById("searchResults");
   const more = document.getElementById("searchMore");
   try {
-    const payload = await LexiconSearch.load();
+    const [payload, admin] = await Promise.all([LexiconSearch.load(), loadPlaceAdmin()]);
+    placeAdmin = admin;
     const places = surveyPlaces(payload);
     lexiconIndex = LexiconSearch.createIndex(payload);
     populateSearchFilters(places, payload.sources);
@@ -682,6 +842,8 @@ async function initializeLexicon() {
     scheduleCorpus(payload);
   } catch (error) {
     window.__atlasCorpus = { loaded: true, records: 0 };
+    placeAdmin = null;
+    renderPlaceCascade([]);
     document.getElementById("coverageDetail").textContent = copyText("search.coverageFailed", "清单未载入，可打开完整清单核对。");
     const empty = document.createElement("div");
     empty.className = "empty-search";
@@ -694,8 +856,27 @@ async function initializeLexicon() {
 document.getElementById("wordSearch").addEventListener("input", renderSearchResults);
 document.getElementById("eraFilter").addEventListener("change", renderSearchResults);
 document.getElementById("dialectFilter").addEventListener("change", renderSearchResults);
-document.getElementById("placeFilter").addEventListener("change", renderSearchResults);
+document.getElementById("placeFilter").addEventListener("change", () => {
+  renderSearchResults();
+  if (!cascadeDriving) syncPlaceCascade();
+});
 document.getElementById("sourceFilter").addEventListener("change", renderSearchResults);
+document.getElementById("provinceFilter").addEventListener("change", () => {
+  renderPlaceCities();
+  renderPlaceCounties();
+  applyPlaceFilter("");
+});
+document.getElementById("cityFilter").addEventListener("change", () => {
+  renderPlaceCounties();
+  applyPlaceFilter("");
+});
+document.getElementById("countyFilter").addEventListener("change", event => applyPlaceFilter(event.target.value));
+document.getElementById("placeReset").addEventListener("click", () => {
+  document.getElementById("provinceFilter").value = "";
+  renderPlaceCities();
+  renderPlaceCounties();
+  applyPlaceFilter("");
+});
 document.addEventListener("survey-place", event => selectSurvey(event.detail));
 document.getElementById("clearSearch").addEventListener("click", () => {
   document.getElementById("wordSearch").value = "";
@@ -704,6 +885,7 @@ document.getElementById("clearSearch").addEventListener("click", () => {
   document.getElementById("placeFilter").value = "";
   document.getElementById("sourceFilter").value = "";
   renderSearchResults();
+  syncPlaceCascade();
 });
 document.getElementById("loadMore").addEventListener("click", () => appendSearchResults());
 document.getElementById("loadEarlier").addEventListener("click", () => appendSearchResults(true));

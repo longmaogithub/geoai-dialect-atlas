@@ -1,0 +1,589 @@
+{
+  "name": "漢字音典（MCPDict）方言字表",
+  "version": "d8e44cd3",
+  "repository": "https://github.com/osfans/MCPDict",
+  "commit": "d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac",
+  "sourceUrl": "https://github.com/osfans/MCPDict/tree/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output",
+  "retrievedFrom": "https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/osfans/MCPDict/blob/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/LICENSE",
+  "retrieved": "2026-12-13",
+  "usage": "解析字表 TSV 生成 data/survey-corpus-ext.json 里 sourceId=mcpdict 的记录与调查点；每条记录按固定提交与行号回查",
+  "files": [
+    {
+      "path": "_詳情.json",
+      "bytes": 5660397,
+      "sha256": "1913f5e5b5332b0717fa76b667a5ba529163f5351cbd1a8ae018d38575ab7b9b"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1073,
+      "sha256": "4efc5748b42cf437e2a2584d6eca83904715114b290cea511cc6ce93e5b17e6c"
+    },
+    {
+      "path": "tables/三亞邁話.tsv",
+      "bytes": 35057,
+      "sha256": "264909c27e6685d80226a6de1268ea8e153a596f7e80a0b385cc7942d6c72ba8"
+    },
+    {
+      "path": "tables/五河.tsv",
+      "bytes": 7302,
+      "sha256": "584135434a04a51d16c7df210d4e25651a4b7bc60878cf37fd630101b6bc3d36"
+    },
+    {
+      "path": "tables/仁化.tsv",
+      "bytes": 46611,
+      "sha256": "f8c1c538eedd28acdb8520205692ae157846e4166ca0a29155a4c61d6d41c6f8"
+    },
+    {
+      "path": "tables/佛岡.tsv",
+      "bytes": 46722,
+      "sha256": "0b5cd5902120a149e113641dd664ffad85e6440babe348f51eeb187afdc66f8d"
+    },
+    {
+      "path": "tables/儋州南豐.tsv",
+      "bytes": 40508,
+      "sha256": "b459f29cb3f3a4f99df938bd210b3575ae9f6e4526c45a027436143f7b94ec77"
+    },
+    {
+      "path": "tables/儋州文讀.tsv",
+      "bytes": 26473,
+      "sha256": "c553f0c1d35ea561bf9a139d6206cf0b0e2f44dee30cc0bef003114d65eda934"
+    },
+    {
+      "path": "tables/儋州白讀.tsv",
+      "bytes": 43484,
+      "sha256": "b5d6d04cc8968d46ff4039bd63fb76a527382e79950ffa87d637b19ade45e67e"
+    },
+    {
+      "path": "tables/兩當.tsv",
+      "bytes": 20026,
+      "sha256": "840a700b954f70883a1435497f02e43335e43b062850d455334976a8568fe48a"
+    },
+    {
+      "path": "tables/八所軍話.tsv",
+      "bytes": 71660,
+      "sha256": "d8b8fa81b7dadfb1bda1108614a3329cbbb0cdaf1d0fed9f2bc5bc2eaea8d4ec"
+    },
+    {
+      "path": "tables/利辛江集.tsv",
+      "bytes": 6973,
+      "sha256": "90ce0291b4e7e21044279b703661b3b5c3f4213d773774255b7e3a88397e6879"
+    },
+    {
+      "path": "tables/劍閣下寺.tsv",
+      "bytes": 5739,
+      "sha256": "ca39f796d9f5dbaf23b267de16bbcb7065a98913d8b0287a87c838a94d0212c7"
+    },
+    {
+      "path": "tables/劍閣公興.tsv",
+      "bytes": 5879,
+      "sha256": "7eaff0fb7184cc7551bdefcce8828fcccc5f2e781edd33eb7cb1189457ac7380"
+    },
+    {
+      "path": "tables/劍閣武連.tsv",
+      "bytes": 5928,
+      "sha256": "6fbe883177138b75d58ee2c4fcc37b3c0ea3768b5be62a8f996fa07e2c8571be"
+    },
+    {
+      "path": "tables/劍閣江口.tsv",
+      "bytes": 5739,
+      "sha256": "8d166f80c117682711aa530053e324e323d7cd973235fc685721849e49486284"
+    },
+    {
+      "path": "tables/劍閣金仙.tsv",
+      "bytes": 5879,
+      "sha256": "7eaff0fb7184cc7551bdefcce8828fcccc5f2e781edd33eb7cb1189457ac7380"
+    },
+    {
+      "path": "tables/南海.tsv",
+      "bytes": 14769,
+      "sha256": "1df4fa4c0f8a469723be170d832b10c59fa9cd9c2c974e2b7de7d295b66f2f1c"
+    },
+    {
+      "path": "tables/南海丹竈.tsv",
+      "bytes": 13830,
+      "sha256": "af4506d41359cd568c37d0efbf21f5cb0b5a539193d85c900c5de410bbafffec"
+    },
+    {
+      "path": "tables/南海獅北.tsv",
+      "bytes": 14138,
+      "sha256": "3842a2b271bbc954b6bda461f41a62eb7b73b23afbf9da7d2d77b92d35d56241"
+    },
+    {
+      "path": "tables/南海裏水.tsv",
+      "bytes": 13967,
+      "sha256": "cc9d3c612d72c05308892c5851b415bb2c48117a9536e515b9596bca87d453b5"
+    },
+    {
+      "path": "tables/古丈高望界.tsv",
+      "bytes": 35709,
+      "sha256": "718379140f9e64880d38b20cd917380cb9d0231a79df4fba10683cc35ac86aa4"
+    },
+    {
+      "path": "tables/合水.tsv",
+      "bytes": 14837,
+      "sha256": "9f9154c52efa87b03be8b4b7f25828b97e8d4869693110f328eeb336a4ccb9ff"
+    },
+    {
+      "path": "tables/吉安.tsv",
+      "bytes": 13829,
+      "sha256": "522e3bcfef041f722d443cae1fdcd239a92bc8669e1367053046138cdf8c28d5"
+    },
+    {
+      "path": "tables/和政.tsv",
+      "bytes": 10373,
+      "sha256": "518b8550a426cd2e1287d98f6f1907ac6f42fbffdcc849a6243a787f303d0719"
+    },
+    {
+      "path": "tables/固鎮董廟.tsv",
+      "bytes": 6849,
+      "sha256": "2dd4e22c63d6ba78c4a61b61f7a736d9c966dc929e537294ec5944fb94402f42"
+    },
+    {
+      "path": "tables/天水.tsv",
+      "bytes": 21179,
+      "sha256": "f312dcf2cd7025d664544a371f391e0334ae1b4fe8c74fc68284b76ea40b69f0"
+    },
+    {
+      "path": "tables/奉新.tsv",
+      "bytes": 14096,
+      "sha256": "9247918aa58be1040311eac3311b74ca2f0501079aaf5a56e6991bfbbc2cd581"
+    },
+    {
+      "path": "tables/安塞.tsv",
+      "bytes": 10675,
+      "sha256": "36ea9f1605cc9971f4df3b43664c65909412efa549f5a52e8a62ff332eb6c2c8"
+    },
+    {
+      "path": "tables/宕昌.tsv",
+      "bytes": 18979,
+      "sha256": "e43fef642ec6a0bb5b0622869b95c3b60608978363762ea99b606044e01bf837"
+    },
+    {
+      "path": "tables/定遠.tsv",
+      "bytes": 7461,
+      "sha256": "7b9fec94e933d673a890dbd8befbe9cca18b59e6e012aee23313ca10875e5f56"
+    },
+    {
+      "path": "tables/宜豐.tsv",
+      "bytes": 16289,
+      "sha256": "bdade439eb14e6c1f3d5ad3385fe379ffee66676961d1bd5ed7ab05803d0d4a2"
+    },
+    {
+      "path": "tables/宜賓樟海.tsv",
+      "bytes": 38402,
+      "sha256": "bd2ea1b1dac3ea21476bae6d96d28c8f66f926d1a3b2751b1a7dae042163a470"
+    },
+    {
+      "path": "tables/宜賓永興.tsv",
+      "bytes": 35825,
+      "sha256": "78a4058ca1877eab42485199cf03d3d97d4052ccc1ae1622abf08db689f30538"
+    },
+    {
+      "path": "tables/宜賓白花.tsv",
+      "bytes": 27061,
+      "sha256": "6f4c3ce5bf373d012d63ffb42000d3524058e26545ac8411d9de6b2e7703d139"
+    },
+    {
+      "path": "tables/宜賓觀音.tsv",
+      "bytes": 25978,
+      "sha256": "84b53e49ba7473bfb35da96557bbb0eb53e4987607a7a12ccfba7504fd776af8"
+    },
+    {
+      "path": "tables/宜賓高場.tsv",
+      "bytes": 39152,
+      "sha256": "7a63e28a57b462a4dbcfded5347117c009a0feeeb5a89017dc6373773c336198"
+    },
+    {
+      "path": "tables/尖扎康楊.tsv",
+      "bytes": 9758,
+      "sha256": "5536d221b774adc8afa2d4db6c5ff866512e6c2f97a429e2772d6314832cfce2"
+    },
+    {
+      "path": "tables/岷縣.tsv",
+      "bytes": 20031,
+      "sha256": "d42b0248af6547deef03896e6bef70289766d075286248c9493a249ab785c0b4"
+    },
+    {
+      "path": "tables/崇信.tsv",
+      "bytes": 15469,
+      "sha256": "b719e91849c1f77b3618ccd8fbae10d91a2bc96c7a0fd4b7458925ceace0ddfc"
+    },
+    {
+      "path": "tables/府谷王家墩.tsv",
+      "bytes": 10683,
+      "sha256": "a27058f92c05a64e39d482322aab19d13efaa13fe883b46a935a780d6dae0b0c"
+    },
+    {
+      "path": "tables/府谷老高川.tsv",
+      "bytes": 10856,
+      "sha256": "58a872f4735e78e04b349fbf65cb74da600afe0042623e2615753c3f3fe9abb5"
+    },
+    {
+      "path": "tables/府谷黃甫.tsv",
+      "bytes": 10551,
+      "sha256": "8091b1dbe3c37b1c3c1845ec26e5bfec6c43c4f06248b5bd032e358017b505a3"
+    },
+    {
+      "path": "tables/康縣.tsv",
+      "bytes": 19680,
+      "sha256": "b813ba00e3968d7c55ffd372e0867785c99213982892ceadddcfa73fae3b1850"
+    },
+    {
+      "path": "tables/廣河.tsv",
+      "bytes": 10166,
+      "sha256": "c78cd326961bc7a61f20c348b5f0f20b81acfd48174b8836f7c34d47efb58841"
+    },
+    {
+      "path": "tables/徽縣.tsv",
+      "bytes": 19737,
+      "sha256": "6ebe04aa529b0c6fe2afe69f8340f4073eebc52378777c18babb3aa89135d701"
+    },
+    {
+      "path": "tables/慶城.tsv",
+      "bytes": 14875,
+      "sha256": "d482961b68b0bd18fe33b25f0e5dfa1422af71a52c72c63e81fce1d0263eec0b"
+    },
+    {
+      "path": "tables/慶陽.tsv",
+      "bytes": 15135,
+      "sha256": "ddc7bd6d85e500bafdbc0d280c47037942b5dc7e3430f9e7148955e406f8f6e1"
+    },
+    {
+      "path": "tables/成縣.tsv",
+      "bytes": 19588,
+      "sha256": "48d9cdce431c22ae1d3694df77aec9ef41b24749a3cd04cd6a48a290223f7f7b"
+    },
+    {
+      "path": "tables/明光司巷.tsv",
+      "bytes": 7002,
+      "sha256": "3b1cabb505d64577d23bdbc43d94850997d2b4e8e7f2eb2b0cf434380c969905"
+    },
+    {
+      "path": "tables/昭平疍家話.tsv",
+      "bytes": 32906,
+      "sha256": "10c403c0c59a35c66ff2b87d469edbce78d924997e1a77bb0c2ce3234500c2c0"
+    },
+    {
+      "path": "tables/東坑坑美.tsv",
+      "bytes": 12351,
+      "sha256": "c6f87127bea3edce06e40e28453db11945eeeae88fbfdd25e1d3e1879db63918"
+    },
+    {
+      "path": "tables/東莞.tsv",
+      "bytes": 44702,
+      "sha256": "5fb6efd16c31bf62523700f4bb791b184195f06e53722cec60b37ecc1fcb5a13"
+    },
+    {
+      "path": "tables/東莞中堂.tsv",
+      "bytes": 11902,
+      "sha256": "47f7a75c16c62c7517bad7822f940b7ba72f50d8a847c8694594f05c15cbf925"
+    },
+    {
+      "path": "tables/東莞企石.tsv",
+      "bytes": 11793,
+      "sha256": "acd70d756ed06c2acdecc3afc69b979a13bb9c8213b120849948b4817ceddd0a"
+    },
+    {
+      "path": "tables/東莞南城.tsv",
+      "bytes": 12045,
+      "sha256": "cebd03438e001518be27aff9af1f29d520b0ac48dd98434cfd9f24afd9e3517f"
+    },
+    {
+      "path": "tables/東莞厚街.tsv",
+      "bytes": 12185,
+      "sha256": "130e9d8b77241a4faffb26cc8095994fa5b7b0a103c1619f462f725dce0a91fb"
+    },
+    {
+      "path": "tables/東莞塘厦.tsv",
+      "bytes": 11934,
+      "sha256": "899849e3a95a01edbac8aa7e3067fc2e07eaf11d57ab92ec7dd4fcfbc669d25f"
+    },
+    {
+      "path": "tables/東莞大蓢.tsv",
+      "bytes": 11749,
+      "sha256": "6755546f8d7c155782d80f23cfb030c2304c2e0f4222b31bc8ea70f1993b2db4"
+    },
+    {
+      "path": "tables/東莞寮步.tsv",
+      "bytes": 12032,
+      "sha256": "c85dd941d2f31c7ddd5429235b556ed8141a00f2fdd939499a8d5326c7c4982d"
+    },
+    {
+      "path": "tables/東莞常平.tsv",
+      "bytes": 11906,
+      "sha256": "cd68943af41841932d4d4af2ffa3bda29e181f97c85cfd3d59e921b82a05450c"
+    },
+    {
+      "path": "tables/東莞望牛墩.tsv",
+      "bytes": 12005,
+      "sha256": "c8f69a101276a645ed09736edf883d3e6cb641354cbe8b18180102a3f1f8c829"
+    },
+    {
+      "path": "tables/東莞橋頭.tsv",
+      "bytes": 12026,
+      "sha256": "1c019064963ed6aea57b0e8ad91a522a6c30415241c14d6130111855090ded6b"
+    },
+    {
+      "path": "tables/東莞沙田.tsv",
+      "bytes": 12104,
+      "sha256": "7114d3956e4dea7113b804d2fa4ef9244373c9e97314d3579030a205c4ebd037"
+    },
+    {
+      "path": "tables/東莞洪梅.tsv",
+      "bytes": 11912,
+      "sha256": "5a45eb3f91f15aa844125f2bb8d2db29b2da71f43482ce82da84d72126c2ec5e"
+    },
+    {
+      "path": "tables/東莞溫塘.tsv",
+      "bytes": 12168,
+      "sha256": "bd7db8a1ab6b7e8acd32d81ba0c233a685434a5497c1dd3f9032bacdb78ea8ae"
+    },
+    {
+      "path": "tables/東莞田心.tsv",
+      "bytes": 12292,
+      "sha256": "3d23ee8a591d8080d20156a8e0ff648dab95d7309377f7fa23d6c6d3194d5c5d"
+    },
+    {
+      "path": "tables/東莞田饒步.tsv",
+      "bytes": 13407,
+      "sha256": "d8f19dd1de03e9c065ff891f327cf053f8553e98ff5a329c2125e9ce9854ffac"
+    },
+    {
+      "path": "tables/東莞石排.tsv",
+      "bytes": 11870,
+      "sha256": "e2add12945c481f5b905b3d356e5d3855b14f105b39e7fb0e9b8da2e2047b5e6"
+    },
+    {
+      "path": "tables/東莞石碣.tsv",
+      "bytes": 11930,
+      "sha256": "0e701ed346bfce805fbd01cb0e57c12f54886f8d993cce78f87269c3928818ef"
+    },
+    {
+      "path": "tables/東莞石龍.tsv",
+      "bytes": 11825,
+      "sha256": "8c819dd02ab27397d7194c01e376052b8e10464145aff068fc7b51b48770b0ec"
+    },
+    {
+      "path": "tables/東莞萬江.tsv",
+      "bytes": 11892,
+      "sha256": "e3ef5284105934625ac540003cc97453b4f60da4deba8720fdfaf2f6a6b40db3"
+    },
+    {
+      "path": "tables/東莞虎門.tsv",
+      "bytes": 13071,
+      "sha256": "338b20cb5a8765304c911a3c4d17afebbf2cb81c83dfd837e151502414d25464"
+    },
+    {
+      "path": "tables/東莞謝崗.tsv",
+      "bytes": 11716,
+      "sha256": "90ecc3162746a7a464e9b3aa5dc81336e1ca09ec7e48521f31acf417f2a6517c"
+    },
+    {
+      "path": "tables/東莞道滘.tsv",
+      "bytes": 11912,
+      "sha256": "c3315acfdbb3e9ed699080142fec4b01a0f8ecf0b1a25ff9da67cd26d0b2a535"
+    },
+    {
+      "path": "tables/東莞長安.tsv",
+      "bytes": 12312,
+      "sha256": "f70e05bfb6c4f20534f29f70e22fca5f98568330ef1a1fbf6e3dd3171a729b9a"
+    },
+    {
+      "path": "tables/東莞高埗.tsv",
+      "bytes": 12155,
+      "sha256": "e46a2502f4e1211764ee86786725760520c1257d7c39cac1f97e9d6edebeac60"
+    },
+    {
+      "path": "tables/東莞麻涌.tsv",
+      "bytes": 12863,
+      "sha256": "0d747834178aa2d854354c30776c5f1e6ebf42427f69054508be29a08223f2a9"
+    },
+    {
+      "path": "tables/梧州疍家話.tsv",
+      "bytes": 45322,
+      "sha256": "b78f246391f9d915f45c18f6677400e082caef04395641f1dc82024007ccf9fe"
+    },
+    {
+      "path": "tables/樂昌.tsv",
+      "bytes": 45533,
+      "sha256": "cfad17a2e07d6c8463620f63d2f44399eeedc8569274663c055e4a36b50a0d80"
+    },
+    {
+      "path": "tables/武鳴城廂軍話.tsv",
+      "bytes": 45835,
+      "sha256": "78fd7fe4079a58eeacf8ee1f506ec12c563831469b0f56d1e6e418840dc9e718"
+    },
+    {
+      "path": "tables/水城.tsv",
+      "bytes": 11551,
+      "sha256": "5a90b886db90421ce6faa68ad59708d8d020cc0ab71ccd582eccbcef740bd9bd"
+    },
+    {
+      "path": "tables/沅陵仰溪鋪.tsv",
+      "bytes": 26872,
+      "sha256": "fee69740cda391f8ee57503ec0e290ab9727db11071d2314e997d13415a059f6"
+    },
+    {
+      "path": "tables/沅陵清水坪.tsv",
+      "bytes": 43730,
+      "sha256": "5b7a83953b4e1dd6550bf292603aac4d286e214dc8df20937a4e85e4b33ae582"
+    },
+    {
+      "path": "tables/沅陵渭溪客話.tsv",
+      "bytes": 29952,
+      "sha256": "6284eac9383f872170b62a857dbe23155c0be415783e1832276d8b3b6a2b7161"
+    },
+    {
+      "path": "tables/沅陵貴溪.tsv",
+      "bytes": 34580,
+      "sha256": "1edabf1bed25e3f3291efde5c27366323da3200c0eb903a4df5e62f43c0985ba"
+    },
+    {
+      "path": "tables/泗縣.tsv",
+      "bytes": 7326,
+      "sha256": "29b18278b8765d9344f4041757dbe71f1745e342c925fb2c512024dcf96ad08b"
+    },
+    {
+      "path": "tables/涇川.tsv",
+      "bytes": 16210,
+      "sha256": "170d8cd6d86874c56248c32fadd75e4d30e6ecc6ea9b85b9e4baea7b8e7985fc"
+    },
+    {
+      "path": "tables/渦陽.tsv",
+      "bytes": 7362,
+      "sha256": "0b4f9914f353e191a48d6fa1840d77cd00b580106204e862147ff76fb0f679b7"
+    },
+    {
+      "path": "tables/渭源.tsv",
+      "bytes": 22228,
+      "sha256": "0d8b81ff85a9a3f3eb86cdb8a62d9aaf9d8a9cab60fe31667cc5bbef65bf362a"
+    },
+    {
+      "path": "tables/漳縣.tsv",
+      "bytes": 20583,
+      "sha256": "d0376e0ecc7c6a5ece0d6cd867d2eb88e5ba365f6c6770543f5148d12e826bb6"
+    },
+    {
+      "path": "tables/瀘溪李家田.tsv",
+      "bytes": 39194,
+      "sha256": "d12484be10defaf6b790ae12db4e22e33adcffe7a271795994c53f76122ddbbc"
+    },
+    {
+      "path": "tables/瀘溪梁家潭.tsv",
+      "bytes": 38112,
+      "sha256": "ca3f039e31c3fb76901da4099cbced85c8f4c196fef8f4e87eacb0b074da8c89"
+    },
+    {
+      "path": "tables/瀘溪白沙.tsv",
+      "bytes": 23199,
+      "sha256": "5e643a558e82215df79c8d1d7c725fda77288c4f86de74d045392edb3ef87432"
+    },
+    {
+      "path": "tables/瀘溪興隆場.tsv",
+      "bytes": 48256,
+      "sha256": "855b72268ac2acdb51bc8ebbd02e4d681404f5dc8c23988c0e19504d386e57b7"
+    },
+    {
+      "path": "tables/界首.tsv",
+      "bytes": 7174,
+      "sha256": "d54954b3322e9c16b597b4018bc4367b9c55e05efa7c5b8183e5ccbb2f6ea436"
+    },
+    {
+      "path": "tables/石臺軍話.tsv",
+      "bytes": 12044,
+      "sha256": "0f46cad93348dfd9a5bff8c76eac0fdabdd68242e39b569710ddb65abdfac120"
+    },
+    {
+      "path": "tables/祁門軍話.tsv",
+      "bytes": 44471,
+      "sha256": "30b4328a71cfd3d2968df9510ad2e25899d9cb67d29eb8d73682529e3c4de7f8"
+    },
+    {
+      "path": "tables/積石山.tsv",
+      "bytes": 10276,
+      "sha256": "9e33977b9f21d3102046ce060970358b984e3ca4a100710b9f47172d558b1aa5"
+    },
+    {
+      "path": "tables/臨夏.tsv",
+      "bytes": 9979,
+      "sha256": "190c0b2fbe5fae490413196f4bd209bd233767b96d114db510221199377cfb17"
+    },
+    {
+      "path": "tables/臨洮.tsv",
+      "bytes": 63455,
+      "sha256": "7247237e53116c4816d825073048a4aba2d181d5fb4d90c8424b124981ee8ab4"
+    },
+    {
+      "path": "tables/舟曲.tsv",
+      "bytes": 19773,
+      "sha256": "2f0574e57b866a2fe1c5c5a608802d32834fcf6697bcf70896ba7cb378e16ffe"
+    },
+    {
+      "path": "tables/華亭.tsv",
+      "bytes": 14687,
+      "sha256": "d9cf4cc4c120fe1d21675f55d389b03b0c7f42b4c146c8ddad6d6663a8d88a7f"
+    },
+    {
+      "path": "tables/華池.tsv",
+      "bytes": 14829,
+      "sha256": "cc9fe2fab3f1cdb65e766afd229c6d3d9bccf9374a32d2fb9465398aba6358ff"
+    },
+    {
+      "path": "tables/融水疍家話.tsv",
+      "bytes": 28583,
+      "sha256": "c32a4bbfc66eb8b596888e282cd192a8948e0a82b686bac5ef76bd81993e455b"
+    },
+    {
+      "path": "tables/象州疍家話.tsv",
+      "bytes": 29469,
+      "sha256": "bbe14bcea788cd7e6803474ced1cdc2048888bee4983224afbb88a8614993455"
+    },
+    {
+      "path": "tables/賓陽軍話.tsv",
+      "bytes": 36539,
+      "sha256": "0b4cdaf949cbaa16cbaffbea0d57f1fbf7f78af59271b8381c5a546b345c4b3d"
+    },
+    {
+      "path": "tables/連南.tsv",
+      "bytes": 15606,
+      "sha256": "db4c32f4e9c6238c8c9a186107e667479da8425781e7b708333d0d638a922636"
+    },
+    {
+      "path": "tables/連州.tsv",
+      "bytes": 46955,
+      "sha256": "c3aed166bb0a0bb3eb04b4916d1b2ac1b2d5ec2d21472c64a9e2237e969ab8a2"
+    },
+    {
+      "path": "tables/鎮原.tsv",
+      "bytes": 15125,
+      "sha256": "d77e66f82b5783a85c1a3cdad063245f2e2d4b28aaf1b15bde9956dcb6efec39"
+    },
+    {
+      "path": "tables/阜南段郢.tsv",
+      "bytes": 6984,
+      "sha256": "2c3b1eaddda0953c2dfe87befe3e6c2fa7008215ea6261eccbefd1cc8f03fcfb"
+    },
+    {
+      "path": "tables/陽山.tsv",
+      "bytes": 46456,
+      "sha256": "994eec50674001da083f2e2d91ab22c47a338c533115f736fdbdcb5fa930dc3b"
+    },
+    {
+      "path": "tables/靈臺.tsv",
+      "bytes": 15464,
+      "sha256": "3f4e49e84198b0dbc10c61dd18d7f22a771c941fe5dd97160b57f01a12fd9722"
+    },
+    {
+      "path": "tables/靜寧.tsv",
+      "bytes": 20579,
+      "sha256": "d9fb307ae8c55283c870e9f73c1b8305ae9e59595bd07eb3dbce997bc266a9b1"
+    },
+    {
+      "path": "tables/韶關.tsv",
+      "bytes": 46756,
+      "sha256": "644cfb04ad9beded5317ccc32b4550cc8146cad80ea82fcb40533a4b7ffff8e7"
+    }
+  ]
+}
