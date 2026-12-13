@@ -672,6 +672,13 @@
     if (!map) return;
     const pane = map.getPane("countiesPane");
     if (pane) pane.style.display = visible ? "" : "none";
+    // 只把面板藏起来不够：图层仍挂在地图上，照旧订阅 viewreset / zoomend，
+    // 全国视图下看不见的两千多个县每一格滚轮仍然全额重投影。隐藏时真正摘掉，
+    // 显示时再挂回来（挂回那一格的一次性投影可以接受）。
+    if (!countyLayer) return;
+    const attached = map.hasLayer(countyLayer);
+    if (visible && !attached) countyLayer.addTo(map);
+    else if (!visible && attached) map.removeLayer(countyLayer);
   }
 
   function updateDialectRangeStyles() {
@@ -910,6 +917,7 @@
           onEachFeature(feature, layer) {
             // 地理范围不随缩放变化，量一次就够；视野外的县靠它直接跳过。
             layer._atlasGeoBounds = layer.getBounds();
+            cacheCountyProjection(layer);
             const unit = dialectIndex.units.get(feature.properties.unitId);
             if (!unit) return;
             layer.bindTooltip(
@@ -923,8 +931,8 @@
             layer.on("mouseout", () => layer.setStyle(countyStyle(feature)));
           }
         });
-        countyLayer.addTo(map);
         // 边界画出来之后才收起示意范围：applyLevel 按当前级别重新决定显示哪一层。
+        // 挂不挂到地图上交给 setCountyVisible：此刻若已退回全国视图，图层保持摘除。
         applyLevel();
       })
       .catch(error => {
@@ -943,6 +951,77 @@
     countyLoadError = "";
     ensureCountyLayer(true);
     return true;
+  }
+
+  // 县级边界的投影按参考级别缓存一次。Web Mercator 下 CRS.latLngToPoint 对 zoom 是纯线性的：
+  // 坐标 = 256·2^zoom·(a·X + b)，GCJ-02 偏移只与经纬度有关、与级别无关，
+  // 所以之后每一步缩放只需要乘 2^(z − z0)，不必再让 22 万个顶点各过一次 gcj()。
+  const COUNTY_BASE_ZOOM = 0;
+
+  // 按参考级别把一个要素的全部环投影成扁平浮点数组，每个环一个 Float64Array。
+  function projectCountyRings(layer, zoom) {
+    const map = layer._map;
+    const rings = [];
+    const walk = latlngs => {
+      if (!latlngs || !latlngs.length) return;
+      if (latlngs[0] instanceof L.LatLng) {
+        const base = new Float64Array(latlngs.length * 2);
+        for (let i = 0, n = latlngs.length; i < n; i++) {
+          const point = map.project(latlngs[i], zoom);
+          base[i * 2] = point.x;
+          base[i * 2 + 1] = point.y;
+        }
+        rings.push(base);
+        return;
+      }
+      latlngs.forEach(walk);
+    };
+    walk(layer._latlngs);
+    return rings;
+  }
+
+  // 覆盖 Leaflet 的 _project()：产出与原实现完全一致的 _rings / _rawPxBounds / _pxBounds，
+  // 后续的 _updateBounds / _clipPoints / _simplifyPoints / _updatePath 照旧按像素坐标工作。
+  function cacheCountyProjection(layer) {
+    const fallback = layer._project;
+    layer._project = function () {
+      const map = this._map;
+      if (!map) return fallback.call(this);
+      const zoom = map.getZoom();
+      const origin = map.getPixelOrigin();
+      // 同一步缩放里 zoomend 与 viewreset 会各投影一次，级别与原点完全相同：第二次直接复用。
+      const key = `${zoom}|${origin.x}|${origin.y}`;
+      if (this._atlasProjectKey === key) return;
+      this._atlasProjectKey = key;
+      if (!this._atlasProjectBase || this._atlasProjectSource !== this._latlngs) {
+        this._atlasProjectBase = projectCountyRings(this, COUNTY_BASE_ZOOM);
+        this._atlasProjectSource = this._latlngs;
+      }
+      const base = this._atlasProjectBase;
+      const scale = Math.pow(2, zoom - COUNTY_BASE_ZOOM);
+      const rings = new Array(base.length);
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (let r = 0; r < base.length; r++) {
+        const source = base[r];
+        const ring = new Array(source.length / 2);
+        for (let i = 0, n = ring.length; i < n; i++) {
+          // 与 latLngToLayerPoint 同构：先按级别取整，再减去像素原点。
+          const x = Math.round(source[i * 2] * scale) - origin.x;
+          const y = Math.round(source[i * 2 + 1] * scale) - origin.y;
+          ring[i] = new L.Point(x, y);
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+        rings[r] = ring;
+      }
+      this._rings = rings;
+      if (this._bounds.isValid() && base.length && minX <= maxX && minY <= maxY) {
+        this._rawPxBounds = new L.Bounds(L.point(minX, minY), L.point(maxX, maxY));
+        this._updateBounds();
+      }
+    };
   }
 
   // Leaflet 的 Canvas 渲染器只在 retina 时取 2 倍，高分屏（1.5 倍、3 倍）会发虚。
@@ -2085,46 +2164,67 @@
   }
 
   // 低级别时把相邻调查点聚成一个圆，放大后再展开并画出定位精度圈。
-  // 聚合方式和精度圈只在跨过阈值时才变：同一档位里反复缩放不再重建全部标记。
+  // 精度圈只在跨过阈值时才变；聚合按整数级别重算，但只对集合做增量对账。
+  // 按集合给图层组对账：已经在组里的原样留着，只摘多余的、只补新增的。
+  // 单点标记是常驻对象，跨整数级别时绝大多数都能直接复用，
+  // 不必把几百条 SVG 路径和常驻标签整批拆掉再重建。
+  function swapLayerGroup(group, wanted) {
+    const keep = new Set(wanted);
+    const stale = [];
+    group.eachLayer(layer => {
+      if (!keep.has(layer)) stale.push(layer);
+    });
+    stale.forEach(layer => group.removeLayer(layer));
+    wanted.forEach(layer => {
+      if (!group.hasLayer(layer)) group.addLayer(layer);
+    });
+  }
+
   function updatePointLayers(force) {
     if (!map) return;
     const { clustered, rings } = pointLayerMode();
-    const state = `${pointsVersion}|${clustered ? "cluster" : "points"}|${rings ? "rings" : "plain"}`;
+    // 聚合格子按整数级别划分，聚合结果随级别变：签名里必须带上它。
+    // 否则滚轮一格格缩小跨过 10 级之后，聚合就停在跨线那一格的结果上，
+    // 之后每一格、再怎么复位都不会重算，几百个单点永远挂在地图上。
+    const cellZoom = clustered ? Math.round(map.getZoom()) : 0;
+    const state = `${pointsVersion}|${clustered ? "cluster" : "points"}|${rings ? "rings" : "plain"}|${cellZoom}`;
     if (force || state !== pointLayerState) {
       pointLayerState = state;
-      layers.points.clearLayers();
-      layers.precision.clearLayers();
-      if (points.length) {
-        if (clustered) {
-          const cells = new Map();
-          const cellZoom = Math.round(map.getZoom());
-          points.forEach(point => {
-            const projected = map.project([point.lat, point.lon], cellZoom);
-            const key = Math.floor(projected.x / CLUSTER_CELL) + ":" + Math.floor(projected.y / CLUSTER_CELL);
-            if (!cells.has(key)) cells.set(key, []);
-            cells.get(key).push(point);
+      if (points.length && clustered) {
+        const cells = new Map();
+        points.forEach(point => {
+          const projected = map.project([point.lat, point.lon], cellZoom);
+          const key = Math.floor(projected.x / CLUSTER_CELL) + ":" + Math.floor(projected.y / CLUSTER_CELL);
+          if (!cells.has(key)) cells.set(key, []);
+          cells.get(key).push(point);
+        });
+        const wanted = [];
+        cells.forEach(group => {
+          if (group.length < 2) {
+            group.forEach(point => wanted.push(point.marker));
+            return;
+          }
+          const lat = group.reduce((sum, point) => sum + point.lat, 0) / group.length;
+          const lon = group.reduce((sum, point) => sum + point.lon, 0) / group.length;
+          const cluster = L.circleMarker([lat, lon], {
+            pane: "pointsPane",
+            radius: 9 + Math.log2(group.length) * 3,
+            className: "evidence-dot point-cluster"
           });
-          cells.forEach(group => {
-            if (group.length < 2) {
-              group.forEach(point => layers.points.addLayer(point.marker));
-              return;
-            }
-            const lat = group.reduce((sum, point) => sum + point.lat, 0) / group.length;
-            const lon = group.reduce((sum, point) => sum + point.lon, 0) / group.length;
-            const cluster = L.circleMarker([lat, lon], {
-              pane: "pointsPane",
-              radius: 9 + Math.log2(group.length) * 3,
-              className: "evidence-dot point-cluster"
+          cluster.bindTooltip(`${group.length} 个调查点`, { direction: "top", className: "point-label", pane: "labelsPane" });
+          cluster.on("click", () => {
+            map.fitBounds(L.latLngBounds(group.map(point => [point.lat, point.lon])), {
+              paddingTopLeft: [36, topInset() + 18], paddingBottomRight: [36, bottomInset() + 18], maxZoom: CLUSTER_MAX_ZOOM + 2, animate: false
             });
-            cluster.bindTooltip(`${group.length} 个调查点`, { direction: "top", className: "point-label", pane: "labelsPane" });
-            cluster.on("click", () => {
-              map.fitBounds(L.latLngBounds(group.map(point => [point.lat, point.lon])), {
-                paddingTopLeft: [36, topInset() + 18], paddingBottomRight: [36, bottomInset() + 18], maxZoom: CLUSTER_MAX_ZOOM + 2, animate: false
-              });
-            });
-            layers.points.addLayer(cluster);
           });
-        } else {
+          wanted.push(cluster);
+        });
+        swapLayerGroup(layers.points, wanted);
+        layers.precision.clearLayers();
+      } else {
+        layers.points.clearLayers();
+        layers.precision.clearLayers();
+        if (points.length) {
           // 展开后只挂视野附近的点：几百条 SVG 路径加常驻标签是缩放卡顿的大头。
           syncPointMounts(rings);
         }
