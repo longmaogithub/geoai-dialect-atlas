@@ -28,7 +28,7 @@
    "subMissingRecords": 1643,
    "groupAnomalyRecords": 9,
    "codeMissingUnits": 29,
-   "codeMismatchUnits": 47,
+   "codeMismatchUnits": 54,
    "provinceCodeConflicts": 29,
    "ambiguousGeometryUnits": 0,
    "geometrySkipped": 0
@@ -69,16 +69,18 @@
    "applied": true,
    "mask": "ChinaGeoJson 归档内全部行政多边形（GCJ-02→WGS84）的并集，只取外环",
    "minPartArea": 0.0005,
-   "removedAreaTotal": 58.8439,
+   "shrinkDegrees": 0.015,
+   "simplifyDegrees": 0.015,
+   "removedAreaTotal": 60.7806,
    "groups": [
     {
      "id": "mandarin",
      "areaBefore": 532.4048,
-     "areaAfter": 478.1569,
-     "removedArea": 54.2479,
-     "removedShare": 0.1019,
+     "areaAfter": 476.7519,
+     "removedArea": 55.653,
+     "removedShare": 0.1045,
      "partsBefore": 3,
-     "partsAfter": 7
+     "partsAfter": 10
     },
     {
      "id": "jin",
@@ -92,11 +94,11 @@
     {
      "id": "wu",
      "areaBefore": 16.6677,
-     "areaAfter": 16.3778,
-     "removedArea": 0.2899,
-     "removedShare": 0.0174,
+     "areaAfter": 16.2884,
+     "removedArea": 0.3793,
+     "removedShare": 0.0228,
      "partsBefore": 1,
-     "partsAfter": 6
+     "partsAfter": 5
     },
     {
      "id": "hui",
@@ -114,7 +116,7 @@
      "removedArea": 0.0,
      "removedShare": 0.0,
      "partsBefore": 2,
-     "partsAfter": 2
+     "partsAfter": 3
     },
     {
      "id": "xiang",
@@ -128,37 +130,137 @@
     {
      "id": "min",
      "areaBefore": 14.9644,
-     "areaAfter": 12.1777,
-     "removedArea": 2.7867,
-     "removedShare": 0.1862,
+     "areaAfter": 11.9124,
+     "removedArea": 3.052,
+     "removedShare": 0.204,
      "partsBefore": 4,
-     "partsAfter": 12
+     "partsAfter": 9
     },
     {
      "id": "yue",
      "areaBefore": 13.94,
-     "areaAfter": 12.7989,
-     "removedArea": 1.1411,
-     "removedShare": 0.0819,
+     "areaAfter": 12.6876,
+     "removedArea": 1.2524,
+     "removedShare": 0.0898,
      "partsBefore": 2,
-     "partsAfter": 7
+     "partsAfter": 5
     },
     {
      "id": "hakka",
      "areaBefore": 17.0341,
-     "areaAfter": 16.699,
-     "removedArea": 0.3351,
-     "removedShare": 0.0197,
+     "areaAfter": 16.6427,
+     "removedArea": 0.3914,
+     "removedShare": 0.023,
      "partsBefore": 7,
-     "partsAfter": 7
+     "partsAfter": 8
     },
     {
      "id": "ping",
      "areaBefore": 3.0852,
-     "areaAfter": 3.042,
-     "removedArea": 0.0432,
-     "removedShare": 0.014,
+     "areaAfter": 3.0327,
+     "removedArea": 0.0525,
+     "removedShare": 0.017,
      "partsBefore": 2,
+     "partsAfter": 2
+    }
+   ]
+  },
+  "rangeInland": {
+   "applied": true,
+   "basis": "县级精度、有边界几何、只归属一个方言大区、且县码与几何无存疑标记的县",
+   "minBlobArea": 0.05,
+   "simplifyDegrees": 0.02,
+   "usableCounties": 2367,
+   "removedAreaTotal": 14.6076,
+   "groups": [
+    {
+     "id": "mandarin",
+     "areaBefore": 476.7519,
+     "areaAfter": 470.0071,
+     "removedArea": 6.7448,
+     "removedShare": 0.0141,
+     "denyArea": 17.6395,
+     "partsAfter": 10
+    },
+    {
+     "id": "jin",
+     "areaBefore": 40.7112,
+     "areaAfter": 39.2742,
+     "removedArea": 1.437,
+     "removedShare": 0.0353,
+     "denyArea": 5.3839,
+     "partsAfter": 1
+    },
+    {
+     "id": "wu",
+     "areaBefore": 16.2884,
+     "areaAfter": 14.6148,
+     "removedArea": 1.6736,
+     "removedShare": 0.1027,
+     "denyArea": 3.7356,
+     "partsAfter": 5
+    },
+    {
+     "id": "hui",
+     "areaBefore": 2.1416,
+     "areaAfter": 1.7448,
+     "removedArea": 0.3968,
+     "removedShare": 0.1853,
+     "denyArea": 1.4823,
+     "partsAfter": 1
+    },
+    {
+     "id": "gan",
+     "areaBefore": 10.7747,
+     "areaAfter": 10.1836,
+     "removedArea": 0.5912,
+     "removedShare": 0.0549,
+     "denyArea": 2.6469,
+     "partsAfter": 3
+    },
+    {
+     "id": "xiang",
+     "areaBefore": 9.2304,
+     "areaAfter": 7.6382,
+     "removedArea": 1.5921,
+     "removedShare": 0.1725,
+     "denyArea": 3.0399,
+     "partsAfter": 1
+    },
+    {
+     "id": "min",
+     "areaBefore": 11.9124,
+     "areaAfter": 11.4761,
+     "removedArea": 0.4363,
+     "removedShare": 0.0366,
+     "denyArea": 1.3712,
+     "partsAfter": 9
+    },
+    {
+     "id": "yue",
+     "areaBefore": 12.6876,
+     "areaAfter": 12.4479,
+     "removedArea": 0.2397,
+     "removedShare": 0.0189,
+     "denyArea": 0.38,
+     "partsAfter": 5
+    },
+    {
+     "id": "hakka",
+     "areaBefore": 16.6427,
+     "areaAfter": 15.1465,
+     "removedArea": 1.4961,
+     "removedShare": 0.0899,
+     "denyArea": 4.3066,
+     "partsAfter": 8
+    },
+    {
+     "id": "ping",
+     "areaBefore": 3.0327,
+     "areaAfter": 3.0327,
+     "removedArea": 0.0,
+     "removedShare": 0.0,
+     "denyArea": 0.0,
      "partsAfter": 2
     }
    ]
@@ -353,7 +455,8 @@
    "同一县的多条记录并列保留，不按县名把县内村镇分配给某一种方言。",
    "多方言大区县在地图上使用中性填充；地级汇总记录使用空心虚线，不能落到县。",
    "点证据只有 18 个现代调查点；县级记录不生成点标记。",
-   "示意范围用全国陆地掩膜裁掉了海面与国界外的部分；内陆轮廓仍是 2011 年示意图的平滑边界，不是调查边界。"
+   "示意范围用全国陆地掩膜裁掉了海面与国界外的部分；内陆轮廓仍是 2011 年示意图的平滑边界，不是调查边界。",
+   "内陆修正只裁掉「成片归属其他方言大区」的县域；多方言县、地级汇总、无几何单位和零星越界保持示意图原轮廓。"
   ],
   "sources": {
    "atlas2012": {
@@ -384,7 +487,7 @@
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
     "url": "https://commons.wikimedia.org/wiki/File:Map_of_sinitic_languages_full-en.svg",
-    "note": "英文示意图。解析 SVG 后用 22 个城市点做薄板样条配准到 WGS84；范围按 0.02° 简化，再用行政边界并集裁掉海面，属于示意级，不是调查边界。派生范围按 CC BY 3.0 提供。"
+    "note": "英文示意图。解析 SVG 后用 22 个城市点做薄板样条配准到 WGS84；范围按 0.02° 简化，再用行政边界并集裁掉海面，并按县级归属收回明显画错的内陆部分，属于示意级，不是调查边界。派生范围按 CC BY 3.0 提供。"
    },
    "datav": {
     "name": "ChinaGeoJson / DataV.GeoAtlas 行政边界",
@@ -757,16 +860,18 @@
    "applied": true,
    "mask": "ChinaGeoJson 归档内全部行政多边形（GCJ-02→WGS84）的并集，只取外环",
    "minPartArea": 0.0005,
-   "removedAreaTotal": 58.8439,
+   "shrinkDegrees": 0.015,
+   "simplifyDegrees": 0.015,
+   "removedAreaTotal": 60.7806,
    "groups": [
     {
      "id": "mandarin",
      "areaBefore": 532.4048,
-     "areaAfter": 478.1569,
-     "removedArea": 54.2479,
-     "removedShare": 0.1019,
+     "areaAfter": 476.7519,
+     "removedArea": 55.653,
+     "removedShare": 0.1045,
      "partsBefore": 3,
-     "partsAfter": 7
+     "partsAfter": 10
     },
     {
      "id": "jin",
@@ -780,11 +885,11 @@
     {
      "id": "wu",
      "areaBefore": 16.6677,
-     "areaAfter": 16.3778,
-     "removedArea": 0.2899,
-     "removedShare": 0.0174,
+     "areaAfter": 16.2884,
+     "removedArea": 0.3793,
+     "removedShare": 0.0228,
      "partsBefore": 1,
-     "partsAfter": 6
+     "partsAfter": 5
     },
     {
      "id": "hui",
@@ -802,7 +907,7 @@
      "removedArea": 0.0,
      "removedShare": 0.0,
      "partsBefore": 2,
-     "partsAfter": 2
+     "partsAfter": 3
     },
     {
      "id": "xiang",
@@ -816,37 +921,137 @@
     {
      "id": "min",
      "areaBefore": 14.9644,
-     "areaAfter": 12.1777,
-     "removedArea": 2.7867,
-     "removedShare": 0.1862,
+     "areaAfter": 11.9124,
+     "removedArea": 3.052,
+     "removedShare": 0.204,
      "partsBefore": 4,
-     "partsAfter": 12
+     "partsAfter": 9
     },
     {
      "id": "yue",
      "areaBefore": 13.94,
-     "areaAfter": 12.7989,
-     "removedArea": 1.1411,
-     "removedShare": 0.0819,
+     "areaAfter": 12.6876,
+     "removedArea": 1.2524,
+     "removedShare": 0.0898,
      "partsBefore": 2,
-     "partsAfter": 7
+     "partsAfter": 5
     },
     {
      "id": "hakka",
      "areaBefore": 17.0341,
-     "areaAfter": 16.699,
-     "removedArea": 0.3351,
-     "removedShare": 0.0197,
+     "areaAfter": 16.6427,
+     "removedArea": 0.3914,
+     "removedShare": 0.023,
      "partsBefore": 7,
-     "partsAfter": 7
+     "partsAfter": 8
     },
     {
      "id": "ping",
      "areaBefore": 3.0852,
-     "areaAfter": 3.042,
-     "removedArea": 0.0432,
-     "removedShare": 0.014,
+     "areaAfter": 3.0327,
+     "removedArea": 0.0525,
+     "removedShare": 0.017,
      "partsBefore": 2,
+     "partsAfter": 2
+    }
+   ]
+  },
+  "inland": {
+   "applied": true,
+   "basis": "县级精度、有边界几何、只归属一个方言大区、且县码与几何无存疑标记的县",
+   "minBlobArea": 0.05,
+   "simplifyDegrees": 0.02,
+   "usableCounties": 2367,
+   "removedAreaTotal": 14.6076,
+   "groups": [
+    {
+     "id": "mandarin",
+     "areaBefore": 476.7519,
+     "areaAfter": 470.0071,
+     "removedArea": 6.7448,
+     "removedShare": 0.0141,
+     "denyArea": 17.6395,
+     "partsAfter": 10
+    },
+    {
+     "id": "jin",
+     "areaBefore": 40.7112,
+     "areaAfter": 39.2742,
+     "removedArea": 1.437,
+     "removedShare": 0.0353,
+     "denyArea": 5.3839,
+     "partsAfter": 1
+    },
+    {
+     "id": "wu",
+     "areaBefore": 16.2884,
+     "areaAfter": 14.6148,
+     "removedArea": 1.6736,
+     "removedShare": 0.1027,
+     "denyArea": 3.7356,
+     "partsAfter": 5
+    },
+    {
+     "id": "hui",
+     "areaBefore": 2.1416,
+     "areaAfter": 1.7448,
+     "removedArea": 0.3968,
+     "removedShare": 0.1853,
+     "denyArea": 1.4823,
+     "partsAfter": 1
+    },
+    {
+     "id": "gan",
+     "areaBefore": 10.7747,
+     "areaAfter": 10.1836,
+     "removedArea": 0.5912,
+     "removedShare": 0.0549,
+     "denyArea": 2.6469,
+     "partsAfter": 3
+    },
+    {
+     "id": "xiang",
+     "areaBefore": 9.2304,
+     "areaAfter": 7.6382,
+     "removedArea": 1.5921,
+     "removedShare": 0.1725,
+     "denyArea": 3.0399,
+     "partsAfter": 1
+    },
+    {
+     "id": "min",
+     "areaBefore": 11.9124,
+     "areaAfter": 11.4761,
+     "removedArea": 0.4363,
+     "removedShare": 0.0366,
+     "denyArea": 1.3712,
+     "partsAfter": 9
+    },
+    {
+     "id": "yue",
+     "areaBefore": 12.6876,
+     "areaAfter": 12.4479,
+     "removedArea": 0.2397,
+     "removedShare": 0.0189,
+     "denyArea": 0.38,
+     "partsAfter": 5
+    },
+    {
+     "id": "hakka",
+     "areaBefore": 16.6427,
+     "areaAfter": 15.1465,
+     "removedArea": 1.4961,
+     "removedShare": 0.0899,
+     "denyArea": 4.3066,
+     "partsAfter": 8
+    },
+    {
+     "id": "ping",
+     "areaBefore": 3.0327,
+     "areaAfter": 3.0327,
+     "removedArea": 0.0,
+     "removedShare": 0.0,
+     "denyArea": 0.0,
      "partsAfter": 2
     }
    ]
@@ -880,7 +1085,7 @@
   "subMissingRecords": 1643,
   "groupAnomalyRecords": 9,
   "codeMissingUnits": 29,
-  "codeMismatchUnits": 47,
+  "codeMismatchUnits": 54,
   "provinceCodeConflicts": 29,
   "ambiguousGeometryUnits": 0,
   "geometrySkipped": 0

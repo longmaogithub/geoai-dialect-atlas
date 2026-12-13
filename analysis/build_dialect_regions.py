@@ -16,8 +16,13 @@ commit 的归档，也可以传入本地 zip：
     python analysis/build_dialect_regions.py --datav-zip /path/ChinaGeoJson.zip
     python analysis/build_dialect_regions.py --check     # 只核对已提交产物
 
-重建时用归档里全部行政多边形的并集做陆地掩膜，把示意范围裁回中国陆地（去掉
-海面与国界外的部分）；``--check`` 离线核对不读归档，因此只核对范围数量。
+重建时做两步修正：
+
+1. 用归档里全部行政多边形的并集做陆地掩膜，把示意范围裁回中国陆地（去掉海面与
+   国界外的部分）；
+2. 用县级归属把明显画错的内陆部分收回来（见 ``build_inland_deny``）。
+
+``--check`` 离线核对不读归档，因此只核对范围数量。
 """
 
 from __future__ import annotations
@@ -41,6 +46,7 @@ from typing import Iterable
 
 import numpy as np
 from scipy.interpolate import RBFInterpolator
+from shapely import STRtree
 from shapely.geometry import MultiPolygon, Point, Polygon, mapping, shape
 from shapely.ops import unary_union
 
@@ -67,6 +73,21 @@ COUNTY_TOLERANCE = 0.008  # 约 0.9 km；局部图在 z7+ 显示，足够表达�
 RANGE_TOLERANCE = 0.02
 # 范围按陆地掩膜裁掉海面之后，低于该面积的碎片（岛礁、沿岸碎屑）不再保留。
 LAND_MASK_MIN_PART = 5e-4  # 平方度，约 5 km²
+# 陆地掩膜先内缩再简化：简化只会把边界挪动不超过容差，内缩量不小于容差时，
+# 简化后的掩膜仍然完全落在真实陆地之内，裁剪结果不会把海面面积放回去。
+LAND_MASK_SHRINK = 0.015  # 度，约 1.7 km
+LAND_MASK_TOLERANCE = 0.015  # 度，必须 <= LAND_MASK_SHRINK
+# 内陆修正：只裁掉「成片」的否定区域，单个县的零星越界留给示意图的概括。
+INLAND_DENY_MIN_AREA = 0.05  # 平方度，约 500 km²
+INLAND_DENY_TOLERANCE = 0.02  # 度
+# 这些标记说明县码或几何存疑，不用来否定任何范围。
+INLAND_DENY_BLOCKED_FLAGS = {
+    "code-mismatch",
+    "province-code-conflict",
+    "missing-code",
+    "group-field-anomaly",
+    "no-geometry",
+}
 
 LEVELS = [
     ("group", "方言大区", "大区"),
@@ -401,6 +422,14 @@ def load_datav_index(zip_path: Path) -> tuple[dict[int, dict], dict[str, str]]:
     return features, city_names
 
 
+def feature_city(feature: dict, city_names: dict[int, str]) -> str:
+    """要素所属的地级市名；``acroutes`` 只到省（直辖市、省直辖县级市）时返回空串。"""
+    routes = feature["acroutes"]
+    if len(routes) > 2:
+        return city_names.get(int(routes[2]), "")
+    return ""
+
+
 def match_geometry(units: list[Unit], features: dict[int, dict], city_names: dict[int, str]) -> None:
     # 省直辖县级市在 DataV 中 level 可能写作 city，且 acroutes 只到省；
     # 因此索引不再按 level 过滤，匹配时再看层级和县码。
@@ -417,6 +446,11 @@ def match_geometry(units: list[Unit], features: dict[int, dict], city_names: dic
         candidates = list(by_province_name.get((province_code, unit.name), []))
         if unit.source_code.isdigit():
             by_code = [item for item in candidates if item["code"] == int(unit.source_code)]
+            # 原始表里有 7 个县把县码抄成了同省另一个同名县的码（张家口桥西区写成
+            # 石家庄桥西区的 130104、晋城市城区写成阳泉市城区的 140302 等）。按码取到
+            # 的多边形属于别的地级市，不能当成这个县的几何；这类码不可信，改按
+            # 省+市+县名匹配，原始码照常保留并留下 code-mismatch 标记。
+            by_code = [item for item in by_code if feature_city(item, city_names) in ("", unit.city)]
             if by_code:
                 feature = by_code[0]
                 mode = "code"
@@ -425,7 +459,7 @@ def match_geometry(units: list[Unit], features: dict[int, dict], city_names: dic
                 if len(candidates) > 1:
                     city_matches = [
                         item for item in candidates
-                        if len(item["acroutes"]) > 2 and city_names.get(int(item["acroutes"][2])) == unit.city
+                        if feature_city(item, city_names) == unit.city
                     ]
                     if len(city_matches) == 1:
                         candidates = city_matches
@@ -630,6 +664,115 @@ def clip_to_land(geom, land, min_part: float = LAND_MASK_MIN_PART):
     return MultiPolygon(kept)
 
 
+def smooth_land_mask(land):
+    """把陆地掩膜内缩后简化，得到仍然完全落在陆地之内的平滑掩膜。
+
+    直接用原始掩膜裁剪会让范围沿县界级别的海岸线走，顶点数从约 2 千涨到 2 万以上。
+    先内缩 ``LAND_MASK_SHRINK`` 再按 ``LAND_MASK_TOLERANCE`` 简化：简化只会把边界
+    挪动不超过容差，所以只要容差不超过内缩量，结果仍然在陆地之内，海面面积不会
+    被放回去。代价是沿海范围整体向内收约 1.7 km，示意图本来就画得比海岸粗。
+    """
+    if LAND_MASK_TOLERANCE > LAND_MASK_SHRINK:
+        raise SystemExit("LAND_MASK_TOLERANCE 不能大于 LAND_MASK_SHRINK，否则简化会把范围推回海面")
+    shrunk = land.buffer(-LAND_MASK_SHRINK)
+    if shrunk.is_empty:
+        raise SystemExit("陆地掩膜内缩后为空")
+    smoothed = shrunk.simplify(LAND_MASK_TOLERANCE, preserve_topology=True)
+    if not smoothed.is_valid:
+        smoothed = smoothed.buffer(0)
+    if smoothed.is_empty:
+        raise SystemExit("陆地掩膜简化后为空")
+    return smoothed
+
+
+# ---------- 内陆修正：按县级归属把明显画错的范围收回来 ----------
+
+def collect_deny_counties(units: list[Unit]) -> list[tuple[str, object]]:
+    """列出可以用来否定某个大区范围的县级多边形。
+
+    只有同时满足下面条件的县才算「县级数据明确否定」：县级精度、有边界几何、全部
+    记录只归属一个方言大区、且没有县码或几何存疑标记。多方言大区县（地图用中性填充）、
+    地级汇总记录（不能落到县）、无几何单位、以及县码与几何对不上的单位一律不用，
+    它们覆盖的地方保持示意图原轮廓。
+
+    原始表里有 7 个县把县码抄成了同省另一个同名县的码；``match_geometry`` 现在会
+    拒绝这种码并按省+市+县名重新匹配，所以不再有两个单位共用同一块多边形。共用
+    多边形的检查保留为兜底：真出现共用时，那块几何无法确定属于谁，同样不用。
+    """
+    shared_codes = Counter(unit.geo["code"] for unit in units if unit.geo is not None)
+    usable: list[tuple[str, object]] = []
+    for unit in units:
+        if unit.precision != "district" or unit.geo is None:
+            continue
+        groups = {key[0] for key in unit.records}
+        if len(groups) != 1:
+            continue
+        if unit.flags & INLAND_DENY_BLOCKED_FLAGS:
+            continue
+        if shared_codes[unit.geo["code"]] > 1:
+            continue
+        try:
+            geom = transform_geometry(unit.geo["geometry"])
+        except Exception:  # noqa: BLE001 - 单个几何失败不应中断全量构建
+            continue
+        if geom.is_empty:
+            continue
+        usable.append((next(iter(groups)), geom))
+    return usable
+
+
+def build_inland_deny(usable: list[tuple[str, object]], ranges: dict[str, object]) -> dict[str, object]:
+    """每个大区的内陆否定掩膜：归属其他大区的县连成的成片区域。
+
+    只保留面积不小于 ``INLAND_DENY_MIN_AREA`` 的连通块——示意图本来就画不到单个县
+    的精度，零星越界属于合理概括，不去追；成片盖住别的方言区才是明显画错。
+    """
+    if not usable:
+        return {}
+    owners = [group for group, _ in usable]
+    geoms = [geom for _, geom in usable]
+    tree = STRtree(geoms)
+    masks: dict[str, object] = {}
+    for group, rng in ranges.items():
+        parts = [geoms[index] for index in tree.query(rng, predicate="intersects") if owners[index] != group]
+        if not parts:
+            masks[group] = None
+            continue
+        merged = unary_union(parts)
+        if not merged.is_valid:
+            merged = merged.buffer(0)
+        blobs = [
+            poly for poly in getattr(merged, "geoms", [merged])
+            if poly.geom_type == "Polygon" and poly.area >= INLAND_DENY_MIN_AREA
+        ]
+        if not blobs:
+            masks[group] = None
+            continue
+        mask = unary_union(blobs)
+        if not mask.is_valid:
+            mask = mask.buffer(0)
+        masks[group] = mask.simplify(INLAND_DENY_TOLERANCE, preserve_topology=True)
+    return masks
+
+
+def apply_inland_deny(geom, deny, min_part: float = LAND_MASK_MIN_PART):
+    """从范围里减掉内陆否定掩膜。"""
+    if deny is None:
+        return geom
+    clipped = geom.difference(deny)
+    if not clipped.is_valid:
+        clipped = clipped.buffer(0)
+    if clipped.is_empty:
+        return None
+    parts = [poly for poly in getattr(clipped, "geoms", [clipped]) if poly.geom_type == "Polygon"]
+    if not parts:
+        return None
+    kept = [poly for poly in parts if poly.area >= min_part]
+    if not kept:
+        kept = [max(parts, key=lambda poly: poly.area)]
+    return MultiPolygon(kept)
+
+
 # ---------- 范围几何：从 Wikimedia SVG 配准 ----------
 
 SVG_NS = "{http://www.w3.org/2000/svg}"
@@ -738,11 +881,12 @@ def _flatten_path(path: str, steps: int = 8):
     return rings
 
 
-def build_ranges(land=None) -> tuple[dict, dict]:
+def build_ranges(land=None, units: list[Unit] | None = None) -> tuple[dict, dict]:
     """解析 SVG 并配准出 10 个大区的示意范围。
 
-    ``land`` 给定时用陆地掩膜裁剪（重建产物时传入）；``--check`` 离线核对时不读
-    DataV 归档，因此不传掩膜，只核对范围数量与配准统计。
+    ``land`` 给定时用陆地掩膜裁剪（重建产物时传入），``units`` 给定时再按县级归属
+    做内陆修正；``--check`` 离线核对时不读 DataV 归档，两者都不传，只核对范围数量
+    与配准统计。
     """
     tree = ET.parse(SINITIC_SVG)
     root = tree.getroot()
@@ -809,7 +953,6 @@ def build_ranges(land=None) -> tuple[dict, dict]:
         return list(zip(rbf_lon(array), rbf_lat(array)))
 
     polygons = {}
-    clip_rows = []
     for group, rings in colors.items():
         shapes = []
         for ring in rings:
@@ -825,25 +968,47 @@ def build_ranges(land=None) -> tuple[dict, dict]:
         cleaned = clean_polygon(merged, RANGE_TOLERANCE)
         if cleaned is None:
             raise SystemExit(f"范围 {group} 简化后为空")
-        if land is not None:
+        polygons[group] = cleaned
+
+    deny_counties = collect_deny_counties(units) if units is not None else []
+    deny_masks = build_inland_deny(deny_counties, polygons) if deny_counties else {}
+
+    clip_rows = []
+    inland_rows = []
+    if land is not None:
+        for group in list(polygons):
+            cleaned = polygons[group]
             area_before = cleaned.area
             clipped = clip_to_land(cleaned, land)
             if clipped is None:
                 raise SystemExit(f"范围 {group} 裁剪后为空")
+            area_land = clipped.area
+            inland_area_before = clipped.area
+            clipped = apply_inland_deny(clipped, deny_masks.get(group))
+            if clipped is None:
+                raise SystemExit(f"范围 {group} 内陆修正后为空")
             final = clean_polygon(clipped, 0.0)
             if final is None:
                 raise SystemExit(f"范围 {group} 裁剪后规范化失败")
             clip_rows.append({
                 "id": group,
                 "areaBefore": round(area_before, 4),
-                "areaAfter": round(final.area, 4),
-                "removedArea": round(area_before - final.area, 4) + 0.0,
-                "removedShare": round((area_before - final.area) / area_before, 4) + 0.0,
+                "areaAfter": round(area_land, 4),
+                "removedArea": round(area_before - area_land, 4) + 0.0,
+                "removedShare": round((area_before - area_land) / area_before, 4) + 0.0,
                 "partsBefore": len(cleaned.geoms),
                 "partsAfter": len(final.geoms),
             })
-            cleaned = final
-        polygons[group] = cleaned
+            inland_rows.append({
+                "id": group,
+                "areaBefore": round(inland_area_before, 4),
+                "areaAfter": round(final.area, 4),
+                "removedArea": round(inland_area_before - final.area, 4) + 0.0,
+                "removedShare": round((inland_area_before - final.area) / inland_area_before, 4) + 0.0,
+                "denyArea": round(deny_masks[group].area, 4) if deny_masks.get(group) is not None else 0.0,
+                "partsAfter": len(final.geoms),
+            })
+            polygons[group] = final
 
     feature_list = []
     city_checks = []
@@ -900,13 +1065,27 @@ def build_ranges(land=None) -> tuple[dict, dict]:
             "applied": True,
             "mask": "ChinaGeoJson 归档内全部行政多边形（GCJ-02→WGS84）的并集，只取外环",
             "minPartArea": LAND_MASK_MIN_PART,
+            "shrinkDegrees": LAND_MASK_SHRINK,
+            "simplifyDegrees": LAND_MASK_TOLERANCE,
             "removedAreaTotal": round(sum(row["removedArea"] for row in clip_rows), 4),
             "groups": clip_rows,
+        }
+    inland = None
+    if units is not None:
+        inland = {
+            "applied": True,
+            "basis": "县级精度、有边界几何、只归属一个方言大区、且县码与几何无存疑标记的县",
+            "minBlobArea": INLAND_DENY_MIN_AREA,
+            "simplifyDegrees": INLAND_DENY_TOLERANCE,
+            "usableCounties": len(deny_counties),
+            "removedAreaTotal": round(sum(row["removedArea"] for row in inland_rows), 4),
+            "groups": inland_rows,
         }
     return {"type": "FeatureCollection", "features": feature_list}, {
         "registration": stats,
         "cities": city_rows,
         "clip": clip,
+        "inland": inland,
     }
 
 
@@ -1226,7 +1405,7 @@ def build_payload(units: list[Unit], nodes: dict[str, dict], ranges: dict, range
             "license": "CC BY 3.0",
             "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
             "url": "https://commons.wikimedia.org/wiki/File:Map_of_sinitic_languages_full-en.svg",
-            "note": "英文示意图。解析 SVG 后用 22 个城市点做薄板样条配准到 WGS84；范围按 0.02° 简化，再用行政边界并集裁掉海面，属于示意级，不是调查边界。派生范围按 CC BY 3.0 提供。",
+            "note": "英文示意图。解析 SVG 后用 22 个城市点做薄板样条配准到 WGS84；范围按 0.02° 简化，再用行政边界并集裁掉海面，并按县级归属收回明显画错的内陆部分，属于示意级，不是调查边界。派生范围按 CC BY 3.0 提供。",
         },
         "datav": {
             "name": "ChinaGeoJson / DataV.GeoAtlas 行政边界",
@@ -1256,6 +1435,7 @@ def build_payload(units: list[Unit], nodes: dict[str, dict], ranges: dict, range
         "counts": counts,
         "rangeRegistration": range_meta["registration"],
         "rangeClip": range_meta.get("clip"),
+        "rangeInland": range_meta.get("inland"),
         "controlCities": range_meta["cities"],
         "geometry": {
             "toleranceDegrees": COUNTY_TOLERANCE,
@@ -1270,6 +1450,7 @@ def build_payload(units: list[Unit], nodes: dict[str, dict], ranges: dict, range
             "多方言大区县在地图上使用中性填充；地级汇总记录使用空心虚线，不能落到县。",
             "点证据只有 18 个现代调查点；县级记录不生成点标记。",
             "示意范围用全国陆地掩膜裁掉了海面与国界外的部分；内陆轮廓仍是 2011 年示意图的平滑边界，不是调查边界。",
+            "内陆修正只裁掉「成片归属其他方言大区」的县域；多方言县、地级汇总、无几何单位和零星越界保持示意图原轮廓。",
         ],
         "sources": sources,
         "legend": [
@@ -1449,6 +1630,7 @@ def write_report(payload: dict, range_meta: dict) -> None:
     if clip:
         lines += [
             f"- 掩膜：{clip['mask']}；小于 {clip['minPartArea']} 平方度的碎屑不保留。",
+            f"- 掩膜先内缩 {clip['shrinkDegrees']}° 再按 {clip['simplifyDegrees']}° 简化：简化只会把边界挪动不超过容差，内缩量不小于容差时结果仍完全落在陆地之内，海面面积不会被放回去；代价是沿海范围整体向内收约 1.7 km。",
             "- 示意图本身把海岸画得比实际粗，加上薄板样条在缺少控制点的沿海地区外推，范围会鼓出海岸线；裁剪只切掉海面与国界外的部分，内陆仍是示意图的平滑轮廓。",
             f"- 合计裁掉 {clip['removedAreaTotal']} 平方度。",
             "",
@@ -1467,6 +1649,30 @@ def write_report(payload: dict, range_meta: dict) -> None:
         ]
     else:
         lines += ["- 本次构建没有传入陆地掩膜，范围未裁剪（只有 `--check` 离线核对走这条路径）。", ""]
+    inland = meta.get("rangeInland")
+    lines += ["## 内陆偏移修正", ""]
+    if inland:
+        lines += [
+            f"- 依据：{inland['basis']}（共 {inland['usableCounties']} 个县）。",
+            f"- 只裁掉连成一片、面积不小于 {inland['minBlobArea']} 平方度的否定区域，并按 {inland['simplifyDegrees']}° 简化；单个县的零星越界属于示意图的合理概括，不追。",
+            "- 多方言大区县、地级汇总记录、无几何单位（台湾、香港、新疆新星市/白杨市）和县码存疑单位覆盖的地方一律不动。",
+            f"- 合计收回 {inland['removedAreaTotal']} 平方度。",
+            "",
+            "| 大区 | 修正前（平方度） | 修正后（平方度） | 收回 | 占比 | 否定掩膜面积 |",
+            "| --- | --- | --- | --- | --- | --- |",
+        ]
+        for row in inland["groups"]:
+            lines.append(
+                f"| {GROUP_NAME[row['id']]} | {row['areaBefore']} | {row['areaAfter']} | "
+                f"{row['removedArea']} | {row['removedShare'] * 100:.2f}% | {row['denyArea']} |"
+            )
+        lines += [
+            "",
+            "内陆修正只把明显盖住别的方言区的部分收回来，不把范围向外扩；县级记录落在范围之外的情况保持原样。",
+            "",
+        ]
+    else:
+        lines += ["- 本次构建没有传入县级归属，范围未做内陆修正（只有 `--check` 离线核对走这条路径）。", ""]
     lines += [
         "## 质量标记",
         "",
@@ -1506,8 +1712,8 @@ def build(datav_zip: Path | None = None) -> tuple[dict, dict, dict, dict, object
         datav_zip = archive_path
     features, city_names = load_datav_index(datav_zip)
     land = build_land_mask(features)
-    ranges, range_meta = build_ranges(land)
     match_geometry(units, features, city_names)
+    ranges, range_meta = build_ranges(smooth_land_mask(land), units)
     geometry, geometry_report = build_county_geometry(units)
     nodes, _ = build_nodes(units)
     payload = build_payload(units, nodes, ranges, range_meta, geometry_report)
