@@ -12,19 +12,21 @@
 
 | 参数 | 含义 | 取值 |
 | --- | --- | --- |
-| `period` | 期次 | `data/historical-periods.js` 的期次 `id`（`xihan`、`donghan`、`weijin`、`nanbeichao`、`suitang`、`beisong`、`nansong`、`yuan`、`ming`、`qing`、`modern`）或期次名（西汉、东汉、魏晋、南北朝、隋唐五代、北宋、南宋、元、明、清、近现代） |
-| `era` | 大时期名（兼容旧链接） | 与 `data/atlas-data.js` 的时期同名：汉代、魏晋南北朝、宋代、明清、近现代；还原到该大时期的最后一期，与 `atlasMap.setEra(index)` 同口径 |
+| `period` | 年代 | `data/historical-periods.js` 的年代 `id`（`xihan`、`donghan`、`weijin`、`nanbeichao`、`suitang`、`beisong`、`nansong`、`yuan`、`ming`、`qing`、`modern`）或年代名（西汉、东汉、魏晋、南北朝、隋唐五代、北宋、南宋、元、明、清、近现代） |
+| `era` | 大时期名（兼容旧链接） | 与 `data/atlas-data.js` 的大时期同名：汉代、魏晋南北朝、宋代、明清、近现代；落到 `map.js` 的 `ERA_PERIOD_IDS` 显式映射的代表年代（汉代→东汉、魏晋南北朝→南北朝、宋代→南宋、明清→清、近现代→近现代），与 `atlasMap.setEra(index)` 同口径 |
 | `lat`、`lon` | 地图中心纬度、经度 | 十进制度，最多 4 位小数 |
 | `x` | 放大倍数 | 1–100000，口径同左上角输入框（1 倍为全国视图），不存 Leaflet 的 zoom level |
 | `sel` | 选中的要素 | `history:文献要素ID`（`data.eras[].records[].id`）、`point:调查点ID`（地点 id）、`dialect:方言节点或县级单元ID`（`g:大区` 或 `d:省:市:县`） |
 
 - 地址栏只写 `period=<id>`；旧链接的 `era=` 仍能还原，两者同时出现时 `period=` 优先。
 - 参数值只转义 `& = + # %` 和空白，中文与冒号保持原样，地址栏里能直接读、能手改。
-- 缺参数时该项不还原；参数非法（例如 `x=0`、未知期次或未知大时期）时忽略该项，其余照常还原。
-- 还原顺序固定为期次 → 选中要素 → 中心与倍数，避免选中要素自带的自动缩放盖掉分享时的视图。
+- 缺参数时该项不还原；参数非法（例如 `x=0`、未知年代或未知大时期）时忽略该项，其余照常还原。
+- 还原顺序固定为年代 → 选中要素 → 中心与倍数，避免选中要素自带的自动缩放盖掉分享时的视图。
 - 调查点要等语料载入后才出现，选中项最多重试约 10 秒；仍找不到就放弃选中，只还原视图。
-- 用户操作地图（平移、缩放、切换期次、点选要素、关闭气泡）后以 `history.replaceState` 更新地址栏，不新增历史记录。
+- 用户操作地图（平移、缩放、切换年代、点选要素、关闭气泡）后以 `history.replaceState` 更新地址栏，不新增历史记录。
 - 图层面板不再提供「复制链接」按钮：地址栏始终是当前视图的完整链接，读者直接复制地址栏即可。
+- 还原到某个年代后，地图默认只画该年代自己的证据；此前各年代的证据收在图例的「以往各年代」里，默认不画。
+- `atlasMap.points` 在历史年代只含本年代自己的城址（`period.own` 里 `kind=site` 且有坐标的记录），东汉、隋唐五代、元这类没有本年代城址的年代返回空数组；只有近现代才返回全部调查点。判断页面是否就绪不要挂在 `points.length > 0` 上，改用 `atlasMap.periodId` 与时间轴按钮是否渲染（见 `tests/verify_periods.py` 的 `wait_ready`）。
 
 **为什么用 hash 而不是 query**：站点是无构建的静态站，GitHub Pages 按路径直接返回文件。query 会随请求发给服务器和各级缓存，hash 只在浏览器里解析，镜像站、离线副本、本地直接打开文件都不丢参数；`replaceState` 改 hash 也不产生历史记录、不触发跳转。
 
@@ -73,7 +75,7 @@ https://github.com/{feedback.repo}/issues/new?title={标题}&body={正文}
 | `search.exportCsv.headers.*` | CSV 13 个表头的中文名，键与 `app.js` 的 `CSV_COLUMNS` 一一对应 |
 | `feedback.repo` | 反馈链接指向的 GitHub 仓库（`owner/name` 或完整地址） |
 | `feedback.label`、`feedback.title`、`feedback.body` | 入口文案与 Issue 标题、正文模板 |
-| `map.inheritedGroupLabel` | 图例「此前各期延续」分组的标题，键与 `server/app/copy_schema.py` 的 `STRING_KEYS` 一致 |
+| `map.legendGroups.*` | 图例多级菜单的文案：`current`（「本年代」）、`earlier`（「以往各年代」）、`region`（「方言区」）、`site`、`contact`、`migration`、`unlocated` 六个分类副标题，以及 `count`、`toggle`；键与 `server/app/copy_schema.py` 的 `STRING_KEYS` 一致 |
 
 缺少其中任何一个键时，对应入口不显示，页面其余功能不受影响。
 

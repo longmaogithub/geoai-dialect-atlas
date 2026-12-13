@@ -71,6 +71,70 @@
     "chgis-v6-points": [
       "CHGIS V6 Time Series County Points（哈佛 Dataverse，doi:10.7910/DVN/Q9VOF5）",
       "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/Q9VOF5"
+    ],
+    "bencao-mu3": [
+      "李时珍《本草纲目》木部之三「柘」释名",
+      "https://zh.wikisource.org/wiki/本草綱目/木之三"
+    ],
+    "guihai": [
+      "范成大《桂海虞衡志》",
+      "https://zh.wikisource.org/wiki/桂海虞衡志"
+    ],
+    "huanyu-036": [
+      "乐史《太平寰宇记》卷三十六「关西道·灵州」",
+      "https://zh.wikisource.org/wiki/太平寰宇記/卷036"
+    ],
+    "huanyu-062": [
+      "乐史《太平寰宇记》卷六十二「河北道·定州」",
+      "https://zh.wikisource.org/wiki/太平寰宇記/卷062"
+    ],
+    "mengliang-11": [
+      "吴自牧《梦粱录》卷十一「池塘」",
+      "https://zh.wikisource.org/wiki/夢粱錄/卷11"
+    ],
+    "mengxi-3": [
+      "沈括《梦溪笔谈》卷三",
+      "https://zh.wikisource.org/wiki/夢溪筆談/卷03"
+    ],
+    "shuyuan-4": [
+      "陆容《菽园杂记》卷四",
+      "https://zh.wikisource.org/wiki/菽園雜記/卷04"
+    ],
+    "tongsu-04": [
+      "翟灝《通俗编》卷四",
+      "https://zh.wikisource.org/wiki/通俗編/04"
+    ],
+    "tongsu-05": [
+      "翟灝《通俗编》卷五",
+      "https://zh.wikisource.org/wiki/通俗編/05"
+    ],
+    "yehuo-23": [
+      "沈德符《万历野获编》卷二十三",
+      "https://zh.wikisource.org/wiki/萬曆野獲編/卷23"
+    ],
+    "yehuo-24": [
+      "沈德符《万历野获编》卷二十四",
+      "https://zh.wikisource.org/wiki/萬曆野獲編/卷24"
+    ],
+    "yuan-yunnan-zhilue": [
+      "李京《云南志略》诸夷风俗（大德五年 1301 奉使宣慰乌蛮）",
+      "https://zh.wikisource.org/wiki/雲南志略#諸夷風俗"
+    ],
+    "yuan-zhongyuan-yinyun-qili": [
+      "周德清《中原音韵》起例（自序，泰定甲子 1324）",
+      "https://zh.wikisource.org/wiki/中原音韻#中原音韻起例（周德清自序）"
+    ],
+    "yuan-zhongyuan-yinyun-suofei": [
+      "琐非复初《中原音韵序》",
+      "https://zh.wikisource.org/wiki/中原音韻/瑣非復初序"
+    ],
+    "yuan-zhongyuan-yinyun-yuji": [
+      "虞集《中原音韵序》",
+      "https://zh.wikisource.org/wiki/中原音韻/虞集序"
+    ],
+    "zhufan-shang": [
+      "赵汝适《诸蕃志》卷上",
+      "https://zh.wikisource.org/wiki/諸蕃志/卷上"
     ]
   },
   "records": [
@@ -659,6 +723,536 @@
         "song-lingwai-4"
       ],
       "basis": "周去非举「稱官為溝主，母為米囊，外祖母為僕使，喫飯為報崖」等例，统称广西之蔞语，未指明蔞人分布的州县或溪洞。保留原称，不赋坐标。"
+    },
+    {
+      "era": "song",
+      "id": "beisong-mengxi-yanzhou",
+      "kind": "site",
+      "name": "延州「程」",
+      "original": "余至延州，人至今謂虎豹為「程」",
+      "placeId": "延州",
+      "date": "北宋熙宁年间（1068—1077，沈括在鄜延）",
+      "precision": "城址级",
+      "sources": [
+        "mengxi-3"
+      ],
+      "basis": "《梦溪笔谈》卷三记沈括到延州后见当地人至今称虎豹为「程」，并说明「秦人谓豹曰程」「方言如此，抑亦旧俗也」。这是北宋时期罕见的「作者亲历＋方言地理」双重记录，且填补了北宋 6 条记录中完全没有 region 类的空白（现有北宋记录只有 site 与 contact）。",
+      "coordinates": [
+        36.5918,
+        109.4699
+      ]
+    },
+    {
+      "era": "song",
+      "id": "beisong-huanyu-guafu",
+      "kind": "site",
+      "name": "唐县「寡妇故城」语讹",
+      "original": "後人語訛，傳呼爲寡婦",
+      "placeId": "定州唐县",
+      "date": "北宋太平兴国年间（980 年前后，乐史《太平寰宇记》）",
+      "precision": "县级",
+      "sources": [
+        "huanyu-062"
+      ],
+      "basis": "《太平寰宇记》卷六十二记唐县北的故城「后人语讹，传呼为寡妇」，明确以「语讹」描述地名音变，属音变型方言地理。",
+      "coordinates": [
+        38.7074,
+        114.8581
+      ]
+    },
+    {
+      "era": "song",
+      "id": "nansong-guihai-binzhou",
+      "kind": "site",
+      "name": "宾州「石鼠肚」",
+      "original": "賓州人以其腹幹之，治咽喉疾，效如神，謂之石鼠肚",
+      "placeId": "宾州",
+      "date": "南宋淳熙二年（1175，范成大《桂海虞衡志》）",
+      "precision": "城址级",
+      "sources": [
+        "guihai"
+      ],
+      "basis": "《桂海虞衡志》记宾州人以石鼠腹干制入药，「谓之石鼠肚」，是以地域命名的药物俗名，属物产地理而非严格词形地理，作为广西方志的补证。",
+      "coordinates": [
+        23.2438,
+        108.8284
+      ]
+    },
+    {
+      "era": "song",
+      "id": "nansong-zhufan-liuqiu",
+      "kind": "unlocated",
+      "name": "流求「土人呼为可老」",
+      "original": "流求國當泉州之東，舟行約五六日程。王姓歡斯，土人呼為「可老」",
+      "placeId": "流求",
+      "date": "南宋宝庆元年（1225，赵汝适《诸蕃志》）",
+      "precision": "范围待考",
+      "sources": [
+        "zhufan-shang"
+      ],
+      "basis": "《诸蕃志》卷上记流求国王姓欢斯、「土人呼为可老」，并说流求在泉州之东、舟行五六日可达。该书所记「流求」究竟指台湾还是吕宋，学界仍有争议，故 precision 标为「位置待考」，导入前须决定归属或归入 unlocated。"
+    },
+    {
+      "era": "song",
+      "id": "nansong-mengliang-yuetang",
+      "kind": "site",
+      "name": "临安「月塘周家筭筒瓜」",
+      "original": "士人呼「月塘周家筭筒瓜」",
+      "placeId": "临安艮山门外",
+      "date": "南宋后期（吴自牧《梦粱录》，1240 年代）",
+      "precision": "城址级",
+      "sources": [
+        "mengliang-11"
+      ],
+      "basis": "《梦粱录》卷十一「池塘」记艮山门外蔡官人塘、月塘「其塘地宜种瓜，有周姓者擅其利」，士人呼其瓜为「月塘周家筭筒瓜」，是以「地名＋姓氏＋品种」构成的口语商品名，属都市口语地理，可作为现有 song-linan、song-belt 的细部补充。",
+      "coordinates": [
+        30.2941,
+        120.1686
+      ]
+    },
+    {
+      "era": "song",
+      "id": "yuan-zhongyuan-sihai",
+      "kind": "unlocated",
+      "name": "全国",
+      "original": "混一日久，四海同音",
+      "placeId": "全国",
+      "date": "泰定甲子（1324）",
+      "precision": "范围待考",
+      "sources": [
+        "yuan-zhongyuan-yinyun-qili"
+      ],
+      "basis": "出处：《中原音韵·正语作词起例》「余尝于天下都会之所」条。所指地域：元朝疆域内以中原音为共同语。备注：这条同时是元代语言接触/共同语形成的直接证据（蒙古语翻译、国学、讼庭都用中原音），价值很高。"
+    },
+    {
+      "era": "song",
+      "id": "yuan-fangyan-li",
+      "kind": "unlocated",
+      "name": "不带地域标签的方音举例",
+      "original": "世有稱「往」為「網」、「桂」為「寄」、「羨」為「選」、「到」為「豆」、「叢」為「從」",
+      "placeId": "不带地域标签的方音举例",
+      "date": "泰定甲子（1324）",
+      "precision": "范围待考",
+      "sources": [
+        "yuan-zhongyuan-yinyun-qili"
+      ],
+      "basis": "出处：《中原音韵·正语作词起例》。所指地域：原文未指明这些读法属于哪一地。备注：与《切韵序》式「某地读某为某」不同，这是不带地域标签的方音举例，正适合 `unlocated`。"
+    },
+    {
+      "era": "song",
+      "id": "yuan-zhiwang",
+      "kind": "unlocated",
+      "name": "诸方语之病",
+      "original": "庶無『之』、『知』不辨，『王』、『楊』不分，及諸方語之病矣",
+      "placeId": "诸方语之病",
+      "date": "泰定甲子（1324）",
+      "precision": "范围待考",
+      "sources": [
+        "yuan-zhongyuan-yinyun-qili"
+      ],
+      "basis": "出处：《中原音韵·正语作词起例》末条。"
+    },
+    {
+      "era": "song",
+      "id": "yuan-wuchu",
+      "kind": "unlocated",
+      "name": "吴楚、燕冀、秦陇、梁益、河北河东",
+      "original": "吳、楚傷於輕浮，燕、冀失於重濁；秦、隴去聲為入，梁、益平聲似去；河北河東，取韻尤遠",
+      "placeId": "吴楚、燕冀、秦陇、梁益、河北河东",
+      "date": "十四世纪前期",
+      "precision": "范围待考",
+      "sources": [
+        "yuan-zhongyuan-yinyun-yuji"
+      ],
+      "basis": "出处：虞集《中原音韵序》。所指地域：吴楚、燕冀、秦陇、梁益、河北河东 —— 五区并列。备注：这是元代对《切韵序》四区格局的独立重述，而且换了区名（燕赵→燕冀），并新增「河北河东」。元代与隋代相隔七百年，却仍用同一批地名论方音——这条的史料价值极高。若拆条，可与现有 `weijin-wuchu` / `weijin-yanzhao` / `weijin-qinlong` / `weijin-liangyi` 形成 lineage。"
+    },
+    {
+      "era": "song",
+      "id": "yuan-dongnan",
+      "kind": "unlocated",
+      "name": "东南",
+      "original": "東南",
+      "placeId": "东南",
+      "date": "十四世纪前期",
+      "precision": "范围待考",
+      "sources": [
+        "yuan-zhongyuan-yinyun-yuji"
+      ],
+      "basis": "出处：虞集《中原音韵序》。所指地域：东南。"
+    },
+    {
+      "era": "song",
+      "id": "yuan-jiangnan-yuefu",
+      "kind": "unlocated",
+      "name": "江南",
+      "original": "江南",
+      "placeId": "江南",
+      "date": "十四世纪前期",
+      "precision": "范围待考",
+      "sources": [
+        "yuan-zhongyuan-yinyun-suofei"
+      ],
+      "basis": "出处：琐非复初《中原音韵序》。所指地域：江南。"
+    },
+    {
+      "era": "song",
+      "id": "yuan-tianxia-zhengyin",
+      "kind": "unlocated",
+      "name": "天下正音",
+      "original": "乃天下之正音也",
+      "placeId": "天下正音",
+      "date": "十四世纪前期",
+      "precision": "范围待考",
+      "sources": [
+        "yuan-zhongyuan-yinyun-suofei"
+      ],
+      "basis": "出处：琐非复初《中原音韵序》。所指地域：中原 / 江南 对举。备注：西域色目人作序，明确以「中原」为「天下之正音」，同时承认江南词作独步——是元代南北文化格局的旁证。"
+    },
+    {
+      "era": "song",
+      "id": "yuan-yunnan-bairen",
+      "kind": "region",
+      "name": "中庆、威楚、大理、永昌",
+      "original": "故中慶、楚威、大理、永昌皆僰人，今轉為白人矣",
+      "placeId": "中庆、威楚、大理、永昌",
+      "date": "元",
+      "precision": "跨地域示意",
+      "sources": [
+        "yuan-yunnan-zhilue"
+      ],
+      "basis": "出处：李京《云南志略》诸夷风俗（大德五年 1301 奉使宣慰乌蛮）。所指地域：中庆（昆明）、威楚（楚雄）、大理、永昌（保山）—— 滇中至滇西。备注：元代对白族语的成组词汇记录，7 个词条全部给出汉译对应。`kind` 用 `region`；若想更细，也可另开一条 `site`（大理）。备注：来源页写作「楚威」（通行作「威楚」，即今云南楚雄），本条 name / placeId 与坐标仍按「威楚路」（楚雄）处理。",
+      "coordinates": [
+        [
+          25.0426,
+          102.7113
+        ],
+        [
+          25.0331,
+          101.5429
+        ],
+        [
+          25.1124,
+          99.1669
+        ],
+        [
+          25.695,
+          100.1598
+        ]
+      ]
+    },
+    {
+      "era": "song",
+      "id": "yuan-yunnan-luoluo",
+      "kind": "region",
+      "name": "顺元、曲靖、乌蒙、乌撒、越巂",
+      "original": "順元、曲靖、烏蒙、烏撒、越巂",
+      "placeId": "顺元、曲靖、乌蒙、乌撒、越巂",
+      "date": "元",
+      "precision": "跨地域示意",
+      "sources": [
+        "yuan-yunnan-zhilue"
+      ],
+      "basis": "出处：李京《云南志略》诸夷风俗（大德五年 1301 奉使宣慰乌蛮）。所指地域：顺元（贵阳）、曲靖、乌蒙（昭通）、乌撒（威宁）、越巂（西昌）—— 黔西至滇东北至川西南。备注：明确的地名串列，是极好的区域边界证据。",
+      "coordinates": [
+        [
+          26.5805,
+          106.7092
+        ],
+        [
+          25.4943,
+          103.7962
+        ],
+        [
+          26.8623,
+          104.2868
+        ],
+        [
+          27.3392,
+          103.714
+        ],
+        [
+          27.8919,
+          102.2656
+        ]
+      ]
+    },
+    {
+      "era": "song",
+      "id": "yuan-yunnan-dali-title",
+      "kind": "site",
+      "name": "大理",
+      "original": "大理",
+      "placeId": "大理",
+      "date": "元",
+      "precision": "城址级",
+      "sources": [
+        "yuan-yunnan-zhilue"
+      ],
+      "basis": "出处：李京《云南志略》诸夷风俗（大德五年 1301 奉使宣慰乌蛮）。所指地域：大理（苴咩城，今云南大理）。备注：与樊绰《蛮书》卷八（唐）的南诏官称可对照（唐宋元连续性）。",
+      "coordinates": [
+        25.695,
+        100.1598
+      ]
+    },
+    {
+      "era": "song",
+      "id": "beisong-huanyu-helan",
+      "kind": "site",
+      "name": "灵州「贺兰」",
+      "original": "北人呼駿馬爲賀蘭",
+      "placeId": "灵州",
+      "date": "北宋太平兴国年间（980 年前后，乐史《太平寰宇记》）",
+      "precision": "城址级",
+      "sources": [
+        "huanyu-036"
+      ],
+      "basis": "《太平寰宇记》卷三十六记贺兰山「山上多有白草，遥望青白如骏马，北人呼骏马为贺兰」，并说「鲜卑之类，多依山谷为氏族，今贺兰姓者皆以此山名」。这是北方民族语词形进入汉语地名的记录，补上北宋记录完全空缺的西北方向。 几何：贺兰山是山脉，CHGIS V6 点位层无对应条目；按内容改 kind 为 site，取本条出处所属政区灵州的治所（CHGIS 灵州 SYS_ID=211557，758—1001，今宁夏吴忠市古城）单点。原文记贺兰山在宏静县西九十三里。",
+      "coordinates": [
+        37.9862,
+        106.1955
+      ]
+    },
+    {
+      "era": "song",
+      "id": "yuan-yunnan-moxie",
+      "kind": "region",
+      "name": "末些蛮",
+      "original": "末些蛮",
+      "placeId": "末些蛮",
+      "date": "元",
+      "precision": "跨地域示意",
+      "sources": [
+        "yuan-yunnan-zhilue"
+      ],
+      "basis": "出处：李京《云南志略》诸夷风俗（大德五年 1301 奉使宣慰乌蛮）。所指地域：今丽江、迪庆一带（金沙江流域）。 几何：按 blockers 建议补丽江路所辖州县，取丽江路治所与巨津州、宝山州、兰州、临西县治所点作凸包，示意末些蛮所居的金沙江上游一带。各点 CHGIS SYS_ID 与年代窗口见 recordMeta.coordinateBasis。 原始环为治所点凸包，仅作证据范围；显示轮廓按县级模型重算。",
+      "coordinates": [
+        [
+          27.1861,
+          99.2853
+        ],
+        [
+          26.4346,
+          99.4061
+        ],
+        [
+          26.8746,
+          100.236
+        ],
+        [
+          27.3077,
+          99.6472
+        ]
+      ]
+    },
+    {
+      "era": "song",
+      "id": "nansong-guihai-shanliao",
+      "kind": "unlocated",
+      "name": "右江「山獠」",
+      "original": "獠，在右江溪洞之外，俗謂之山獠",
+      "placeId": "邕州左右江",
+      "date": "南宋淳熙二年（1175，范成大《桂海虞衡志》）",
+      "precision": "范围待考",
+      "sources": [
+        "guihai"
+      ],
+      "basis": "范成大《桂海虞衡志》「蛮志」记右江溪洞之外的族群「俗谓之山獠」，并详述其无酋长版籍、依山林而居。范成大于乾道八年至淳熙元年任静江知府，此书是南宋时期最系统的广西族群语言地理记录，可补现有 song-guangxi、song-louyu 之外的族群层次。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：原文说「獠，在右江溪洞之外」，即山獠居于右江羁縻溪洞之外；上一轮环取的是左右江羁縻州治所（溪洞之内），方向与原文相反，按裁决 6 转 unlocated。 上一轮曾取 邕州治所与左右江羁縻州（归乐、泗城、奉议、侯唐、思恩、太平、龙州、左州）治所点 作环，本轮按裁决弃用。"
+    },
+    {
+      "era": "mingqing",
+      "id": "ming-yehuo-kouwai",
+      "kind": "unlocated",
+      "name": "山西「口外」",
+      "original": "今呼為口外，蓋盡在居庸關之北也",
+      "placeId": "山西、口外",
+      "date": "明万历年间（沈德符 1578—1642）",
+      "precision": "范围待考",
+      "sources": [
+        "yehuo-24"
+      ],
+      "basis": "《万历野获编》卷二十四记山西「四绝」所在的「山后云中一道」，「今呼为口外，盖尽在居庸关之北也」。「口外」是以关隘为参照的地域词形，一直沿用至现代，是明代北方地域称谓的直接记录。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「口外」指居庸关以北；上一轮取的 5 个点（大同府、朔州、蔚州、保安州、宣府镇）全部在口内，方向与原文相反，按裁决 7 转 unlocated。 上一轮曾取 明代大同府、朔州、蔚州、保安州、宣府镇 5 个治所点 作环，本轮按裁决弃用。"
+    },
+    {
+      "era": "song",
+      "id": "beisong-mengxi-fanhe",
+      "kind": "unlocated",
+      "name": "越人「範河」与北人「活沙」",
+      "original": "越人謂淖沙為「範河」，北人謂之「活沙」",
+      "placeId": "越地、北方",
+      "date": "北宋熙宁年间（1068—1077）",
+      "precision": "范围待考",
+      "sources": [
+        "mengxi-3"
+      ],
+      "basis": "《梦溪笔谈》卷三记「越人谓淖沙为範河，北人谓之活沙」，是同一自然现象在南北两地的词形对立，且沈括本人曾「过无定河，度活沙」，有实地印证。这是北宋时期最典型的方言地理型记录之一。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：两端都是宽泛地域指称或自然地物，CHGIS V6 点位层无对应条目；候选 2 点为示意值。 原候选 direction「越地词形「範河」与北方词形「活沙」对立，未定单向」已并入本 basis。"
+    },
+    {
+      "era": "mingqing",
+      "id": "ming-shuyuan-beiren-huangji",
+      "kind": "unlocated",
+      "name": "北人「黄穄」",
+      "original": "今北人謂黍為黃穄，又名黃米",
+      "placeId": "北方",
+      "date": "明成化至弘治年间（陆容 1436—1494）",
+      "precision": "范围待考",
+      "sources": [
+        "shuyuan-4"
+      ],
+      "basis": "陆容《菽园杂记》卷四记「今北人谓黍为黄穄，又名黄米」，并据此论证「黍」之名为「穄」。陆容为苏州人，「今北人」是相对其本籍的地域指称。这是明代北方词形的直接记录，补上现有明 11 条记录完全空缺的北方方向。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「北人」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+    },
+    {
+      "era": "mingqing",
+      "id": "ming-bencao-zhe-zheng",
+      "kind": "unlocated",
+      "name": "荆俗讹柘为郑",
+      "original": "荊俗訛柘為鄭，呼為鄭礬，而江南又訛鄭為 也",
+      "placeId": "荆地、江南",
+      "date": "明万历二十四年（1596，李时珍《本草纲目》）",
+      "precision": "范围待考",
+      "sources": [
+        "bencao-mu3"
+      ],
+      "basis": "《本草纲目》木部柘条「时珍曰」记「荆俗讹柘为郑，呼为郑矾，而江南又讹郑为□」，是一条链式音讹记录：荆地先讹「柘→郑」，江南再讹「郑→□」。这是明代方言地理中罕见的多级音变链，且跨越荆、江南两个区域。原文第二处讹字在库本中作缺字符号，导入前须校勘。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：第二点「江南」无 CHGIS 锚点；contact 折线两端都要有依据。 原候选 direction「荆地先讹「柘」为「郑」，江南再讹「郑」为另一音，音变自荆向江南扩散」已并入本 basis。"
+    },
+    {
+      "era": "mingqing",
+      "id": "ming-yehuo-shanren",
+      "kind": "unlocated",
+      "name": "广西贵州「山总山老／山人」",
+      "original": "呼為山總山老，其部落則名山人",
+      "placeId": "广西、贵州",
+      "date": "明万历年间（沈德符 1578—1642）",
+      "precision": "范围待考",
+      "sources": [
+        "yehuo-23"
+      ],
+      "basis": "《万历野获编》卷二十三记「今广西贵州深僻之地，閤伏菁莽中，不夷不汉，粗纳粮税者，呼为山总山老，其部落则名山人」。沈德符以「不夷不汉」描述其族群与语言状态，是明代西南族群称谓的直接记录，补上现有明 11 条记录完全空缺的西南方向。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「广西贵州深僻之地」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+    },
+    {
+      "era": "mingqing",
+      "id": "qing-tongsu-budai",
+      "kind": "unlocated",
+      "name": "浙江「补代」语讹",
+      "original": "語訛也，謂之補代",
+      "placeId": "浙江",
+      "date": "清乾隆年间（翟灝《通俗编》，1751 年前后）",
+      "precision": "范围待考",
+      "sources": [
+        "tongsu-04"
+      ],
+      "basis": "《通俗编》卷四「补代」条记作者附舟入浙时同舟者解说「布袋」实为「补代」之语讹，「人家有女无子，巩世代自此而绝，不肯出嫁，招婿以补其世代耳」。这是清代浙江方言音变的直接记录，且与「赘婿」这一社会制度相连。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「浙江」是省名，CHGIS V6 点位层无对应条目；候选 4 点为示意轮廓。"
+    },
+    {
+      "era": "mingqing",
+      "id": "qing-tongsu-yilang",
+      "kind": "unlocated",
+      "name": "北人「大丈」与南人「郎中」",
+      "original": "北人謂醫曰大夫，南人謂之郎中",
+      "placeId": "北方、南方",
+      "date": "清康熙年间（顾炎武《日知录》，1690 年代）",
+      "precision": "范围待考",
+      "sources": [
+        "tongsu-05"
+      ],
+      "basis": "《通俗编》卷五引顾炎武《日知录》「北人谓医曰大夫，南人谓之郎中，木工、金工、石工之属，皆为司务，盖起于宋时」，并引《老学庵笔记》「北人谓医为衙推，卜相为巡官」。这是清代南北职业称谓对立的记录，与既有 song-bei、song-nan（陆游《老学庵笔记》）形成延续关系，可补宋到清的称谓演变链条。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：两端都是宽泛地域指称，CHGIS V6 无法锚定；候选 2 点为示意值。 原候选 direction「北方「大夫」与南方「郎中」对立，未定单向」已并入本 basis。"
+    },
+    {
+      "era": "song",
+      "id": "yuan-zhongyuan",
+      "kind": "unlocated",
+      "name": "中原",
+      "original": "中原",
+      "placeId": "中原",
+      "date": "泰定甲子（1324）",
+      "precision": "范围待考",
+      "sources": [
+        "yuan-zhongyuan-yinyun-qili"
+      ],
+      "basis": "出处：周德清《中原音韵》起例（自序，泰定甲子 1324）。所指地域：中原（作为「正音」基准的北方中原地区）。备注：与 `song-luoyang`（陆游「中原惟洛陽得天地之中，語音最正」）构成宋元同一命题的两代见证；可作 `lineage` 候选。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「中原」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+    },
+    {
+      "era": "song",
+      "id": "yuan-minhai",
+      "kind": "unlocated",
+      "name": "闽、海",
+      "original": "闽、海",
+      "placeId": "闽、海",
+      "date": "泰定甲子（1324）",
+      "precision": "范围待考",
+      "sources": [
+        "yuan-zhongyuan-yinyun-qili"
+      ],
+      "basis": "出处：《中原音韵·正语作词起例》同条。所指地域：闽、海（福建至东南沿海）。备注：可与 `song-min`（陆游「閩人訛高字」）构成宋元延续。注意这是周德清反对以闽海音为准的修辞，不是说闽海音本身。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「闽、海」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+    },
+    {
+      "era": "song",
+      "id": "yuan-nanfang",
+      "kind": "unlocated",
+      "name": "南方",
+      "original": "南方",
+      "placeId": "南方",
+      "date": "泰定甲子（1324）",
+      "precision": "范围待考",
+      "sources": [
+        "yuan-zhongyuan-yinyun-qili"
+      ],
+      "basis": "出处：《中原音韵·正语作词起例》「亳州友人孙德卿」条。所指地域：南方（未限州县）。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「南方」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+    },
+    {
+      "era": "song",
+      "id": "yuan-wuren",
+      "kind": "unlocated",
+      "name": "吴",
+      "original": "吴",
+      "placeId": "吴",
+      "date": "十四世纪前期",
+      "precision": "范围待考",
+      "sources": [
+        "yuan-zhongyuan-yinyun-yuji"
+      ],
+      "basis": "出处：虞集《中原音韵序》。所指地域：吴（太湖流域至钱塘江下游）。备注：四个具体音例，是元代吴语音变的硬证据（饶→尧 即 *n-/*l- 混；武→姥 即疑母与明母混；如→鱼 即鱼模与支思/日母；珍→丁、心 即知组读端组）。可与 `song-wu`（陆游「今吳人正謂之落蘇」）构成宋元吴语延续。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「吴」无对应政区，CHGIS V6 无法锚定；候选 6 点是照抄仓库 song-wu 的示意环，未做任何校正。"
+    },
+    {
+      "era": "song",
+      "id": "nansong-zhufan-penghu",
+      "kind": "unlocated",
+      "name": "澎湖与毗舍耶「语言不通」",
+      "original": "毗舍耶語言不通…泉有海島曰彭湖，隸晉江縣，與其國密邇",
+      "placeId": "泉州、澎湖",
+      "date": "南宋宝庆元年（1225，赵汝适《诸蕃志》）",
+      "precision": "范围待考",
+      "sources": [
+        "zhufan-shang"
+      ],
+      "basis": "《诸蕃志》卷上记毗舍耶「语言不通，商贩不及」，并说泉州海岛澎湖隶晋江县、「与其国密迩，烟火相望」，淳熙间毗舍耶人曾至泉州水澳、围头等村劫掠。这是南宋时期泉州—澎湖—海外族群语言接触的直接记录，补上现有南宋记录完全空缺的东南海外方向。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：澎湖一侧无任何可核对的点位（CHGIS V6 与仓库县级几何均不覆盖）；泉州一侧可锚定，但 contact 折线两端都要有依据。 原候选 direction「澎湖（晋江县）与毗舍耶隔海相望，双向接触，语言不通」已并入本 basis。"
+    },
+    {
+      "era": "song",
+      "id": "yuan-yunnan-jinchi",
+      "kind": "unlocated",
+      "name": "金齿",
+      "original": "金齿",
+      "placeId": "金齿",
+      "date": "元",
+      "precision": "范围待考",
+      "sources": [
+        "yuan-yunnan-zhilue"
+      ],
+      "basis": "出处：李京《云南志略》诸夷风俗（大德五年 1301 奉使宣慰乌蛮）。所指地域：金齿（今滇西德宏、保山至缅甸北部）。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：CHGIS V6 唯一的「金齿」条目 SYS_ID=45430 是 1386—1523 的金齿千户，只落在保山一地，既不覆盖 1301 年，也不等于「金齿」全境；候选 3 点（保山—德宏—瑞丽）中后两点无任何可核对依据。"
+    },
+    {
+      "era": "song",
+      "id": "nansong-guihai-li",
+      "kind": "unlocated",
+      "name": "海南四郡「黎」",
+      "original": "黎，海南四郡塢上蠻也",
+      "placeId": "海南四郡",
+      "date": "南宋淳熙二年（1175，范成大《桂海虞衡志》）",
+      "precision": "范围待考",
+      "sources": [
+        "guihai"
+      ],
+      "basis": "《桂海虞衡志》记黎人为「海南四郡塢上蛮」，并记其黥颊「谓之绣面」等习俗。这是南宋时期海南族群称谓的直接记录，补上现有南宋记录完全空缺的海南方向，也可与清代屈大均《广东新语》的琼州条形成对照。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：两个问题：(1) 形态可疑：kind 标为 contact，但内容是「海南四郡」的地域记录，仓库 contact 是 2—3 点折线；(2) 校正后只有 1 个锚点，contact 需 ≥2 点。 原候选 direction「海南黎人与省民（汉人）以牛易香的往来，见「志香」条」已并入本 basis。"
     }
   ],
   "lexicon": {
@@ -872,6 +1466,189 @@
       "song-louyu": {
         "name": "广西蔞语",
         "nameUpstream": "廣西之蔞語",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "beisong-mengxi-yanzhou": {
+        "name": "延州",
+        "nameUpstream": "延州",
+        "precision": "城址级"
+      },
+      "beisong-huanyu-guafu": {
+        "name": "定州唐县",
+        "nameUpstream": "定州唐縣",
+        "precision": "县级"
+      },
+      "nansong-guihai-binzhou": {
+        "name": "宾州",
+        "nameUpstream": "賓州",
+        "precision": "城址级"
+      },
+      "nansong-zhufan-liuqiu": {
+        "name": "流求",
+        "nameUpstream": "流求",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "nansong-mengliang-yuetang": {
+        "name": "临安艮山门外",
+        "nameUpstream": "艮山門外",
+        "precision": "城址级"
+      },
+      "yuan-zhongyuan-sihai": {
+        "name": "全国",
+        "nameUpstream": "四海",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "yuan-wuchu": {
+        "name": "吴楚、燕冀、秦陇、梁益、河北河东",
+        "nameUpstream": "吳、楚；燕、冀；秦、隴；梁、益；河北河東",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "yuan-dongnan": {
+        "name": "东南",
+        "nameUpstream": "東南",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "yuan-jiangnan-yuefu": {
+        "name": "江南",
+        "nameUpstream": "江南",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "yuan-tianxia-zhengyin": {
+        "name": "天下正音",
+        "nameUpstream": "天下之正音",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "yuan-yunnan-bairen": {
+        "name": "中庆、威楚、大理、永昌",
+        "nameUpstream": "中慶、楚威、大理、永昌",
+        "precision": "跨地域示意"
+      },
+      "yuan-yunnan-luoluo": {
+        "name": "顺元、曲靖、乌蒙、乌撒、越巂",
+        "nameUpstream": "順元、曲靖、烏蒙、烏撒、越巂",
+        "precision": "跨地域示意"
+      },
+      "yuan-yunnan-dali-title": {
+        "name": "大理",
+        "nameUpstream": "大理",
+        "precision": "城址级"
+      },
+      "beisong-huanyu-helan": {
+        "name": "灵州",
+        "nameUpstream": "靈州",
+        "precision": "城址级"
+      },
+      "yuan-yunnan-moxie": {
+        "name": "末些蛮",
+        "nameUpstream": "末些蠻",
+        "precision": "跨地域示意"
+      },
+      "nansong-guihai-shanliao": {
+        "name": "邕州左右江",
+        "nameUpstream": "邕州左右江",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "ming-yehuo-kouwai": {
+        "name": "山西、口外",
+        "nameUpstream": "山西、口外",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "beisong-mengxi-fanhe": {
+        "name": "越地、北方",
+        "nameUpstream": "越地、北方",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "ming-shuyuan-beiren-huangji": {
+        "name": "北方",
+        "nameUpstream": "北方",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "ming-bencao-zhe-zheng": {
+        "name": "荆地、江南",
+        "nameUpstream": "荊地、江南",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "ming-yehuo-shanren": {
+        "name": "广西、贵州",
+        "nameUpstream": "廣西、貴州",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "qing-tongsu-budai": {
+        "name": "浙江",
+        "nameUpstream": "浙江",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "qing-tongsu-yilang": {
+        "name": "北方、南方",
+        "nameUpstream": "北方、南方",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "yuan-zhongyuan": {
+        "name": "中原",
+        "nameUpstream": "中原",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "yuan-minhai": {
+        "name": "闽、海",
+        "nameUpstream": "閩、海",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "yuan-nanfang": {
+        "name": "南方",
+        "nameUpstream": "南方",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "yuan-wuren": {
+        "name": "吴",
+        "nameUpstream": "吳",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "nansong-zhufan-penghu": {
+        "name": "泉州、澎湖",
+        "nameUpstream": "泉州、澎湖",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "yuan-yunnan-jinchi": {
+        "name": "金齿",
+        "nameUpstream": "金齒",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "nansong-guihai-li": {
+        "name": "海南四郡",
+        "nameUpstream": "海南四郡",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "yuan-fangyan-li": {
+        "name": "不带地域标签的方音举例",
+        "nameUpstream": "世有稱「往」為「網」、「桂」為「寄」、「羨」為「選」、「到」為「豆」、「叢」為「從」",
+        "precision": "范围待考",
+        "unlocated": true
+      },
+      "yuan-zhiwang": {
+        "name": "诸方语之病",
+        "nameUpstream": "庶無『之』、『知』不辨，『王』、『楊』不分，及諸方語之病矣",
         "precision": "范围待考",
         "unlocated": true
       }

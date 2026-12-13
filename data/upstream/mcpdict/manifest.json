@@ -8,7 +8,7 @@
   "license": "MIT",
   "licenseUrl": "https://github.com/osfans/MCPDict/blob/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/LICENSE",
   "retrieved": "2026-12-13",
-  "usage": "解析字表 TSV 生成 data/survey-corpus-ext.json 里 sourceId=mcpdict 的记录与调查点；每条记录按固定提交与行号回查",
+  "usage": "解析字表 TSV 生成 data/survey-corpus-ext.json 里 sourceId=mcpdict（字音）与 mcpdict-words（词条）的记录与调查点；每条记录按固定提交与行号回查",
   "files": [
     {
       "path": "_詳情.json",
@@ -236,6 +236,16 @@
       "sha256": "c78cd326961bc7a61f20c348b5f0f20b81acfd48174b8836f7c34d47efb58841"
     },
     {
+      "path": "tables/徐州.tsv",
+      "bytes": 70989,
+      "sha256": "2d58ebcd6996bda5a32511a76e8dde68343fb0f338de78df448f7effa1054b60"
+    },
+    {
+      "path": "tables/徐州汴塘.tsv",
+      "bytes": 83436,
+      "sha256": "2384177ea8d88726318cfc70383eba017d10bbafa370d9a689bd02744346f5d1"
+    },
+    {
       "path": "tables/徽縣.tsv",
       "bytes": 19737,
       "sha256": "6ebe04aa529b0c6fe2afe69f8340f4073eebc52378777c18babb3aa89135d701"
@@ -254,6 +264,11 @@
       "path": "tables/成縣.tsv",
       "bytes": 19588,
       "sha256": "48d9cdce431c22ae1d3694df77aec9ef41b24749a3cd04cd6a48a290223f7f7b"
+    },
+    {
+      "path": "tables/新沂.tsv",
+      "bytes": 57161,
+      "sha256": "0eeac323cd8490cb3b8e286661b9c35580179ffb4841640589ea353cd5034037"
     },
     {
       "path": "tables/明光司巷.tsv",
@@ -441,6 +456,11 @@
       "sha256": "1edabf1bed25e3f3291efde5c27366323da3200c0eb903a4df5e62f43c0985ba"
     },
     {
+      "path": "tables/沛縣.tsv",
+      "bytes": 45839,
+      "sha256": "8610df71e120d5494f838ceb57b50f0ebbc16a7adc5cb54171d5e6001d632b28"
+    },
+    {
       "path": "tables/泗縣.tsv",
       "bytes": 7326,
       "sha256": "29b18278b8765d9344f4041757dbe71f1745e342c925fb2c512024dcf96ad08b"
@@ -491,6 +511,11 @@
       "sha256": "d54954b3322e9c16b597b4018bc4367b9c55e05efa7c5b8183e5ccbb2f6ea436"
     },
     {
+      "path": "tables/睢寧.tsv",
+      "bytes": 50259,
+      "sha256": "aafba2ed68c47d1f64e0df0447485965bd550dbab37ef4cb8134113a0182e167"
+    },
+    {
       "path": "tables/石臺軍話.tsv",
       "bytes": 12044,
       "sha256": "0f46cad93348dfd9a5bff8c76eac0fdabdd68242e39b569710ddb65abdfac120"
@@ -536,6 +561,11 @@
       "sha256": "c32a4bbfc66eb8b596888e282cd192a8948e0a82b686bac5ef76bd81993e455b"
     },
     {
+      "path": "tables/豐縣.tsv",
+      "bytes": 55350,
+      "sha256": "a946082585d700ef02d6ef14325dc4c795b9428431fcd82d06922ca2a62a9e7b"
+    },
+    {
       "path": "tables/象州疍家話.tsv",
       "bytes": 29469,
       "sha256": "bbe14bcea788cd7e6803474ced1cdc2048888bee4983224afbb88a8614993455"
@@ -554,6 +584,11 @@
       "path": "tables/連州.tsv",
       "bytes": 46955,
       "sha256": "c3aed166bb0a0bb3eb04b4916d1b2ac1b2d5ec2d21472c64a9e2237e969ab8a2"
+    },
+    {
+      "path": "tables/邳州.tsv",
+      "bytes": 48879,
+      "sha256": "83df05fd922f5fdf32f71196dbab6874484807d2e6dd6847822980e2faf81603"
     },
     {
       "path": "tables/鎮原.tsv",

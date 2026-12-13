@@ -608,39 +608,64 @@ def era_expectations() -> list:
 
 
 def historical_periods() -> dict:
-    """离散时间轴的 11 期旁挂表（data/historical-periods.js）。
+    """离散时间轴的 11 个年代旁挂表（data/historical-periods.js）。
 
-    own = 出现年落在本期的记录；visible = 截至本期期末仍显示的记录（累积）。
+    own = 出现年落在本年代的记录；visible = 截至本年代期末仍显示的记录（累积）。
+    地图默认只画 own；visible 只留在数据里，页面不再按它显示。
     """
     return load_js_object("historical-periods.js")
 
 
-def period_expectations() -> list:
-    """11 期里每一期的图例条目与图形数量。
+# 年代 → 所属大时期。显式映射：data/historical-periods.js 里隋唐五代沿用了魏晋南北朝的
+# eraId、元沿用了宋代的 eraId，按 eraId 反推会让「魏晋南北朝」落到隋唐五代。
+PERIOD_ERA_NAME = {
+    "xihan": "汉代", "donghan": "汉代",
+    "weijin": "魏晋南北朝", "nanbeichao": "魏晋南北朝", "suitang": "",
+    "beisong": "宋代", "nansong": "宋代", "yuan": "",
+    "ming": "明清", "qing": "明清",
+    "modern": "近现代",
+}
 
-    本期图例（#legend / #legendPoints）只放 own；「此前各期延续」（#legendInherited）
-    放 visible - own。近现代期不画历史要素，图形数量按方言分区计。
+# 大时期 → 代表年代（大时期按钮与旧深链接 era= 落到这里）。
+ERA_PERIOD_ID = {
+    "汉代": "donghan", "魏晋南北朝": "nanbeichao", "宋代": "nansong",
+    "明清": "qing", "近现代": "modern",
+}
+
+
+def period_expectations() -> list:
+    """11 个年代里每个年代的图例条目与图形数量。
+
+    默认只画本年代自己的证据（own）；「以往各年代」= 此前各年代的 own 并集，默认不画，
+    勾选后以灰色叠加。近现代同样允许展开「以往各年代」。
     """
     data = atlas_data()
     atlas = dialect_atlas()
     records = {item["id"]: item for era in data["eras"] for item in era.get("records") or []}
+    seen: list = []
     rows = []
     for period in historical_periods()["periods"]:
-        own = [records[rid] for rid in period["own"]]
-        visible = [records[rid] for rid in period["visible"]]
-        drawn = [record for record in visible if record.get("coordinates")]
-        modern = period["name"] == MODERN_ERA
+        own_ids = [rid for rid in period["own"]]
+        own = [records[rid] for rid in own_ids if rid in records]
+        earlier_ids = [rid for rid in seen if rid not in set(own_ids)]
+        seen.extend(own_ids)
+        earlier = [records[rid] for rid in earlier_ids if rid in records]
+        drawn = [record for record in own if record.get("coordinates")]
+        modern = period["id"] == "modern"
         rows.append({
             "id": period["id"],
             "name": period["name"],
             "years": period["years"],
-            "eraName": period["eraName"],
+            "eraName": PERIOD_ERA_NAME[period["id"]],
             "gap": period["gap"],
+            "ownIds": own_ids,
+            "earlierIds": earlier_ids,
             "own": len(own),
             "ownLegend": sum(1 for record in own if record["kind"] == "region"),
             "ownPoints": sum(1 for record in own if record["kind"] != "region"),
-            "inherited": len(period["visible"]) - len(period["own"]),
-            "visible": len(period["visible"]),
+            "earlier": len(earlier),
+            "earlierLegend": sum(1 for record in earlier if record["kind"] == "region"),
+            "earlierPoints": sum(1 for record in earlier if record["kind"] != "region"),
             "regions": sum(1 for record in drawn if record["kind"] == "region"),
             "sites": sum(1 for record in drawn if record["kind"] == "site"),
             "belts": sum(1 for record in drawn if record["kind"] == "contact"),

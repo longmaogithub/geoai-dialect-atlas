@@ -1,14 +1,14 @@
 # 近现代语料来源清单
 
-配套 [data/survey-corpus-ext.json](../data/survey-corpus-ext.json) 与[ADR 0010](adr/0010-survey-corpus-ext.md)。共 58 个来源：3 个数字化数据集提供全部 12,207 条词条，55 部专著、学位论文、期刊论文与字表出处是 MCPDict 各份字表的原始出处，只贡献调查点。「贡献」一栏的调查点数按 `places[].sourceIds` 统计，同一调查点可对应多个来源，各来源相加会大于 458。
+配套 [data/survey-corpus-ext.json](../data/survey-corpus-ext.json) 与[ADR 0010](adr/0010-survey-corpus-ext.md)。共 66 个来源：4 个数字化数据集提供全部 13,801 条词条，62 部专著、学位论文、期刊论文与字表出处是 MCPDict 各份字表的原始出处，只贡献调查点。「贡献」一栏的调查点数按 `places[].sourceIds` 统计，同一调查点可对应多个来源，各来源相加会大于 465。
 
-调查点的 `group` 是 MCPDict「地圖集二分區」原值，`atlasGroup` 才是仓库 16 大区口径，页面的大区筛选与调查点弹窗取 `atlasGroup`。本轮新增的 22 张字表里有 12 张按 `atlasGroup` 改判到儋州话、军话、疍家话、迈话（儋州白读、儋州文读；八所、宾阳、武鸣城厢、石台、祁门军话；梧州、昭平、象州、融水疍家话；三亚迈话），儋州南丰按所引题名留在客家话。各来源的调查点数与词条数不受影响。
+调查点的 `group` 是 MCPDict「地圖集二分區」原值，`atlasGroup` 才是仓库 16 大区口径，页面的大区筛选与调查点弹窗取 `atlasGroup`。本轮新增的 22 张字表里有 12 张按 `atlasGroup` 改判到儋州话、军话、疍家话、迈话（儋州白读、儋州文读；八所、宾阳、武鸣城厢、石台、祁门军话；梧州、昭平、象州、融水疍家话；三亚迈话），儋州南丰按所引题名留在客家话。各来源的调查点数与词条数不受影响。徐州 7 个调查点同时挂在 `mcpdict`（栏目 / 语法标注改归的字音记录）与 `mcpdict-words`（词条记录）两个来源下。
 
 许可一栏的「引用」指只摘录词条与调查点并注明出处，不复制原文全文；MCPDict 与 fangyanzi 数字化版为 MIT，houchinese 整理版为 CC-BY-4.0。
 
-年份标「待补」的 25 部是未能核实出版年份的来源（原有 3 部，本轮补字表新增 22 部），见 ADR 0010「已知缺口」。
+年份标「待补」的 32 部是未能核实出版年份的来源（原有 3 部，补字表新增 29 部），见 ADR 0010「已知缺口」。
 
-## 数字化数据集（3 个，提供全部词条）
+## 数字化数据集（4 个，提供全部词条）
 
 ### `mcpdict`　漢字音典（MCPDict）方言字表
 
@@ -17,11 +17,24 @@
 - 出版：GitHub: osfans/MCPDict
 - 类型：数据库
 - 定位：tools/tables/output/<簡稱>.tsv（逐条 URL 与行号见 records[].locator；固定副本见 `data/upstream/mcpdict/`）
-- 版本：本轮补字表新增的 1,068 条词条与 22 个调查点取自提交 d8e44cd3 的固定副本；原有 2,330 条词条的 locator 仍指向旧提交 a448eb30，行号可回查
+- 版本：补字表新增的 1,068 条字音记录与 22 个调查点取自提交 d8e44cd3 的固定副本；另有 357 条栏目 / 语法标注记录从词条管道改归到本来源（同样指向 d8e44cd3）；原有 2,330 条词条的 locator 仍指向旧提交 a448eb30，行号可回查
 - 链接：<https://github.com/osfans/MCPDict>
 - 调查年代：各字表原始调查年份不一
 - 许可：MIT
-- 贡献：349 个调查点（村 74、乡镇 223、县级 49、市级 3），3398 条词条
+- 贡献：356 个调查点（村 74、乡镇 224、县级 54、市级 4），3,755 条词条（含 357 条栏目 / 语法标注记录）
+
+### `mcpdict-words`　漢字音典（MCPDict）方言字表 · 词条
+
+- 作者：osfans 等（MCPDict 项目）
+- 年份：2025
+- 出版：GitHub: osfans/MCPDict
+- 类型：数据库
+- 定位：tools/tables/output/<簡稱>.tsv 的「解釋」列（逐条 URL 与行号见 records[].locator；固定副本见 `data/upstream/mcpdict/`）
+- 版本：只对徐州 7 张字表（徐州、徐州汴塘、沛縣、睢寧、邳州、豐縣、新沂）开，取自提交 d8e44cd3 的固定副本；按 A（有音无字）与 C（单字 + 纯释义）两类采集，每点上限 710 条
+- 链接：<https://github.com/osfans/MCPDict>
+- 调查年代：各字表原始调查年份不一
+- 许可：MIT
+- 贡献：7 个调查点（市级 1、乡镇 1、县级 5），1,237 条词条（另有 357 条栏目 / 语法标注记录改归 `mcpdict`）
 
 ### `hou2004`　现代汉语方言音库
 
@@ -47,7 +60,7 @@
 - 许可：MIT（数字化版）
 - 贡献：94 个调查点（县级 62、市级 32），6020 条词条
 
-## 专著、学位论文与期刊论文（55 个，MCPDict 字表出处）
+## 专著、学位论文与期刊论文（62 个，MCPDict 字表出处）
 
 ### `s-anhui-huaihe`　安徽淮河流域方言语音比较研究
 
@@ -461,9 +474,9 @@
 - 许可：引用
 - 贡献：8 个调查点（村 2、乡镇 6），0 条词条
 
-以下 22 个来源由 `analysis/build_survey_corpus_ext.py` 从 `data/upstream/mcpdict/_詳情.json` 的「字表來源」字段生成：
+以下 29 个来源由 `analysis/build_survey_corpus_ext.py` 从 `data/upstream/mcpdict/_詳情.json` 的「字表來源」字段生成（前 22 个是补字表新增的 22 张字表，后 7 个是徐州 7 张字表）：
 MCPDict 只给题名，没有作者、年份与出版信息，`authors` 与 `year` 留空，站点按「待补」处理。
-词条仍由 `mcpdict` 数据集提供，这些来源只贡献调查点；链接指向固定提交 d8e44cd3 下该来源所引的第一份字表。
+词条仍由 `mcpdict` 与 `mcpdict-words` 数据集提供，这些来源只贡献调查点；链接指向固定提交 d8e44cd3 下该来源所引的第一份字表。
 
 ### `s-mcp-danzhou-yuyin`　海南儋州话语音研究
 
@@ -728,3 +741,87 @@ MCPDict 只给题名，没有作者、年份与出版信息，`authors` 与 `yea
 - 调查年代：未注明
 - 许可：引用
 - 贡献：1 个调查点（村 1），0 条词条
+
+### `s-mcp-jiangsu-shengzhi-fangyanzhi`　江苏省志·方言志
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/徐州.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E5%BE%90%E5%B7%9E.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（市级 1），0 条词条
+
+### `s-mcp-xuzhou-biantang`　徐州汴塘话音系研究
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/徐州汴塘.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E5%BE%90%E5%B7%9E%E6%B1%B4%E5%A1%98.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（乡镇 1），0 条词条
+
+### `s-mcp-peixian-fangyan`　沛县方言研究
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/沛縣.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E6%B2%9B%E7%B8%A3.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（县级 1），0 条词条
+
+### `s-mcp-suining-fangyan`　睢宁方言语音研究
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/睢寧.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E7%9D%A2%E5%AF%A7.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（县级 1），0 条词条
+
+### `s-mcp-pizhou-fangyan`　邳州市方言语音研究
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/邳州.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E9%82%B3%E5%B7%9E.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（县级 1），0 条词条
+
+### `s-mcp-fengxian-zhi`　丰县志
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/豐縣.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E8%B1%90%E7%B8%A3.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（县级 1），0 条词条
+
+### `s-mcp-xinyi-zhi`　新沂县志
+
+- 作者：MCPDict「字表來源」只给题名，未注明作者
+- 年份：待补
+- 出版：未注明
+- 类型：调查字表
+- 定位：MCPDict「字表來源」字段所引；对应字表 tools/tables/output/新沂.tsv（固定提交 d8e44cd3）
+- 链接：<https://raw.githubusercontent.com/osfans/MCPDict/d8e44cd3bc377493a13dc6b34ec4e8f41583b7ac/tools/tables/output/%E6%96%B0%E6%B2%82.tsv>
+- 调查年代：未注明
+- 许可：引用
+- 贡献：1 个调查点（县级 1），0 条词条

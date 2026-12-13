@@ -18,15 +18,22 @@
 这里原样引用，**不重新归一**：``yearStart`` / ``yearEnd`` / ``precision`` /
 ``attestation`` / ``openEnded`` 一律照抄。
 
-本脚本只多做三件归一结果里没有、但连续时间轴必须有的事：
+本脚本只多做三件归一结果里没有、但时间轴必须有的事：
 
 1. **时期数值区间**（``eras``）。``atlas-data.js`` 的 ``eras[]`` 只有文案串
    （「前202年至220年」），时间轴需要数值区间，取自 ``temporal-plan.md`` §1.4。
-2. **出现年**（``appearYear``）。同一条 ``date`` 串下常常挂着几十条记录
-   （汉代 36 条同属「西汉末前后（扬雄《方言》成书）」），全压在 ``yearStart`` 上会
-   在拖动时炸成一批。规则见 ``SPREAD_WITHIN_DATE``。
-3. **迁徙到达年**（``arriveYear``）。迁徙线按记录自己的年代区间生长：出现年是区间
-   起点，到达年是区间终点，不摊年份、不顺延。顺延会把到达年写到文献区间之外。
+2. **出现年**（``appearYear``）。**分期归属只看它**：一条 ``date`` 串下的全部记录共用
+   同一个出现年 = 该串归一区间的中点（超出轴范围时截到轴端）。同一部书不再被拆到
+   两个期。早期版本按记录在串内的先后把年份均匀摊开，再由
+   ``analysis/build_historical_periods.py`` 按出现年定期，结果东汉期的 7 条「新增」
+   全部出自西汉的扬雄《方言》与《汉书》，没有一条东汉独有文献；摊年份已整体取消。
+   11 期是离散按钮、没有连续时间轴拖动，出现年不需要逐条错开。
+3. **迁徙到达年**（``arriveYear``）。迁徙线按记录自己的年代区间生长：到达年取区间
+   终点，不摊年份、不顺延。顺延会把到达年写到文献区间之外。
+
+记录年代**不再截到所属大时期的边界**：分期表已经按 11 期切分，大时期边界不该再改写
+记录自己的年代（《切韵序》``[581, 601]`` 曾被截成 ``[581, 589]``，4 条隋代材料因此
+落进南北朝）。截断只保留「不超出轴范围」这一层。
 
 溯源配对（``lineage``）是人工判断，写死在本文件里，方便复核与修改。
 """
@@ -56,10 +63,10 @@ ERA_SPANS: dict[str, tuple[int, int]] = {
     "modern": (1912, 2026),
 }
 
-# 同一条 date 串下的记录，按 atlas-data.js 里的先后顺序均匀摊在该串的年代区间内。
-# 关掉它（改成 False）则同串记录全部在 yearStart 出现，拖动时会一批一批地炸。
-# 迁徙不参与摊年份：线的生长区间就是记录自己的年代区间。
-SPREAD_WITHIN_DATE = True
+# 出现年 = date 串归一区间的中点（超出轴范围时截到轴端），同一条 date 串下的记录共用一个值。
+# 不再在串内按记录顺序摊年份：摊出来的年份不是纪年，同一部书被拆到两个期之后，
+# 「本期新增」在同源文献内部变成任意的。分期归属改按 date 串整体定期。
+# 迁徙不参与：线的生长区间就是记录自己的年代区间（arriveYear）。
 
 # 同名/同源区域跨时期形变的配对表（相邻时期，一对一）。
 # 依据是两条记录的原称与释地：同一块地域在不同文献里的不同叫法。
@@ -122,38 +129,32 @@ def clamp(value: int, low: int, high: int) -> int:
 
 def build(atlas: dict, dates: dict[str, dict]) -> dict:
     eras: list[dict] = []
-    records: dict[str, dict] = {}
-    # 先按（时期, date）分组，摊年份时要用组内序号。
-    groups: dict[tuple[str, str], list[dict]] = {}
     for era in atlas["eras"]:
         span = ERA_SPANS.get(era["id"])
         if span is None:
             raise SourceError(f"时期 {era['id']} 没有数值区间，请补进 ERA_SPANS")
         eras.append({"id": era["id"], "yearStart": span[0], "yearEnd": span[1]})
-        for record in era.get("records", []):
-            groups.setdefault((era["id"], record["date"]), []).append(record)
 
-    era_span = {era["id"]: (era["yearStart"], era["yearEnd"]) for era in eras}
+    axis_start = min(era["yearStart"] for era in eras)
+    axis_end = max(era["yearEnd"] for era in eras)
+
+    # 一条 date 串一个出现年：归一区间的中点，截到轴端（不截到大时期边界）。
+    midpoints: dict[str, int] = {}
+
+    records: dict[str, dict] = {}
     for era in atlas["eras"]:
-        low, high = era_span[era["id"]]
         for record in era.get("records", []):
             entry = dates.get(record["date"])
             if entry is None:
                 raise SourceError(f"{record['id']} 的 date「{record['date']}」不在归一结果里")
-            # 归一区间照抄，只在落到本时期之外时截到时期边界：
-            # 时期是硬切换（1912 年换近现代图层），跨期出现会和时期卡片对不上。
-            start = clamp(int(entry["yearStart"]), low, high)
-            end = clamp(int(entry["yearEnd"]), low, high)
-            group = groups[(era["id"], record["date"])]
-            position = group.index(record)
-            is_migration = record["kind"] == "migration"
-            if SPREAD_WITHIN_DATE and not is_migration and len(group) > 1:
-                appear = round(start + (end - start) * position / (len(group) - 1))
-            else:
-                appear = start
+            start, end = int(entry["yearStart"]), int(entry["yearEnd"])
+            appear = midpoints.get(record["date"])
+            if appear is None:
+                appear = clamp(round((start + end) / 2), axis_start, axis_end)
+                midpoints[record["date"]] = appear
             item = {
-                "yearStart": int(entry["yearStart"]),
-                "yearEnd": int(entry["yearEnd"]),
+                "yearStart": start,
+                "yearEnd": end,
                 "appearYear": int(appear),
                 "datePrecision": entry["precision"],
                 "openEnded": bool(entry["openEnded"]),
@@ -163,10 +164,10 @@ def build(atlas: dict, dates: dict[str, dict]) -> dict:
                     "note": entry["attestation"]["note"],
                 },
             }
-            if is_migration:
-                # 迁徙线的生长区间就是记录自己的年代区间：出现年取区间起点，到达年取
-                # 区间终点（都已截到本时期边界）。不摊年份、不顺延，到达年不会超出文献区间。
-                item["arriveYear"] = int(end)
+            if record["kind"] == "migration":
+                # 迁徙线的生长区间就是记录自己的年代区间：到达年取区间终点（只截到轴端）。
+                # 不摊年份、不顺延，到达年不会超出文献区间。
+                item["arriveYear"] = clamp(end, axis_start, axis_end)
             records[record["id"]] = item
 
     kinds = {record["id"]: record["kind"] for era in atlas["eras"] for record in era.get("records", [])}
@@ -190,18 +191,16 @@ def build(atlas: dict, dates: dict[str, dict]) -> dict:
             raise SourceError(f"配对 {source} → {target} 的后继没有比前身晚出现")
         lineage.append({"from": source, "to": target})
 
-    axis_start = min(era["yearStart"] for era in eras)
-    axis_end = max(era["yearEnd"] for era in eras)
     return {
         "version": 1,
         "generatedBy": "analysis/build_historical_years.py",
         "source": {
             "atlas": "data/atlas-data.js",
             "dates": "data/historical-dates.json",
-            "note": "年代区间照抄归一结果；appearYear 与 arriveYear 是时间轴专用的派生值。",
+            "note": "年代区间照抄归一结果；appearYear 是 date 串区间的中点（只用于分期归属），"
+                    "arriveYear 是迁徙到达年。",
         },
         "axis": {"yearStart": axis_start, "yearEnd": axis_end},
-        "spreadWithinDate": SPREAD_WITHIN_DATE,
         "eras": eras,
         "lineage": lineage,
         "records": records,

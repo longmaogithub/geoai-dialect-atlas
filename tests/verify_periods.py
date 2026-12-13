@@ -1,12 +1,13 @@
-"""离散时间轴验收：11 期按钮、累积显示、图例分组、深链接与 period API。
+"""离散时间轴验收：11 个年代按钮、默认只画本年代证据、图例多级菜单、深链接与 period API。
 
 底图使用本机 JS API 测试替身，不访问在线服务；截图另存到仓库外的
 C:/WINDOWSTEMP/geoai-work/output-time/period-shots/。
 
 期望值全部从 data/historical-periods.js 推导：
-  own      = 出现年落在本期的记录
-  visible  = 截至本期期末仍显示的记录（累积）
-近现代期不画历史要素，画面上只有调查点、方言区和县级行政区分布。
+  own      = 出现年落在本年代的记录（默认全部画出来）
+  earlier  = 此前各年代的 own 并集（进图例的「以往各年代」，默认全部不画）
+本年代没有 own 的年代（元、近现代）地图上不画历史要素；元在地图中央给占位说明，
+近现代允许在图例里展开「以往各年代」。
 """
 from __future__ import annotations
 
@@ -43,13 +44,13 @@ MODERN_ERA = ERA_NAMES[-1]
 RECORDS = {record["id"]: record for era in ERA_LIST for record in era.get("records", [])}
 DRAWN = {rid for rid, record in RECORDS.items() if record.get("coordinates")}
 PERIOD_BY_ID = {period["id"]: period for period in PERIOD_LIST}
-# setEra(index) 选中该大时期的最后一期：汉代→东汉、魏晋南北朝→南北朝、宋代→南宋、
-# 明清→清、近现代→近现代。gap 期只是「取上一期的 eraName」，不参与。
-LAST_PERIOD_OF_ERA = [
-    [period["id"] for period in PERIOD_LIST if period["eraName"] == name and not period["gap"]][-1]
-    for name in ERA_NAMES
-]
-INHERITED_LABEL = expected.copy_text("map.inheritedGroupLabel", "此前各期延续")
+# setEra(index) 走显式映射：汉代→东汉、魏晋南北朝→南北朝、宋代→南宋、明清→清、近现代→近现代。
+# data/historical-periods.js 里隋唐五代沿用魏晋南北朝的 eraId、元沿用宋代的 eraId，
+# 按 eraId 反推会让「魏晋南北朝」落到隋唐五代。
+LAST_PERIOD_OF_ERA = [expected.ERA_PERIOD_ID[name] for name in ERA_NAMES]
+CURRENT_LABEL = expected.copy_text("map.legendGroups.current", "本年代")
+EARLIER_LABEL = expected.copy_text("map.legendGroups.earlier", "以往各年代")
+EMPTY_TITLE = expected.copy_text("map.emptyPeriodTitle", "本年代暂无资料")
 
 assert len(PERIOD_LIST) == 11, len(PERIOD_LIST)
 
@@ -59,15 +60,40 @@ def is_modern(period):
 
 
 def expected_visible(period):
-    """地图上该期应当显示的历史要素：近现代期不画历史要素。"""
-    if is_modern(period):
-        return set()
-    return set(period["visible"]) & DRAWN
+    """地图上该年代默认显示的历史要素：只有本年代自己的证据。"""
+    return set(period["own"]) & DRAWN
+
+
+def expected_earlier(period):
+    """图例「以往各年代」里的记录：此前各年代的 own 并集（去重、去掉本年代自己的）。"""
+    seen = []
+    for item in PERIOD_LIST:
+        if item["id"] == period["id"]:
+            break
+        seen.extend(item["own"])
+    own = set(period["own"])
+    return [rid for rid in seen if rid not in own]
+
+
+def earlier_period_ids(period):
+    """「以往各年代」下面按年代分的节：此前有 own 的年代。"""
+    ids = []
+    for item in PERIOD_LIST:
+        if item["id"] == period["id"]:
+            break
+        if item["own"]:
+            ids.append(item["id"])
+    return ids
 
 
 def expected_summary(period):
-    """summary 为空时退回所属大时期的 summary。"""
-    return period.get("summary") or ERA_BY_NAME[period["eraName"]]["summary"]
+    """本年代没有 own 时换成占位说明；否则用数据里的说明（展示层把「本期」改成「本年代」）。"""
+    if not period["own"]:
+        key = "map.modernPeriodSummary" if is_modern(period) else "map.emptyPeriodSummary"
+        return expected.copy_text(key, "")
+    text = period.get("summary") or ERA_BY_NAME[period["eraName"]]["summary"]
+    return text.replace("此前各期", "以往各年代").replace("本期", "本年代") \
+        .replace("上一期", "上一年代").replace("这一期", "这个年代")
 
 
 def frame(page):
@@ -110,16 +136,27 @@ LEGEND_STATE = """() => {
             disabled: Boolean(box && box.disabled)
         };
     });
-    const list = document.getElementById('legendInherited');
-    const title = document.getElementById('inheritedGroupTitle');
+    const groups = [...document.querySelectorAll('#legendTree .layer-group')].map(node => {
+        const box = node.querySelector('.layer-group-check');
+        return {
+            key: node.dataset.group || '',
+            parent: node.dataset.parent || '',
+            level: Number(node.dataset.level || 0),
+            name: (node.querySelector('.layer-group-name') || {}).textContent || '',
+            count: node.dataset.count || '',
+            checked: Boolean(box && box.checked),
+            indeterminate: Boolean(box && box.indeterminate),
+            disabled: Boolean(box && box.disabled)
+        };
+    });
+    const note = document.getElementById('emptyPeriodNote');
     return {
-        regions: rows('#legend .layer-item'),
-        points: rows('#legendPoints .layer-item'),
-        inherited: rows('#legendInherited .layer-item'),
-        inheritedHidden: list ? Boolean(list.hidden) : true,
-        titleHidden: title ? Boolean(title.hidden) : true,
-        titleText: title ? title.textContent.trim() : '',
-        titleCopy: title ? (title.dataset.copy || '') : ''
+        own: rows('#legendTree .layer-item:not(.is-earlier)'),
+        earlier: rows('#legendTree .layer-item.is-earlier'),
+        groups,
+        treeHidden: Boolean(document.getElementById('legendTree').hidden),
+        emptyNote: Boolean(note && !note.hidden),
+        emptyText: note ? note.textContent.trim() : ''
     };
 }"""
 
@@ -144,9 +181,23 @@ def open_with_hash(context, base, state, marks, params):
     return page, log
 
 
-def wait_ready(page):
-    wait_points(page)
-    page.wait_for_function("() => window.atlasMap && window.atlasMap.periodId", timeout=15000)
+def wait_ready(page, period_id=""):
+    """页面就绪：时间轴 11 个按钮已渲染、地图已建好、年代已定。
+
+    就绪判据不能挂在 atlasMap.points 上：历史年代下 points 只含本年代自己的城址，
+    东汉、隋唐五代、元这些没有本年代城址的年代永远等不到 length > 0。
+    需要现代调查点的用例（exercise、shots）自己再调 wait_points。
+    """
+    page.wait_for_function(
+        """(want) => {
+            const api = window.atlasMap;
+            if (!api || !api.map || !api.periodId) return false;
+            if (document.querySelectorAll('#timeline button').length !== 11) return false;
+            return want ? api.periodId === want : true;
+        }""",
+        arg=period_id,
+        timeout=20000,
+    )
     page.wait_for_timeout(400)
     frame(page)
 
@@ -161,14 +212,16 @@ def check_structure(page, width):
     assert all(value in ("true", "false") for value in pressed), pressed
     assert pressed.count("true") == 1, pressed
     assert page.locator("#timeline button.active").count() == 1
-    # 按钮文字里同时写期名和年代。窄屏下年代那一行被 CSS 收起，所以读 DOM 文本而不是渲染文本。
+    # 按钮文字里同时写年代名和年代跨度。窄屏下年代那一行被 CSS 收起，所以读 DOM 文本而不是渲染文本。
     for index, period in enumerate(PERIOD_LIST):
         text = buttons.nth(index).text_content()
         assert period["name"] in text and period["years"] in text, (period["id"], text)
-    # 空档期（隋唐五代、元）照旧占位，并标明暂无资料。
+    # 没有资料的年代照旧占位，并标明暂无资料。
     for index, period in enumerate(PERIOD_LIST):
         text = buttons.nth(index).text_content()
         assert ("暂无资料" in text) == bool(period["gap"]), (period["id"], text)
+    # 时间轴按钮上不再写「期」。
+    assert "期" not in buttons.evaluate_all("ns => ns.map(n => n.textContent).join('')")
     # 滑块及其容器在 DOM 里彻底消失。
     assert page.locator(
         "#timeSlider, #timeReadout, .time-slider, .time-track, .time-ticks, .time-scrub"
@@ -183,7 +236,7 @@ def check_structure(page, width):
 
 
 def check_period(page, index, period, previous):
-    """点一期，核对标题、年代、摘要、地图要素集合和图例三张列表。"""
+    """点一个年代，核对标题、年代跨度、摘要、地图要素集合和图例多级菜单。"""
     page.locator("#timeline button").nth(index).click()
     frame(page)
     state = era_state(page)
@@ -193,83 +246,121 @@ def check_period(page, index, period, previous):
     assert state["active"] == period["id"] == state["periodId"], (period["id"], state)
     assert state["pressed"] == [period["id"]], state["pressed"]
     assert state["period"] == period["name"], (period["id"], state["period"])
-    # era 仍是五个大时期名，gap 期取上一期的 eraName。
-    assert state["era"] == period["eraName"], (period["id"], state["era"])
+    # era 是五个大时期名；没有对应大时期的年代（隋唐五代、元）返回空串。
+    assert state["era"] == expected.PERIOD_ERA_NAME[period["id"]], (period["id"], state["era"])
 
     shown = visible_ids(page)
-    assert shown == expected_visible(period), (
-        period["id"], sorted(shown ^ expected_visible(period))[:8]
-    )
+    want = expected_visible(period)
+    assert shown == want, (period["id"], sorted(shown ^ want)[:8])
     # 不显示的要素只是 display:none，不从 DOM 里摘掉。
     if previous is not None:
         gone = previous - shown
         assert gone <= dom_ids(page), (period["id"], sorted(gone - dom_ids(page))[:8])
-    assert expected_visible(period) <= dom_ids(page), period["id"]
+    assert want <= dom_ids(page), period["id"]
 
     legend = legend_state(page)
-    assert legend["titleCopy"] == "map.inheritedGroupLabel", legend["titleCopy"]
-    if is_modern(period):
-        # 近现代期不显示延续分组。
-        assert legend["inherited"] == [], legend["inherited"]
-        assert legend["inheritedHidden"] or legend["titleHidden"], legend
-        return shown
-
     own = set(period["own"])
-    inherited = set(period["visible"]) - own
-    own_regions = {f"history:{rid}" for rid in own if RECORDS[rid]["kind"] == "region"}
-    own_points = {f"history:{rid}" for rid in own if RECORDS[rid]["kind"] != "region"}
-    assert {row["id"] for row in legend["regions"]} == own_regions, (
-        period["id"], sorted({row["id"] for row in legend["regions"]} ^ own_regions)[:8]
+    earlier = expected_earlier(period)
+    assert {row["id"] for row in legend["own"]} == {f"history:{rid}" for rid in own}, (
+        period["id"], sorted({row["id"] for row in legend["own"]} ^ {f"history:{rid}" for rid in own})[:8]
     )
-    assert {row["id"] for row in legend["points"]} == own_points, (
-        period["id"], sorted({row["id"] for row in legend["points"]} ^ own_points)[:8]
+    assert {row["id"] for row in legend["earlier"]} == {f"history:{rid}" for rid in earlier}, (
+        period["id"], len(legend["earlier"]), len(earlier)
     )
-    assert len(legend["inherited"]) == len(inherited), (period["id"], len(legend["inherited"]), len(inherited))
-    assert {row["id"] for row in legend["inherited"]} == {f"history:{rid}" for rid in inherited}
-    assert {row["history"] for row in legend["inherited"]} == inherited
-    for row in legend["regions"] + legend["points"] + legend["inherited"]:
+    for row in legend["own"] + legend["earlier"]:
         assert row["id"] == f"history:{row['history']}", row
-    # 延续分组：区域排前面，其余按类型排。
-    kinds = [kind_of(row) for row in legend["inherited"]]
-    first_other = next((i for i, kind in enumerate(kinds) if kind != "region"), len(kinds))
-    assert all(kind == "region" for kind in kinds[:first_other]), (period["id"], kinds[:12])
-    if legend["inherited"]:
-        assert not legend["inheritedHidden"] and not legend["titleHidden"], period["id"]
-        assert legend["titleText"] == INHERITED_LABEL, legend["titleText"]
+    # 默认只画本年代：自己的全勾上，以往各年代一条都不勾。
+    assert all(row["checked"] for row in legend["own"]), period["id"]
+    assert not any(row["checked"] for row in legend["earlier"]), period["id"]
+
+    # 多级菜单：本年代 → 副标题 → 要素；以往各年代 → 每个年代一节 → 副标题 → 要素。
+    by_key = {group["key"]: group for group in legend["groups"]}
+    top = [group["key"] for group in legend["groups"] if group["level"] == 1]
+    assert top == (["current"] if own else []) + (["earlier"] if earlier else []), (period["id"], top)
+    assert all(group["count"] not in ("", "0 条") for group in legend["groups"]), period["id"]
+    if own:
+        node = by_key["current"]
+        assert node["name"] == CURRENT_LABEL, node["name"]
+        assert node["checked"] and not node["indeterminate"], (period["id"], node)
+        kids = [group for group in legend["groups"] if group["parent"] == "current"]
+        assert kids and all(group["level"] == 2 for group in kids), (period["id"], kids)
+        assert {group["key"].split(":")[-1] for group in kids} <= {
+            "region", "site", "contact", "migration", "unlocated"
+        }, (period["id"], [group["key"] for group in kids])
+    if earlier:
+        node = by_key["earlier"]
+        assert node["name"] == EARLIER_LABEL, node["name"]
+        assert not node["checked"] and not node["indeterminate"], (period["id"], node)
+        period_nodes = [group["key"] for group in legend["groups"] if group["parent"] == "earlier"]
+        assert period_nodes == [f"earlier:{pid}" for pid in earlier_period_ids(period)], (
+            period["id"], period_nodes
+        )
+        for pid in earlier_period_ids(period):
+            kids = [group for group in legend["groups"] if group["parent"] == f"earlier:{pid}"]
+            assert kids and all(group["level"] == 3 for group in kids), (period["id"], pid, kids)
+
+    # 本年代没有自己的资料：地图中央给占位说明，不再沿用上一年的画面。
+    empty = not period["own"] and not is_modern(period)
+    assert legend["emptyNote"] == empty, (period["id"], legend["emptyNote"])
+    if empty:
+        assert EMPTY_TITLE in legend["emptyText"], legend["emptyText"]
+        assert EARLIER_LABEL in legend["emptyText"], legend["emptyText"]
     return shown
 
 
 def check_legend_focus(page, period):
-    """点图例条目能定位到地图并弹出气泡；取消勾选后该要素从图上消失。"""
-    target = next(rid for rid in period["visible"]
+    """点图例条目能定位到地图并弹出气泡；「以往各年代」勾上才画，勾掉就收。"""
+    target = next(rid for rid in period["own"]
                   if rid in DRAWN and RECORDS[rid]["kind"] in {"region", "site"})
-    button = page.locator(f'button.layer-name[data-history="{target}"]')
+    button = page.locator(f'#legendTree button.layer-name[data-history="{target}"]')
     assert button.count() == 1, (target, button.count())
     button.click()
     card = page.locator(f'.history-card[data-history="{target}"]')
     card.wait_for(timeout=5000)
     assert card.count() == 1
+    # 气泡里写明这条记录来自哪个年代。
+    assert f"来自：{period['name']}" in card.inner_text(), card.inner_text()[:120]
     page.evaluate("() => window.atlasMap.map.closePopup()")
     page.wait_for_selector(".leaflet-popup .history-card", state="detached")
 
-    # 延续分组里的条目同样能定位。
-    if period["visible"] and len(period["visible"]) > len(period["own"]):
-        inherited = [rid for rid in period["visible"] if rid not in set(period["own"]) and rid in DRAWN]
-        if inherited:
-            rid = inherited[0]
-            page.locator(f'#legendInherited button.layer-name[data-history="{rid}"]').click()
-            page.locator(f'.history-card[data-history="{rid}"]').wait_for(timeout=5000)
-            page.evaluate("() => window.atlasMap.map.closePopup()")
-            page.wait_for_selector(".leaflet-popup .history-card", state="detached")
-            # 取消勾选 → 该要素从图上消失；再勾回来。
-            box = page.locator(f'#legendInherited .layer-item[data-layer-id="history:{rid}"] .layer-check')
-            assert box.count() == 1
-            box.uncheck()
-            frame(page)
-            assert rid not in visible_ids(page), rid
-            box.check()
-            frame(page)
-            assert rid in visible_ids(page), rid
+    earlier = [rid for rid in expected_earlier(period) if rid in DRAWN]
+    if not earlier:
+        return target
+    rid = earlier[0]
+    # 展开「以往各年代」并整组勾上：旧证据才上图。
+    page.locator('#legendTree .layer-node[data-node="earlier"] > .layer-group .layer-node-caret').click()
+    page.locator('#legendTree .layer-group[data-group="earlier"] .layer-group-check').check()
+    frame(page)
+    assert rid in visible_ids(page), rid
+    node = page.locator(f'#atlasMap [data-history="{rid}"]').first
+    assert "is-inherited" in (node.get_attribute("class") or ""), node.get_attribute("class")
+    # 旧证据默认不写常驻标签。
+    assert page.evaluate(
+        """(id) => {
+            const layer = Object.values(window.atlasMap.map._layers).find(
+                item => item.getElement && item.getElement() && item.getElement().dataset.history === id);
+            const tip = layer && layer.getTooltip && layer.getTooltip();
+            const box = tip && (tip.getElement ? tip.getElement() : tip._container);
+            return Boolean(box && box.style.display === 'none');
+        }""",
+        rid,
+    ), rid
+
+    # 单条取消 → 从图上消失；再勾回来。
+    page.locator(f'#legendTree .layer-node--period:has(.layer-item[data-layer-id="history:{rid}"])'
+                 " > .layer-group .layer-node-caret").click()
+    box = page.locator(f'#legendTree .layer-item[data-layer-id="history:{rid}"] .layer-check')
+    assert box.count() == 1
+    box.uncheck()
+    frame(page)
+    assert rid not in visible_ids(page), rid
+    box.check()
+    frame(page)
+    assert rid in visible_ids(page), rid
+    # 整组取消 → 回到默认（本年代以外一条都不画）。
+    page.locator('#legendTree .layer-group[data-group="earlier"] .layer-group-check').uncheck()
+    frame(page)
+    assert not (visible_ids(page) & set(earlier)), sorted(visible_ids(page) & set(earlier))[:6]
     return target
 
 
@@ -287,7 +378,7 @@ def exercise(browser, base, width):
     # 1. 时间轴结构：11 个按钮、无滑块。
     check_structure(page, width)
 
-    # 2. 逐期核对标题、摘要、累积要素集合和图例分组。
+    # 2. 逐个年代核对标题、摘要、默认要素集合和多级图例。
     previous = None
     shown_by_period = {}
     for index, period in enumerate(PERIOD_LIST):
@@ -295,33 +386,45 @@ def exercise(browser, base, width):
         shown_by_period[period["id"]] = shown
         previous = shown
 
-    # 3. gap 期画面与上一期相同：重新点回该期再比。
+    # 3. 没有资料的年代（元）：不再沿用上一年的画面，地图中央给占位说明。
     for index, period in enumerate(PERIOD_LIST):
         if not period["gap"]:
             continue
-        earlier = PERIOD_LIST[index - 1]
         page.locator("#timeline button").nth(index).click()
         frame(page)
-        assert visible_ids(page) == shown_by_period[period["id"]] == shown_by_period[earlier["id"]], period["id"]
-        assert set(period["visible"]) == set(earlier["visible"]), period["id"]
         assert period["own"] == [], period["id"]
-        assert legend_state(page)["inherited"] != [], period["id"]
+        assert visible_ids(page) == set(), period["id"]
+        assert legend_state(page)["earlier"] != [], period["id"]
+        assert legend_state(page)["emptyNote"], period["id"]
 
-    # 4. 点图例条目能定位（气泡出现）。
+    # 4. 点图例条目能定位（气泡出现），「以往各年代」勾上才画。
     for period_id in ("xihan", "nanbeichao", "qing"):
         index = next(i for i, period in enumerate(PERIOD_LIST) if period["id"] == period_id)
         page.locator("#timeline button").nth(index).click()
         frame(page)
         check_legend_focus(page, PERIOD_BY_ID[period_id])
 
-    # 5. 深链接写出 period=<id>。
+    # 5. 近现代同样允许展开「以往各年代」（默认关）。
+    index = next(i for i, period in enumerate(PERIOD_LIST) if period["id"] == "modern")
+    page.locator("#timeline button").nth(index).click()
+    frame(page)
+    assert visible_ids(page) == set()
+    page.locator('#legendTree .layer-node[data-node="earlier"] > .layer-group .layer-node-caret').click()
+    page.locator('#legendTree .layer-group[data-group="earlier"] .layer-group-check').check()
+    frame(page)
+    assert visible_ids(page) == (set(RECORDS) & DRAWN), len(visible_ids(page))
+    page.locator('#legendTree .layer-group[data-group="earlier"] .layer-group-check').uncheck()
+    frame(page)
+    assert visible_ids(page) == set()
+
+    # 6. 深链接写出 period=<id>。
     index = next(i for i, period in enumerate(PERIOD_LIST) if period["id"] == "nanbeichao")
     page.locator("#timeline button").nth(index).click()
     page.wait_for_timeout(320)
     hash_text = page.evaluate("() => decodeURIComponent(location.hash)")
     assert "period=nanbeichao" in hash_text, hash_text
 
-    # 6. period API：periods 数组、period / periodId getter、setPeriod(idOrIndex)。
+    # 7. period API：periods 数组、period / periodId getter、setPeriod(idOrIndex)。
     api = page.evaluate(
         """() => ({
             periods: window.atlasMap.periods,
@@ -342,7 +445,7 @@ def exercise(browser, base, width):
         assert page.evaluate("(value) => window.atlasMap.setPeriod(value)", bad) is False, bad
     assert era_state(page)["periodId"] == PERIOD_LIST[0]["id"]
 
-    # 7. setEra(index) 选中该大时期的最后一期，era 仍是五个大时期名。
+    # 8. setEra(index) 走显式映射：汉代→东汉、魏晋南北朝→南北朝、宋代→南宋、明清→清、近现代→近现代。
     for index, name in enumerate(ERA_NAMES):
         page.evaluate("(i) => window.atlasMap.setEra(i)", index)
         frame(page)
@@ -350,7 +453,7 @@ def exercise(browser, base, width):
         assert state_now["era"] == name, (index, state_now["era"])
         assert state_now["periodId"] == LAST_PERIOD_OF_ERA[index], (name, state_now["periodId"])
 
-    # 8. 事件：atlas-period（按期）与 atlas-era（按大时期）。
+    # 9. 事件：atlas-period（按年代）与 atlas-era（按大时期）。
     page.evaluate(
         """() => {
             window.__periodEvents = [];
@@ -370,7 +473,7 @@ def exercise(browser, base, width):
     assert events["era"][-1]["name"] == "宋代", events["era"][-1]
     assert events["era"][-1]["index"] == ERA_NAMES.index("宋代"), events["era"][-1]
 
-    # 9. focusHistory：切到该记录所属期并定位。
+    # 10. focusHistory：切到该记录自己的年代并定位。
     rid = next(r for r, record in RECORDS.items()
                if record.get("coordinates") and record["kind"] in {"region", "site"}
                and PERIODS["records"][r]["periodId"] != "modern")
@@ -380,26 +483,51 @@ def exercise(browser, base, width):
     assert page.locator(f'.history-card[data-history="{rid}"]').count() == 1, rid
     assert page.evaluate("() => window.atlasMap.focusHistory('不存在')") is False
 
-    # 10. 检索视图下点时期：#eraFilter 设成所属大时期名并派发 change。
+    # 11. 检索视图下点年代：#eraFilter 设成所属大时期名；没有大时期的年代退到「全部时代」。
     page.fill("#wordSearch", "太阳")
     page.locator("#showDistribution").click()
     index = next(i for i, period in enumerate(PERIOD_LIST) if period["id"] == "ming")
     page.locator("#timeline button").nth(index).click()
     page.wait_for_timeout(300)
     assert page.locator("#eraFilter").input_value() == "明清", page.locator("#eraFilter").input_value()
+    for period_id in ("suitang", "yuan"):
+        index = next(i for i, period in enumerate(PERIOD_LIST) if period["id"] == period_id)
+        page.locator("#timeline button").nth(index).click()
+        page.wait_for_timeout(300)
+        assert page.locator("#eraFilter").input_value() == "", (
+            period_id, page.locator("#eraFilter").input_value()
+        )
     page.locator("#exitResults").click()
     page.wait_for_timeout(300)
 
-    # 11. 深链接还原：period=<id>、period=<期名>、era=<大时期名>、sel=history:<id>。
+    # 12. 文案：地图、图例、卡片和时间轴上不再出现「期」的说法。
+    index = next(i for i, period in enumerate(PERIOD_LIST) if period["id"] == "qing")
+    page.locator("#timeline button").nth(index).click()
+    frame(page)
+    texts = page.evaluate(
+        """() => ({
+            timeline: document.getElementById('timeline').innerText,
+            panel: document.getElementById('layerPanelBody').innerText,
+            card: document.getElementById('eraCard').innerText
+        })"""
+    )
+    for key, value in texts.items():
+        for bad in ("本期", "此前各期", "上一期", "这一期", "各期"):
+            assert bad not in value, (key, bad, value[:80])
+
+    # 13. 深链接还原：period=<id>、period=<年代名>、era=<大时期名>、sel=history:<id>。
     for params, expected_id in (
         ("period=nanbeichao", "nanbeichao"),
         ("period=南北朝", "nanbeichao"),
         ("period=qing", "qing"),
-        ("era=宋代", LAST_PERIOD_OF_ERA[ERA_NAMES.index("宋代")]),
-        ("era=近现代", LAST_PERIOD_OF_ERA[-1]),
+        ("era=汉代", "donghan"),
+        ("era=魏晋南北朝", "nanbeichao"),
+        ("era=宋代", "nansong"),
+        ("era=明清", "qing"),
+        ("era=近现代", "modern"),
     ):
         deep, deep_log = open_with_hash(context, base, state, marks, params)
-        wait_ready(deep)
+        wait_ready(deep, expected_id)
         got = era_state(deep)
         assert got["periodId"] == expected_id, (params, got["periodId"])
         assert got["title"] == PERIOD_BY_ID[expected_id]["name"], (params, got["title"])
@@ -410,7 +538,7 @@ def exercise(browser, base, width):
     rid = next(r for r, record in RECORDS.items()
                if record.get("coordinates") and PERIODS["records"][r]["periodId"] == "qing")
     deep, deep_log = open_with_hash(context, base, state, marks, f"era=明清&sel=history:{rid}")
-    wait_ready(deep)
+    wait_ready(deep, "qing")
     assert era_state(deep)["periodId"] == "qing"
     assert deep.locator(f'.history-card[data-history="{rid}"]').count() == 1, rid
     assert not deep_log["pageerrors"] and not deep_log["errors"], deep_log
@@ -418,11 +546,11 @@ def exercise(browser, base, width):
 
     assert not log["pageerrors"] and not log["errors"], log
     context.close()
-    print(f"PASS {width}px · 11 期按钮、累积要素、图例分组、gap 期、period API、事件与深链接")
+    print(f"PASS {width}px · 11 个年代按钮、默认只画本年代证据、多级图例、占位说明、period API、事件与深链接")
 
 
 def shots(browser, base):
-    """把 11 期的画面存到仓库外，人工看累积效果。"""
+    """把 11 个年代的画面存到仓库外，人工看默认只画本年代的效果。"""
     SHOTS.mkdir(parents=True, exist_ok=True)
     context = browser.new_context(viewport={"width": 1440, "height": 810})
     page, log = open_page(context, base, {"mode": "ok", "requests": []}, load_marks())

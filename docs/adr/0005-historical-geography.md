@@ -3,6 +3,10 @@
 > 2026-12-13 更新：历史四期要素已由 25 项扩充到 163 项（汉代 59、魏晋南北朝 41、宋代 26、明清 37），新增来源见 [docs/sources-historical-a.md](../sources-historical-a.md) 与 [docs/sources-historical-b.md](../sources-historical-b.md)。[0004](0004-contact-study.md) 的交界调查已从网站下线，下文提到的「回到近现代时恢复交界调查」不再适用。
 >
 > 2026-12 更新：时间轴由五个大时期改为离散 11 期（`data/historical-periods.js`）。切换期次时不再清除上期形状，而是显示「截至本期期末仍然存在」的全部要素（累积），本期新增排在图例前面的两组列表（`#legend` 与 `#legendPoints`，没有单独的小标题），此前各期延续进 `#legendInherited`（仍带「此前各期延续」标题）；近现代期不画历史要素。分期口径见 [docs/historical-periods.md](../historical-periods.md)，验收见 `tests/verify_periods.py`。
+>
+> 2026-12 更新（归属口径）：分期归属改为**按 `date` 串整体定期**——一条 `date` 串下的全部记录归入该串归一区间中点所在的期，不再在串内部摊年份；记录年代也不再截到所属大时期的边界（《切韵序》`[581, 601]` 曾被截成 `[581, 589]`，4 条隋代材料因此落进南北朝）。改口径后共 21 条记录换期，每期 `own`：西汉 52 → 57、东汉 7 → 2、魏晋 8 → 7、南北朝 33 → 30、隋唐五代 0 → 5、北宋 6、南宋 20 → 19、元 0、明 10 → 11、清 27 → 26、近现代 0。**隋唐五代不再是空档期**（`gap` 由 true 改为 false），空档只剩元一期。生成物 `data/historical-years.js` 与 `data/historical-periods.js` 由 `analysis/build_historical_years.py`、`analysis/build_historical_periods.py` 重新生成；口径与逐期条数见 [docs/historical-periods.md](../historical-periods.md) §1—§3。
+
+> 2026-12-13 更新（空档期）：四批历史缺口记录入库后，历史四期要素由 163 项扩充到 321 项（汉代 107、魏晋南北朝 115、宋代 52、明清 47），分期也由 11 期全部填满——**元期补入《中原音韵》与《云南志略》共 16 条，`gap` 由 true 改为 false，11 期已无空档期**（`SUMMARIES["yuan"]` 同步重写）。记录 id 的前缀规则见 [0011](0011-historical-record-id-prefix.md)；逐条溯源见 [data/historical-record-meta.json](../../data/historical-record-meta.json)。
 
 ## 决策
 

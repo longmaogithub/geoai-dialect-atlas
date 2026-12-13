@@ -435,6 +435,390 @@ window.ATLAS_DATA = {
     "osm-relation-288600": [
       "OpenStreetMap 关系 288600「北京市东城区」（数据 © OpenStreetMap contributors，ODbL 1.0）",
       "https://www.openstreetmap.org/relation/288600"
+    ],
+    "bowuzhi-3": [
+      "张华《博物志》卷三「异草木」",
+      "https://zh.wikisource.org/wiki/博物志/卷之三"
+    ],
+    "gujin-xia": [
+      "崔豹《古今注》（四库全书本）卷下「草木第六／杂注第七／问答释义第八」",
+      "https://zh.wikisource.org/wiki/古今注_(四庫全書本)/卷下"
+    ],
+    "gujin-zhong": [
+      "崔豹《古今注》（四库全书本）卷中「音乐第三／鸟兽第四／鱼虫第五」",
+      "https://zh.wikisource.org/wiki/古今注_(四庫全書本)/卷中"
+    ],
+    "huayang-3": [
+      "常璩《华阳国志》卷三《蜀志》",
+      "https://zh.wikisource.org/wiki/華陽國志/卷三"
+    ],
+    "huayang-4": [
+      "常璩《华阳国志》卷四《南中志》",
+      "https://zh.wikisource.org/wiki/華陽國志/卷四"
+    ],
+    "luoyang-2": [
+      "杨衒之《洛阳伽蓝记》卷二",
+      "https://zh.wikisource.org/wiki/洛陽伽藍記/卷二"
+    ],
+    "luoyang-4": [
+      "杨衒之《洛阳伽蓝记》卷四",
+      "https://zh.wikisource.org/wiki/洛陽伽藍記/卷四"
+    ],
+    "qmss-10": [
+      "贾思勰《齐民要术》卷第十",
+      "https://zh.wikisource.org/wiki/齊民要術/卷第十"
+    ],
+    "qmss-3": [
+      "贾思勰《齐民要术》卷第三",
+      "https://zh.wikisource.org/wiki/齊民要術/卷第三"
+    ],
+    "qmss-6": [
+      "贾思勰《齐民要术》卷第六",
+      "https://zh.wikisource.org/wiki/齊民要術/卷第六"
+    ],
+    "sanguozhi-30": [
+      "陈寿《三国志》（维基文库点校本）卷三十《魏书·乌丸鲜卑东夷传》",
+      "https://zh.wikisource.org/wiki/三國志/卷30"
+    ],
+    "sanguozhi-31": [
+      "陈寿《三国志》（维基文库点校本）卷三十一《蜀书·刘二牧传》裴松之注",
+      "https://zh.wikisource.org/wiki/三國志/卷31"
+    ],
+    "sanguozhi-38": [
+      "陈寿《三国志》（维基文库点校本）卷三十八《蜀书·许麋孙简伊秦传》裴松之注",
+      "https://zh.wikisource.org/wiki/三國志/卷38"
+    ],
+    "shiji-048": [
+      "司马迁《史记》（维基文库点校本）卷四十八《陈涉世家》",
+      "https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷048"
+    ],
+    "shiji-053": [
+      "司马迁《史记》（维基文库点校本）卷五十三《萧相国世家》",
+      "https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷053"
+    ],
+    "shiji-129": [
+      "司马迁《史记》（维基文库点校本）卷一百二十九《货殖列传》",
+      "https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷129"
+    ],
+    "shiming-1": [
+      "刘熙《释名》卷一（维基文库点校本）",
+      "https://zh.wikisource.org/wiki/%E9%87%8B%E5%90%8D_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7%E4%B8%80"
+    ],
+    "shiming-2": [
+      "刘熙《释名》卷二（维基文库点校本）",
+      "https://zh.wikisource.org/wiki/%E9%87%8B%E5%90%8D_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7%E4%BA%8C"
+    ],
+    "shiming-3": [
+      "刘熙《释名》卷三（维基文库点校本）",
+      "https://zh.wikisource.org/wiki/%E9%87%8B%E5%90%8D_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7%E4%B8%89"
+    ],
+    "shiming-4": [
+      "刘熙《释名》卷四（维基文库点校本）",
+      "https://zh.wikisource.org/wiki/%E9%87%8B%E5%90%8D_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7%E5%9B%9B"
+    ],
+    "shiming-5": [
+      "刘熙《释名》卷五（维基文库点校本）",
+      "https://zh.wikisource.org/wiki/%E9%87%8B%E5%90%8D_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7%E4%BA%94"
+    ],
+    "shiming-7": [
+      "刘熙《释名》卷七（维基文库点校本）",
+      "https://zh.wikisource.org/wiki/%E9%87%8B%E5%90%8D_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7%E4%B8%83"
+    ],
+    "shiming-8": [
+      "刘熙《释名》卷八（维基文库点校本）",
+      "https://zh.wikisource.org/wiki/%E9%87%8B%E5%90%8D_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7%E5%85%AB"
+    ],
+    "shishuo-haoshuang": [
+      "刘义庆《世说新语》豪爽第十三",
+      "https://zh.wikisource.org/wiki/世說新語/豪爽"
+    ],
+    "shishuo-yaliang": [
+      "刘义庆《世说新语》雅量第六 刘孝标注引《宋明帝文章志》",
+      "https://zh.wikisource.org/wiki/世說新語/雅量"
+    ],
+    "shishuo-yanyu": [
+      "刘义庆《世说新语》言语第二 刘孝标注",
+      "https://zh.wikisource.org/wiki/世說新語/言語"
+    ],
+    "shuijing-3": [
+      "郦道元《水经注》卷三「河水」",
+      "https://zh.wikisource.org/wiki/水經注/03"
+    ],
+    "shuijing-38": [
+      "郦道元《水经注》卷三十八「湘水」",
+      "https://zh.wikisource.org/wiki/水經注/38"
+    ],
+    "shuowen-10": [
+      "许慎《说文解字》卷10（大徐本，维基文库段落版）",
+      "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/10"
+    ],
+    "shuowen-11": [
+      "许慎《说文解字》卷11（大徐本，维基文库段落版）",
+      "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/11"
+    ],
+    "shuowen-12": [
+      "许慎《说文解字》卷12（大徐本，维基文库段落版）",
+      "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/12"
+    ],
+    "shuowen-13": [
+      "许慎《说文解字》卷13（大徐本，维基文库段落版）",
+      "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/13"
+    ],
+    "shuowen-14": [
+      "许慎《说文解字》卷14（大徐本，维基文库段落版）",
+      "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/14"
+    ],
+    "shuowen-2": [
+      "许慎《说文解字》卷2（大徐本，维基文库段落版）",
+      "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/02"
+    ],
+    "shuowen-3": [
+      "许慎《说文解字》卷3（大徐本，维基文库段落版）",
+      "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/03"
+    ],
+    "shuowen-4": [
+      "许慎《说文解字》卷4（大徐本，维基文库段落版）",
+      "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/04"
+    ],
+    "shuowen-5": [
+      "许慎《说文解字》卷5（大徐本，维基文库段落版）",
+      "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/05"
+    ],
+    "shuowen-6": [
+      "许慎《说文解字》卷6（大徐本，维基文库段落版）",
+      "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/06"
+    ],
+    "shuowen-7": [
+      "许慎《说文解字》卷7（大徐本，维基文库段落版）",
+      "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/07"
+    ],
+    "shuowen-9": [
+      "许慎《说文解字》卷9（大徐本，维基文库段落版）",
+      "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/09"
+    ],
+    "shuowen-sibu-10": [
+      "《说文解字》四部丛刊本（景北宋刊本）卷第十上下：标「新附」，用于排除徐铉等增补字",
+      "https://zh.wikisource.org/wiki/%E8%AA%AC%E6%96%87%E8%A7%A3%E5%AD%97_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E5%8D%81%E4%B8%8A"
+    ],
+    "shuowen-sibu-11": [
+      "《说文解字》四部丛刊本（景北宋刊本）卷第十一上下：标「新附」，用于排除徐铉等增补字",
+      "https://zh.wikisource.org/wiki/%E8%AA%AC%E6%96%87%E8%A7%A3%E5%AD%97_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E5%8D%81%E4%B8%80%E4%B8%8A"
+    ],
+    "shuowen-sibu-12": [
+      "《说文解字》四部丛刊本（景北宋刊本）卷第十二上下：标「新附」，用于排除徐铉等增补字",
+      "https://zh.wikisource.org/wiki/%E8%AA%AC%E6%96%87%E8%A7%A3%E5%AD%97_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E5%8D%81%E4%BA%8C%E4%B8%8A"
+    ],
+    "shuowen-sibu-13": [
+      "《说文解字》四部丛刊本（景北宋刊本）卷第十三上下：标「新附」，用于排除徐铉等增补字",
+      "https://zh.wikisource.org/wiki/%E8%AA%AC%E6%96%87%E8%A7%A3%E5%AD%97_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E5%8D%81%E4%B8%89%E4%B8%8A"
+    ],
+    "shuowen-sibu-14": [
+      "《说文解字》四部丛刊本（景北宋刊本）卷第十四上下：标「新附」，用于排除徐铉等增补字",
+      "https://zh.wikisource.org/wiki/%E8%AA%AC%E6%96%87%E8%A7%A3%E5%AD%97_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E5%8D%81%E5%9B%9B%E4%B8%8A"
+    ],
+    "shuowen-sibu-2": [
+      "《说文解字》四部丛刊本（景北宋刊本）卷第二上下：标「新附」，用于排除徐铉等增补字",
+      "https://zh.wikisource.org/wiki/%E8%AA%AC%E6%96%87%E8%A7%A3%E5%AD%97_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E4%BA%8C%E4%B8%8A"
+    ],
+    "shuowen-sibu-3": [
+      "《说文解字》四部丛刊本（景北宋刊本）卷第三上下：标「新附」，用于排除徐铉等增补字",
+      "https://zh.wikisource.org/wiki/%E8%AA%AC%E6%96%87%E8%A7%A3%E5%AD%97_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E4%B8%89%E4%B8%8A"
+    ],
+    "shuowen-sibu-4": [
+      "《说文解字》四部丛刊本（景北宋刊本）卷第四上下：标「新附」，用于排除徐铉等增补字",
+      "https://zh.wikisource.org/wiki/%E8%AA%AC%E6%96%87%E8%A7%A3%E5%AD%97_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E5%9B%9B%E4%B8%8A"
+    ],
+    "shuowen-sibu-5": [
+      "《说文解字》四部丛刊本（景北宋刊本）卷第五上下：标「新附」，用于排除徐铉等增补字",
+      "https://zh.wikisource.org/wiki/%E8%AA%AC%E6%96%87%E8%A7%A3%E5%AD%97_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E4%BA%94%E4%B8%8A"
+    ],
+    "shuowen-sibu-6": [
+      "《说文解字》四部丛刊本（景北宋刊本）卷第六上下：标「新附」，用于排除徐铉等增补字",
+      "https://zh.wikisource.org/wiki/%E8%AA%AC%E6%96%87%E8%A7%A3%E5%AD%97_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E5%85%AD%E4%B8%8A"
+    ],
+    "shuowen-sibu-7": [
+      "《说文解字》四部丛刊本（景北宋刊本）卷第七上下：标「新附」，用于排除徐铉等增补字",
+      "https://zh.wikisource.org/wiki/%E8%AA%AC%E6%96%87%E8%A7%A3%E5%AD%97_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E4%B8%83%E4%B8%8A"
+    ],
+    "shuowen-sibu-9": [
+      "《说文解字》四部丛刊本（景北宋刊本）卷第九上下：标「新附」，用于排除徐铉等增补字",
+      "https://zh.wikisource.org/wiki/%E8%AA%AC%E6%96%87%E8%A7%A3%E5%AD%97_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E4%B9%9D%E4%B8%8A"
+    ],
+    "suitang-beihu-1": [
+      "段公路《北户录》卷第一（崔龟图注）",
+      "https://zh.wikisource.org/wiki/北戶錄/卷第一"
+    ],
+    "suitang-huilin-yinyi-1": [
+      "慧琳《一切经音义》卷第一",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-huilin-yinyi-100": [
+      "慧琳《一切经音义》卷第一百",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-huilin-yinyi-12": [
+      "慧琳《一切经音义》卷第十二",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-huilin-yinyi-17": [
+      "慧琳《一切经音义》卷第十七（慧琳／玄应混合卷）",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-huilin-yinyi-58": [
+      "慧琳《一切经音义》卷第五十八（僧祇律／十诵律／五分律合卷）",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-huilin-yinyi-59": [
+      "慧琳《一切经音义》卷第五十九《四分律》",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-huilin-yinyi-7": [
+      "慧琳《一切经音义》卷第七",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-huilin-yinyi-79": [
+      "慧琳《一切经音义》卷第七十九《经律异相》",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-huilin-yinyi-84": [
+      "慧琳《一切经音义》卷第八十四《古今译经图记》",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-huilin-yinyi-xu": [
+      "慧琳《一切经音义》卷首顾齐之《新收一切藏经音义序》（开成五年 840）、景审《一切经音义序》",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-jiutangshu-177": [
+      "《旧唐书》卷一百七十七",
+      "https://zh.wikisource.org/wiki/舊唐書_(維基文庫點校本)/卷177"
+    ],
+    "suitang-kehong-suihanlu": [
+      "可洪《新集藏经音义随函录》（后晋；CBETA K35n1257，本次仅取得第13–30卷文本；卷次待补）",
+      "https://tripitaka.cbeta.org/K35n1257"
+    ],
+    "suitang-lingbiao-3": [
+      "刘恂《岭表录异》卷三",
+      "https://zh.wikisource.org/wiki/嶺表錄異/卷03"
+    ],
+    "suitang-manshu-8": [
+      "樊绰《蛮书》卷八「蛮夷风俗」",
+      "https://zh.wikisource.org/wiki/蠻書/卷08"
+    ],
+    "suitang-xuanying-yinyi-17": [
+      "慧琳《一切经音义》卷第十七（卷首题「大方等大集经三十卷玄应撰」）",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-xuanying-yinyi-31": [
+      "慧琳《一切经音义》卷第三十一（卷首题「入楞伽经十卷玄应」）",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-xuanying-yinyi-44": [
+      "慧琳《一切经音义》卷第四十四（卷首题「央掘魔罗经四卷玄应」）",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-xuanying-yinyi-64": [
+      "慧琳《一切经音义》卷第六十四（卷首题「优婆塞五戒威仪经一卷玄」）",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-xuanying-yinyi-65": [
+      "慧琳《一切经音义》卷第六十五（卷首题「善见律十八卷玄」）",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-xuanying-yinyi-70": [
+      "慧琳《一切经音义》卷第七十（卷首题「俱舍论第一卷玄应撰」）",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-xuanying-yinyi-71": [
+      "慧琳《一切经音义》卷第七十一（卷首题「翻经沙门玄应撰」）",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-xuanying-yinyi-72": [
+      "慧琳《一切经音义》卷第七十二（卷首题「翻经沙门惠琳撰」，含玄应撰部分）",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-xuanying-yinyi-73": [
+      "慧琳《一切经音义》卷第七十三（卷首题「翻经沙门惠琳撰」，含玄应撰部分）",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "suitang-xuanying-yinyi-9": [
+      "慧琳《一切经音义》卷第九（卷首题「同此卷音并玄应撰」）",
+      "https://tripitaka.cbeta.org/T54n2128"
+    ],
+    "bencao-cao1": [
+      "李时珍《本草纲目》草部之一「地榆」释名",
+      "https://zh.wikisource.org/wiki/本草綱目/草之一"
+    ],
+    "shuyuan-5": [
+      "陆容《菽园杂记》卷五",
+      "https://zh.wikisource.org/wiki/菽園雜記/卷05"
+    ],
+    "tongsu-02": [
+      "翟灝《通俗编》卷二",
+      "https://zh.wikisource.org/wiki/通俗編/02"
+    ],
+    "bencao-mu3": [
+      "李时珍《本草纲目》木部之三「柘」释名",
+      "https://zh.wikisource.org/wiki/本草綱目/木之三"
+    ],
+    "guihai": [
+      "范成大《桂海虞衡志》",
+      "https://zh.wikisource.org/wiki/桂海虞衡志"
+    ],
+    "huanyu-036": [
+      "乐史《太平寰宇记》卷三十六「关西道·灵州」",
+      "https://zh.wikisource.org/wiki/太平寰宇記/卷036"
+    ],
+    "huanyu-062": [
+      "乐史《太平寰宇记》卷六十二「河北道·定州」",
+      "https://zh.wikisource.org/wiki/太平寰宇記/卷062"
+    ],
+    "mengliang-11": [
+      "吴自牧《梦粱录》卷十一「池塘」",
+      "https://zh.wikisource.org/wiki/夢粱錄/卷11"
+    ],
+    "mengxi-3": [
+      "沈括《梦溪笔谈》卷三",
+      "https://zh.wikisource.org/wiki/夢溪筆談/卷03"
+    ],
+    "shuyuan-4": [
+      "陆容《菽园杂记》卷四",
+      "https://zh.wikisource.org/wiki/菽園雜記/卷04"
+    ],
+    "tongsu-04": [
+      "翟灝《通俗编》卷四",
+      "https://zh.wikisource.org/wiki/通俗編/04"
+    ],
+    "tongsu-05": [
+      "翟灝《通俗编》卷五",
+      "https://zh.wikisource.org/wiki/通俗編/05"
+    ],
+    "yehuo-23": [
+      "沈德符《万历野获编》卷二十三",
+      "https://zh.wikisource.org/wiki/萬曆野獲編/卷23"
+    ],
+    "yehuo-24": [
+      "沈德符《万历野获编》卷二十四",
+      "https://zh.wikisource.org/wiki/萬曆野獲編/卷24"
+    ],
+    "yuan-yunnan-zhilue": [
+      "李京《云南志略》诸夷风俗（大德五年 1301 奉使宣慰乌蛮）",
+      "https://zh.wikisource.org/wiki/雲南志略#諸夷風俗"
+    ],
+    "yuan-zhongyuan-yinyun-qili": [
+      "周德清《中原音韵》起例（自序，泰定甲子 1324）",
+      "https://zh.wikisource.org/wiki/中原音韻#中原音韻起例（周德清自序）"
+    ],
+    "yuan-zhongyuan-yinyun-suofei": [
+      "琐非复初《中原音韵序》",
+      "https://zh.wikisource.org/wiki/中原音韻/瑣非復初序"
+    ],
+    "yuan-zhongyuan-yinyun-yuji": [
+      "虞集《中原音韵序》",
+      "https://zh.wikisource.org/wiki/中原音韻/虞集序"
+    ],
+    "zhufan-shang": [
+      "赵汝适《诸蕃志》卷上",
+      "https://zh.wikisource.org/wiki/諸蕃志/卷上"
     ]
   },
   "eras": [
@@ -2066,6 +2450,834 @@ window.ATLAS_DATA = {
               118.38
             ]
           ]
+        },
+        {
+          "id": "han-shiji-xiaren",
+          "kind": "contact",
+          "name": "颍川南阳「夏人」",
+          "original": "潁川、南陽，夏人之居也",
+          "date": "西汉中期（公元前二世纪末）",
+          "precision": "跨地域示意",
+          "sources": [
+            "shiji-129"
+          ],
+          "basis": "《史记·货殖列传》以「夏人」称颍川、南阳一带的居民，并说明秦末迁不轨之民于南阳后「至今谓之夏人」，是西汉时期中原核心区自我认同的直接记录，非《方言》系统的材料。取颍川（治阳翟）与南阳（治宛）连线概示。",
+          "direction": "颍川郡治阳翟 ↔ 南阳郡治宛；原文「潁川、南陽，夏人之居也」，未定单向",
+          "coordinates": [
+            [
+              34.1625,
+              113.4671
+            ],
+            [
+              33.0017,
+              112.5355
+            ]
+          ]
+        },
+        {
+          "id": "han-shiji-dongling",
+          "kind": "site",
+          "name": "长安东陵瓜",
+          "original": "東陵瓜",
+          "placeId": "长安城东",
+          "date": "西汉初（公元前二世纪）",
+          "precision": "县级",
+          "sources": [
+            "shiji-053"
+          ],
+          "basis": "《史记·萧相国世家》记召平在长安城东种瓜，「故世俗谓之东陵瓜」，是以物产得名的长安城郊地名，标注「世俗谓」即口语称呼。可与既有 han-changan 并列。",
+          "coordinates": [
+            34.318,
+            108.9372
+          ]
+        },
+        {
+          "id": "han-shiji-chuhuo",
+          "kind": "unlocated",
+          "name": "楚人谓多为夥",
+          "original": "楚人謂多為夥",
+          "placeId": "楚地",
+          "date": "西汉初（公元前二世纪）",
+          "precision": "范围待考",
+          "sources": [
+            "shiji-048"
+          ],
+          "basis": "《史记·陈涉世家》记「楚人谓多为夥，故天下传之，夥涉为王，由陈涉始」，是楚地词汇「夥」在秦末汉初已通行并向天下扩散的记录，补《方言》南楚条之外的一条独立西汉证据。以江汉平原至淮河上游概示楚地。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「楚地」为宽泛地域指称，CHGIS V6 无对应政区；候选 4 点是示意轮廓，逐点无依据，按约定标示意并排除入库。"
+        },
+        {
+          "id": "donghan-chaoxian",
+          "kind": "unlocated",
+          "name": "朝鲜",
+          "original": "朝鮮",
+          "placeId": "朝鲜",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-2",
+            "shuowen-4",
+            "shuowen-14",
+            "shuowen-7",
+            "shuowen-sibu-2",
+            "shuowen-sibu-4",
+            "shuowen-sibu-14",
+            "shuowen-sibu-7"
+          ],
+          "basis": "《说文解字》咺「朝鮮謂兒泣不止曰咺。从口，宣省聲。」；《说文解字》盱「張目也。从目于聲。一曰朝鮮謂盧童子曰盱。」；《说文解字》錪「朝鮮謂釜曰錪。从金典聲。」；《说文解字》癆「朝鮮謂藥毒曰癆。从疒勞聲。」。《说文》「朝鮮」四条（咺、盱、錪、癆）分属口、目、金、疒四部，是《说文》里「朝鮮」出现最集中的一组。 CHGIS V6 县级点与府州级点全库检索「朝鮮」「樂浪」「玄菟」均为 0 条，时间序列点位不覆盖汉代朝鲜；候选本就不带坐标，kind=unlocated 且无 coordinates，与仓库既有 han-chaoxian（朝鮮洌水之間，unlocated／范围待考）处理一致。"
+        },
+        {
+          "id": "donghan-qinjin",
+          "kind": "unlocated",
+          "name": "秦晋",
+          "original": "秦晉",
+          "placeId": "秦晋",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-2",
+            "shuowen-13",
+            "shuowen-12",
+            "shuowen-sibu-2",
+            "shuowen-sibu-13",
+            "shuowen-sibu-12"
+          ],
+          "basis": "《说文解字》唴「秦晉謂兒泣不止曰唴。从口羌聲。」；《说文解字》蜹「秦晉謂之蜹，楚謂之蚊。从虫芮聲。」；《说文解字》娥「帝堯之女，舜妻娥皇字也。秦晉謂好曰娙娥。从女我聲。」 「秦」「晉」在东汉已不是政区名而是地域旧称，CHGIS V6 只按政区名建点，无对应条目。"
+        },
+        {
+          "id": "donghan-qin",
+          "kind": "unlocated",
+          "name": "秦",
+          "original": "秦",
+          "placeId": "秦",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-3",
+            "shuowen-6",
+            "shuowen-9",
+            "shuowen-5",
+            "shuowen-4",
+            "shuowen-sibu-3",
+            "shuowen-sibu-6",
+            "shuowen-sibu-9",
+            "shuowen-sibu-5",
+            "shuowen-sibu-4"
+          ],
+          "basis": "《说文解字》筆「秦謂之筆。从聿从竹。」；《说文解字》榱「秦名爲屋椽，周謂之榱，齊魯謂之桷。从木衰聲。」；《说文解字》楣「秦名屋𣝼聯也。齊謂之檐，楚謂之梠。从木眉聲。」；《说文解字》厃「仰也。从人在厂上。一曰屋梠也，秦謂之桷，齊謂之厃。」；《说文解字》䭡「秦人謂相謁而食麥曰䭡䭓。从食㥯聲。」；《说文解字》眄「目偏合也。一曰衺視也。秦語。从目丏聲。」。同条「周謂之榱」的「周」朝代名／地域名两可，未据此建地域记录，见 pendingVerification。 候选坐标沿用仓库 han-sanfu（三辅）示意多边形，逐点无 CHGIS 依据。"
+        },
+        {
+          "id": "donghan-chu",
+          "kind": "unlocated",
+          "name": "楚",
+          "original": "楚",
+          "placeId": "楚",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-2",
+            "shuowen-3",
+            "shuowen-6",
+            "shuowen-13",
+            "shuowen-7",
+            "shuowen-5",
+            "shuowen-sibu-2",
+            "shuowen-sibu-3",
+            "shuowen-sibu-6",
+            "shuowen-sibu-13",
+            "shuowen-sibu-7",
+            "shuowen-sibu-5"
+          ],
+          "basis": "《说文解字》咷「楚謂兒泣不止曰噭咷。从口兆聲。」；《说文解字》聿「所以書也。楚謂之聿，吳謂之不律，燕謂之弗。从𦘒一聲。」；《说文解字》楣「秦名屋𣝼聯也。齊謂之檐，楚謂之梠。从木眉聲。」；《说文解字》蜹「秦晉謂之蜹，楚謂之蚊。从虫芮聲。」；《说文解字》瘌「楚人謂藥毒曰痛瘌。从疒剌聲。」；《说文解字》飵「楚人相謁食麥曰飵。从食乍聲。」；《说文解字》訏「詭譌也。从言于聲。一曰訏，𧪰。齊、楚謂信曰訏。」。四部丛刊本「蜹」条作「楚謂之蚑」，「瘌」条作「楚人調藥毒」，均为 OCR 讹字；四库全书本与段落版、ctext 一致作「蚊」「謂」，本条从段落版。 「楚」在东汉是文化地域旧称而非政区名，CHGIS V6 无对应条目。"
+        },
+        {
+          "id": "donghan-nanchu",
+          "kind": "unlocated",
+          "name": "南楚",
+          "original": "南楚",
+          "placeId": "南楚",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-4",
+            "shuowen-12",
+            "shuowen-sibu-4",
+            "shuowen-sibu-12"
+          ],
+          "basis": "《说文解字》睇「目小視也。从目弟聲。南楚謂眄曰睇。」；《说文解字》嫷「南楚之外謂好曰嫷。从女隋聲。」；《说文解字》㩃「拔取也。南楚語。从手寒聲。」 「南楚」不是政区名，CHGIS V6 无对应条目。"
+        },
+        {
+          "id": "donghan-songqi",
+          "kind": "contact",
+          "name": "宋齐",
+          "original": "宋齊",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "跨地域示意",
+          "sources": [
+            "shuowen-2",
+            "shuowen-sibu-2"
+          ],
+          "basis": "《说文解字》喑「宋齊謂兒泣不止曰喑。从口音聲。」 「宋」在东汉无同名政区（CHGIS 梁国 SYS_ID=210767 只存 -202—前180，已亡）。",
+          "direction": "陈国（治陈县，淮阳） ↔ 齐国（治临淄）；原文「宋齊謂兒泣不止曰喑」，未定单向",
+          "coordinates": [
+            [
+              33.7503,
+              114.8859
+            ],
+            [
+              36.8512,
+              118.3446
+            ]
+          ]
+        },
+        {
+          "id": "donghan-guandong",
+          "kind": "unlocated",
+          "name": "关东",
+          "original": "關東",
+          "placeId": "关东",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-2",
+            "shuowen-6",
+            "shuowen-sibu-2",
+            "shuowen-sibu-6"
+          ],
+          "basis": "《说文解字》逆「迎也。从辵屰聲。關東曰逆，關西曰迎。」；《说文解字》槌「關東謂之槌，關西謂之㭙。从木追聲。」。「逆／迎」「槌／㭙」是《说文》里成对的关东—关西异名，可与关西条并列读。 《说文》逆／槌两条以「關東曰…，關西曰…」成对举地域，未举郡县。"
+        },
+        {
+          "id": "donghan-guanxi",
+          "kind": "unlocated",
+          "name": "关西",
+          "original": "關西",
+          "placeId": "关西",
+          "date": "东汉（许慎《说文解字》100—121／刘熙《释名》约150—220）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-2",
+            "shuowen-6",
+            "shiming-7",
+            "shuowen-sibu-2",
+            "shuowen-sibu-6"
+          ],
+          "basis": "《说文解字》逆「迎也。从辵屰聲。關東曰逆，關西曰迎。」；《说文解字》槌「關東謂之槌，關西謂之㭙。从木追聲。」；《说文解字》栚「槌之橫者也。關西謂之㯢。从木灷聲。」；《释名》矢「矢指也言其有所指向迅疾也又謂之箭箭進也其本曰足失形似木木以下爲本本以根爲足也又謂之鏑鏑敵也可以禦敵也齊人謂之鏃鏃族也言其所中皆族滅也關西曰釭釭鉸也言有交刃也其體曰幹言梃幹也其旁曰羽如鳥羽也鳥須羽而飛矢須羽而前也齊人曰衞所以導衞矢也」；《释名》輞「關西曰輮」 《说文》逆、槌、栚三条与《释名》矢、輞两条均只给「關西」这一地域词，未举郡县。"
+        },
+        {
+          "id": "donghan-haidai",
+          "kind": "unlocated",
+          "name": "海岱之间",
+          "original": "海岱之閒",
+          "placeId": "海岱之间",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-4",
+            "shuowen-sibu-4"
+          ],
+          "basis": "《说文解字》睎「望也。从目，稀省聲。海岱之閒謂眄曰睎。」 《说文》睎条只给「海岱之閒」，未举郡县。"
+        },
+        {
+          "id": "donghan-jianghuai",
+          "kind": "unlocated",
+          "name": "江淮之间",
+          "original": "江淮之間",
+          "placeId": "江淮之间",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-4",
+            "shuowen-12",
+            "shuowen-14",
+            "shuowen-sibu-4",
+            "shuowen-sibu-12",
+            "shuowen-sibu-14"
+          ],
+          "basis": "《说文解字》瞯「戴目也。从目閒聲。江淮之間謂眄曰瞯。」；《说文解字》媞「諦也。一曰妍黠也。一曰江淮之閒謂母曰媞。从女是聲。」；《说文解字》錡「鉏䥏也。从金奇聲。江淮之閒謂釜曰錡。」 《说文》瞯、媞、錡三条只给「江淮之間／江淮之閒」，未举郡县。"
+        },
+        {
+          "id": "donghan-yizhou",
+          "kind": "site",
+          "name": "益州",
+          "original": "益州",
+          "placeId": "益州",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "城址级",
+          "sources": [
+            "shuowen-4",
+            "shuowen-sibu-4"
+          ],
+          "basis": "《说文解字》矔「目多精也。从目雚聲。益州謂瞋目曰矔。」 CHGIS V6 府州级点在 100—121 窗口内按名称精确命中唯一一条「益州」（SYS_ID=211050，TYPE_CH=州，BEG_YR=25，END_YR=185，PRES_LOC 今四川省广汉县北外乡），即益州刺史部治所（雒县）。另有一条子串命中「益州郡」（SYS_ID=80724，23—224，今云南省晋宁县治东北晋城镇）是南中郡，与刺史部无关，已剔除。",
+          "coordinates": [
+            30.994,
+            104.2862
+          ]
+        },
+        {
+          "id": "donghan-yiliang",
+          "kind": "site",
+          "name": "益梁",
+          "original": "益、梁",
+          "placeId": "益梁",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "城址级",
+          "sources": [
+            "shuowen-3",
+            "shuowen-sibu-3"
+          ],
+          "basis": "《说文解字》譎「權詐也。益、梁曰謬欺，天下曰譎。从言矞聲。」。同条「天下曰譎」的「天下」不是地域限定，未据此建记录，见 unverified。 「益、梁」为并称地域，候选沿用仓库 han-liangyi（梁益之间）示意多边形。",
+          "coordinates": [
+            30.994,
+            104.2862
+          ]
+        },
+        {
+          "id": "donghan-wuchu",
+          "kind": "site",
+          "name": "吴楚",
+          "original": "吳楚",
+          "placeId": "吴楚",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "县级",
+          "sources": [
+            "shuowen-4",
+            "shuowen-12",
+            "shuowen-sibu-4",
+            "shuowen-sibu-12"
+          ],
+          "basis": "《说文解字》眮「吳楚謂瞋目、顧視曰眮。从目同聲。」；《说文解字》娃「圜深目皃。或曰吳楚之閒謂好曰娃。从女圭聲。」 候选沿用仓库 weijin-wuchu（吴楚）示意多边形。",
+          "coordinates": [
+            31.3127,
+            120.6186
+          ]
+        },
+        {
+          "id": "donghan-wu",
+          "kind": "site",
+          "name": "吴",
+          "original": "吳",
+          "placeId": "吴",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "县级",
+          "sources": [
+            "shuowen-3",
+            "shuowen-sibu-3"
+          ],
+          "basis": "《说文解字》聿「所以書也。楚謂之聿，吳謂之不律，燕謂之弗。从𦘒一聲。」 CHGIS V6 县级点在 100—121 窗口内「吳」命中 2 条，剔除假阳性（吴房县，今河南遂平）后唯一命中吴县（SYS_ID=40404，BEG_YR=23，END_YR=590，PRES_LOC 今江苏苏州市区），与本条自述「《说文》「吳」指吴郡—会稽一带」相符。旁证：CHGIS 会稽郡 SYS_ID=32052（-222—128）治所点与吴县同点（31.3127, 120.6186），汉代会稽郡治吴县；吴郡 SYS_ID=32054（129—548）年代不覆盖 100—121。",
+          "coordinates": [
+            31.3127,
+            120.6186
+          ]
+        },
+        {
+          "id": "donghan-yan",
+          "kind": "unlocated",
+          "name": "燕",
+          "original": "燕",
+          "placeId": "燕",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-3",
+            "shuowen-sibu-3"
+          ],
+          "basis": "《说文解字》聿「所以書也。楚謂之聿，吳謂之不律，燕謂之弗。从𦘒一聲。」；《说文解字》訦「燕、代、東齊謂信訦。从言冘聲。」 《说文》聿、訦两条的「燕」是幽州地域旧称。"
+        },
+        {
+          "id": "donghan-dai",
+          "kind": "site",
+          "name": "代",
+          "original": "代",
+          "placeId": "代",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "城址级",
+          "sources": [
+            "shuowen-3",
+            "shuowen-sibu-3"
+          ],
+          "basis": "《说文解字》訦「燕、代、東齊謂信訦。从言冘聲。」 《说文》訦条「燕、代、東齊謂信訦」只给「代」这一地域词。",
+          "coordinates": [
+            40.3538,
+            113.7524
+          ]
+        },
+        {
+          "id": "donghan-dongqi",
+          "kind": "unlocated",
+          "name": "东齐",
+          "original": "東齊",
+          "placeId": "东齐",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-3",
+            "shuowen-sibu-3"
+          ],
+          "basis": "《说文解字》訦「燕、代、東齊謂信訦。从言冘聲。」 《说文》訦条「燕、代、東齊」并举，未举郡县。"
+        },
+        {
+          "id": "donghan-qilu",
+          "kind": "contact",
+          "name": "齐鲁",
+          "original": "齊魯",
+          "date": "东汉（许慎《说文解字》100—121／刘熙《释名》约150—220）",
+          "precision": "跨地域示意",
+          "sources": [
+            "shuowen-6",
+            "shiming-1",
+            "shiming-5",
+            "shuowen-sibu-6"
+          ],
+          "basis": "《说文解字》榱「秦名爲屋椽，周謂之榱，齊魯謂之桷。从木衰聲。」；《释名》枉矢「枉矢，齊魯謂光景為枉矢，言其光行若射矢之所至也。亦言其氣枉暴有所災害也。」；《释名》欋「四達曰衢；齊、魯謂四齒杷為欋；欋杷地，則有四處，此道似之也。」；《释名》逵「九達曰逵；齊、魯謂道多為逵，此形然也。」；《释名》楹「楹，亭也。亭亭然孤立，旁無所依也。齊魯讀曰輕；輕，勝也。孤立獨處能勝任上重也。」；《释名》庫「庫，舍也，物所在之舍也。故齊魯謂庫曰舍也。」 候选沿用仓库 han-qilu（齐鲁之间）示意多边形。",
+          "direction": "鲁国（治鲁县，曲阜） ↔ 齐国（治临淄）；原文「齊魯謂之桷」「齊、魯謂道多為逵」，未定单向",
+          "coordinates": [
+            [
+              35.5975,
+              116.9861
+            ],
+            [
+              36.8512,
+              118.3446
+            ]
+          ]
+        },
+        {
+          "id": "donghan-qi",
+          "kind": "site",
+          "name": "齐",
+          "original": "齊",
+          "placeId": "齐",
+          "date": "东汉（许慎《说文解字》100—121／刘熙《释名》约150—220）",
+          "precision": "城址级",
+          "sources": [
+            "shuowen-6",
+            "shuowen-9",
+            "shuowen-3",
+            "shuowen-2",
+            "shuowen-11",
+            "shiming-4",
+            "shiming-5",
+            "shiming-7",
+            "shiming-8",
+            "shuowen-sibu-6",
+            "shuowen-sibu-9",
+            "shuowen-sibu-3",
+            "shuowen-sibu-2",
+            "shuowen-sibu-11"
+          ],
+          "basis": "《说文解字》楣「秦名屋𣝼聯也。齊謂之檐，楚謂之梠。从木眉聲。」；《说文解字》厃「仰也。从人在厂上。一曰屋梠也，秦謂之桷，齊謂之厃。」；《说文解字》訏「詭譌也。从言于聲。一曰訏，𧪰。齊、楚謂信曰訏。」；《说文解字》䢐「往也。从辵且聲。䢐，齊語。」；《说文解字》㭒「臿也。从木㠯聲。一曰徙土輂，齊人語也。」；《说文解字》霄「雨䨘爲霄。从雨肖聲。齊語也。」；《说文解字》欘「斫也，齊謂之鎡錤。一曰斤柄，性自曲者。从木屬聲。」；《释名》豉「豉，嗜也。五味調和，須之而成，乃可甘嗜也。故齊人謂豉聲如嗜也。」；《释名》繐「繐，齊人謂涼謂惠，言服之輕細涼惠也。」；《释名》簂「簂，恢也，恢廓覆髮上也。魯人曰頍；頍，傾也，著之傾近前也。齊人曰幌，飾形貌也。」；《释名》綃頭「綃頭，綃，鈔也，鈔髮使上從也。或曰陌頭，言其從後橫陌而前也。齊人謂之㡋，言㡋歛髮使上從也。」（此条「㡋」字在维基文库点校本该页缺字、作「?」占位，未能逐字核对，待 ctext 影印本 https://ctext.org/shi-ming/zhs 复核）；《释名》韠「韠，蔽也，所以蔽膝前也，婦人蔽膝亦如之。齊人謂之巨巾。」；《释名》袍「袍，丈夫著下至跗者也。袍，苞也；苞，內衣也。婦人以絳作衣裳，上下連，四起施緣。亦曰袍，義亦然也。齊人謂如衫而小袖曰侯頭，侯頭猶言解瀆，臂直通之言也。」；《释名》屝「齊人謂韋屨曰屝；屝，皮也，以皮作之不借言賤易有宜各自蓄之不假借人也。」；《释名》搏腊「齊人云搏腊搏腊猶把作麤貌也。」；《释名》鋤「鋤助也去穢助苗長也齊人謂其柄曰橿橿然正直也頭曰鶴似鶴頭也」；《释名》矢「矢指也言其有所指向迅疾也又謂之箭箭進也其本曰足失形似木木以下爲本本以根爲足也又謂之鏑鏑敵也可以禦敵也齊人謂之鏃鏃族也言其所中皆族滅也關西曰釭釭鉸也言有交刃也其體曰幹言梃幹也其旁曰羽如鳥羽也鳥須羽而飛矢須羽而前也齊人曰衞」；《释名》車枕「齊人謂車枕以前曰縮言局縮也」；《释名》翣「翣齊人謂扇爲翣此似之也象翣扇爲清涼也」。「欘」条为本次自魏晋方向转交而来的东汉材料（原 weijin-guopu-qi），见 transfers。 《说文》楣、厃、訏、䢐、㭒、霄、欘七条与《释名》豉、繐、簂、綃頭、韠、袍、屝、搏腊、鋤、矢、車枕、翣十二条均作「齊人／齊語／齊、楚」。",
+          "coordinates": [
+            36.8512,
+            118.3446
+          ]
+        },
+        {
+          "id": "donghan-shu",
+          "kind": "site",
+          "name": "蜀",
+          "original": "蜀",
+          "placeId": "蜀",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "城址级",
+          "sources": [
+            "shuowen-12",
+            "shuowen-sibu-12"
+          ],
+          "basis": "《说文解字》姐「蜀謂母曰姐，淮南謂之社。从女且聲。」 CHGIS V6 府州级点在 100—121 窗口内「蜀」唯一命中蜀郡（SYS_ID=211047，BEG_YR=36，END_YR=288，PRES_LOC 今四川省成都市），与本条自述「《说文》「蜀」指蜀郡（成都一带）」相符；另一条蜀郡 SYS_ID=211046（-316—24）年代不覆盖窗口，蜀郡属国 SYS_ID=211135（122—167）亦不覆盖。",
+          "coordinates": [
+            30.6659,
+            104.0755
+          ]
+        },
+        {
+          "id": "donghan-huainan",
+          "kind": "unlocated",
+          "name": "淮南",
+          "original": "淮南",
+          "placeId": "淮南",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-12",
+            "shuowen-sibu-12"
+          ],
+          "basis": "《说文解字》姐「蜀謂母曰姐，淮南謂之社。从女且聲。」 《说文》姐条「蜀謂母曰姐，淮南謂之社」只给「淮南」这一地域词。"
+        },
+        {
+          "id": "donghan-chenchu",
+          "kind": "site",
+          "name": "陈楚之间",
+          "original": "陳楚之閒",
+          "placeId": "陈楚之间",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "城址级",
+          "sources": [
+            "shuowen-5",
+            "shuowen-10",
+            "shuowen-sibu-5",
+            "shuowen-sibu-10"
+          ],
+          "basis": "《说文解字》餥「𩝍也。从食非聲。陳楚之閒相謁食麥飯曰餥。」；《说文解字》悼「懼也。陳楚謂懼曰悼。从心卓聲。」 候选沿用仓库 han-chen（陈魏宋楚之间）示意多边形。",
+          "coordinates": [
+            33.7503,
+            114.8859
+          ]
+        },
+        {
+          "id": "donghan-chuying",
+          "kind": "site",
+          "name": "楚颍之间",
+          "original": "楚潁之閒",
+          "placeId": "楚颍之间",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "城址级",
+          "sources": [
+            "shuowen-10",
+            "shuowen-sibu-10"
+          ],
+          "basis": "《说文解字》𢟤「楚潁之閒謂憂曰𢟤。从心𠩺聲。」 《说文》𢟤条只给「楚潁之閒」。",
+          "coordinates": [
+            34.1615,
+            113.4667
+          ]
+        },
+        {
+          "id": "donghan-hanzheng",
+          "kind": "region",
+          "name": "韩郑",
+          "original": "韓鄭",
+          "placeId": "韩郑",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "跨地域示意",
+          "sources": [
+            "shuowen-10",
+            "shuowen-sibu-10"
+          ],
+          "basis": "《说文解字》憮「愛也。韓鄭曰憮。一曰不動。从心無聲。」 《说文》憮条「韓鄭曰憮」。",
+          "coordinates": [
+            [
+              34.1615,
+              113.4667
+            ],
+            [
+              34.8744,
+              113.5344
+            ],
+            [
+              34.3973,
+              113.7191
+            ]
+          ]
+        },
+        {
+          "id": "donghan-heshuo",
+          "kind": "unlocated",
+          "name": "河朔",
+          "original": "河朔",
+          "placeId": "河朔",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-11",
+            "shuowen-sibu-11"
+          ],
+          "basis": "《说文解字》涾「涫溢也。今河朔方言謂沸溢爲涾。从水沓聲。」 《说文》涾条「今河朔方言謂沸溢爲涾」。"
+        },
+        {
+          "id": "donghan-songlu",
+          "kind": "site",
+          "name": "宋鲁",
+          "original": "宋魯",
+          "placeId": "宋鲁",
+          "date": "东汉（许慎《说文解字》100—121／刘熙《释名》约150—220）",
+          "precision": "县级",
+          "sources": [
+            "shuowen-2",
+            "shiming-4",
+            "shuowen-sibu-2"
+          ],
+          "basis": "《说文解字》適「之也。从辵啻聲。適，宋魯語。」；《释名》醢「醢，海也，冥也，封塗使密冥乃成也。醢多汁者曰醯；醯，瀋也。宋魯人皆謂汁為瀋。」 候选沿用仓库 han-songlu（宋鲁之间）示意多边形。",
+          "coordinates": [
+            35.5975,
+            116.9861
+          ]
+        },
+        {
+          "id": "donghan-chensong",
+          "kind": "contact",
+          "name": "陈宋",
+          "original": "陳、宋",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "跨地域示意",
+          "sources": [
+            "shuowen-12",
+            "shuowen-sibu-12"
+          ],
+          "basis": "《说文解字》拓「拾也。陳、宋語。从手石聲。」 《说文》拓条「拾也。陳、宋語」。",
+          "direction": "陈国（治陈县，淮阳） ↔ 梁国故治睢阳（宋）；原文「陳、宋語」，未定单向",
+          "coordinates": [
+            [
+              33.7503,
+              114.8859
+            ],
+            [
+              34.4477,
+              115.6461
+            ]
+          ]
+        },
+        {
+          "id": "donghan-qingxu",
+          "kind": "unlocated",
+          "name": "青徐",
+          "original": "青徐",
+          "placeId": "青徐",
+          "date": "东汉末（刘熙《释名》）",
+          "precision": "范围待考",
+          "sources": [
+            "shiming-1",
+            "shiming-3",
+            "shiming-4",
+            "shiming-2",
+            "shiming-5",
+            "shiming-8"
+          ],
+          "basis": "《释名》天「天，豫司兗冀以舌腹言之。天，顯也，在上高顯也。青徐以舌頭言之。天，坦也，坦然高而遠也。」；《释名》風「風，兗豫司冀橫口合脣言之。風，汜也，其氣博汜而動物也。青徐言風，踧口開脣推氣言之。風，放也，氣放散也。」；《释名》女「女，如也，婦人外成如人也。故三從之義，少如父教，嫁如夫命，老如子言，青徐州曰：娪；娪，忤也。」；《释名》兄「兄，荒也；荒，大也。故青徐人謂兄為荒也。」；《释名》長婦「青徐人謂長婦曰稙長，禾苖先生者曰稙取名於此也。荊豫人謂長婦曰熟；熟，祝也，祝始也。」；《释名》厚「厚，後也，有終後也，故青徐人言厚曰後也。」；《释名》事「事，偉也；偉，立也，凡所立之功也。故青徐人言立曰偉也。」；《释名》䑍「䑍，在頤纓理之中也。青徐謂之脰。物投其中，受而下之也。又謂之嗌。氣所流通，阨要之處也。」；《释名》籬「籬，離也，以柴竹作之䟽離離也。青徐曰椐，椐，居也，居於中也。」；《释名》癬「癬徙也浸淫移徙處自廣也故青徐謂癬爲徙也」 《释名》天、風、女、兄、長婦、厚、事、䑍、籬、癬十条均作「青徐」。"
+        },
+        {
+          "id": "donghan-yusijiyi",
+          "kind": "unlocated",
+          "name": "豫司兗冀",
+          "original": "豫司兗冀／兗豫司冀",
+          "placeId": "豫司兗冀",
+          "date": "东汉末（刘熙《释名》）",
+          "precision": "范围待考",
+          "sources": [
+            "shiming-1"
+          ],
+          "basis": "《释名》天「天，豫司兗冀以舌腹言之。天，顯也，在上高顯也。青徐以舌頭言之。天，坦也，坦然高而遠也。」；《释名》風「風，兗豫司冀橫口合脣言之。風，汜也，其氣博汜而動物也。青徐言風，踧口開脣推氣言之。風，放也，氣放散也。」。这两条是《释名》里唯一以发音部位（舌腹／舌头、横口合脣／踧口开脣）区分地域的记录，是东汉最直接的语音地理证据。 《释名》天、風两条以发音部位区分地域，是东汉最直接的语音地理证据。"
+        },
+        {
+          "id": "donghan-yanzhou",
+          "kind": "unlocated",
+          "name": "兗州",
+          "original": "兗州",
+          "placeId": "兗州",
+          "date": "东汉末（刘熙《释名》）",
+          "precision": "范围待考",
+          "sources": [
+            "shiming-1"
+          ],
+          "basis": "《释名》澤「水泆出所為澤曰掌，水停處如手掌中也。今兗州人謂澤曰掌也。」 《释名》澤条「今兗州人謂澤曰掌也」。"
+        },
+        {
+          "id": "donghan-yanyu",
+          "kind": "unlocated",
+          "name": "兗豫",
+          "original": "兗豫",
+          "placeId": "兗豫",
+          "date": "东汉末（刘熙《释名》）",
+          "precision": "范围待考",
+          "sources": [
+            "shiming-4"
+          ],
+          "basis": "《释名》溏浹「兗豫曰溏浹，就形名之也。」 《释名》溏浹条「兗豫曰溏浹」。"
+        },
+        {
+          "id": "donghan-yanji",
+          "kind": "unlocated",
+          "name": "兗冀",
+          "original": "兗冀",
+          "placeId": "兗冀",
+          "date": "东汉末（刘熙《释名》）",
+          "precision": "范围待考",
+          "sources": [
+            "shiming-7"
+          ],
+          "basis": "《释名》歌「人聲曰歌歌柯也所歌之言是其質也以聲吟詠有上下如草木之有柯葉也故兗冀言歌聲如柯也」；《释名》車枕「齊人謂車枕以前曰縮言局縮也兗冀曰育御者坐中執御育育然也」。「故兗冀言歌聲如柯也」是《释名》第三条以语音区分地域的记录（另两条为释天的「天」「風」）。 《释名》歌、車枕两条作「兗冀」。"
+        },
+        {
+          "id": "donghan-youzhou",
+          "kind": "unlocated",
+          "name": "幽州",
+          "original": "幽州",
+          "placeId": "幽州",
+          "date": "东汉末（刘熙《释名》）",
+          "precision": "范围待考",
+          "sources": [
+            "shiming-2"
+          ],
+          "basis": "《释名》額「額，鄂也，有垠鄂也，故幽州人則謂之鄂也。」 《释名》額条「故幽州人則謂之鄂也」。"
+        },
+        {
+          "id": "donghan-jizhou",
+          "kind": "unlocated",
+          "name": "冀州",
+          "original": "冀州",
+          "placeId": "冀州",
+          "date": "东汉末（刘熙《释名》）",
+          "precision": "范围待考",
+          "sources": [
+            "shiming-5"
+          ],
+          "basis": "《释名》留幕「留幕，冀州所名，大褶下至膝者也。留，牢也；幕，絡也。言牢絡在衣表也。」 《释名》留幕条「留幕，冀州所名」。"
+        },
+        {
+          "id": "donghan-bingji",
+          "kind": "site",
+          "name": "并冀",
+          "original": "并冀",
+          "placeId": "并冀",
+          "date": "东汉末（刘熙《释名》）",
+          "precision": "城址级",
+          "sources": [
+            "shiming-5"
+          ],
+          "basis": "《释名》廡「大屋曰廡；廡，幠也。幠覆也并冀人謂之庌；庌，正也。屋之正大者也。」 《释名》廡条「并冀人謂之庌」。",
+          "coordinates": [
+            37.7396,
+            112.4888
+          ]
+        },
+        {
+          "id": "donghan-jingzhou",
+          "kind": "unlocated",
+          "name": "荆州",
+          "original": "荊州",
+          "placeId": "荆州",
+          "date": "东汉末（刘熙《释名》）",
+          "precision": "范围待考",
+          "sources": [
+            "shiming-5"
+          ],
+          "basis": "《释名》䙱「䙱，屬也，衣裳上下相連屬也。荊州謂禪衣曰布䙱，亦是襜襦，言其襜襜宏俗也。」；《释名》搏腊「齊人云搏腊搏腊猶把作麤貌也。荊州人曰麤麻韋草皆同名也。」 《释名》䙱、搏腊两条作「荊州」。"
+        },
+        {
+          "id": "donghan-lu",
+          "kind": "site",
+          "name": "鲁",
+          "original": "魯",
+          "placeId": "鲁",
+          "date": "东汉末（刘熙《释名》）",
+          "precision": "县级",
+          "sources": [
+            "shiming-4"
+          ],
+          "basis": "《释名》簂「簂，恢也，恢廓覆髮上也。魯人曰頍；頍，傾也，著之傾近前也。齊人曰幌，飾形貌也。」 CHGIS V6 县级点在 150—220 窗口内「魯」命中 2 条，剔除假阳性（鲁阳县，今河南鲁山）后唯一命中鲁县（SYS_ID=45180，BEG_YR=-182，END_YR=582，PRES_LOC 今山东曲阜市），与本条自述「「魯」为鲁国（曲阜一带）」相符。CHGIS 全库无「鲁国」条目，鲁县即汉鲁国治所。",
+          "coordinates": [
+            35.5975,
+            116.9861
+          ]
+        },
+        {
+          "id": "donghan-yiluo",
+          "kind": "unlocated",
+          "name": "伊洛而南",
+          "original": "伊洛而南",
+          "placeId": "伊洛而南",
+          "date": "东汉（许慎《说文解字》100—121／刘熙《释名》约150—220）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-4",
+            "shiming-5",
+            "shuowen-sibu-4"
+          ],
+          "basis": "《说文解字》雉「有十四種：盧諸雉，喬雉，鳪雉，鷩雉，秩秩海雉，翟山雉，翰雉，卓雉，伊洛而南曰翬，江淮而南曰搖，南方曰𢏚，東方曰甾，北方曰稀，西方曰蹲。从隹矢聲。」；《释名》褘衣「王后之上服曰褘衣，畫翬雉之文於衣也。伊洛而南，雉青質五色備曰翬。」 《说文》雉条「伊洛而南曰翬」与《释名》褘衣条「伊洛而南，雉青質五色備曰翬」。"
+        },
+        {
+          "id": "donghan-jianghuainan",
+          "kind": "unlocated",
+          "name": "江淮而南",
+          "original": "江淮而南",
+          "placeId": "江淮而南",
+          "date": "东汉（许慎《说文解字》100—121／刘熙《释名》约150—220）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-4",
+            "shiming-5",
+            "shuowen-sibu-4"
+          ],
+          "basis": "《说文解字》雉「有十四種：盧諸雉，喬雉，鳪雉，鷩雉，秩秩海雉，翟山雉，翰雉，卓雉，伊洛而南曰翬，江淮而南曰搖，南方曰𢏚，東方曰甾，北方曰稀，西方曰蹲。从隹矢聲。」；《释名》褘衣「鷂翬，畫鷂雉之文於衣也。江淮而南，雉素質五朵皆備成章曰鷂。」 《说文》雉条「江淮而南曰搖」与《释名》鷂翬条。"
+        },
+        {
+          "id": "donghan-nanfang",
+          "kind": "unlocated",
+          "name": "南方",
+          "original": "南方",
+          "placeId": "南方",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-4",
+            "shuowen-sibu-4"
+          ],
+          "basis": "《说文解字》雉「有十四種：盧諸雉，喬雉，鳪雉，鷩雉，秩秩海雉，翟山雉，翰雉，卓雉，伊洛而南曰翬，江淮而南曰搖，南方曰𢏚，東方曰甾，北方曰稀，西方曰蹲。从隹矢聲。」。《说文》雉条是全书唯一一条同时并举六个方位异名的条目，与释名卷五释衣服「褘衣／鷂翬」条可对读。 《说文》雉条「有十四種：盧諸雉，喬雉，鳪雉，鷩雉，秩秩海雉，翟山雉，翰雉，卓雉，伊洛而南曰翬，江淮而南曰搖，南方曰𢏚，東方曰甾，北方曰稀，西方曰蹲」是全书唯一一条同时并举六个方位异名的条目。 CHGIS V6 在 100—121 窗口内「南方」0 命中。按口径 3（宽泛地域指称改 unlocated、保留文字证据、不画几何）改判 kind=unlocated，不写 coordinates。"
+        },
+        {
+          "id": "donghan-dongfang",
+          "kind": "unlocated",
+          "name": "东方",
+          "original": "東方",
+          "placeId": "东方",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-4",
+            "shuowen-sibu-4"
+          ],
+          "basis": "《说文解字》雉「有十四種：盧諸雉，喬雉，鳪雉，鷩雉，秩秩海雉，翟山雉，翰雉，卓雉，伊洛而南曰翬，江淮而南曰搖，南方曰𢏚，東方曰甾，北方曰稀，西方曰蹲。从隹矢聲。」。《说文》雉条是全书唯一一条同时并举六个方位异名的条目，与释名卷五释衣服「褘衣／鷂翬」条可对读。 《说文》雉条「有十四種：盧諸雉，喬雉，鳪雉，鷩雉，秩秩海雉，翟山雉，翰雉，卓雉，伊洛而南曰翬，江淮而南曰搖，南方曰𢏚，東方曰甾，北方曰稀，西方曰蹲」是全书唯一一条同时并举六个方位异名的条目。 CHGIS V6 在 100—121 窗口内「東方」0 命中。按口径 3 改判 kind=unlocated，不写 coordinates。"
+        },
+        {
+          "id": "donghan-beifang",
+          "kind": "unlocated",
+          "name": "北方",
+          "original": "北方",
+          "placeId": "北方",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-4",
+            "shuowen-sibu-4"
+          ],
+          "basis": "《说文解字》雉「有十四種：盧諸雉，喬雉，鳪雉，鷩雉，秩秩海雉，翟山雉，翰雉，卓雉，伊洛而南曰翬，江淮而南曰搖，南方曰𢏚，東方曰甾，北方曰稀，西方曰蹲。从隹矢聲。」。《说文》雉条是全书唯一一条同时并举六个方位异名的条目，与释名卷五释衣服「褘衣／鷂翬」条可对读。 《说文》雉条「有十四種：盧諸雉，喬雉，鳪雉，鷩雉，秩秩海雉，翟山雉，翰雉，卓雉，伊洛而南曰翬，江淮而南曰搖，南方曰𢏚，東方曰甾，北方曰稀，西方曰蹲」是全书唯一一条同时并举六个方位异名的条目。 CHGIS V6 在 100—121 窗口内「北方」0 命中。按口径 3 改判 kind=unlocated，不写 coordinates。"
+        },
+        {
+          "id": "donghan-xifang",
+          "kind": "unlocated",
+          "name": "西方",
+          "original": "西方",
+          "placeId": "西方",
+          "date": "东汉（许慎《说文解字》）",
+          "precision": "范围待考",
+          "sources": [
+            "shuowen-4",
+            "shuowen-sibu-4"
+          ],
+          "basis": "《说文解字》雉「有十四種：盧諸雉，喬雉，鳪雉，鷩雉，秩秩海雉，翟山雉，翰雉，卓雉，伊洛而南曰翬，江淮而南曰搖，南方曰𢏚，東方曰甾，北方曰稀，西方曰蹲。从隹矢聲。」。《说文》雉条是全书唯一一条同时并举六个方位异名的条目，与释名卷五释衣服「褘衣／鷂翬」条可对读。 《说文》雉条「有十四種：盧諸雉，喬雉，鳪雉，鷩雉，秩秩海雉，翟山雉，翰雉，卓雉，伊洛而南曰翬，江淮而南曰搖，南方曰𢏚，東方曰甾，北方曰稀，西方曰蹲」是全书唯一一条同时并举六个方位异名的条目。 CHGIS V6 在 100—121 窗口内「西方」0 命中。按口径 3 改判 kind=unlocated，不写 coordinates。"
+        },
+        {
+          "id": "donghan-jiangnan",
+          "kind": "unlocated",
+          "name": "江南",
+          "original": "江南",
+          "placeId": "江南",
+          "date": "东汉末（刘熙《释名》）",
+          "precision": "范围待考",
+          "sources": [
+            "shiming-7"
+          ],
+          "basis": "《释名》𦩍「三百斛曰𦩍𦩍貂也貂短也江南所名短而廣安不傾危者也」 《释名》𦩍条「三百斛曰𦩍，𦩍貂也，貂短也，江南所名短而廣安不傾危者也」。CHGIS V6 在 150—220 窗口内「江南」0 命中（子串检索亦为 0）。「江南」属口径 3 点名的宽泛地域指称，改判 kind=unlocated，保留文字证据，不画几何。"
+        },
+        {
+          "id": "donghan-yangyuyidong",
+          "kind": "unlocated",
+          "name": "扬豫以东",
+          "original": "揚豫以東",
+          "placeId": "扬豫以东",
+          "date": "东汉末（刘熙《释名》）",
+          "precision": "范围待考",
+          "sources": [
+            "shiming-8"
+          ],
+          "basis": "《释名》吐「吐瀉也故揚豫以東謂瀉爲吐也」 《释名》吐条「故揚豫以東謂瀉爲吐也」。"
         }
       ]
     },
@@ -3195,6 +4407,1296 @@ window.ATLAS_DATA = {
             "songshu-35"
           ],
           "basis": "《宋书·州郡志一》南徐州条「徐、兗二州或治江北，江北又僑立幽、冀、青、并四州」。江北侨州的具体治所与辖境随时间屡迁，原文未指明，故保留原称、不画界。"
+        },
+        {
+          "id": "weijin-gujin-xijing",
+          "kind": "site",
+          "name": "西京",
+          "original": "今西京謂之交午",
+          "placeId": "洛阳",
+          "date": "三世纪末（西晋，崔豹）",
+          "precision": "县级",
+          "sources": [
+            "gujin-xia"
+          ],
+          "basis": "《古今注》卷下「问答释义第八」记当时西京（洛阳）对「交午」的称呼，「今」字表明是崔豹本人的当代记录。可与既有 weijin-luoxia（颜之推「洛下」）形成魏晋与南北朝两层洛阳语音/词汇证据。",
+          "coordinates": [
+            34.7316,
+            112.5963
+          ]
+        },
+        {
+          "id": "weijin-gujin-yanzhi-contact",
+          "kind": "contact",
+          "name": "燕支与红蓝",
+          "original": "出西方土人以染名為燕支中國人謂之紅藍",
+          "date": "三世纪末（西晋，崔豹）",
+          "precision": "跨地域示意",
+          "sources": [
+            "gujin-xia"
+          ],
+          "basis": "《古今注》卷下「草木第六」记染草「燕支」出自西方（河西），土人名之为燕支，中国人则称「红蓝」。这是西域词形与中原词形在同一物上的对立，直接对应「接触」类记录，且填补了魏晋时期完全没有 contact 类的空白。",
+          "direction": "西方（河西）词形「燕支」与中原词形「红蓝」并存，未定单向",
+          "coordinates": [
+            [
+              37.9267,
+              102.6324
+            ],
+            [
+              34.7316,
+              112.5963
+            ]
+          ]
+        },
+        {
+          "id": "weijin-sanguozhi-zhouhu",
+          "kind": "unlocated",
+          "name": "州胡言语不与韩同",
+          "original": "言語不與韓同",
+          "placeId": "州胡",
+          "date": "三世纪中后期（陈寿《三国志》）",
+          "precision": "范围待考",
+          "sources": [
+            "sanguozhi-30"
+          ],
+          "basis": "《三国志·魏书·乌丸鲜卑东夷传》记州胡「其人差短小，言语不与韩同，皆髡头如鲜卑」，是朝鲜半岛西岸族群的语言接触记录。州胡地望学界有争议（多指今黄海道或全罗道沿海），故 precision 标为「位置待考」。"
+        },
+        {
+          "id": "weijin-luji-qin-qilu",
+          "kind": "contact",
+          "name": "秦国与齐鲁「蕨／鼈」",
+          "original": "秦國謂之蕨，齊魯謂之鼈",
+          "date": "三世纪（西晋，陆机《毛诗义疏》）",
+          "precision": "跨地域示意",
+          "sources": [
+            "qmss-10"
+          ],
+          "basis": "陆机《毛诗义疏》以「蕨／鼈」对立区分秦国与齐鲁，是一条东西向的词形分界，比《方言》「自关而西／自关而东」的分法更具体到物名。",
+          "direction": "秦国（关中，京兆尹治长安） ↔ 齐鲁（临淄）；原文「秦國謂之蕨，齊魯謂之鼈」，未定单向",
+          "coordinates": [
+            [
+              34.318,
+              108.9372
+            ],
+            [
+              36.864,
+              118.3704
+            ]
+          ]
+        },
+        {
+          "id": "weijin-luji-hedong-guannei",
+          "kind": "region",
+          "name": "河东关内与幽兖「葍／燕葍」",
+          "original": "河東、關內謂之「葍」，幽、兗謂之「燕葍」",
+          "placeId": "河东、关内、幽、兖",
+          "date": "三世纪（西晋，陆机《毛诗义疏》）",
+          "precision": "跨地域示意",
+          "sources": [
+            "qmss-10"
+          ],
+          "basis": "陆机《毛诗义疏》以「葍／燕葍」区分河东、关内与幽、兖，是一条横跨四个大区的词形分界，同时覆盖了《方言》系统的「自关而西」与「幽兖」两个旧区，可直接与既有 han-qinjin、han-qingyou 记录对照。",
+          "coordinates": [
+            [
+              35.1802,
+              111.1604
+            ],
+            [
+              34.318,
+              108.9372
+            ],
+            [
+              39.9197,
+              116.3498
+            ],
+            [
+              35.6365,
+              115.7262
+            ]
+          ]
+        },
+        {
+          "id": "weijin-luji-yanzhou-qiaopei",
+          "kind": "region",
+          "name": "兖州与谯沛「莱蒸／莱」",
+          "original": "今兗州人蒸以為茹，謂之「萊蒸」。譙、沛人謂雞蘇為萊",
+          "placeId": "兖州、谯、沛",
+          "date": "三世纪（西晋，陆机《毛诗义疏》）",
+          "precision": "跨地域示意",
+          "sources": [
+            "qmss-10"
+          ],
+          "basis": "陆机《毛诗义疏》记兖州人称「莱蒸」、谯沛人称鸡苏为「莱」，并指出「此二草异而名同名」，是魏晋时期少见的同名异物辨析记录，对词形地理与物名混淆都有价值。",
+          "coordinates": [
+            [
+              35.6365,
+              115.7262
+            ],
+            [
+              33.8793,
+              115.7709
+            ],
+            [
+              34.738,
+              116.9269
+            ]
+          ]
+        },
+        {
+          "id": "weijin-luji-you-yang",
+          "kind": "contact",
+          "name": "幽扬「蓫／蓨」",
+          "original": "幽、揚謂之「蓫」，一名「蓨」",
+          "date": "三世纪（西晋，陆机《毛诗义疏》）",
+          "precision": "跨地域示意",
+          "sources": [
+            "qmss-10"
+          ],
+          "basis": "陆机《毛诗义疏》记羊蹄在幽、扬两地的共同异名「蓫」，是一条南北两端共享同一词形的记录，与「幽兖／河东关内」的对立形成对照，可用于检验魏晋时期南北词形是否已出现分化。",
+          "direction": "幽州（治蓟，燕国） ↔ 扬州（治建邺）；原文「幽、揚謂之「蓫」，一名「蓨」」，未定单向",
+          "coordinates": [
+            [
+              39.9197,
+              116.3498
+            ],
+            [
+              32.0526,
+              118.769
+            ]
+          ]
+        },
+        {
+          "id": "weijin-luji-jingyang",
+          "kind": "contact",
+          "name": "荆扬人食藻",
+          "original": "荊揚人饑荒以當穀食",
+          "date": "三世纪（西晋，陆机《毛诗义疏》）",
+          "precision": "跨地域示意",
+          "sources": [
+            "qmss-10"
+          ],
+          "basis": "陆机《毛诗义疏》记荆、扬人以水藻充饥，反映的是地域饮食习俗而非词形，属民俗地理而非严格意义的方言地理，列入以便与同卷的词形条目对照，但优先级低。",
+          "direction": "荆州（治江陵） ↔ 扬州（治建邺）；原文「荊揚人饑荒以當穀食」，未定单向",
+          "coordinates": [
+            [
+              30.3504,
+              112.1908
+            ],
+            [
+              32.0526,
+              118.769
+            ]
+          ]
+        },
+        {
+          "id": "nanbei-shishuo-luoxia",
+          "kind": "site",
+          "name": "洛下书生咏与鼻疾浊音",
+          "original": "安能作洛下書生詠，而少有鼻疾，語音濁",
+          "placeId": "洛阳",
+          "date": "五世纪中期（刘孝标注引《宋明帝文章志》）",
+          "precision": "县级",
+          "sources": [
+            "shishuo-yaliang"
+          ],
+          "basis": "《世说新语·雅量》刘孝标注引《宋明帝文章志》记谢安「安能作洛下书生咏，而少有鼻疾，语音浊」，把「洛下书生咏」的音调特征与「语音浊」直接关联，是南北朝时期少见的对洛阳语音性质的描写性记录。可与既有 weijin-luoxia（颜之推「洛下」）互补。",
+          "coordinates": [
+            34.7316,
+            112.5963
+          ]
+        },
+        {
+          "id": "weijin-huayang-jianning",
+          "kind": "site",
+          "name": "建宁「屯下」",
+          "original": "南人謂之「屯下」",
+          "placeId": "建宁郡、南中",
+          "date": "四世纪后期（常璩《华阳国志》，东晋）",
+          "precision": "城址级",
+          "sources": [
+            "huayang-4"
+          ],
+          "basis": "《华阳国志·南中志》记建宁郡治「故庲降都督屯也，南人谓之屯下」。常璩为东晋蜀郡人，此书是魏晋南北朝时期唯一系统记述西南的方志，填补了现有记录完全空缺的西南方向。注意《华阳国志》成书于东晋，按 ADR 0005 归入魏晋更合适；此处仍按引句所述地域单列，导入时请按 date 归一化结果决定归属。",
+          "coordinates": [
+            25.5311,
+            103.7324
+          ]
+        },
+        {
+          "id": "weijin-huayang-wudi",
+          "kind": "site",
+          "name": "蜀人谓「五」为「氐」",
+          "original": "故蜀人謂之作「五」〔氐〕",
+          "placeId": "蜀",
+          "date": "四世纪后期（常璩《华阳国志》，东晋）",
+          "precision": "县级",
+          "sources": [
+            "huayang-3"
+          ],
+          "basis": "《华阳国志·蜀志》记蜀人数词「五」的读音作「氐」，是巴蜀方言音变的直接记录，与《广韵》系统的「五」读音形成对照。原文字形有校勘符号「〔氐〕」，引用时须保留并说明。",
+          "coordinates": [
+            30.6504,
+            104.078
+          ]
+        },
+        {
+          "id": "nanbei-shuijing-shiqi",
+          "kind": "site",
+          "name": "酒泉延寿「石漆」",
+          "original": "彼方人謂之石漆",
+          "placeId": "酒泉郡延寿县",
+          "date": "六世纪前期（郦道元《水经注》，北魏）",
+          "precision": "县级",
+          "sources": [
+            "shuijing-3"
+          ],
+          "basis": "《水经注》卷三记酒泉延寿县南的石油「彼方人谓之石漆」，是北魏时期河西走廊的地域词形记录，补上现有南北朝记录（颜之推、宋书、魏书）完全没有的西北方向。",
+          "coordinates": [
+            39.7216,
+            97.6886
+          ]
+        },
+        {
+          "id": "nanbei-shuijing-duliang",
+          "kind": "site",
+          "name": "零陵「都梁」",
+          "original": "俗謂蘭爲都梁",
+          "placeId": "零陵郡",
+          "date": "六世纪前期（郦道元《水经注》，北魏）",
+          "precision": "城址级",
+          "sources": [
+            "shuijing-38"
+          ],
+          "basis": "《水经注》卷三十八记「俗谓兰为都梁」，以「俗谓」标示零陵一带的口语词形。《水经注》全书中大量「俗谓之」「土人谓」条目，是南北朝时期体量最大的地名与物名口语记录来源，本条为其湘水流域的一例。",
+          "coordinates": [
+            26.2103,
+            111.6126
+          ]
+        },
+        {
+          "id": "nanbei-luoyang-wurenfang",
+          "kind": "migration",
+          "name": "南人北迁洛阳「吴人坊」",
+          "original": "民間號為吳人坊，南來投化者多居其內",
+          "date": "北魏正光年间（520—525）",
+          "precision": "起讫城市示意",
+          "sources": [
+            "luoyang-2"
+          ],
+          "basis": "《洛阳伽蓝记》卷二记会稽山阴人萧景仁归化北魏后居洛阳城南归正里，「民间号为吴人坊，南来投化者多居其内」，里中三千余家「所卖口味多是水族，时人谓为鱼鳖市」。这是南北朝时期南人北迁并在洛阳形成聚居区的直接记录，补上现有南北朝 migration 全部集中在南渡方向的缺口。",
+          "direction": "会稽山阴 → 洛阳归正里（吴人坊）",
+          "coordinates": [
+            [
+              30.0045,
+              120.5783
+            ],
+            [
+              34.7316,
+              112.5963
+            ]
+          ]
+        },
+        {
+          "id": "nanbei-luoyang-zhangfuren",
+          "kind": "site",
+          "name": "洛阳「张夫人桥」语讹",
+          "original": "今民間語訛號為「張夫人橋」",
+          "placeId": "洛阳",
+          "date": "六世纪中期（杨衒之《洛阳伽蓝记》，东魏）",
+          "precision": "县级",
+          "sources": [
+            "luoyang-4"
+          ],
+          "basis": "《洛阳伽蓝记》卷四记张方桥「今民间语讹号为张夫人桥」，明确以「语讹」描述地名音变，是南北朝时期音变型方言地理的直接证据。",
+          "coordinates": [
+            34.7316,
+            112.5963
+          ]
+        },
+        {
+          "id": "weijin-gujin-yanzhou",
+          "kind": "region",
+          "name": "兖州",
+          "original": "兖州人呼赤鯉為赤驥",
+          "placeId": "兖州",
+          "date": "三世纪末（西晋，崔豹）",
+          "precision": "区域示意",
+          "sources": [
+            "gujin-zhong"
+          ],
+          "basis": "《古今注》卷中记兖州人以「赤骥、青马、玄驹、白騏、黄雉」称各色鲤鱼，是一组完整的地域词形系统，明显不同于中原通语。 几何：按《晋书·地理志》西晋兖州所辖郡国（陈留、濮阳、济阴、高平、任城、东平、泰山、济北）的治所点作凸包，示意该州范围；刺史治廪丘一并列入取点集。各点 CHGIS SYS_ID 与年代窗口见 recordMeta.coordinateBasis。 原始环为治所点凸包，仅作证据范围；显示轮廓按县级模型重算。",
+          "coordinates": [
+            [
+              34.8231,
+              114.5456
+            ],
+            [
+              35.2373,
+              116.6955
+            ],
+            [
+              36.2114,
+              117.3842
+            ],
+            [
+              36.2101,
+              116.2895
+            ],
+            [
+              35.6504,
+              114.9482
+            ]
+          ]
+        },
+        {
+          "id": "weijin-gujin-qingzhou",
+          "kind": "region",
+          "name": "青州",
+          "original": "青州人謂麕為麞",
+          "placeId": "青州",
+          "date": "三世纪末（西晋，崔豹）",
+          "precision": "区域示意",
+          "sources": [
+            "gujin-zhong"
+          ],
+          "basis": "《古今注》卷中「鸟兽第四」记青州人以「麞」称「麕」，是同物异名并存的地域词。可与陆机《毛诗义疏》青州条（weijin-luji-qingzhou）合并成同一地域的多来源证据。 几何：按《晋书·地理志》西晋青州所辖郡国（齐国、济南、乐安、城阳、东莱）的治所点作凸包，示意该州范围；刺史治临淄一并列入取点集。各点 CHGIS SYS_ID 与年代窗口见 recordMeta.coordinateBasis。 原始环为治所点凸包，仅作证据范围；显示轮廓按县级模型重算。 城阳郡在 CHGIS V6 点位层没有魏晋条目，按裁决以莒县县级点（SYS_ID=85619，23—1368）代郡治。",
+          "coordinates": [
+            [
+              36.7122,
+              117.5224
+            ],
+            [
+              35.5819,
+              118.8344
+            ],
+            [
+              37.1758,
+              119.9387
+            ],
+            [
+              36.9568,
+              117.8553
+            ]
+          ]
+        },
+        {
+          "id": "weijin-gujin-yangzhou",
+          "kind": "region",
+          "name": "扬州",
+          "original": "揚州人謂蒻為斑杖",
+          "placeId": "扬州",
+          "date": "三世纪末（西晋，崔豹）",
+          "precision": "区域示意",
+          "sources": [
+            "gujin-xia"
+          ],
+          "basis": "《古今注》卷下「草木第六」记扬州人称蒻（魔芋类）为「斑杖」，并说「不知食之」，是地域物名加饮食习俗的并记。 几何：按《晋书·地理志》西晋扬州所辖郡国（淮南、庐江、宣城、吴郡、吴兴、会稽、东阳、临海、建安、豫章、临川、庐陵、鄱阳、安成）的治所点作凸包，示意该州范围；丹阳郡不取 CHGIS 郡点，改取该郡下辖十一县的县治所点（裁决 3）。各点 CHGIS SYS_ID 与年代窗口见 recordMeta.coordinateBasis。 原始环为治所点凸包，仅作证据范围；显示轮廓按县级模型重算。 按裁决 3，丹阳郡不取 CHGIS 郡点（SYS_ID=32363，281—317，落在秣陵），改取《晋书·地理志》丹阳郡统县十一（建邺、江宁、丹杨、于湖、芜湖、永世、溧阳、江乘、句容、湖熟、秣陵）的县治所点重算环；重算后郡治建邺（SYS_ID=40524）落在环内，CHGIS 郡点 32363 亦落在环内，故保留 region。",
+          "coordinates": [
+            [
+              27.3825,
+              114.6085
+            ],
+            [
+              27.3324,
+              115.1393
+            ],
+            [
+              27.0389,
+              118.3238
+            ],
+            [
+              28.7139,
+              121.4188
+            ],
+            [
+              31.3127,
+              120.6186
+            ],
+            [
+              32.1766,
+              119.0522
+            ],
+            [
+              32.5757,
+              116.7771
+            ]
+          ]
+        },
+        {
+          "id": "weijin-gujin-jing",
+          "kind": "region",
+          "name": "荆",
+          "original": "荆人謂⿱為蕺",
+          "placeId": "荆州",
+          "date": "三世纪末（西晋，崔豹）",
+          "precision": "区域示意",
+          "sources": [
+            "gujin-xia"
+          ],
+          "basis": "《古今注》卷下「草木第六」记荆人称「⿱」为「蕺」（即鱼腥草），「蕺」至今仍是西南官话与湘语中的通行词，是一条可直接延续到现代方言的词条。原文「⿱」字在四库本中缺字形，须在校勘时补正。 几何：按《晋书·地理志》西晋荆州所辖郡国（江夏、武昌、襄阳、义阳、新城、上庸、建平、宜都、南平、天门、武陵、长沙、衡阳、湘东、零陵、桂阳、邵陵、以及裁决 4 补入的顺阳郡、魏兴郡）的治所点作凸包，示意该州范围；刺史治江陵一并列入取点集。襄阳郡不取 CHGIS 郡点，改取该郡下辖县的县治所点（裁决 3）。各点 CHGIS SYS_ID 与年代窗口见 recordMeta.coordinateBasis。 原始环为治所点凸包，仅作证据范围；显示轮廓按县级模型重算。 按裁决 3，襄阳郡不取 CHGIS 郡点（SYS_ID=34536，265—316，落在宜城），改取《晋书·地理志》襄阳郡统县八（宜城、中庐、临沮、邔、襄阳、山都、邓城、鄾）的县治所点重算环；重算后郡治襄阳（SYS_ID=45651）落在环内，CHGIS 郡点 34536 亦落在环内，故保留 region。鄾县在 CHGIS V6 点位层查无条目，未取。 按裁决 4 补入顺阳郡（SYS_ID=34552，284—349）与魏兴郡（SYS_ID=34553，282—294）治所点后重算环。",
+          "coordinates": [
+            [
+              31.0735,
+              109.8824
+            ],
+            [
+              26.2103,
+              111.6126
+            ],
+            [
+              25.8027,
+              113.0251
+            ],
+            [
+              30.4027,
+              114.8799
+            ],
+            [
+              32.4601,
+              112.3602
+            ],
+            [
+              33.0787,
+              110.0108
+            ]
+          ]
+        },
+        {
+          "id": "weijin-sanguozhi-youzhou",
+          "kind": "region",
+          "name": "幽州「耿」音变为「简」",
+          "original": "幽州人語謂耿爲簡，遂隨音變之",
+          "placeId": "幽州",
+          "date": "三世纪末（《三国志》成书；裴注 429 年追记）",
+          "precision": "区域示意",
+          "sources": [
+            "sanguozhi-38"
+          ],
+          "basis": "《三国志·蜀书·简雍传》裴松之注记简雍本姓耿，因「幽州人语谓耿为简」而随音改姓。这不是名物材料，而是幽州方言音变（耿／简同音或近音）的直接记录，是魏晋时期罕见的「音变型」方言地理证据。 几何：按《晋书·地理志》西晋幽州所辖郡国（范阳、燕国、北平、上谷、广宁、代郡、辽西）的治所点作凸包，示意该州范围；刺史治蓟（燕国）一并列入取点集。各点 CHGIS SYS_ID 与年代窗口见 recordMeta.coordinateBasis。 原始环为治所点凸包，仅作证据范围；显示轮廓按县级模型重算。 上谷郡在 CHGIS V6 点位层没有魏晋条目，按裁决以沮阳县县级点（SYS_ID=87111，23—316）代郡治。",
+          "coordinates": [
+            [
+              39.8907,
+              114.6721
+            ],
+            [
+              39.4821,
+              115.9776
+            ],
+            [
+              39.8544,
+              119.0026
+            ],
+            [
+              40.3256,
+              115.7288
+            ],
+            [
+              40.2178,
+              115.3915
+            ]
+          ]
+        },
+        {
+          "id": "weijin-luji-qingzhou",
+          "kind": "region",
+          "name": "青州「𦬊」",
+          "original": "青州謂之「𦬊」",
+          "placeId": "青州",
+          "date": "三世纪（西晋，陆机《毛诗义疏》）",
+          "precision": "区域示意",
+          "sources": [
+            "qmss-3"
+          ],
+          "basis": "陆机《毛诗义疏》记苦菜「青州谓之𦬊」。陆机为西晋吴郡人，其《毛诗义疏》以记录各地异名著称，是魏晋时期最系统的地域词形汇编，但原书已佚，今赖《齐民要术》转引。 几何：按《晋书·地理志》西晋青州所辖郡国（齐国、济南、乐安、城阳、东莱）的治所点作凸包，示意该州范围；刺史治临淄一并列入取点集。各点 CHGIS SYS_ID 与年代窗口见 recordMeta.coordinateBasis。 原始环为治所点凸包，仅作证据范围；显示轮廓按县级模型重算。 城阳郡在 CHGIS V6 点位层没有魏晋条目，按裁决以莒县县级点（SYS_ID=85619，23—1368）代郡治。",
+          "coordinates": [
+            [
+              36.7122,
+              117.5224
+            ],
+            [
+              35.5819,
+              118.8344
+            ],
+            [
+              37.1758,
+              119.9387
+            ],
+            [
+              36.9568,
+              117.8553
+            ]
+          ]
+        },
+        {
+          "id": "weijin-luji-youzhou",
+          "kind": "region",
+          "name": "幽州诸异名",
+          "original": "幽州謂之「翹饒」／「旨苹」／「椎櫐」／「爵耳」",
+          "placeId": "幽州",
+          "date": "三世纪（西晋，陆机《毛诗义疏》）",
+          "precision": "区域示意",
+          "sources": [
+            "qmss-10"
+          ],
+          "basis": "陆机《毛诗义疏》在《齐民要术》卷十中留下四条独立的幽州异名（苕、薍、櫐、苓耳），说明幽州在西晋已是一个词形高度特异的区域。这是魏晋时期单一地域词形密度最高的一组证据，可与《三国志》裴注「幽州人语谓耿为简」合并成幽州专题。 几何：按《晋书·地理志》西晋幽州所辖郡国（范阳、燕国、北平、上谷、广宁、代郡、辽西）的治所点作凸包，示意该州范围；刺史治蓟（燕国）一并列入取点集。各点 CHGIS SYS_ID 与年代窗口见 recordMeta.coordinateBasis。 原始环为治所点凸包，仅作证据范围；显示轮廓按县级模型重算。 上谷郡在 CHGIS V6 点位层没有魏晋条目，按裁决以沮阳县县级点（SYS_ID=87111，23—316）代郡治。",
+          "coordinates": [
+            [
+              39.8907,
+              114.6721
+            ],
+            [
+              39.4821,
+              115.9776
+            ],
+            [
+              39.8544,
+              119.0026
+            ],
+            [
+              40.3256,
+              115.7288
+            ],
+            [
+              40.2178,
+              115.3915
+            ]
+          ]
+        },
+        {
+          "id": "weijin-guopu-shu",
+          "kind": "region",
+          "name": "蜀人「苦荼」",
+          "original": "蜀人名之「苦荼」",
+          "placeId": "蜀",
+          "date": "四世纪初（东晋，郭璞《尔雅注》）",
+          "precision": "区域示意",
+          "sources": [
+            "qmss-10"
+          ],
+          "basis": "郭璞《尔雅注》记「茶」在蜀地称「苦荼」。这是魏晋时期关于「茶」字地域分布最早的明确记录之一，直接关系到后世「茶／荼」词形分界，且补上了现有 7 条魏晋记录中完全没有的巴蜀方向。 几何：按《晋书·地理志》「益州统郡八，县四十四」所列八郡（蜀郡、犍为郡、汶山郡、汉嘉郡、江阳郡、朱提郡、越巂郡、牂柯郡）的治所点作凸包，示意「蜀」的范围；益州刺史部／蜀郡治成都一并列入取点集。各点 CHGIS SYS_ID 与年代窗口见 recordMeta.coordinateBasis。 原始环为治所点凸包，仅作证据范围；显示轮廓按县级模型重算。 按裁决 5，引文原文作「蜀人名之『苦荼』」（《齐民要术》卷十「茶」条转引郭璞《尔雅注》），不是「蜀郡」；同卷他处另有「蜀郡楊樸之薑」「蜀中」之语，可见本条「蜀」指整个巴蜀地域，故按《晋书·地理志》「益州统郡八，县四十四」补全益州所辖郡国治所点（蜀郡、犍为、汶山、汉嘉、江阳、朱提、越巂、牂柯）。",
+          "coordinates": [
+            [
+              26.6504,
+              102.2006
+            ],
+            [
+              27.1726,
+              107.5725
+            ],
+            [
+              31.8413,
+              103.7057
+            ],
+            [
+              30.1574,
+              102.9239
+            ]
+          ]
+        },
+        {
+          "id": "nanbei-nanyuezhi-luling",
+          "kind": "region",
+          "name": "南越「鹿角」",
+          "original": "南越謂之「鹿角」",
+          "placeId": "南越",
+          "date": "五世纪（南朝宋，沈怀远《南越志》）",
+          "precision": "区域示意",
+          "sources": [
+            "qmss-10"
+          ],
+          "basis": "沈怀远《南越志》记猴葵「南越谓之鹿角」，是南越一带的地域词形。 几何：按南朝宋广州刺史部所辖郡（始兴、临贺、晋康、高凉、新会、东官、苍梧）的治所点作凸包，示意「南越」的范围；刺史治番禺一并列入取点集。各点 CHGIS SYS_ID 与年代窗口见 recordMeta.coordinateBasis。 原始环为治所点凸包，仅作证据范围；显示轮廓按县级模型重算。",
+          "coordinates": [
+            [
+              23.4869,
+              111.3086
+            ],
+            [
+              22.2381,
+              112.3519
+            ],
+            [
+              22.5452,
+              113.9186
+            ],
+            [
+              24.8102,
+              113.6034
+            ],
+            [
+              24.3063,
+              111.6654
+            ]
+          ]
+        },
+        {
+          "id": "nanbei-shishuo-chu",
+          "kind": "contact",
+          "name": "王敦语音近楚",
+          "original": "語音亦楚",
+          "date": "五世纪中期（刘义庆《世说新语》，记三世纪末事）",
+          "precision": "跨地域示意",
+          "sources": [
+            "shishuo-haoshuang"
+          ],
+          "basis": "《世说新语·豪爽》记王敦少时「旧有田舍名，语音亦楚」。这是南朝文献中直接以「楚」标示语音类型的记录，补上现有南北朝记录（颜之推、宋书、魏书）之外的一条独立来源，且把「楚语」这一范畴上推到东晋初年。 几何：取王敦本籍琅琊临沂（CHGIS 临沂县 SYS_ID=85589，-154—555）与江东建康（CHGIS 建康县 SYS_ID=40525，313—588）两点连线，示意候选 placeId「琅琊、江东」两端。",
+          "direction": "琅琊临沂（王敦本籍） ↔ 建康（后居江东）；原文「舊有田舍名，語音亦楚」，未定单向",
+          "coordinates": [
+            [
+              35.2916,
+              118.3014
+            ],
+            [
+              32.0526,
+              118.769
+            ]
+          ]
+        },
+        {
+          "id": "weijin-bowuzhi-jiangnan",
+          "kind": "unlocated",
+          "name": "江南诸山郡",
+          "original": "江南諸山郡中…謂之椹",
+          "placeId": "江南",
+          "date": "三世纪末（西晋，张华 232—300）",
+          "precision": "范围待考",
+          "sources": [
+            "bowuzhi-3"
+          ],
+          "basis": "张华《博物志》卷三「异草木」记江南诸山郡以「椹」称断木所生之菌。张华为西晋人，《博物志》是魏晋时期独立于《方言》与郭璞注的博物类著作，可作为江南方向的第二条独立来源。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「江南诸山郡」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+        },
+        {
+          "id": "weijin-luji-jiangnan",
+          "kind": "unlocated",
+          "name": "江南「蓴菜／水葵」",
+          "original": "江南人謂之蓴菜，或謂之水葵",
+          "placeId": "江南",
+          "date": "三世纪（西晋，陆机《毛诗义疏》）",
+          "precision": "范围待考",
+          "sources": [
+            "qmss-6"
+          ],
+          "basis": "陆机《毛诗义疏》记「茆」在江南称「蓴菜」或「水葵」，是同一物在江南的两个并行词形。陆机本为吴郡人，此条带自述性质。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「江南」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+        },
+        {
+          "id": "weijin-guangzhouji-lingwai",
+          "kind": "unlocated",
+          "name": "岭外「槟榔」",
+          "original": "嶺外檳榔…土人亦呼為「檳榔」",
+          "placeId": "岭南",
+          "date": "四世纪（东晋，裴渊《广州记》）",
+          "precision": "范围待考",
+          "sources": [
+            "qmss-10"
+          ],
+          "basis": "裴渊《广州记》记岭外槟榔小于交阯所产，「土人亦呼为槟榔」，说明岭南已用「槟榔」这一外来词的本地化词形。补上现有魏晋记录完全没有的华南方向。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「岭外」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+        },
+        {
+          "id": "nanbei-guangzhouji-lingbei",
+          "kind": "unlocated",
+          "name": "岭北「木罗勒」",
+          "original": "嶺北呼為「木羅勒」",
+          "placeId": "岭北",
+          "date": "五世纪（南朝宋，顾微《广州记》）",
+          "precision": "范围待考",
+          "sources": [
+            "qmss-10"
+          ],
+          "basis": "顾微《广州记》记「緗」在岭北称「木罗勒」。顾微为南朝宋人，此条属南北朝；与裴渊《广州记》的岭外条构成南岭两侧的词形对照。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「岭北」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+        },
+        {
+          "id": "nanbei-shishuo-wuniu",
+          "kind": "unlocated",
+          "name": "江淮间「吴牛」",
+          "original": "今之水牛，唯生江淮間，故謂之呉牛也",
+          "placeId": "江淮之间",
+          "date": "六世纪（刘孝标《世说新语注》）",
+          "precision": "范围待考",
+          "sources": [
+            "shishuo-yanyu"
+          ],
+          "basis": "刘孝标注「今之水牛，唯生江淮间，故谓之吴牛也」，以「吴」命名江淮间的物产，说明南朝人眼中的「吴」已延伸到江淮之间，与《方言》系统里「吴扬之间」的旧界有别。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「江淮之间」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+        },
+        {
+          "id": "nanbei-sanguozhi-zhujiang",
+          "kind": "unlocated",
+          "name": "东人呼母为「负」",
+          "original": "臣松之以為今東人呼母為負",
+          "placeId": "江东",
+          "date": "五世纪前期（裴松之《三国志注》，429 年）",
+          "precision": "范围待考",
+          "sources": [
+            "sanguozhi-31"
+          ],
+          "basis": "裴松之《三国志注》记「今东人呼母为负」。「今」字表明这是裴氏当代的江东称呼，是魏晋南北朝时期罕见的亲属称谓方言记录，可与《颜氏家训·风操》所记江南称谓互补。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「江东」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+        },
+        {
+          "id": "weijin-gujin-liaodong",
+          "kind": "unlocated",
+          "name": "辽东",
+          "original": "遼東人呼為紺幡",
+          "placeId": "辽东",
+          "date": "三世纪末（西晋，崔豹）",
+          "precision": "范围待考",
+          "sources": [
+            "gujin-zhong"
+          ],
+          "basis": "崔豹《古今注》卷中「鱼虫第五」记辽东人对蜻蜓的称呼。崔豹为西晋人，此书是魏晋时期独立于《方言》系统的方言记录，可填补现有 7 条魏晋记录全赖郭璞注的结构性缺口，尤其补上东北方向。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：CHGIS V6 时间序列点位不覆盖魏晋辽东：全库检索「襄平」只有 SYS_ID=82155（14—22）且 PRES_LOC 记「今河南睢县」，与辽东不符；「辽阳」只有 SYS_ID=95307（526—558，今山西左权，北魏太原郡辽阳）；距候选点最近的同年代条目是辽西郡 SYS_ID=210393，约 385 km。候选 4 点为示意轮廓。"
+        },
+        {
+          "id": "weijin-sanguozhi-chenhan",
+          "kind": "unlocated",
+          "name": "辰韩与马韩言语不同",
+          "original": "其言語不與馬韓同…有似秦人，非但燕、齊之名物也",
+          "placeId": "辰韩、马韩",
+          "date": "三世纪中后期（陈寿《三国志》）",
+          "precision": "范围待考",
+          "sources": [
+            "sanguozhi-30"
+          ],
+          "basis": "《三国志·魏书·乌丸鲜卑东夷传》记辰韩「其言语不与马韩同」，并列举「邦、弧、寇、行觞、徒」等词与秦人语相似，且「非但燕、齐之名物」，说明作者已具备跨方言比较的框架。这是魏晋时期唯一一条明确以「言语不同」为观察对象的记录，同时填补东北—朝鲜半岛的空白。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：CHGIS V6 与仓库 data/county-geometry.json 均不覆盖朝鲜半岛，无任何可核对的点位；候选 2 点为示意值。 原候选 direction「辰韩与马韩言语不同；辰韩语与秦人语有相似成分，未定单向」已并入本 basis。"
+        },
+        {
+          "id": "weijin-gujin-jinan",
+          "kind": "unlocated",
+          "name": "济南",
+          "original": "濟南呼為懶婦",
+          "placeId": "济南",
+          "date": "三世纪末（西晋，崔豹）",
+          "precision": "范围待考",
+          "sources": [
+            "gujin-zhong"
+          ],
+          "basis": "《古今注》卷中记蟋蟀「一云济南呼为懒妇」，是济南一地的专名，与兖州、青州条目构成晋人眼中的山东半岛词形分布。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：CHGIS V6 内部冲突：候选依据称「晋济南郡治东平陵」，CHGIS 东平陵县 SYS_ID=45020 在 36.7122N/117.5224E（今山东章丘明水镇西城角头），但 CHGIS 济南郡 SYS_ID=210447（282—582）的治所点记在 36.6660N/116.9768E（今山东省济南市治），两者相距约 50 km。site 记录只能给一个点，需人工裁定取哪一个。"
+        },
+        {
+          "id": "suitang-huilin-xu-qinwu",
+          "kind": "unlocated",
+          "name": "秦人去声似上、吴人上声似去",
+          "original": "秦人去聲似上。吳人上聲似去。",
+          "placeId": "关中（秦）／江南（吴）",
+          "date": "唐开成五年（840，顾齐之《新收一切藏经音义序》）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-huilin-yinyi-xu"
+          ],
+          "basis": "顾齐之《新收一切藏经音义序》（开成五年 840）以「秦人／吴人」对立描述去声与上声相混，是唐代文献里少见的、以「地域＋调类」为观察对象的直接表述。取长安（秦）与苏州（吴）两点概示。【坐标核对】CHGIS V6 县级点与府州级点在 840—840 窗口内：「关中」未命中；「秦」未命中；「江南」未命中；「吴」命中 4 条未唯一；「长安」唯一命中（SYS_ID=70626，已锚定）；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-huilin-xu-wuyin-qinyin",
+          "kind": "unlocated",
+          "name": "吴音与秦音莫辩",
+          "original": "吳音與秦音莫辯。清韻與濁韻難明。",
+          "placeId": "关中（秦）／江南（吴）",
+          "date": "唐（景审《一切经音义序》，九世纪初）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-huilin-yinyi-xu"
+          ],
+          "basis": "景审《一切经音义序》批评时人「吴音与秦音莫辩，清韵与浊韵难明」，并说明慧琳音义「近有元庭坚韵英及张戩考声切韵，今之所音取则于此」，是唐代音韵学地域分派的直接记录。【坐标核对】CHGIS V6 县级点与府州级点在 800—830 窗口内：「关中」未命中；「秦」未命中；「江南」未命中；「吴」命中 5 条未唯一；「长安」唯一命中（SYS_ID=70626，已锚定）；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-huilin-j1-fuzai",
+          "kind": "unlocated",
+          "name": "「覆载」秦音／吴楚之音",
+          "original": "覆載上敷務反見韻英秦音也諸字書音為敷救反吳楚之音也",
+          "placeId": "关中（秦）／吴楚",
+          "date": "唐（慧琳《一切经音义》，建中末至元和十二年 780–817 成书）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-huilin-yinyi-1"
+          ],
+          "basis": "慧琳以《韵英》与「诸字书」对校，把同一个字的两种反切分别判为「秦音」与「吴楚之音」，是唐代字书音切地域归属的明确标注。【坐标核对】CHGIS V6 县级点与府州级点在 780—817 窗口内：「关中」未命中；「秦」未命中；「吴」命中 5 条未唯一；「楚」命中 3 条未唯一；「长安」唯一命中（SYS_ID=70626，已锚定）；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-huilin-j7-funang",
+          "kind": "unlocated",
+          "name": "「浮囊」吴楚之音（并驳陆法言）",
+          "original": "浮囊附無反。玉篇音扶尤反陸法言音薄謀反下二皆吳楚之音也。今並不取。",
+          "placeId": "吴楚",
+          "date": "唐（慧琳《一切经音义》，建中末至元和十二年 780–817 成书）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-huilin-yinyi-7"
+          ],
+          "basis": "慧琳把《玉篇》与陆法言《切韵》的两个反切一并判为「吴楚之音」并弃用，是唐代人明确把隋《切韵》音系归入吴楚方言的证据，可与项目既有的四条《切韵序》记录互相参证。【坐标核对】CHGIS V6 县级点与府州级点在 780—817 窗口内：「吴」命中 5 条未唯一；「楚」命中 3 条未唯一；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-huilin-j12-da",
+          "kind": "unlocated",
+          "name": "「打」吴音为顶",
+          "original": "打治打吳音為頂今不取集訓音德冷反",
+          "placeId": "江南（吴）",
+          "date": "唐（慧琳《一切经音义》，建中末至元和十二年 780–817 成书）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-huilin-yinyi-12"
+          ],
+          "basis": "慧琳记录「打」字吴音读「顶」，并以《集训》德冷反为正音。【坐标核对】CHGIS V6 县级点与府州级点在 780—817 窗口内：「江南」未命中；「吴」命中 5 条未唯一；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-huilin-j17-ji",
+          "kind": "unlocated",
+          "name": "中国言韲／江南言葅",
+          "original": "今中國皆言韲江南悉言葅",
+          "placeId": "中原（中国）／江南",
+          "date": "唐（慧琳《一切经音义》，建中末至元和十二年 780–817 成书）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-huilin-yinyi-17"
+          ],
+          "basis": "同一种腌制菜，中原叫「韲」、江南叫「葅」，慧琳以「今……皆言／悉言」句式明确标出南北词形对立，是唐代地域词形记录中最干净的一条。【坐标核对】CHGIS V6 县级点与府州级点在 780—817 窗口内：「中原」未命中；「中国」未命中；「江南」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-huilin-j58-zan",
+          "kind": "unlocated",
+          "name": "江南言灒／山东言𣾅",
+          "original": "江南言灒山東言𣾅音子見反",
+          "placeId": "江南／山东",
+          "date": "唐（慧琳《一切经音义》，建中末至元和十二年 780–817 成书）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-huilin-yinyi-58"
+          ],
+          "basis": "「洒水」一义，江南作「灒」、山东作「𣾅」，慧琳并注两字读音，是典型的同义异地词。【坐标核对】CHGIS V6 县级点与府州级点在 780—817 窗口内：「江南」未命中；「山东」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-huilin-j59-fei",
+          "kind": "unlocated",
+          "name": "江南呼沸子／山东名㿎沮",
+          "original": "江南呼沸子山東名㿎沮",
+          "placeId": "江南／山东",
+          "date": "唐（慧琳《一切经音义》，建中末至元和十二年 780–817 成书）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-huilin-yinyi-59"
+          ],
+          "basis": "皮肤上的热疮，江南叫「沸子」、山东叫「㿎沮」，慧琳并注两字音切。【坐标核对】CHGIS V6 县级点与府州级点在 780—817 窗口内：「江南」未命中；「山东」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-huilin-j59-ganshu",
+          "kind": "unlocated",
+          "name": "蜀人谓之竿蔗（甘蔗为通语）",
+          "original": "今蜀人謂之竿蔗甘蔗通語耳",
+          "placeId": "蜀",
+          "date": "唐（慧琳《一切经音义》，建中末至元和十二年 780–817 成书）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-huilin-yinyi-59"
+          ],
+          "basis": "慧琳明确把「甘蔗」判为通语、「竿蔗」判为蜀人语，是唐代「通语／方言」二分法的实例。【坐标核对】CHGIS V6 县级点与府州级点在 780—817 窗口内：「蜀」唯一命中但语义不符、未采用；「成都」命中 2 条未唯一；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-huilin-j59-po",
+          "kind": "unlocated",
+          "name": "池：山东名濼／关中亦名濼／幽州名淀",
+          "original": "山東名濼……今關中亦名濼幽州名淀音徒見反",
+          "placeId": "山东／关中／幽州",
+          "date": "唐（慧琳《一切经音义》，建中末至元和十二年 780–817 成书）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-huilin-yinyi-59"
+          ],
+          "basis": "同一「池」义，慧琳一次给出山东、关中、幽州三地说法，并以「今关中亦名濼」标示唐代现状，是本批候选里地域覆盖最广、最接近方言地理志的一条。【坐标核对】CHGIS V6 县级点与府州级点在 780—817 窗口内：「山东」未命中；「关中」未命中；「幽州」唯一命中（SYS_ID=210408，已锚定）；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-huilin-j79-niudong",
+          "kind": "unlocated",
+          "name": "吴音呼乳汁为湩（江南见行）",
+          "original": "牛湩家用反吳音呼乳汁為湩今江南見行此音",
+          "placeId": "江南（吴）",
+          "date": "唐（慧琳《一切经音义》，建中末至元和十二年 780–817 成书）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-huilin-yinyi-79"
+          ],
+          "basis": "慧琳以「吴音」标目，并加「今江南见行此音」，说明这是他当时的实况记录而非文献转抄。【坐标核对】CHGIS V6 县级点与府州级点在 780—817 窗口内：「江南」未命中；「吴」命中 5 条未唯一；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-huilin-j84-gongting",
+          "kind": "unlocated",
+          "name": "宫亭湖：吴楚语讹",
+          "original": "流俗相傳見今呼為宮亭湖盖是吳楚語訛難為准定",
+          "placeId": "吴楚（洪州豫章郡）",
+          "date": "唐（慧琳《一切经音义》，建中末至元和十二年 780–817 成书）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-huilin-yinyi-84"
+          ],
+          "basis": "慧琳考订「䢼亭湖／䣏亭湖／宫亭湖」的字形分歧，直接归因于「吴楚语讹」，并引曹氏《郡国志》定位在洪州豫章郡，是「地名用字＋地域语音」结合的实例。【坐标核对】CHGIS V6 县级点与府州级点在 780—817 窗口内：「吴」命中 5 条未唯一；「楚」命中 3 条未唯一；「洪州」唯一命中（SYS_ID=32588，已锚定）；「豫章」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-huilin-j84-fugu",
+          "kind": "unlocated",
+          "name": "「枹鼓」秦音／吴音",
+          "original": "枹鼓上音附牟反亦音芳無反並秦音……枹字吳音伏不反……任隨鄉音今且不取",
+          "placeId": "关中（秦）／江南（吴）",
+          "date": "唐（慧琳《一切经音义》，建中末至元和十二年 780–817 成书）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-huilin-yinyi-84"
+          ],
+          "basis": "慧琳为「枹」字同时标出秦音两读与吴音一读，并声明「任随乡音，今且不取」，是唐代人把「乡音」当作需要规范的变量的明证。【坐标核对】CHGIS V6 县级点与府州级点在 780—817 窗口内：「关中」未命中；「秦」未命中；「江南」未命中；「吴」命中 5 条未唯一；「长安」唯一命中（SYS_ID=70626，已锚定）；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-huilin-j100-zong",
+          "kind": "unlocated",
+          "name": "蜀人作去声呼粽子",
+          "original": "下音總蜀人作去聲呼粽子亦俗字也",
+          "placeId": "蜀",
+          "date": "唐（慧琳《一切经音义》，建中末至元和十二年 780–817 成书）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-huilin-yinyi-100"
+          ],
+          "basis": "慧琳明确记录蜀人把「粽」读作去声，是唐代文献里极少见到的、以「地域＋调类」为对象的观察（本批另一条同类材料只有顾齐之序）。【坐标核对】CHGIS V6 县级点与府州级点在 780—817 窗口内：「蜀」唯一命中但语义不符、未采用；「成都」命中 2 条未唯一；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-xuanying-j9-bipi",
+          "kind": "unlocated",
+          "name": "「两髀」北人行蒲米反／江南行方尔反",
+          "original": "兩髀古文作䠋同蒲米反說文股外也北人行此音又方爾反江南行此音",
+          "placeId": "北方／江南",
+          "date": "唐（玄应《一切经音义》，贞观年间 627–649）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-xuanying-yinyi-9"
+          ],
+          "basis": "玄应以「北人行此音／江南行此音」的对句标出同一字的两套反切，是唐代最早的「南北音对立」表述之一。【坐标核对】CHGIS V6 县级点与府州级点在 627—649 窗口内：「北方」未命中；「江南」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-xuanying-j17-yan",
+          "kind": "unlocated",
+          "name": "「厭」山东音于𠄍反",
+          "original": "厭人於冉反鬼名也……山東音於󰪑反",
+          "placeId": "山东",
+          "date": "唐（玄应《一切经音义》，贞观年间 627–649）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-xuanying-yinyi-17"
+          ],
+          "basis": "玄应为「厭」字注出山东音，是唐代山东方音的单字记录。【坐标核对】CHGIS V6 县级点与府州级点在 627—649 窗口内：「山东」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-xuanying-j31-xie",
+          "kind": "unlocated",
+          "name": "江南言櫼／通语作榍",
+          "original": "因榍又作󱵞同先結反江南言櫼子林反󱵞通語也",
+          "placeId": "江南",
+          "date": "唐（玄应《一切经音义》，贞观年间 627–649）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-xuanying-yinyi-31"
+          ],
+          "basis": "玄应明确用「通语／江南」二分，并给出江南读音，是唐代「通语」概念的直接用例。【坐标核对】CHGIS V6 县级点与府州级点在 627—649 窗口内：「江南」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-xuanying-j44-bao",
+          "kind": "unlocated",
+          "name": "江北通谓伏卵为菢／江南曰蓲",
+          "original": "今江北通謂伏卵為菢江南日蓲音央富反",
+          "placeId": "江北／江南",
+          "date": "唐（玄应《一切经音义》，贞观年间 627–649）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-xuanying-yinyi-44"
+          ],
+          "basis": "「孵卵」一义，江北说「菢」、江南说「蓲」，玄应用「今……通谓／江南曰」句式，是唐初最典型的南北词形对立记录。【坐标核对】CHGIS V6 县级点与府州级点在 627—649 窗口内：「江北」未命中；「江南」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-xuanying-j64-zuan",
+          "kind": "unlocated",
+          "name": "关中名钻／江南名鐏",
+          "original": "錫杖下頭䥫也應作鑽子亂反關中名鑽江南名鐏鐏音在困反",
+          "placeId": "关中／江南",
+          "date": "唐（玄应《一切经音义》，贞观年间 627–649）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-xuanying-yinyi-64"
+          ],
+          "basis": "锡杖下端的铁件，关中叫「钻」、江南叫「鐏」，玄应并注两字音切。【坐标核对】CHGIS V6 县级点与府州级点在 627—649 窗口内：「关中」未命中；「江南」未命中；「长安」唯一命中（SYS_ID=70624，已锚定）；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-xuanying-j65-cang",
+          "kind": "unlocated",
+          "name": "俗总谓江淮间杂楚为傖",
+          "original": "傖吳仕衡反晉陽秋曰吳人為中國人為傖人俗又總謂江淮間雜楚為傖",
+          "placeId": "江淮间杂楚",
+          "date": "唐（玄应《一切经音义》，贞观年间 627–649）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-xuanying-yinyi-65"
+          ],
+          "basis": "「傖」本是吴人对中原人的贬称，玄应加按语说唐代「俗又总谓江淮间杂楚为傖」，是地域贬称词在唐代的扩散记录。【坐标核对】CHGIS V6 县级点与府州级点在 627—649 窗口内：「江淮」未命中；「杂楚」未命中；「楚」命中 3 条未唯一；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-xuanying-j70-pu",
+          "kind": "unlocated",
+          "name": "南人谓相扑为相㩌／江南言磕破",
+          "original": "相󳇕抶味反南人謂相樸為相㩌也",
+          "placeId": "南方（江南）",
+          "date": "唐（玄应《一切经音义》，贞观年间 627–649）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-xuanying-yinyi-70"
+          ],
+          "basis": "玄应记录「相扑」在南方的说法，并同卷另记「今江南凡言打物破碎为磕破」，两条同卷江南材料可合并。【坐标核对】CHGIS V6 县级点与府州级点在 627—649 窗口内：「南方」命中 2 条未唯一；「江南」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-xuanying-j71-jiafu",
+          "kind": "unlocated",
+          "name": "山东言甲趺／江南言跘跨",
+          "original": "山東言甲趺江南言跘跨跘音平患反跨口瓜反",
+          "placeId": "山东／江南",
+          "date": "唐（玄应《一切经音义》，贞观年间 627–649）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-xuanying-yinyi-71"
+          ],
+          "basis": "「结跏趺坐」的「趺」，山东说「甲趺」、江南说「跘跨」，玄应并注两字音切，是唐代佛教术语的地域词形。【坐标核对】CHGIS V6 县级点与府州级点在 627—649 窗口内：「山东」未命中；「江南」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-xuanying-j71-dui",
+          "kind": "unlocated",
+          "name": "江南言脪肿／北人名颈为胭",
+          "original": "江南言脪腫說文肉出也。鬼胭又作咽同一千反胭喉也北人名頸為胭也",
+          "placeId": "江南／北方",
+          "date": "唐（玄应《一切经音义》，贞观年间 627–649）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-xuanying-yinyi-71"
+          ],
+          "basis": "同卷两条：肿物江南叫「脪肿」；咽喉的「胭」是北人对「颈」的称呼。两条并置可作一条「南／北」词形对立记录。【坐标核对】CHGIS V6 县级点与府州级点在 627—649 窗口内：「江南」未命中；「北方」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-xuanying-j72-zhe",
+          "kind": "unlocated",
+          "name": "关西行此音／山东行此音／东西通语",
+          "original": "關西行此音叉呼各反山東行此音蜇知列反東西通語也",
+          "placeId": "关西／山东",
+          "date": "唐（玄应《一切经音义》，贞观年间 627–649）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-xuanying-yinyi-72"
+          ],
+          "basis": "玄应为一个虫名同时给出关西、山东两读，并明确「东西通语」这一层次，是唐代三层（关西／山东／通语）音系描写的孤例。【坐标核对】CHGIS V6 县级点与府州级点在 627—649 窗口内：「关西」未命中；「山东」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-xuanying-j73-bachuan",
+          "kind": "unlocated",
+          "name": "「八篅」江南行此音／中国行此音",
+          "original": "八篅示緣反江南行此音又上仙反中國行此音",
+          "placeId": "江南／中原（中国）",
+          "date": "唐（玄应《一切经音义》，贞观年间 627–649）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-xuanying-yinyi-73"
+          ],
+          "basis": "同一个盛谷竹器名，玄应给出江南、中国两套读音，与同卷「江南言辢／中国言辛」可合成一条江南—中原对照。【坐标核对】CHGIS V6 县级点与府州级点在 627—649 窗口内：「江南」未命中；「中原」未命中；「中国」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-xuanying-j73-jian",
+          "kind": "unlocated",
+          "name": "江南言辢／中国言辛",
+          "original": "三辢字苑作萩同蘆葛反通俗文辛甚曰辢江南言辢中國言辛",
+          "placeId": "江南／中原（中国）",
+          "date": "唐（玄应《一切经音义》，贞观年间 627–649）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-xuanying-yinyi-73"
+          ],
+          "basis": "「辣」这个味道，江南说「辢」、中原说「辛」，玄应用「江南言……中国言……」句式，是唐代南北词形对立最典型的用例之一。【坐标核对】CHGIS V6 县级点与府州级点在 627—649 窗口内：「江南」未命中；「中原」未命中；「中国」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-kehong-wuyin-si",
+          "kind": "unlocated",
+          "name": "吴人呼寺为字（邪从混、上声与去声混）",
+          "original": "又似賜反者吴音也吴人呼寺為字又以上聲字𭃄去聲漬乍𠰥雙聲如字利之類焉",
+          "placeId": "江南（吴）",
+          "date": "五代后晋（可洪《新集藏经音义随函录》，约 940–945）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-kehong-suihanlu"
+          ],
+          "basis": "可洪在比较孙愐、浙西本、西川《玉篇》、应和尚、郭迻、鄜州本、萇筠本七种反切后，指出「似赐反」是吴音，并说明吴人「呼寺为字」（邪母与从母混）以及上声与去声相混。这是五代最完整的一段吴音描写。【坐标核对】CHGIS V6 县级点与府州级点在 940—945 窗口内：「江南」未命中；「吴」命中 4 条未唯一；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-kehong-jinjiang",
+          "kind": "contact",
+          "name": "晋绛以北人谓胮为滂",
+          "original": "諸經作胮脹上疋江反如晉絳以北人謂胮為滂也",
+          "date": "五代后晋（可洪《新集藏经音义随函录》，约 940–945）",
+          "precision": "城域接触示意",
+          "sources": [
+            "suitang-kehong-suihanlu"
+          ],
+          "basis": "可洪以「晋绛以北人」为参照，说明该地人把「胮」（滂母）读作「滂」，是五代文献里界线最明确的一条地域音变记录（晋州、绛州即唐河东道南部）。【坐标核对】CHGIS V6 县级点与府州级点在 940—945 窗口内：「晋州」唯一命中（SYS_ID=210203，已锚定）；「绛州」唯一命中（SYS_ID=210148，已锚定）；故写进校正坐标。 【本轮裁决】只标南界（晋州—绛州一线），北界无文献依据，范围待考；两点折线按 CHGIS V6 府州级治所点（晋州 SYS_ID=210203、绛州 SYS_ID=210148）派生。",
+          "direction": "北",
+          "coordinates": [
+            [
+              36.058,
+              111.415
+            ],
+            [
+              35.6136,
+              111.22
+            ]
+          ]
+        },
+        {
+          "id": "suitang-kehong-doumozi",
+          "kind": "unlocated",
+          "name": "豆饼：关西呼豆摩子／山东呼豆𠮧子／鄜延呼胡餻",
+          "original": "󶠆西呼豆摩子山東呼為豆〡子也鄜延呼為胡餻也",
+          "placeId": "关西／山东／鄜延",
+          "date": "五代后晋（可洪《新集藏经音义随函录》，约 940–945）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-kehong-suihanlu"
+          ],
+          "basis": "同一种豆制饼食，可洪一次给出关西、山东、鄜延三个地名说法，是五代最接近「方言地理志」体例的一条。【坐标核对】CHGIS V6 县级点与府州级点在 940—945 窗口内：「关西」未命中；「山东」未命中；「鄜州」唯一命中（SYS_ID=211410，已锚定）；「延州」唯一命中（SYS_ID=211390，已锚定）；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-kehong-ni",
+          "kind": "unlocated",
+          "name": "秦人呼旁人之称为你",
+          "original": "正作你奴里反秦人呼傍人之稱也亦作聻",
+          "placeId": "关中（秦）",
+          "date": "五代后晋（可洪《新集藏经音义随函录》，约 940–945）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-kehong-suihanlu"
+          ],
+          "basis": "可洪记录第二人称「你」在秦地的写法与读音（奴礼反／奴里反），是五代关中口语词的直接记录。【坐标核对】CHGIS V6 县级点与府州级点在 940—945 窗口内：「关中」未命中；「秦」唯一命中但语义不符、未采用；「长安」唯一命中（SYS_ID=70626，已锚定）；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-kehong-cang",
+          "kind": "unlocated",
+          "name": "楚人别称为傖／吴谓楚人为傖／一云中州人",
+          "original": "傖𥘿上助庚反楚人別稱也吴謂楚人為傖也一云中州人",
+          "placeId": "楚／吴／中州",
+          "date": "五代后晋（可洪《新集藏经音义随函录》，约 940–945）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-kehong-suihanlu"
+          ],
+          "basis": "可洪给「傖」字三个层次：楚人的自称、吴人对楚人的贬称、以及「中州人」一说，是五代对地域贬称词的元语言说明。【坐标核对】CHGIS V6 县级点与府州级点在 940—945 窗口内：「楚」命中 3 条未唯一；「吴」命中 4 条未唯一；「中州」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-kehong-liaodou",
+          "kind": "unlocated",
+          "name": "南梁人呼为辽豆（物体无差，方言有异）",
+          "original": "遼豆上力條反南梁人呼為遼豆也……此乃物體無差方言有異耳任呼",
+          "placeId": "南梁（梁州）",
+          "date": "五代后晋（可洪《新集藏经音义随函录》，约 940–945）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-kehong-suihanlu"
+          ],
+          "basis": "可洪记「辽豆」为南梁人的叫法，并写下「此乃物体无差，方言有异耳，任呼」的方法论断语，是五代对方言差异最自觉的表述。【坐标核对】CHGIS V6 县级点与府州级点在 940—945 窗口内：「南梁」未命中；「梁州」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-kehong-chuanyin",
+          "kind": "unlocated",
+          "name": "川音／土音／江西经音三重对照",
+          "original": "川音作怶牧土音披非也江西經音作󳇲忺",
+          "placeId": "蜀（川）／江西",
+          "date": "五代后晋（可洪《新集藏经音义随函录》，约 940–945）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-kehong-suihanlu"
+          ],
+          "basis": "可洪把「川音」「土音」「江西经音」三种写法并置对校，说明五代已把「川音」「江西音」当作可比较的音系单位。【坐标核对】CHGIS V6 县级点与府州级点在 940—945 窗口内：「蜀」唯一命中但语义不符、未采用；「成都」命中 2 条未唯一；「川」命中 33 条未唯一；「江西」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-kehong-hanshang",
+          "kind": "unlocated",
+          "name": "汉上及蜀并呼菌为蕈（楚夏音讹）",
+          "original": "漢上及蜀並呼菌為󷑿也……楚夏音訛耳",
+          "placeId": "汉上／蜀",
+          "date": "五代后晋（可洪《新集藏经音义随函录》，约 940–945）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-kehong-suihanlu"
+          ],
+          "basis": "可洪记录「菌」在汉上与蜀地共用的一个俗音，并用「楚夏音讹」解释其来源，是五代地域音的又一明确记录。【坐标核对】CHGIS V6 县级点与府州级点在 940—945 窗口内：「汉上」未命中；「蜀」唯一命中但语义不符、未采用；「成都」命中 2 条未唯一；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-manshu-8-yanyu",
+          "kind": "unlocated",
+          "name": "南诏语音：白蛮最正、蒙舍蛮次之、诸部落不如",
+          "original": "言語音白蠻最正，蒙舍蠻次之，諸部落不如也。但名物或與漢不同，及四聲訛重。",
+          "placeId": "南诏（白蛮／蒙舍蛮／诸部落）",
+          "date": "唐（樊绰《蛮书》，咸通四年至五年 863–864）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-manshu-8"
+          ],
+          "basis": "樊绰以「语音正不正」为尺度给南诏各部排序，并指出「名物或与汉不同」和「四声讹重」两点，是唐代对西南族群语言最系统的描写，也是本批唯一一条涉及声调的西南材料。【坐标核对】CHGIS V6 县级点与府州级点在 863—864 窗口内：「南诏」未命中；「白蛮」未命中；「蒙舍」未命中；「诸部落」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-manshu-8-dongcuan",
+          "kind": "unlocated",
+          "name": "东爨语词：城为弄、竹为翦、盐为眗",
+          "original": "東爨謂城為弄，謂竹為翦，謂鹽為眗，謂地為渘，謂請為數，謂酸為制。言語並與白蠻不同。",
+          "placeId": "东爨",
+          "date": "唐（樊绰《蛮书》，咸通四年至五年 863–864）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-manshu-8"
+          ],
+          "basis": "樊绰一次给出东爨语六个词（城、竹、盐、地、请、酸）的汉语对音，并明确「言语并与白蛮不同」，是唐代西南语言记录中词表最完整的一条。【坐标核对】CHGIS V6 县级点与府州级点在 863—864 窗口内：「东爨」未命中；「爨」未命中；「曲靖」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-lingbiao-3-bimu",
+          "kind": "unlocated",
+          "name": "比目鱼：南人谓之鞋底鱼／江淮谓之拖沙鱼",
+          "original": "比目魚，南人謂之鞋底魚，江淮謂之拖沙魚。",
+          "placeId": "南方／江淮",
+          "date": "唐（刘恂《岭表录异》，咸通年间 860–874）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-lingbiao-3"
+          ],
+          "basis": "刘恂以「南人谓之……江淮谓之……」对举同一鱼名的两种叫法，是唐代岭南文献里少见的南北词形对照。【坐标核对】CHGIS V6 县级点与府州级点在 860—874 窗口内：「南方」未命中；「江淮」未命中；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-lingbiao-3-pengyu",
+          "kind": "unlocated",
+          "name": "彭螖：吴呼为彭越（语讹）",
+          "original": "彭螖，吳呼為彭越。蓋語訛也。",
+          "placeId": "吴",
+          "date": "唐（刘恂《岭表录异》，咸通年间 860–874）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-lingbiao-3"
+          ],
+          "basis": "刘恂记录「彭螖」在吴地的变读「彭越」，并直接归因于「语讹」，是唐代语音讹变的明确记录。【坐标核对】CHGIS V6 县级点与府州级点在 860—874 窗口内：「吴」命中 4 条未唯一；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-beihu-1-xu",
+          "kind": "unlocated",
+          "name": "南人呼市为虚",
+          "original": "南人呼市爲虛。今三里一虛。",
+          "placeId": "岭南（潘州）",
+          "date": "唐（段公路《北户录》，咸通年间 860–874）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-beihu-1"
+          ],
+          "basis": "段公路记录「市」在岭南被叫作「虚」，并说明「今三里一虚」，是唐代岭南集市的地域词形。【坐标核对】CHGIS V6 县级点与府州级点在 860—874 窗口内：「岭南」未命中；「潘州」唯一命中（SYS_ID=34056，已锚定）；故不写校正坐标。"
+        },
+        {
+          "id": "suitang-jiutangshu-177-huaman",
+          "kind": "unlocated",
+          "name": "岭南土人与蛮獠杂居、婚娶相通",
+          "original": "先是土人與蠻獠雜居，婚娶相通，吏或撓之，相誘為亂。鈞至，立法，俾華蠻異處，婚娶不通，蠻人不得立田宅。",
+          "placeId": "岭南（广州）",
+          "date": "五代后晋（《旧唐书》，开运二年 945 成书）",
+          "precision": "范围待考",
+          "sources": [
+            "suitang-jiutangshu-177"
+          ],
+          "basis": "《旧唐书·卢钧传》记岭南「土人与蛮獠杂居，婚娶相通」，卢钧到任后立法禁止，是唐代岭南汉蛮接触的直接记录，可作 contact 类候选。【坐标核对】CHGIS V6 县级点与府州级点在 945—945 窗口内：「岭南」未命中；「广州」唯一命中（SYS_ID=34004，已锚定）；故不写校正坐标。"
         }
       ]
     },
@@ -3951,6 +6453,426 @@ window.ATLAS_DATA = {
             "song-lingwai-4"
           ],
           "basis": "周去非举「稱官為溝主，母為米囊，外祖母為僕使，喫飯為報崖」等例，统称广西之蔞语，未指明蔞人分布的州县或溪洞。保留原称，不赋坐标。"
+        },
+        {
+          "id": "beisong-mengxi-yanzhou",
+          "kind": "site",
+          "name": "延州「程」",
+          "original": "余至延州，人至今謂虎豹為「程」",
+          "placeId": "延州",
+          "date": "北宋熙宁年间（1068—1077，沈括在鄜延）",
+          "precision": "城址级",
+          "sources": [
+            "mengxi-3"
+          ],
+          "basis": "《梦溪笔谈》卷三记沈括到延州后见当地人至今称虎豹为「程」，并说明「秦人谓豹曰程」「方言如此，抑亦旧俗也」。这是北宋时期罕见的「作者亲历＋方言地理」双重记录，且填补了北宋 6 条记录中完全没有 region 类的空白（现有北宋记录只有 site 与 contact）。",
+          "coordinates": [
+            36.5918,
+            109.4699
+          ]
+        },
+        {
+          "id": "beisong-huanyu-guafu",
+          "kind": "site",
+          "name": "唐县「寡妇故城」语讹",
+          "original": "後人語訛，傳呼爲寡婦",
+          "placeId": "定州唐县",
+          "date": "北宋太平兴国年间（980 年前后，乐史《太平寰宇记》）",
+          "precision": "县级",
+          "sources": [
+            "huanyu-062"
+          ],
+          "basis": "《太平寰宇记》卷六十二记唐县北的故城「后人语讹，传呼为寡妇」，明确以「语讹」描述地名音变，属音变型方言地理。",
+          "coordinates": [
+            38.7074,
+            114.8581
+          ]
+        },
+        {
+          "id": "nansong-guihai-binzhou",
+          "kind": "site",
+          "name": "宾州「石鼠肚」",
+          "original": "賓州人以其腹幹之，治咽喉疾，效如神，謂之石鼠肚",
+          "placeId": "宾州",
+          "date": "南宋淳熙二年（1175，范成大《桂海虞衡志》）",
+          "precision": "城址级",
+          "sources": [
+            "guihai"
+          ],
+          "basis": "《桂海虞衡志》记宾州人以石鼠腹干制入药，「谓之石鼠肚」，是以地域命名的药物俗名，属物产地理而非严格词形地理，作为广西方志的补证。",
+          "coordinates": [
+            23.2438,
+            108.8284
+          ]
+        },
+        {
+          "id": "nansong-zhufan-liuqiu",
+          "kind": "unlocated",
+          "name": "流求「土人呼为可老」",
+          "original": "流求國當泉州之東，舟行約五六日程。王姓歡斯，土人呼為「可老」",
+          "placeId": "流求",
+          "date": "南宋宝庆元年（1225，赵汝适《诸蕃志》）",
+          "precision": "范围待考",
+          "sources": [
+            "zhufan-shang"
+          ],
+          "basis": "《诸蕃志》卷上记流求国王姓欢斯、「土人呼为可老」，并说流求在泉州之东、舟行五六日可达。该书所记「流求」究竟指台湾还是吕宋，学界仍有争议，故 precision 标为「位置待考」，导入前须决定归属或归入 unlocated。"
+        },
+        {
+          "id": "nansong-mengliang-yuetang",
+          "kind": "site",
+          "name": "临安「月塘周家筭筒瓜」",
+          "original": "士人呼「月塘周家筭筒瓜」",
+          "placeId": "临安艮山门外",
+          "date": "南宋后期（吴自牧《梦粱录》，1240 年代）",
+          "precision": "城址级",
+          "sources": [
+            "mengliang-11"
+          ],
+          "basis": "《梦粱录》卷十一「池塘」记艮山门外蔡官人塘、月塘「其塘地宜种瓜，有周姓者擅其利」，士人呼其瓜为「月塘周家筭筒瓜」，是以「地名＋姓氏＋品种」构成的口语商品名，属都市口语地理，可作为现有 song-linan、song-belt 的细部补充。",
+          "coordinates": [
+            30.2941,
+            120.1686
+          ]
+        },
+        {
+          "id": "yuan-zhongyuan-sihai",
+          "kind": "unlocated",
+          "name": "全国",
+          "original": "混一日久，四海同音",
+          "placeId": "全国",
+          "date": "泰定甲子（1324）",
+          "precision": "范围待考",
+          "sources": [
+            "yuan-zhongyuan-yinyun-qili"
+          ],
+          "basis": "出处：《中原音韵·正语作词起例》「余尝于天下都会之所」条。所指地域：元朝疆域内以中原音为共同语。备注：这条同时是元代语言接触/共同语形成的直接证据（蒙古语翻译、国学、讼庭都用中原音），价值很高。"
+        },
+        {
+          "id": "yuan-fangyan-li",
+          "kind": "unlocated",
+          "name": "不带地域标签的方音举例",
+          "original": "世有稱「往」為「網」、「桂」為「寄」、「羨」為「選」、「到」為「豆」、「叢」為「從」",
+          "placeId": "不带地域标签的方音举例",
+          "date": "泰定甲子（1324）",
+          "precision": "范围待考",
+          "sources": [
+            "yuan-zhongyuan-yinyun-qili"
+          ],
+          "basis": "出处：《中原音韵·正语作词起例》。所指地域：原文未指明这些读法属于哪一地。备注：与《切韵序》式「某地读某为某」不同，这是不带地域标签的方音举例，正适合 `unlocated`。"
+        },
+        {
+          "id": "yuan-zhiwang",
+          "kind": "unlocated",
+          "name": "诸方语之病",
+          "original": "庶無『之』、『知』不辨，『王』、『楊』不分，及諸方語之病矣",
+          "placeId": "诸方语之病",
+          "date": "泰定甲子（1324）",
+          "precision": "范围待考",
+          "sources": [
+            "yuan-zhongyuan-yinyun-qili"
+          ],
+          "basis": "出处：《中原音韵·正语作词起例》末条。"
+        },
+        {
+          "id": "yuan-wuchu",
+          "kind": "unlocated",
+          "name": "吴楚、燕冀、秦陇、梁益、河北河东",
+          "original": "吳、楚傷於輕浮，燕、冀失於重濁；秦、隴去聲為入，梁、益平聲似去；河北河東，取韻尤遠",
+          "placeId": "吴楚、燕冀、秦陇、梁益、河北河东",
+          "date": "十四世纪前期",
+          "precision": "范围待考",
+          "sources": [
+            "yuan-zhongyuan-yinyun-yuji"
+          ],
+          "basis": "出处：虞集《中原音韵序》。所指地域：吴楚、燕冀、秦陇、梁益、河北河东 —— 五区并列。备注：这是元代对《切韵序》四区格局的独立重述，而且换了区名（燕赵→燕冀），并新增「河北河东」。元代与隋代相隔七百年，却仍用同一批地名论方音——这条的史料价值极高。若拆条，可与现有 `weijin-wuchu` / `weijin-yanzhao` / `weijin-qinlong` / `weijin-liangyi` 形成 lineage。"
+        },
+        {
+          "id": "yuan-dongnan",
+          "kind": "unlocated",
+          "name": "东南",
+          "original": "東南",
+          "placeId": "东南",
+          "date": "十四世纪前期",
+          "precision": "范围待考",
+          "sources": [
+            "yuan-zhongyuan-yinyun-yuji"
+          ],
+          "basis": "出处：虞集《中原音韵序》。所指地域：东南。"
+        },
+        {
+          "id": "yuan-jiangnan-yuefu",
+          "kind": "unlocated",
+          "name": "江南",
+          "original": "江南",
+          "placeId": "江南",
+          "date": "十四世纪前期",
+          "precision": "范围待考",
+          "sources": [
+            "yuan-zhongyuan-yinyun-suofei"
+          ],
+          "basis": "出处：琐非复初《中原音韵序》。所指地域：江南。"
+        },
+        {
+          "id": "yuan-tianxia-zhengyin",
+          "kind": "unlocated",
+          "name": "天下正音",
+          "original": "乃天下之正音也",
+          "placeId": "天下正音",
+          "date": "十四世纪前期",
+          "precision": "范围待考",
+          "sources": [
+            "yuan-zhongyuan-yinyun-suofei"
+          ],
+          "basis": "出处：琐非复初《中原音韵序》。所指地域：中原 / 江南 对举。备注：西域色目人作序，明确以「中原」为「天下之正音」，同时承认江南词作独步——是元代南北文化格局的旁证。"
+        },
+        {
+          "id": "yuan-yunnan-bairen",
+          "kind": "region",
+          "name": "中庆、威楚、大理、永昌",
+          "original": "故中慶、楚威、大理、永昌皆僰人，今轉為白人矣",
+          "placeId": "中庆、威楚、大理、永昌",
+          "date": "元",
+          "precision": "跨地域示意",
+          "sources": [
+            "yuan-yunnan-zhilue"
+          ],
+          "basis": "出处：李京《云南志略》诸夷风俗（大德五年 1301 奉使宣慰乌蛮）。所指地域：中庆（昆明）、威楚（楚雄）、大理、永昌（保山）—— 滇中至滇西。备注：元代对白族语的成组词汇记录，7 个词条全部给出汉译对应。`kind` 用 `region`；若想更细，也可另开一条 `site`（大理）。备注：来源页写作「楚威」（通行作「威楚」，即今云南楚雄），本条 name / placeId 与坐标仍按「威楚路」（楚雄）处理。",
+          "coordinates": [
+            [
+              25.0426,
+              102.7113
+            ],
+            [
+              25.0331,
+              101.5429
+            ],
+            [
+              25.1124,
+              99.1669
+            ],
+            [
+              25.695,
+              100.1598
+            ]
+          ]
+        },
+        {
+          "id": "yuan-yunnan-luoluo",
+          "kind": "region",
+          "name": "顺元、曲靖、乌蒙、乌撒、越巂",
+          "original": "順元、曲靖、烏蒙、烏撒、越巂",
+          "placeId": "顺元、曲靖、乌蒙、乌撒、越巂",
+          "date": "元",
+          "precision": "跨地域示意",
+          "sources": [
+            "yuan-yunnan-zhilue"
+          ],
+          "basis": "出处：李京《云南志略》诸夷风俗（大德五年 1301 奉使宣慰乌蛮）。所指地域：顺元（贵阳）、曲靖、乌蒙（昭通）、乌撒（威宁）、越巂（西昌）—— 黔西至滇东北至川西南。备注：明确的地名串列，是极好的区域边界证据。",
+          "coordinates": [
+            [
+              26.5805,
+              106.7092
+            ],
+            [
+              25.4943,
+              103.7962
+            ],
+            [
+              26.8623,
+              104.2868
+            ],
+            [
+              27.3392,
+              103.714
+            ],
+            [
+              27.8919,
+              102.2656
+            ]
+          ]
+        },
+        {
+          "id": "yuan-yunnan-dali-title",
+          "kind": "site",
+          "name": "大理",
+          "original": "大理",
+          "placeId": "大理",
+          "date": "元",
+          "precision": "城址级",
+          "sources": [
+            "yuan-yunnan-zhilue"
+          ],
+          "basis": "出处：李京《云南志略》诸夷风俗（大德五年 1301 奉使宣慰乌蛮）。所指地域：大理（苴咩城，今云南大理）。备注：与樊绰《蛮书》卷八（唐）的南诏官称可对照（唐宋元连续性）。",
+          "coordinates": [
+            25.695,
+            100.1598
+          ]
+        },
+        {
+          "id": "beisong-huanyu-helan",
+          "kind": "site",
+          "name": "灵州「贺兰」",
+          "original": "北人呼駿馬爲賀蘭",
+          "placeId": "灵州",
+          "date": "北宋太平兴国年间（980 年前后，乐史《太平寰宇记》）",
+          "precision": "城址级",
+          "sources": [
+            "huanyu-036"
+          ],
+          "basis": "《太平寰宇记》卷三十六记贺兰山「山上多有白草，遥望青白如骏马，北人呼骏马为贺兰」，并说「鲜卑之类，多依山谷为氏族，今贺兰姓者皆以此山名」。这是北方民族语词形进入汉语地名的记录，补上北宋记录完全空缺的西北方向。 几何：贺兰山是山脉，CHGIS V6 点位层无对应条目；按内容改 kind 为 site，取本条出处所属政区灵州的治所（CHGIS 灵州 SYS_ID=211557，758—1001，今宁夏吴忠市古城）单点。原文记贺兰山在宏静县西九十三里。",
+          "coordinates": [
+            37.9862,
+            106.1955
+          ]
+        },
+        {
+          "id": "yuan-yunnan-moxie",
+          "kind": "region",
+          "name": "末些蛮",
+          "original": "末些蛮",
+          "placeId": "末些蛮",
+          "date": "元",
+          "precision": "跨地域示意",
+          "sources": [
+            "yuan-yunnan-zhilue"
+          ],
+          "basis": "出处：李京《云南志略》诸夷风俗（大德五年 1301 奉使宣慰乌蛮）。所指地域：今丽江、迪庆一带（金沙江流域）。 几何：按 blockers 建议补丽江路所辖州县，取丽江路治所与巨津州、宝山州、兰州、临西县治所点作凸包，示意末些蛮所居的金沙江上游一带。各点 CHGIS SYS_ID 与年代窗口见 recordMeta.coordinateBasis。 原始环为治所点凸包，仅作证据范围；显示轮廓按县级模型重算。",
+          "coordinates": [
+            [
+              27.1861,
+              99.2853
+            ],
+            [
+              26.4346,
+              99.4061
+            ],
+            [
+              26.8746,
+              100.236
+            ],
+            [
+              27.3077,
+              99.6472
+            ]
+          ]
+        },
+        {
+          "id": "nansong-guihai-shanliao",
+          "kind": "unlocated",
+          "name": "右江「山獠」",
+          "original": "獠，在右江溪洞之外，俗謂之山獠",
+          "placeId": "邕州左右江",
+          "date": "南宋淳熙二年（1175，范成大《桂海虞衡志》）",
+          "precision": "范围待考",
+          "sources": [
+            "guihai"
+          ],
+          "basis": "范成大《桂海虞衡志》「蛮志」记右江溪洞之外的族群「俗谓之山獠」，并详述其无酋长版籍、依山林而居。范成大于乾道八年至淳熙元年任静江知府，此书是南宋时期最系统的广西族群语言地理记录，可补现有 song-guangxi、song-louyu 之外的族群层次。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：原文说「獠，在右江溪洞之外」，即山獠居于右江羁縻溪洞之外；上一轮环取的是左右江羁縻州治所（溪洞之内），方向与原文相反，按裁决 6 转 unlocated。 上一轮曾取 邕州治所与左右江羁縻州（归乐、泗城、奉议、侯唐、思恩、太平、龙州、左州）治所点 作环，本轮按裁决弃用。"
+        },
+        {
+          "id": "beisong-mengxi-fanhe",
+          "kind": "unlocated",
+          "name": "越人「範河」与北人「活沙」",
+          "original": "越人謂淖沙為「範河」，北人謂之「活沙」",
+          "placeId": "越地、北方",
+          "date": "北宋熙宁年间（1068—1077）",
+          "precision": "范围待考",
+          "sources": [
+            "mengxi-3"
+          ],
+          "basis": "《梦溪笔谈》卷三记「越人谓淖沙为範河，北人谓之活沙」，是同一自然现象在南北两地的词形对立，且沈括本人曾「过无定河，度活沙」，有实地印证。这是北宋时期最典型的方言地理型记录之一。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：两端都是宽泛地域指称或自然地物，CHGIS V6 点位层无对应条目；候选 2 点为示意值。 原候选 direction「越地词形「範河」与北方词形「活沙」对立，未定单向」已并入本 basis。"
+        },
+        {
+          "id": "yuan-zhongyuan",
+          "kind": "unlocated",
+          "name": "中原",
+          "original": "中原",
+          "placeId": "中原",
+          "date": "泰定甲子（1324）",
+          "precision": "范围待考",
+          "sources": [
+            "yuan-zhongyuan-yinyun-qili"
+          ],
+          "basis": "出处：周德清《中原音韵》起例（自序，泰定甲子 1324）。所指地域：中原（作为「正音」基准的北方中原地区）。备注：与 `song-luoyang`（陆游「中原惟洛陽得天地之中，語音最正」）构成宋元同一命题的两代见证；可作 `lineage` 候选。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「中原」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+        },
+        {
+          "id": "yuan-minhai",
+          "kind": "unlocated",
+          "name": "闽、海",
+          "original": "闽、海",
+          "placeId": "闽、海",
+          "date": "泰定甲子（1324）",
+          "precision": "范围待考",
+          "sources": [
+            "yuan-zhongyuan-yinyun-qili"
+          ],
+          "basis": "出处：《中原音韵·正语作词起例》同条。所指地域：闽、海（福建至东南沿海）。备注：可与 `song-min`（陆游「閩人訛高字」）构成宋元延续。注意这是周德清反对以闽海音为准的修辞，不是说闽海音本身。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「闽、海」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+        },
+        {
+          "id": "yuan-nanfang",
+          "kind": "unlocated",
+          "name": "南方",
+          "original": "南方",
+          "placeId": "南方",
+          "date": "泰定甲子（1324）",
+          "precision": "范围待考",
+          "sources": [
+            "yuan-zhongyuan-yinyun-qili"
+          ],
+          "basis": "出处：《中原音韵·正语作词起例》「亳州友人孙德卿」条。所指地域：南方（未限州县）。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「南方」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+        },
+        {
+          "id": "yuan-wuren",
+          "kind": "unlocated",
+          "name": "吴",
+          "original": "吴",
+          "placeId": "吴",
+          "date": "十四世纪前期",
+          "precision": "范围待考",
+          "sources": [
+            "yuan-zhongyuan-yinyun-yuji"
+          ],
+          "basis": "出处：虞集《中原音韵序》。所指地域：吴（太湖流域至钱塘江下游）。备注：四个具体音例，是元代吴语音变的硬证据（饶→尧 即 *n-/*l- 混；武→姥 即疑母与明母混；如→鱼 即鱼模与支思/日母；珍→丁、心 即知组读端组）。可与 `song-wu`（陆游「今吳人正謂之落蘇」）构成宋元吴语延续。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「吴」无对应政区，CHGIS V6 无法锚定；候选 6 点是照抄仓库 song-wu 的示意环，未做任何校正。"
+        },
+        {
+          "id": "nansong-zhufan-penghu",
+          "kind": "unlocated",
+          "name": "澎湖与毗舍耶「语言不通」",
+          "original": "毗舍耶語言不通…泉有海島曰彭湖，隸晉江縣，與其國密邇",
+          "placeId": "泉州、澎湖",
+          "date": "南宋宝庆元年（1225，赵汝适《诸蕃志》）",
+          "precision": "范围待考",
+          "sources": [
+            "zhufan-shang"
+          ],
+          "basis": "《诸蕃志》卷上记毗舍耶「语言不通，商贩不及」，并说泉州海岛澎湖隶晋江县、「与其国密迩，烟火相望」，淳熙间毗舍耶人曾至泉州水澳、围头等村劫掠。这是南宋时期泉州—澎湖—海外族群语言接触的直接记录，补上现有南宋记录完全空缺的东南海外方向。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：澎湖一侧无任何可核对的点位（CHGIS V6 与仓库县级几何均不覆盖）；泉州一侧可锚定，但 contact 折线两端都要有依据。 原候选 direction「澎湖（晋江县）与毗舍耶隔海相望，双向接触，语言不通」已并入本 basis。"
+        },
+        {
+          "id": "yuan-yunnan-jinchi",
+          "kind": "unlocated",
+          "name": "金齿",
+          "original": "金齿",
+          "placeId": "金齿",
+          "date": "元",
+          "precision": "范围待考",
+          "sources": [
+            "yuan-yunnan-zhilue"
+          ],
+          "basis": "出处：李京《云南志略》诸夷风俗（大德五年 1301 奉使宣慰乌蛮）。所指地域：金齿（今滇西德宏、保山至缅甸北部）。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：CHGIS V6 唯一的「金齿」条目 SYS_ID=45430 是 1386—1523 的金齿千户，只落在保山一地，既不覆盖 1301 年，也不等于「金齿」全境；候选 3 点（保山—德宏—瑞丽）中后两点无任何可核对依据。"
+        },
+        {
+          "id": "nansong-guihai-li",
+          "kind": "unlocated",
+          "name": "海南四郡「黎」",
+          "original": "黎，海南四郡塢上蠻也",
+          "placeId": "海南四郡",
+          "date": "南宋淳熙二年（1175，范成大《桂海虞衡志》）",
+          "precision": "范围待考",
+          "sources": [
+            "guihai"
+          ],
+          "basis": "《桂海虞衡志》记黎人为「海南四郡塢上蛮」，并记其黥颊「谓之绣面」等习俗。这是南宋时期海南族群称谓的直接记录，补上现有南宋记录完全空缺的海南方向，也可与清代屈大均《广东新语》的琼州条形成对照。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：两个问题：(1) 形态可疑：kind 标为 contact，但内容是「海南四郡」的地域记录，仓库 contact 是 2—3 点折线；(2) 校正后只有 1 个锚点，contact 需 ≥2 点。 原候选 direction「海南黎人与省民（汉人）以牛易香的往来，见「志香」条」已并入本 basis。"
         }
       ]
     },
@@ -4787,6 +7709,158 @@ window.ATLAS_DATA = {
               120.16862
             ]
           ]
+        },
+        {
+          "id": "ming-qixiu-jianggan",
+          "kind": "site",
+          "name": "杭州江干「杭人旧音」",
+          "original": "唯江幹人言語躁動，為杭人之舊音",
+          "placeId": "杭州江干",
+          "date": "明嘉靖（郎瑛 1487—1566）",
+          "precision": "城址级",
+          "sources": [
+            "mingqing-qixiu-26"
+          ],
+          "basis": "《七修类稿》卷二十六「杭音」条在既有 mingqing-hangzhou-bianyin（汴音入杭州城）之外，另记「唯江幹人言語躁動，為杭人之舊音」，即钱塘江岸的江干一带仍保存杭州旧音，与城中的汴音形成同城内部对立。这是明代方言地理中最精细的一条记录，建议作为 mingqing-hangzhou-bianyin 的姐妹条目新增，不要合并。",
+          "coordinates": [
+            30.2941,
+            120.1686
+          ]
+        },
+        {
+          "id": "ming-shuyuan-shu-hong",
+          "kind": "site",
+          "name": "蜀人谓水口为「洪」（射洪县）",
+          "original": "蜀人謂水口為洪，梓潼水與涪江，合流如箭，故有射洪縣",
+          "placeId": "四川射洪",
+          "date": "明成化至弘治年间（陆容 1436—1494）",
+          "precision": "县级",
+          "sources": [
+            "shuyuan-5"
+          ],
+          "basis": "《菽园杂记》卷五记「蜀人谓水口为洪」，并以射洪县得名说明之。这是蜀地方言词形直接进入地名的记录，补上现有明 11 条记录完全空缺的西南方向。",
+          "coordinates": [
+            30.9909,
+            105.2832
+          ]
+        },
+        {
+          "id": "ming-bencao-qizhou",
+          "kind": "site",
+          "name": "蕲州「酸赭」",
+          "original": "今蘄州俚人呼地榆為酸赭，又訛赭為棗",
+          "placeId": "蕲州",
+          "date": "明万历二十四年（1596，李时珍《本草纲目》）",
+          "precision": "城址级",
+          "sources": [
+            "bencao-cao1"
+          ],
+          "basis": "《本草纲目》草部地榆条「时珍曰」记「今蕲州俚人呼地榆为酸赭，又讹赭为枣」，是李时珍本人在蕲州实地记录的俗名与音讹。李时珍为蕲州人，此条带自述性质。",
+          "coordinates": [
+            30.0625,
+            115.3452
+          ]
+        },
+        {
+          "id": "qing-tongsu-suhang",
+          "kind": "contact",
+          "name": "苏杭互嘲「阿呆／空头」",
+          "original": "今蘇杭人相嘲，蘇謂杭曰阿呆，杭謂蘇曰空頭",
+          "date": "清乾隆年间（翟灝《通俗编》，1751 年前后）",
+          "precision": "起讫城市示意",
+          "sources": [
+            "tongsu-02"
+          ],
+          "basis": "《通俗编》卷二「阿呆」条翟灝按语记「今苏杭人相嘲，苏谓杭曰阿呆，杭谓苏曰空头」，并引赵宦光《说文长笺》「浙省方言曰阿带」。这是清代吴语内部苏州、杭州两片互相以对方贬义词相称的记录，属吴语内部分区意识的直接证据，填补了清 26 条记录完全没有吴语覆盖的空白。",
+          "direction": "苏州与杭州互相以对方方言贬义词相嘲，双向",
+          "coordinates": [
+            [
+              31.3127,
+              120.6186
+            ],
+            [
+              30.2941,
+              120.1686
+            ]
+          ]
+        },
+        {
+          "id": "ming-yehuo-kouwai",
+          "kind": "unlocated",
+          "name": "山西「口外」",
+          "original": "今呼為口外，蓋盡在居庸關之北也",
+          "placeId": "山西、口外",
+          "date": "明万历年间（沈德符 1578—1642）",
+          "precision": "范围待考",
+          "sources": [
+            "yehuo-24"
+          ],
+          "basis": "《万历野获编》卷二十四记山西「四绝」所在的「山后云中一道」，「今呼为口外，盖尽在居庸关之北也」。「口外」是以关隘为参照的地域词形，一直沿用至现代，是明代北方地域称谓的直接记录。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「口外」指居庸关以北；上一轮取的 5 个点（大同府、朔州、蔚州、保安州、宣府镇）全部在口内，方向与原文相反，按裁决 7 转 unlocated。 上一轮曾取 明代大同府、朔州、蔚州、保安州、宣府镇 5 个治所点 作环，本轮按裁决弃用。"
+        },
+        {
+          "id": "ming-shuyuan-beiren-huangji",
+          "kind": "unlocated",
+          "name": "北人「黄穄」",
+          "original": "今北人謂黍為黃穄，又名黃米",
+          "placeId": "北方",
+          "date": "明成化至弘治年间（陆容 1436—1494）",
+          "precision": "范围待考",
+          "sources": [
+            "shuyuan-4"
+          ],
+          "basis": "陆容《菽园杂记》卷四记「今北人谓黍为黄穄，又名黄米」，并据此论证「黍」之名为「穄」。陆容为苏州人，「今北人」是相对其本籍的地域指称。这是明代北方词形的直接记录，补上现有明 11 条记录完全空缺的北方方向。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「北人」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+        },
+        {
+          "id": "ming-bencao-zhe-zheng",
+          "kind": "unlocated",
+          "name": "荆俗讹柘为郑",
+          "original": "荊俗訛柘為鄭，呼為鄭礬，而江南又訛鄭為 也",
+          "placeId": "荆地、江南",
+          "date": "明万历二十四年（1596，李时珍《本草纲目》）",
+          "precision": "范围待考",
+          "sources": [
+            "bencao-mu3"
+          ],
+          "basis": "《本草纲目》木部柘条「时珍曰」记「荆俗讹柘为郑，呼为郑矾，而江南又讹郑为□」，是一条链式音讹记录：荆地先讹「柘→郑」，江南再讹「郑→□」。这是明代方言地理中罕见的多级音变链，且跨越荆、江南两个区域。原文第二处讹字在库本中作缺字符号，导入前须校勘。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：第二点「江南」无 CHGIS 锚点；contact 折线两端都要有依据。 原候选 direction「荆地先讹「柘」为「郑」，江南再讹「郑」为另一音，音变自荆向江南扩散」已并入本 basis。"
+        },
+        {
+          "id": "ming-yehuo-shanren",
+          "kind": "unlocated",
+          "name": "广西贵州「山总山老／山人」",
+          "original": "呼為山總山老，其部落則名山人",
+          "placeId": "广西、贵州",
+          "date": "明万历年间（沈德符 1578—1642）",
+          "precision": "范围待考",
+          "sources": [
+            "yehuo-23"
+          ],
+          "basis": "《万历野获编》卷二十三记「今广西贵州深僻之地，閤伏菁莽中，不夷不汉，粗纳粮税者，呼为山总山老，其部落则名山人」。沈德符以「不夷不汉」描述其族群与语言状态，是明代西南族群称谓的直接记录，补上现有明 11 条记录完全空缺的西南方向。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「广西贵州深僻之地」无对应政区，CHGIS V6 无法锚定；候选 4 点为示意轮廓。"
+        },
+        {
+          "id": "qing-tongsu-budai",
+          "kind": "unlocated",
+          "name": "浙江「补代」语讹",
+          "original": "語訛也，謂之補代",
+          "placeId": "浙江",
+          "date": "清乾隆年间（翟灝《通俗编》，1751 年前后）",
+          "precision": "范围待考",
+          "sources": [
+            "tongsu-04"
+          ],
+          "basis": "《通俗编》卷四「补代」条记作者附舟入浙时同舟者解说「布袋」实为「补代」之语讹，「人家有女无子，巩世代自此而绝，不肯出嫁，招婿以补其世代耳」。这是清代浙江方言音变的直接记录，且与「赘婿」这一社会制度相连。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：「浙江」是省名，CHGIS V6 点位层无对应条目；候选 4 点为示意轮廓。"
+        },
+        {
+          "id": "qing-tongsu-yilang",
+          "kind": "unlocated",
+          "name": "北人「大丈」与南人「郎中」",
+          "original": "北人謂醫曰大夫，南人謂之郎中",
+          "placeId": "北方、南方",
+          "date": "清康熙年间（顾炎武《日知录》，1690 年代）",
+          "precision": "范围待考",
+          "sources": [
+            "tongsu-05"
+          ],
+          "basis": "《通俗编》卷五引顾炎武《日知录》「北人谓医曰大夫，南人谓之郎中，木工、金工、石工之属，皆为司务，盖起于宋时」，并引《老学庵笔记》「北人谓医为衙推，卜相为巡官」。这是清代南北职业称谓对立的记录，与既有 song-bei、song-nan（陆游《老学庵笔记》）形成延续关系，可补宋到清的称谓演变链条。 本条不画几何（kind=unlocated、precision=范围待考、记录本体不写 coordinates）：两端都是宽泛地域指称，CHGIS V6 无法锚定；候选 2 点为示意值。 原候选 direction「北方「大夫」与南方「郎中」对立，未定单向」已并入本 basis。"
         }
       ]
     },

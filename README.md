@@ -1,12 +1,12 @@
 # 中国方言地图
 
-同一个词，各地怎么说，从什么时候开始这么说。这张地图把汉代到近现代 11 期（西汉、东汉、魏晋、南北朝、隋唐五代、北宋、南宋、元、明、清、近现代）的方言格局，和可以逐条查证的词语记录放在一起。
+同一个词，各地怎么说，从什么时候开始这么说。这张地图把汉代到近现代 11 个年代（西汉、东汉、魏晋、南北朝、隋唐五代、北宋、南宋、元、明、清、近现代）的方言格局，和可以逐条查证的词语记录放在一起。
 
 [打开在线地图](https://longmaogithub.github.io/geoai-dialect-atlas/)
 
 ## 能做什么
 
-- 切换离散时间轴上的 11 期（西汉、东汉、魏晋、南北朝、隋唐五代、北宋、南宋、元、明、清、近现代），看文献记载的方言区域、城址、接触带和迁徙方向怎样变化。每一期显示的是「截至本期期末仍然存在」的全部要素；本期新增排在图例前面，此前各期延续单列一组。
+- 切换离散时间轴上的 11 个年代（西汉、东汉、魏晋、南北朝、隋唐五代、北宋、南宋、元、明、清、近现代），看文献记载的方言区域、城址、接触带和迁徙方向怎样变化。每个年代默认只画本年代自己的证据；此前各年代留下的证据收在图例的「以往各年代」里，默认不画，勾选后以灰色叠加。
 - 查一个词：输入一个概念或说法（茄子、落苏、番薯、外公），看它在哪些地方这样说、在古代怎样称呼。每条记录都写明出处，可以回到原文核对。
 - 一直放大到县、乡镇甚至村一级，看资料点的定位精度。地图上的圈越大，表示这个地点定位越粗。
 - 核对近现代方言分区：全国尺度看十个方言大区的大致范围，放大后按县显示归属。
@@ -87,11 +87,13 @@ python analysis/build_pinyin.py --check
 python analysis/build_place_admin.py --check
 python analysis/build_survey_corpus_ext.py --check
 python analysis/build_historical_years.py --check
+python analysis/build_historical_periods.py --check
+python analysis/build_historical_modern_links.py --check
 python analysis/merge_historical_ext.py --check
 python analysis/validate_historical_merged.py
 ```
 
-第一项核对导入结果、县级分区与已提交产物，第二、三项核对浏览器端检索模块与高德代理函数（代理不得把安全密钥写进响应）；这些 `--check` 只核对已提交数据与固定源表是否一致，不访问网络（`build_pinyin.py` 在机器上没有 pypinyin 时只核对索引结构，不核对汉字覆盖）；`build_historical_years.py` 核对时间轴用的年代旁挂表与 `data/atlas-data.js`、`data/historical-dates.json` 是否一致；最后两项核对历史扩充数据合并后各期要素与词例数量、词形是否见于引文、来源与地名能否回查。
+第一项核对导入结果、县级分区与已提交产物，第二、三项核对浏览器端检索模块与高德代理函数（代理不得把安全密钥写进响应）；这些 `--check` 只核对已提交数据与固定源表是否一致，不访问网络（`build_pinyin.py` 在机器上没有 pypinyin 时只核对索引结构，不核对汉字覆盖）；`build_historical_years.py` 核对时间轴用的年代旁挂表与 `data/atlas-data.js`、`data/historical-dates.json` 是否一致，`build_historical_periods.py` 核对 11 个年代的旁挂表与年代表是否一致，`build_historical_modern_links.py` 核对「今多属」旁挂表与 `data/atlas-data.js` 是否一致；最后两项核对历史扩充数据合并后各年代要素与词例数量、词形是否见于引文、来源与地名能否回查。
 
 地图功能用 Playwright 核对，高德视野由脚本在本地模拟，不访问在线底图服务：
 
@@ -110,7 +112,7 @@ python tests/verify_periods.py
 python tests/verify_atlas_group.py
 ```
 
-截图写入 `output/map-verify/`；`--skip-slow` 跳过需要等待 12 秒的超时测试。`verify_map.py` 覆盖滚轮缩放与拖动、双指缩放与平移、三个尺度、点位与高德视野的叠加位置、资料点气泡、离散时间轴 11 期切换、底图署名与唯一性、断网与加载失败状态，共 43 项检查。`verify_amap.py` 用模拟 SDK 核对首次连接、空值、清除、重载、代理注入、运行时下发及唯一实例。`verify_history.py`、`verify_surveys.py`、`verify_distribution.py` 分别核对历史分期与词例、调查点覆盖清单、检索结果与地图分布，它们的期望值都由 `tests/expected.py` 从 `data/` 推出，不写死数字。`verify_extras.py` 核对深链接还原、CSV 导出与纠错反馈入口，说明见 [docs/deeplink-and-export.md](docs/deeplink-and-export.md)。`verify_dialect_focus.py` 核对县级尺度的自动加载、县级边界载入失败时的提示、图例点击聚焦与退出检索，共 4 项检查，不保存截图。`verify_legend_select.py` 核对图例的全选与反选（走与手动勾选相同的变更路径、时期切换后仍可用、禁用项不参与、窄屏可点），共 27 项检查，不保存截图。`verify_periods.py` 核对离散时间轴：`#timeline` 恰好 11 个带 `data-period` 的按钮、没有滑块、点每一期后地图上显示的要素集合等于 `data/historical-periods.js` 推导的累积结果、「本期新增」的两组图例列表（`#legend` 与 `#legendPoints`）与「此前各期延续」分组的条目数、空档期画面与上一期相同、图例条目能定位、`period=` 与 `era=` 深链接还原、`atlasMap.period / periodId / periods / setPeriod / setEra` 行为，截图写到仓库外。`verify_atlas_group.py` 核对补充语料的 `atlasGroup` 口径进了界面：改判过的四个大区在筛选里出现、条数与 `tests/expected.py` 复算一致、调查点弹窗写出字表原标的大区。
+截图写入 `output/map-verify/`；`--skip-slow` 跳过需要等待 12 秒的超时测试。`verify_map.py` 覆盖滚轮缩放与拖动、双指缩放与平移、三个尺度、点位与高德视野的叠加位置、资料点气泡、离散时间轴 11 个年代切换、底图署名与唯一性、断网与加载失败状态，共 56 项检查。`verify_amap.py` 用模拟 SDK 核对首次连接、空值、清除、重载、代理注入、运行时下发及唯一实例。`verify_history.py`、`verify_surveys.py`、`verify_distribution.py` 分别核对历史年代与词例、调查点覆盖清单、检索结果与地图分布，它们的期望值都由 `tests/expected.py` 从 `data/` 推出，不写死数字。`verify_extras.py` 核对深链接还原、CSV 导出与纠错反馈入口，说明见 [docs/deeplink-and-export.md](docs/deeplink-and-export.md)。`verify_dialect_focus.py` 核对县级尺度的自动加载、县级边界载入失败时的提示、图例点击聚焦与退出检索，共 4 项检查，不保存截图。`verify_legend_select.py` 核对图例的全选与反选（走与手动勾选相同的变更路径、年代切换后仍可用、禁用项不参与、窄屏可点）以及多级菜单每一级的整组勾选，共 74 项检查，不保存截图。`verify_periods.py` 核对离散时间轴：`#timeline` 恰好 11 个带 `data-period` 的按钮、没有滑块、点每个年代后地图上显示的要素集合等于 `data/historical-periods.js` 推导的本年代证据、「以往各年代」的条目全部在图例里且一条都不勾、多级菜单的层级与条数、空年代的占位说明、图例条目能定位、`period=` 与 `era=` 深链接还原、`atlasMap.period / periodId / periods / setPeriod / setEra` 行为，截图写到仓库外。`verify_atlas_group.py` 核对补充语料的 `atlasGroup` 口径进了界面：改判过的四个大区在筛选里出现、条数与 `tests/expected.py` 复算一致、调查点弹窗写出字表原标的大区。
 
 ## 后台
 
@@ -134,7 +136,7 @@ python tests/verify_atlas_group.py
 
 ## 底图与坐标
 
-底图采用[高德官方嵌入地图](https://lbs.amap.com/api/uri-api/guide/embedded-map/map-view)，全国、城区、街巷和各期资料共用同一个视口。高德署名及审图号随在线底图显示，专题内容由本项目整理。原始坐标与距离计算使用 WGS84，浏览器显示时统一转换为 GCJ-02 并按 Web 墨卡托投影；历史地名与现代底图分层标注。说明见 [docs/adr/0007-amap.md](docs/adr/0007-amap.md) 和 [docs/amap-setup.md](docs/amap-setup.md)。
+底图采用[高德官方嵌入地图](https://lbs.amap.com/api/uri-api/guide/embedded-map/map-view)，全国、城区、街巷和各年代资料共用同一个视口。高德署名及审图号随在线底图显示，专题内容由本项目整理。原始坐标与距离计算使用 WGS84，浏览器显示时统一转换为 GCJ-02 并按 Web 墨卡托投影；历史地名与现代底图分层标注。说明见 [docs/adr/0007-amap.md](docs/adr/0007-amap.md) 和 [docs/amap-setup.md](docs/amap-setup.md)。
 
 ## 论文与计划
 

@@ -7,6 +7,7 @@
 1. schema 校验：顶层与各层字段齐全、precision 与 kind 等枚举取值合法、
    records[].placeId / sourceId 与 places[].sourceIds 都能对上、id 不重复、
    经纬度落在中国范围内、places[].atlasGroup 必须是 dialect-atlas.js 的 16 个方言大区之一。
+   records[].note 是可选字段，但 word 为 `□`（有音无字）时必须带说明。
 2. 点面相交：用 data/county-geometry.json 的县级（或地级汇总）边界，
    检查每个调查点的坐标是否落在它声明的行政区划范围内；落在外面的点
    额外算离边界的距离，并找出它实际落在哪个县。
@@ -70,6 +71,17 @@ RECORD_FIELDS = [
     "id", "placeId", "concept", "word", "phonetic", "gloss",
     "sourceId", "locator", "confidence",
 ]
+
+# 记录可带可选的 `note`（如 A 类有音无字的「原文无字形」），其余字段一律必填。
+OPTIONAL_RECORD_FIELDS = ["note"]
+
+# 取自 MCPDict 固定副本的记录来源：locator 必须带固定提交与行号。
+MCP_TABLE_SOURCES = {"mcpdict", "mcpdict-words"}
+
+# 字音管道的每点采集上限（analysis/build_survey_corpus_ext.py 的 MAX_PER_PLACE）。
+CHAR_RECORDS_PER_PLACE = 15
+# 栏目 / 语法标注改归字音来源的记录，note 以这段开头；它们不占上面的每点上限。
+ANNOTATION_NOTE_PREFIX = "字表栏目/语法标注"
 
 # 中国范围的粗略经纬度框（含南海诸岛），只用于挡住明显写错的坐标。
 CHINA_BBOX = (73.0, 3.0, 136.0, 54.0)
@@ -282,12 +294,33 @@ def check_schema(corpus: dict) -> tuple[list[str], list[str]]:
             errors.append(f"{where}：confidence 取值非法 {rec.get('confidence')!r}")
         if not rec.get("word"):
             errors.append(f"{where}：word 为空")
+        # `note` 是可选字段：只有「有音无字」（word 记为 □）的记录必须带说明。
+        note = rec.get("note")
+        if note is not None and not isinstance(note, str):
+            errors.append(f"{where}：note 应为字符串，实为 {note!r}")
+        if rec.get("word") == "□" and not (isinstance(note, str) and note.strip()):
+            errors.append(f"{where}：word 是 □（有音无字），note 必须说明原文无字形")
         loc = str(rec.get("locator", ""))
         if not loc:
             errors.append(f"{where}：locator 为空")
-        elif rec.get("sourceId") == "mcpdict" and "tools/tables/output" in loc:
+        elif rec.get("sourceId") in MCP_TABLE_SOURCES and "tools/tables/output" in loc:
             if "/master/" in loc or "/main/" in loc:
                 warnings.append(f"{where}：locator 指向会变动的分支，行号无法长期复现")
+
+    # 字音管道每点最多 15 条；栏目 / 语法标注改归字音来源的记录带 note 说明，不占这个上限。
+    char_counts: Counter[str] = Counter()
+    for rec in records:
+        if rec.get("sourceId") != "mcpdict":
+            continue
+        note = rec.get("note") or ""
+        if note.startswith(ANNOTATION_NOTE_PREFIX):
+            if not (rec.get("concept") or "").strip():
+                errors.append(f"records[{rec.get('id')}]：栏目/语法标注记录缺 concept（解釋原文）")
+            continue
+        char_counts[rec.get("placeId")] += 1
+    for place_id, count in sorted(char_counts.items()):
+        if count > CHAR_RECORDS_PER_PLACE:
+            errors.append(f"调查点 {place_id}：字音记录 {count} 条，超过每点上限 {CHAR_RECORDS_PER_PLACE}")
 
     return errors, warnings
 
@@ -399,6 +432,13 @@ def build_report(corpus: dict, index: CountyIndex, tolerance_km: float = 1.0) ->
         p["id"] for p in places if records_per_place.get(p["id"], 0) == 0
     )
     by_locator = Counter(locator_kind(r.get("locator", "")) for r in records)
+    annotation_records = sum(
+        1 for r in records
+        if r.get("sourceId") == "mcpdict" and (r.get("note") or "").startswith(ANNOTATION_NOTE_PREFIX)
+    )
+    mapped_records = sum(
+        1 for r in records if r.get("sourceId") == "mcpdict-words" and (r.get("gloss") or "").strip()
+    )
 
     return {
         "meta": corpus.get("meta", {}),
@@ -406,6 +446,8 @@ def build_report(corpus: dict, index: CountyIndex, tolerance_km: float = 1.0) ->
             "sources": len(sources),
             "places": len(places),
             "records": len(records),
+            "annotationRecords": annotation_records,
+            "mappedRecords": mapped_records,
         },
         "placesByPrecision": dict(by_precision),
         "placesByCoordSource": dict(by_coord),
@@ -433,6 +475,8 @@ def print_report(report: dict) -> None:
     print(f"来源数        {counts['sources']}")
     print(f"调查点数      {counts['places']}")
     print(f"词条记录数    {counts['records']}")
+    print(f"  其中栏目/语法标注改归字音来源  {counts['annotationRecords']}")
+    print(f"  其中概念映射过（gloss 存原释义）{counts['mappedRecords']}")
 
     print("\n调查点按精度分档")
     for key in ("村", "乡镇", "县级", "市级", "省级"):

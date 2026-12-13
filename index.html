@@ -16,6 +16,7 @@
           <div class="map-viewport" id="mapViewport">
             <div id="geoBase" aria-hidden="true"></div>
             <div class="atlas-map" id="atlasMap" role="application" aria-label="可缩放的中国方言地图"></div>
+            <div class="map-empty-note" id="emptyPeriodNote" role="status" hidden></div>
 
             <div class="hud hud-left">
               <h1 class="brand-chip" data-copy="site.title">中国方言地图</h1>
@@ -42,10 +43,9 @@
               <div class="layer-panel-body" id="layerPanelBody">
                 <p class="layer-panel-hint" data-copy="map.layersHint">勾选决定地图上是否显示，点名称可以定位到对应内容</p>
                 <ul class="layer-list" id="legendCounty"></ul>
-                <ul class="layer-list" id="legend"></ul>
                 <ul class="layer-list" id="legendPoints"></ul>
-                <h2 class="layer-group-title" id="inheritedGroupTitle" data-copy="map.inheritedGroupLabel" hidden>此前各期延续</h2>
-                <ul class="layer-list" id="legendInherited" hidden></ul>
+                <ul class="layer-list" id="legend"></ul>
+                <div class="layer-tree" id="legendTree" hidden></div>
                 <p class="layer-note" id="legendNote"></p>
                 <p class="layer-note" id="unlocatedNote" hidden></p>
                 <p class="layer-note" id="countyNote" hidden></p>
@@ -73,7 +73,7 @@
               <button id="backToResults" type="button" data-copy="search.backToResults">返回检索</button>
               <button id="exitResults" type="button" data-copy="search.exitResults">清除检索</button>
             </div>
-            <div class="timeline" id="timeline" aria-label="历史时期选择"></div>
+            <div class="timeline" id="timeline" aria-label="历史年代选择"></div>
           </div>
         </div>
       </section>

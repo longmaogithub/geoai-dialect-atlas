@@ -420,6 +420,11 @@ button { font: inherit; }
 .map-shell.has-hover .region-shape:not(.is-hover) { fill-opacity: 0.09; stroke-opacity: 0.3; }
 .map-shell.has-hover .history-belt:not(.is-hover),
 .map-shell.has-hover .migration-line:not(.is-hover) { opacity: 0.22; }
+
+/* ---------- 文献区域：与近现代方言区同一种画法 ---------- */
+/* 平涂填充 + 清晰实线描边：文献只给出大致范围，边界按县级行政区近似，
+   不确定程度改由图例里的文字说明承担，不再用虚线或羽化去暗示。 */
+.region-shape.history-area { stroke-dasharray: none; }
 .migration-line { fill: none; stroke: #304f4c; stroke-width: 4; stroke-dasharray: 8 8; opacity: 0.8; }
 .migration-arrow { pointer-events: none; background: none; border: 0; }
 .migration-arrow i {
@@ -943,3 +948,136 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .layer-tools { margin: 0 0 6px; }
   .layer-tool { min-height: 32px; padding: 6px 10px; }
 }
+
+/* ---------- 图层面板：分类副标题，整组勾选 ---------- */
+
+.layer-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 8px 0 3px;
+  color: #7d8a86;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.layer-list > .layer-group:first-child { margin-top: 2px; }
+.layer-group-label { display: flex; align-items: center; gap: 6px; min-width: 0; cursor: pointer; }
+.layer-group-check { flex: none; width: 13px; height: 13px; margin: 0; accent-color: var(--green); cursor: pointer; }
+.layer-group-check:disabled { opacity: 0.4; cursor: not-allowed; }
+.layer-group.is-empty .layer-group-label { cursor: default; }
+.layer-group-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layer-group.is-partial .layer-group-name { color: var(--ink); }
+/* 条数写在 data-count 里：副标题的 textContent 仍然只有分类名。 */
+.layer-group::after { content: attr(data-count); flex: none; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+
+@media (max-width: 720px) {
+  .layer-group { margin: 6px 0 2px; }
+  .layer-group-check { width: 15px; height: 15px; }
+}
+
+/* ---------- 图例多级菜单：年代 → 副标题 → 要素 ---------- */
+
+.layer-tree { display: grid; gap: 2px; margin: 8px 0 0; min-width: 0; }
+.layer-tree[hidden] { display: none; }
+.layer-node { min-width: 0; }
+/* 子级整块缩进，一条细线把同一层串起来；折叠时靠 hidden 属性收起。 */
+.layer-node-body { min-width: 0; margin: 0 0 2px 7px; padding-left: 9px; border-left: 1px solid var(--line); }
+.layer-node-body[hidden] { display: none; }
+.layer-node-caret {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  color: #7d8a86;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.layer-node-caret::before { content: "▸"; display: block; font-size: 10px; line-height: 16px; text-align: center; transition: transform 0.15s ease; }
+.layer-node-caret[aria-expanded="true"]::before { transform: rotate(90deg); }
+.layer-node-caret:hover, .layer-node-caret:focus-visible { background: #f1ebdf; color: var(--ink); }
+.layer-group[data-level="1"] { margin: 6px 0 3px; color: var(--ink); font-size: 11px; letter-spacing: 0.06em; }
+.layer-group[data-level="2"] { margin: 6px 0 2px; }
+.layer-group[data-level="3"] { margin: 4px 0 2px; }
+.layer-node-body > .layer-list { margin-bottom: 2px; }
+
+/* 「以往各年代」的旧证据：图例里灰一档，并直接写出来自哪个年代。 */
+.layer-item.is-earlier .layer-name { color: var(--muted); }
+.layer-item.is-earlier .layer-name-text { font-weight: 400; }
+.legend-source-period { color: #8a8378; font-size: 11px; }
+.legend-lineage-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  color: #6b5a48;
+  background: #efe6d6;
+  border: 1px solid #d8cbb5;
+  border-radius: 6px;
+  font-size: 10px;
+  line-height: 15px;
+  vertical-align: 1px;
+}
+.layer-name .legend-swatch.is-inherited { opacity: 0.6; filter: grayscale(1); }
+
+@media (max-width: 720px) {
+  .layer-node-body { margin-left: 4px; padding-left: 7px; }
+  .layer-group[data-level="1"] { font-size: 12px; }
+}
+
+/* ---------- 旧证据（以往各年代）在地图上的样式：灰、淡、细 ---------- */
+
+.region-shape.is-inherited { stroke: #8a8378; fill: #8a8378; fill-opacity: 0.05; stroke-opacity: 0.32; stroke-width: 1; stroke-dasharray: none; }
+.region-shape.is-inherited.is-hover { fill-opacity: 0.14; stroke-opacity: 0.6; stroke-width: 1.6; }
+.history-belt.is-inherited { stroke: #b0a698; opacity: 0.16; stroke-width: 6; }
+.history-belt.is-inherited.is-hover { opacity: 0.34; stroke-width: 8; }
+.migration-line.is-inherited { stroke: #8a8378; opacity: 0.2; stroke-width: 2; }
+.migration-line.is-inherited.is-hover { opacity: 0.42; stroke-width: 3; }
+.migration-arrow.is-inherited i { border-left-color: #8a8378; opacity: 0.2; }
+.evidence-dot.point-historical.is-inherited { stroke: #b0a698; stroke-width: 1.5; stroke-dasharray: 2 2; fill-opacity: 0.5; }
+.evidence-dot.point-historical.is-inherited.is-hover { fill-opacity: 0.8; stroke-width: 2.4; }
+
+/* ---------- 气泡：来源年代与承袭链 ---------- */
+
+.history-source-period-label:empty { color: transparent; }
+.history-source-period { color: var(--muted); font-size: 11px; }
+.history-lineage { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px; margin: 0; font-size: 11px; line-height: 1.6; }
+.history-lineage-arrow { color: var(--muted); }
+.history-lineage-current { color: var(--ink); font-weight: 700; }
+.history-lineage-link {
+  margin: 0;
+  padding: 0;
+  color: var(--green);
+  background: none;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- 本年代暂无资料：地图中央占位 ---------- */
+
+.map-empty-note {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 20;
+  max-width: min(420px, 78%);
+  padding: 16px 20px;
+  color: var(--ink);
+  background: rgba(255, 250, 240, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(25, 40, 38, 0.18);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.map-empty-note[hidden] { display: none; }
+.map-empty-title { display: block; font-size: 15px; }
+.map-empty-hint { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }

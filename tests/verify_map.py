@@ -5,7 +5,7 @@
     C:\\Python\\python.exe tests/verify_map.py [--headed] [--skip-slow]
 
 覆盖的内容：滚轮缩放与拖动、双指缩放与平移、全国/城区/街巷三个尺度、
-点位与高德视野的叠加位置、点击资料点的气泡、离散时间轴 11 期切换、底图署名和唯一性、
+点位与高德视野的叠加位置、点击资料点的气泡、离散时间轴 11 个年代切换、底图署名和唯一性、
 断网和加载失败时的状态、从词语检索定位到地图。
 
 以本地 JS API 测试替身模拟高德视野，核对视野参数与独立投影结果，不访问在线服务。
@@ -344,16 +344,20 @@ def test_desktop(context, base, state, marks, report):
         """() => {
             const attr = document.querySelector('.leaflet-control-attribution');
             const rect = attr.getBoundingClientRect();
+            // 历史要素常驻 DOM、只改 display，所以一律只数当前真正画出来的节点。
+            const shown = selector => [...document.querySelectorAll(selector)]
+                .filter(node => node.style.display !== 'none').length;
             return {
                 hasL: !!window.L, version: window.L && window.L.version,
                 tiles: document.querySelectorAll('#geoBase[data-ready]').length,
-                regions: document.querySelectorAll('.region-shape').length,
-                transitions: document.querySelectorAll('.contact-shape.contact-band').length,
-                lines: document.querySelectorAll('.contact-shape.contact-line').length,
-                legacy: document.querySelectorAll('.transition-line').length,
-                migrations: document.querySelectorAll('.migration-line').length,
-                arrows: document.querySelectorAll('.migration-arrow').length,
-                dots: document.querySelectorAll('.evidence-dot').length,
+                regions: shown('.region-shape'),
+                transitions: shown('.contact-shape.contact-band'),
+                lines: shown('.contact-shape.contact-line'),
+                legacy: shown('.transition-line'),
+                migrations: shown('.migration-line'),
+                arrows: shown('.migration-arrow'),
+                dots: shown('.evidence-dot'),
+                historyShown: shown('#atlasMap [data-history]'),
                 points: window.atlasMap.points,
                 level: window.atlasMap.level,
                 zoomText: document.getElementById('zoomState').textContent,
@@ -378,8 +382,10 @@ def test_desktop(context, base, state, marks, report):
         and info["lines"] == 0
         and not info["legacy"]
         and info["migrations"] == modern["migrations"]
-        and info["arrows"] == modern["migrations"],
-        f"level={info['level']} 区域={info['regions']} 接触带={info['transitions']} 迁徙={info['migrations']} 箭头={info['arrows']}",
+        and info["arrows"] == modern["migrations"]
+        and info["historyShown"] == 0,
+        f"level={info['level']} 区域={info['regions']} 接触带={info['transitions']} "
+        f"迁徙={info['migrations']} 箭头={info['arrows']} 可见历史要素={info['historyShown']}",
     )
     report.check("桌面：尺度标签与说明", info["zoomText"].startswith("全国") and "资料点" in info["precision"], f"{info['zoomText']}｜{info['precision']}")
     kinds = [point["kind"] for point in info["points"]]
@@ -392,7 +398,7 @@ def test_desktop(context, base, state, marks, report):
         and accounting["total"] == SURVEY_POINTS
         and info["dots"] == accounting["unclustered"] + accounting["clusters"],
         f"数据 {len(info['points'])} 个；地图上 {accounting['unclustered']} 个单点 + "
-        f"{accounting['clusters']} 块聚合（内含 {accounting['clustered']} 点）",
+        f"{accounting['clusters']} 块聚合（内含 {accounting['clustered']} 点），共 {info['dots']} 个可见标记",
     )
     report.check(
         "桌面：底图署名可见且含版权链接",
@@ -560,7 +566,7 @@ def test_desktop(context, base, state, marks, report):
     )
     page.screenshot(path=str(OUT / "desktop-popup-historical.png"))
 
-    # 切换离散时间轴的 11 期：视野和比例尺不动，标题、图形与图例跟着换。
+    # 切换离散时间轴的 11 个年代：视野和比例尺不动，标题、图形与图例跟着换。
     before = map_state(page)
     period_rows = []
     period_ok = True
@@ -576,9 +582,10 @@ def test_desktop(context, base, state, marks, report):
                     .filter(node => node.style.display !== 'none').length,
                 current: [...document.querySelectorAll('#atlasMap .evidence-dot.is-current')]
                     .filter(node => node.style.display !== 'none').length,
-                legend: document.querySelectorAll('#legend .legend-item, #legend .history-region').length,
-                legendPoints: document.querySelectorAll('#legendPoints .layer-item').length,
-                inherited: document.querySelectorAll('#legendInherited .layer-item').length
+                own: document.querySelectorAll('#legendTree .layer-item:not(.is-earlier)').length,
+                earlier: document.querySelectorAll('#legendTree .layer-item.is-earlier').length,
+                earlierChecked: [...document.querySelectorAll('#legendTree .layer-item.is-earlier .layer-check')]
+                    .filter(box => box.checked).length
             })"""
         )
         if period["dialectRanges"]:
@@ -586,15 +593,15 @@ def test_desktop(context, base, state, marks, report):
             current = point_accounting(page)
             current_ok = current["total"] == SURVEY_POINTS and detail["current"] == current["unclustered"]
             current_note = f"{current['unclustered']} 单点 + {current['clustered']} 聚合内 = {current['total']}/{SURVEY_POINTS}"
-            legend_ok = detail["legend"] == period["dialectRanges"] and detail["inherited"] == 0
         else:
             current_ok = detail["current"] == period["sites"]
             current_note = f"{detail['current']}/{period['sites']}"
-            legend_ok = (
-                detail["legend"] == period["ownLegend"]
-                and detail["legendPoints"] == period["ownPoints"]
-                and detail["inherited"] == period["inherited"]
-            )
+        # 默认只画本年代自己的证据：「以往各年代」的条目全部在图例里，但一个都没勾。
+        legend_ok = (
+            detail["own"] == period["own"]
+            and detail["earlier"] == period["earlier"]
+            and detail["earlierChecked"] == 0
+        )
         ok = (
             abs(after["zoom"] - before["zoom"]) < 1e-9
             and abs(after["lat"] - before["lat"]) < 1e-9
@@ -607,13 +614,13 @@ def test_desktop(context, base, state, marks, report):
         )
         period_ok = period_ok and ok
         period_rows.append(
-            f"{period['name']} 区域{detail['regions']} 本期图例{detail['legend']}+{detail['legendPoints']} "
-            f"延续{detail['inherited']} 当期资料点 {current_note} "
+            f"{period['name']} 区域{detail['regions']} 本年代图例{detail['own']} "
+            f"以往各年代{detail['earlier']}（已勾 {detail['earlierChecked']}） 当期资料点 {current_note} "
             f"Δ中心({after['lat'] - before['lat']:.2e},{after['lng'] - before['lng']:.2e}) "
             f"Δ缩放{after['zoom'] - before['zoom']:.2e}"
             + ("" if ok else " ✗")
         )
-    report.check("桌面：切换 11 期保持中心与比例尺", period_ok, "；".join(period_rows))
+    report.check("桌面：切换 11 个年代保持中心与比例尺，默认只画本年代证据", period_ok, "；".join(period_rows))
 
     # 投影与叠加位置
     proj = page.evaluate(
@@ -824,16 +831,20 @@ def test_data_missing(context, base, state, marks, report):
     try:
         page.wait_for_function("() => !document.getElementById('basemapStatus').hidden", timeout=10000)
         detail = page.evaluate(
-            """() => ({
-                text: document.getElementById('basemapStatus').innerText,
-                regions: document.querySelectorAll('.region-shape').length,
-                dots: document.querySelectorAll('.evidence-dot').length
-            })"""
+            """() => {
+                const shown = selector => [...document.querySelectorAll(selector)]
+                    .filter(node => node.style.display !== 'none').length;
+                return {
+                    text: document.getElementById('basemapStatus').innerText,
+                    regions: shown('.region-shape'),
+                    dots: shown('.evidence-dot')
+                };
+            }"""
         )
         report.check(
             "桌面：资料点数据缺失时给出提示且区域仍显示",
             "资料点没有载入" in detail["text"] and detail["regions"] == ERAS[-1]["dialectRanges"] and detail["dots"] == 0,
-            detail["text"].replace("\n", "｜"),
+            detail["text"].replace("\n", "｜") + f"｜区域 {detail['regions']} 个 标记 {detail['dots']} 个",
         )
         report.check("桌面：资料点数据缺失时没有脚本错误", not log["pageerrors"], "；".join(log["pageerrors"])[:200])
     finally:
@@ -914,18 +925,21 @@ def test_modern_links(context, base, state, marks, report):
         drawn = {rid: record for rid, record in items.items() if record.get("coordinates")}
         periods = expected.historical_periods()
 
-        # 11 期逐期核对图例括注。note 里的防御句和「不代表承袭关系」这类说明句一律不许上屏。
+        # 11 个年代逐个核对图例括注。note 里的防御句和「不代表承袭关系」这类说明句一律不许上屏。
         bad = []
         notes_total = 0
+        seen_ids: list = []
         for index, period in enumerate(periods["periods"]):
             page.locator(".timeline button").nth(index).click()
             page.wait_for_function("id => atlasMap.periodId === id", arg=period["id"], timeout=5000)
             page.wait_for_timeout(160)
             got = legend_notes(page)
-            # 近现代期不画历史要素，图例里一条历史条目都不该有。
-            want = {} if period["name"] == expected.MODERN_ERA else {
+            # 图例树里本年代与「以往各年代」的条目都带括注（后者默认折叠、不上图）。
+            earlier_ids = [rid for rid in seen_ids if rid not in set(period["own"])]
+            seen_ids.extend(period["own"])
+            want = {
                 rid: f"（{LINK_RECORDS[rid]['label']}）"
-                for rid in period["visible"] if LINK_RECORDS.get(rid, {}).get("show")
+                for rid in list(period["own"]) + earlier_ids if LINK_RECORDS.get(rid, {}).get("show")
             }
             notes_total += len(want)
             if got != want:
@@ -935,7 +949,7 @@ def test_modern_links(context, base, state, marks, report):
                 if phrase in body:
                     bad.append(f"{period['name']} 出现禁用句「{phrase}」")
             if period["name"] == "近现代" and "今多属" in body:
-                bad.append("近现代期出现「今多属」")
+                bad.append("近现代出现「今多属」")
             if period["name"] != expected.MODERN_ERA:
                 # 多了「今多属」这一行，标签变高变宽：避让之后不能互相压住。
                 rects = page.evaluate(
@@ -953,7 +967,7 @@ def test_modern_links(context, base, state, marks, report):
         report.check(
             "今多属：图例只给 A/B 档加括注，C 档不加",
             not bad,
-            "；".join(bad[:4]) or f"11 期共 {notes_total} 条括注，与数据一致",
+            "；".join(bad[:4]) or f"11 个年代共 {notes_total} 条括注，与数据一致",
         )
 
         # 地图标签：只有 A/B 档在地名后面多一行「 · 今多属…」。

@@ -42,6 +42,18 @@
     "osm-relation-288600": [
       "OpenStreetMap 关系 288600「北京市东城区」（数据 © OpenStreetMap contributors，ODbL 1.0）",
       "https://www.openstreetmap.org/relation/288600"
+    ],
+    "bencao-cao1": [
+      "李时珍《本草纲目》草部之一「地榆」释名",
+      "https://zh.wikisource.org/wiki/本草綱目/草之一"
+    ],
+    "shuyuan-5": [
+      "陆容《菽园杂记》卷五",
+      "https://zh.wikisource.org/wiki/菽園雜記/卷05"
+    ],
+    "tongsu-02": [
+      "翟灝《通俗编》卷二",
+      "https://zh.wikisource.org/wiki/通俗編/02"
     ]
   },
   "records": [
@@ -732,6 +744,84 @@
           120.16862
         ]
       ]
+    },
+    {
+      "era": "mingqing",
+      "id": "ming-qixiu-jianggan",
+      "kind": "site",
+      "name": "杭州江干「杭人旧音」",
+      "original": "唯江幹人言語躁動，為杭人之舊音",
+      "placeId": "杭州江干",
+      "date": "明嘉靖（郎瑛 1487—1566）",
+      "precision": "城址级",
+      "sources": [
+        "mingqing-qixiu-26"
+      ],
+      "basis": "《七修类稿》卷二十六「杭音」条在既有 mingqing-hangzhou-bianyin（汴音入杭州城）之外，另记「唯江幹人言語躁動，為杭人之舊音」，即钱塘江岸的江干一带仍保存杭州旧音，与城中的汴音形成同城内部对立。这是明代方言地理中最精细的一条记录，建议作为 mingqing-hangzhou-bianyin 的姐妹条目新增，不要合并。",
+      "coordinates": [
+        30.2941,
+        120.1686
+      ]
+    },
+    {
+      "era": "mingqing",
+      "id": "ming-shuyuan-shu-hong",
+      "kind": "site",
+      "name": "蜀人谓水口为「洪」（射洪县）",
+      "original": "蜀人謂水口為洪，梓潼水與涪江，合流如箭，故有射洪縣",
+      "placeId": "四川射洪",
+      "date": "明成化至弘治年间（陆容 1436—1494）",
+      "precision": "县级",
+      "sources": [
+        "shuyuan-5"
+      ],
+      "basis": "《菽园杂记》卷五记「蜀人谓水口为洪」，并以射洪县得名说明之。这是蜀地方言词形直接进入地名的记录，补上现有明 11 条记录完全空缺的西南方向。",
+      "coordinates": [
+        30.9909,
+        105.2832
+      ]
+    },
+    {
+      "era": "mingqing",
+      "id": "ming-bencao-qizhou",
+      "kind": "site",
+      "name": "蕲州「酸赭」",
+      "original": "今蘄州俚人呼地榆為酸赭，又訛赭為棗",
+      "placeId": "蕲州",
+      "date": "明万历二十四年（1596，李时珍《本草纲目》）",
+      "precision": "城址级",
+      "sources": [
+        "bencao-cao1"
+      ],
+      "basis": "《本草纲目》草部地榆条「时珍曰」记「今蕲州俚人呼地榆为酸赭，又讹赭为枣」，是李时珍本人在蕲州实地记录的俗名与音讹。李时珍为蕲州人，此条带自述性质。",
+      "coordinates": [
+        30.0625,
+        115.3452
+      ]
+    },
+    {
+      "era": "mingqing",
+      "id": "qing-tongsu-suhang",
+      "kind": "contact",
+      "name": "苏杭互嘲「阿呆／空头」",
+      "original": "今蘇杭人相嘲，蘇謂杭曰阿呆，杭謂蘇曰空頭",
+      "date": "清乾隆年间（翟灝《通俗编》，1751 年前后）",
+      "precision": "起讫城市示意",
+      "sources": [
+        "tongsu-02"
+      ],
+      "basis": "《通俗编》卷二「阿呆」条翟灝按语记「今苏杭人相嘲，苏谓杭曰阿呆，杭谓苏曰空头」，并引赵宦光《说文长笺》「浙省方言曰阿带」。这是清代吴语内部苏州、杭州两片互相以对方贬义词相称的记录，属吴语内部分区意识的直接证据，填补了清 26 条记录完全没有吴语覆盖的空白。",
+      "direction": "苏州与杭州互相以对方方言贬义词相嘲，双向",
+      "coordinates": [
+        [
+          31.3127,
+          120.6186
+        ],
+        [
+          30.2941,
+          120.1686
+        ]
+      ]
     }
   ],
   "lexicon": {
@@ -943,6 +1033,21 @@
         "name": "汴音入杭州城",
         "nameUpstream": "汴人、汴音",
         "precision": "起讫城市示意"
+      },
+      "ming-qixiu-jianggan": {
+        "name": "杭州江干",
+        "nameUpstream": "江幹",
+        "precision": "城址级"
+      },
+      "ming-shuyuan-shu-hong": {
+        "name": "四川射洪",
+        "nameUpstream": "射洪縣",
+        "precision": "县级"
+      },
+      "ming-bencao-qizhou": {
+        "name": "蕲州",
+        "nameUpstream": "蘄州",
+        "precision": "城址级"
       }
     },
     "passages": [

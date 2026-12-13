@@ -1099,6 +1099,838 @@
       "name": "汴音入杭州城",
       "nameUpstream": "汴人、汴音",
       "precision": "起讫城市示意"
+    },
+    "han-shiji-dongling": {
+      "name": "长安城东",
+      "nameUpstream": "長安城東",
+      "precision": "县级"
+    },
+    "weijin-gujin-xijing": {
+      "name": "洛阳",
+      "nameUpstream": "西京",
+      "precision": "县级"
+    },
+    "weijin-sanguozhi-zhouhu": {
+      "name": "州胡",
+      "nameUpstream": "州胡",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "weijin-luji-hedong-guannei": {
+      "name": "河东、关内、幽、兖",
+      "nameUpstream": "河東、關內、幽、兗",
+      "precision": "跨地域示意"
+    },
+    "weijin-luji-yanzhou-qiaopei": {
+      "name": "兖州、谯、沛",
+      "nameUpstream": "兗州、譙、沛",
+      "precision": "跨地域示意"
+    },
+    "nanbei-shishuo-luoxia": {
+      "name": "洛阳",
+      "nameUpstream": "洛下",
+      "precision": "县级"
+    },
+    "weijin-huayang-jianning": {
+      "name": "建宁郡、南中",
+      "nameUpstream": "建寧郡、南中",
+      "precision": "城址级"
+    },
+    "weijin-huayang-wudi": {
+      "name": "蜀",
+      "nameUpstream": "蜀",
+      "precision": "县级"
+    },
+    "nanbei-shuijing-shiqi": {
+      "name": "酒泉郡延寿县",
+      "nameUpstream": "酒泉延壽縣",
+      "precision": "县级"
+    },
+    "nanbei-shuijing-duliang": {
+      "name": "零陵郡",
+      "nameUpstream": "零陵郡",
+      "precision": "城址级"
+    },
+    "nanbei-luoyang-zhangfuren": {
+      "name": "洛阳",
+      "nameUpstream": "洛陽",
+      "precision": "县级"
+    },
+    "weijin-gujin-yanzhou": {
+      "name": "兖州",
+      "nameUpstream": "兖州",
+      "precision": "区域示意"
+    },
+    "weijin-gujin-qingzhou": {
+      "name": "青州",
+      "nameUpstream": "青州",
+      "precision": "区域示意"
+    },
+    "weijin-gujin-yangzhou": {
+      "name": "扬州",
+      "nameUpstream": "揚州",
+      "precision": "区域示意"
+    },
+    "weijin-gujin-jing": {
+      "name": "荆州",
+      "nameUpstream": "荊州",
+      "precision": "区域示意"
+    },
+    "weijin-sanguozhi-youzhou": {
+      "name": "幽州",
+      "nameUpstream": "幽州",
+      "precision": "区域示意"
+    },
+    "weijin-luji-qingzhou": {
+      "name": "青州",
+      "nameUpstream": "青州",
+      "precision": "区域示意"
+    },
+    "weijin-luji-youzhou": {
+      "name": "幽州",
+      "nameUpstream": "幽州",
+      "precision": "区域示意"
+    },
+    "weijin-guopu-shu": {
+      "name": "蜀",
+      "nameUpstream": "蜀",
+      "precision": "区域示意"
+    },
+    "nanbei-nanyuezhi-luling": {
+      "name": "南越",
+      "nameUpstream": "南越",
+      "precision": "区域示意"
+    },
+    "han-shiji-chuhuo": {
+      "name": "楚地",
+      "nameUpstream": "楚地",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "weijin-bowuzhi-jiangnan": {
+      "name": "江南",
+      "nameUpstream": "江南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "weijin-luji-jiangnan": {
+      "name": "江南",
+      "nameUpstream": "江南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "weijin-guangzhouji-lingwai": {
+      "name": "岭南",
+      "nameUpstream": "嶺南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "nanbei-guangzhouji-lingbei": {
+      "name": "岭北",
+      "nameUpstream": "嶺北",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "nanbei-shishuo-wuniu": {
+      "name": "江淮之间",
+      "nameUpstream": "江淮之間",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "nanbei-sanguozhi-zhujiang": {
+      "name": "江东",
+      "nameUpstream": "江東",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "weijin-gujin-liaodong": {
+      "name": "辽东",
+      "nameUpstream": "遼東",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "weijin-sanguozhi-chenhan": {
+      "name": "辰韩、马韩",
+      "nameUpstream": "辰韓、馬韓",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "weijin-gujin-jinan": {
+      "name": "济南",
+      "nameUpstream": "濟南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-chaoxian": {
+      "name": "朝鲜",
+      "nameUpstream": "朝鮮",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-qinjin": {
+      "name": "秦晋",
+      "nameUpstream": "秦晉",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-qin": {
+      "name": "秦",
+      "nameUpstream": "秦",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-chu": {
+      "name": "楚",
+      "nameUpstream": "楚",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-nanchu": {
+      "name": "南楚",
+      "nameUpstream": "南楚",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-guandong": {
+      "name": "关东",
+      "nameUpstream": "關東",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-guanxi": {
+      "name": "关西",
+      "nameUpstream": "關西",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-haidai": {
+      "name": "海岱之间",
+      "nameUpstream": "海岱之閒",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-jianghuai": {
+      "name": "江淮之间",
+      "nameUpstream": "江淮之間",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-yizhou": {
+      "name": "益州",
+      "nameUpstream": "益州",
+      "precision": "城址级"
+    },
+    "donghan-yiliang": {
+      "name": "益梁",
+      "nameUpstream": "益、梁",
+      "precision": "城址级"
+    },
+    "donghan-wuchu": {
+      "name": "吴楚",
+      "nameUpstream": "吳楚",
+      "precision": "县级"
+    },
+    "donghan-wu": {
+      "name": "吴",
+      "nameUpstream": "吳",
+      "precision": "县级"
+    },
+    "donghan-yan": {
+      "name": "燕",
+      "nameUpstream": "燕",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-dai": {
+      "name": "代",
+      "nameUpstream": "代",
+      "precision": "城址级"
+    },
+    "donghan-dongqi": {
+      "name": "东齐",
+      "nameUpstream": "東齊",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-qi": {
+      "name": "齐",
+      "nameUpstream": "齊",
+      "precision": "城址级"
+    },
+    "donghan-shu": {
+      "name": "蜀",
+      "nameUpstream": "蜀",
+      "precision": "城址级"
+    },
+    "donghan-huainan": {
+      "name": "淮南",
+      "nameUpstream": "淮南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-chenchu": {
+      "name": "陈楚之间",
+      "nameUpstream": "陳楚之閒",
+      "precision": "城址级"
+    },
+    "donghan-chuying": {
+      "name": "楚颍之间",
+      "nameUpstream": "楚潁之閒",
+      "precision": "城址级"
+    },
+    "donghan-hanzheng": {
+      "name": "韩郑",
+      "nameUpstream": "韓鄭",
+      "precision": "跨地域示意"
+    },
+    "donghan-heshuo": {
+      "name": "河朔",
+      "nameUpstream": "河朔",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-songlu": {
+      "name": "宋鲁",
+      "nameUpstream": "宋魯",
+      "precision": "县级"
+    },
+    "donghan-qingxu": {
+      "name": "青徐",
+      "nameUpstream": "青徐",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-yusijiyi": {
+      "name": "豫司兗冀",
+      "nameUpstream": "豫司兗冀／兗豫司冀",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-yanzhou": {
+      "name": "兗州",
+      "nameUpstream": "兗州",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-yanyu": {
+      "name": "兗豫",
+      "nameUpstream": "兗豫",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-yanji": {
+      "name": "兗冀",
+      "nameUpstream": "兗冀",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-youzhou": {
+      "name": "幽州",
+      "nameUpstream": "幽州",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-jizhou": {
+      "name": "冀州",
+      "nameUpstream": "冀州",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-bingji": {
+      "name": "并冀",
+      "nameUpstream": "并冀",
+      "precision": "城址级"
+    },
+    "donghan-jingzhou": {
+      "name": "荆州",
+      "nameUpstream": "荊州",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-lu": {
+      "name": "鲁",
+      "nameUpstream": "魯",
+      "precision": "县级"
+    },
+    "donghan-yiluo": {
+      "name": "伊洛而南",
+      "nameUpstream": "伊洛而南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-jianghuainan": {
+      "name": "江淮而南",
+      "nameUpstream": "江淮而南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-nanfang": {
+      "name": "南方",
+      "nameUpstream": "南方",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-dongfang": {
+      "name": "东方",
+      "nameUpstream": "東方",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-beifang": {
+      "name": "北方",
+      "nameUpstream": "北方",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-xifang": {
+      "name": "西方",
+      "nameUpstream": "西方",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-jiangnan": {
+      "name": "江南",
+      "nameUpstream": "江南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "donghan-yangyuyidong": {
+      "name": "扬豫以东",
+      "nameUpstream": "揚豫以東",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-huilin-xu-qinwu": {
+      "name": "关中（秦）／江南（吴）",
+      "nameUpstream": "關中（秦）／江南（吳）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-huilin-xu-wuyin-qinyin": {
+      "name": "关中（秦）／江南（吴）",
+      "nameUpstream": "關中（秦）／江南（吳）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-huilin-j1-fuzai": {
+      "name": "关中（秦）／吴楚",
+      "nameUpstream": "關中（秦）／吳楚",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-huilin-j7-funang": {
+      "name": "吴楚",
+      "nameUpstream": "吳楚",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-huilin-j12-da": {
+      "name": "江南（吴）",
+      "nameUpstream": "江南（吳）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-huilin-j17-ji": {
+      "name": "中原（中国）／江南",
+      "nameUpstream": "中原（中國）／江南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-huilin-j58-zan": {
+      "name": "江南／山东",
+      "nameUpstream": "江南／山東",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-huilin-j59-fei": {
+      "name": "江南／山东",
+      "nameUpstream": "江南／山東",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-huilin-j59-ganshu": {
+      "name": "蜀",
+      "nameUpstream": "蜀",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-huilin-j59-po": {
+      "name": "山东／关中／幽州",
+      "nameUpstream": "山東／關中／幽州",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-huilin-j79-niudong": {
+      "name": "江南（吴）",
+      "nameUpstream": "江南（吳）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-huilin-j84-gongting": {
+      "name": "吴楚（洪州豫章郡）",
+      "nameUpstream": "吳楚（洪州豫章郡）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-huilin-j84-fugu": {
+      "name": "关中（秦）／江南（吴）",
+      "nameUpstream": "關中（秦）／江南（吳）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-huilin-j100-zong": {
+      "name": "蜀",
+      "nameUpstream": "蜀",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-xuanying-j9-bipi": {
+      "name": "北方／江南",
+      "nameUpstream": "北方／江南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-xuanying-j17-yan": {
+      "name": "山东",
+      "nameUpstream": "山東",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-xuanying-j31-xie": {
+      "name": "江南",
+      "nameUpstream": "江南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-xuanying-j44-bao": {
+      "name": "江北／江南",
+      "nameUpstream": "江北／江南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-xuanying-j64-zuan": {
+      "name": "关中／江南",
+      "nameUpstream": "關中／江南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-xuanying-j65-cang": {
+      "name": "江淮间杂楚",
+      "nameUpstream": "江淮間雜楚",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-xuanying-j70-pu": {
+      "name": "南方（江南）",
+      "nameUpstream": "南方（江南）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-xuanying-j71-jiafu": {
+      "name": "山东／江南",
+      "nameUpstream": "山東／江南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-xuanying-j71-dui": {
+      "name": "江南／北方",
+      "nameUpstream": "江南／北方",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-xuanying-j72-zhe": {
+      "name": "关西／山东",
+      "nameUpstream": "關西／山東",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-xuanying-j73-bachuan": {
+      "name": "江南／中原（中国）",
+      "nameUpstream": "江南／中原（中國）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-xuanying-j73-jian": {
+      "name": "江南／中原（中国）",
+      "nameUpstream": "江南／中原（中國）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-kehong-wuyin-si": {
+      "name": "江南（吴）",
+      "nameUpstream": "江南（吴）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-kehong-doumozi": {
+      "name": "关西／山东／鄜延",
+      "nameUpstream": "關西／山東／鄜延",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-kehong-ni": {
+      "name": "关中（秦）",
+      "nameUpstream": "關中（秦）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-kehong-cang": {
+      "name": "楚／吴／中州",
+      "nameUpstream": "楚／吴／中州",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-kehong-liaodou": {
+      "name": "南梁（梁州）",
+      "nameUpstream": "南梁（樑州）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-kehong-chuanyin": {
+      "name": "蜀（川）／江西",
+      "nameUpstream": "蜀（川）／江西",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-kehong-hanshang": {
+      "name": "汉上／蜀",
+      "nameUpstream": "漢上／蜀",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-manshu-8-yanyu": {
+      "name": "南诏（白蛮／蒙舍蛮／诸部落）",
+      "nameUpstream": "南詔（白蠻／蒙舍蠻／諸部落）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-manshu-8-dongcuan": {
+      "name": "东爨",
+      "nameUpstream": "東爨",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-lingbiao-3-bimu": {
+      "name": "南方／江淮",
+      "nameUpstream": "南方／江淮",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-lingbiao-3-pengyu": {
+      "name": "吴",
+      "nameUpstream": "吳",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-beihu-1-xu": {
+      "name": "岭南（潘州）",
+      "nameUpstream": "嶺南（潘州）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "suitang-jiutangshu-177-huaman": {
+      "name": "岭南（广州）",
+      "nameUpstream": "嶺南（廣州）",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "ming-qixiu-jianggan": {
+      "name": "杭州江干",
+      "nameUpstream": "江幹",
+      "precision": "城址级"
+    },
+    "ming-shuyuan-shu-hong": {
+      "name": "四川射洪",
+      "nameUpstream": "射洪縣",
+      "precision": "县级"
+    },
+    "ming-bencao-qizhou": {
+      "name": "蕲州",
+      "nameUpstream": "蘄州",
+      "precision": "城址级"
+    },
+    "beisong-mengxi-yanzhou": {
+      "name": "延州",
+      "nameUpstream": "延州",
+      "precision": "城址级"
+    },
+    "beisong-huanyu-guafu": {
+      "name": "定州唐县",
+      "nameUpstream": "定州唐縣",
+      "precision": "县级"
+    },
+    "nansong-guihai-binzhou": {
+      "name": "宾州",
+      "nameUpstream": "賓州",
+      "precision": "城址级"
+    },
+    "nansong-zhufan-liuqiu": {
+      "name": "流求",
+      "nameUpstream": "流求",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "nansong-mengliang-yuetang": {
+      "name": "临安艮山门外",
+      "nameUpstream": "艮山門外",
+      "precision": "城址级"
+    },
+    "yuan-zhongyuan-sihai": {
+      "name": "全国",
+      "nameUpstream": "四海",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "yuan-wuchu": {
+      "name": "吴楚、燕冀、秦陇、梁益、河北河东",
+      "nameUpstream": "吳、楚；燕、冀；秦、隴；梁、益；河北河東",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "yuan-dongnan": {
+      "name": "东南",
+      "nameUpstream": "東南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "yuan-jiangnan-yuefu": {
+      "name": "江南",
+      "nameUpstream": "江南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "yuan-tianxia-zhengyin": {
+      "name": "天下正音",
+      "nameUpstream": "天下之正音",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "yuan-yunnan-bairen": {
+      "name": "中庆、威楚、大理、永昌",
+      "nameUpstream": "中慶、楚威、大理、永昌",
+      "precision": "跨地域示意"
+    },
+    "yuan-yunnan-luoluo": {
+      "name": "顺元、曲靖、乌蒙、乌撒、越巂",
+      "nameUpstream": "順元、曲靖、烏蒙、烏撒、越巂",
+      "precision": "跨地域示意"
+    },
+    "yuan-yunnan-dali-title": {
+      "name": "大理",
+      "nameUpstream": "大理",
+      "precision": "城址级"
+    },
+    "beisong-huanyu-helan": {
+      "name": "灵州",
+      "nameUpstream": "靈州",
+      "precision": "城址级"
+    },
+    "yuan-yunnan-moxie": {
+      "name": "末些蛮",
+      "nameUpstream": "末些蠻",
+      "precision": "跨地域示意"
+    },
+    "nansong-guihai-shanliao": {
+      "name": "邕州左右江",
+      "nameUpstream": "邕州左右江",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "ming-yehuo-kouwai": {
+      "name": "山西、口外",
+      "nameUpstream": "山西、口外",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "beisong-mengxi-fanhe": {
+      "name": "越地、北方",
+      "nameUpstream": "越地、北方",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "ming-shuyuan-beiren-huangji": {
+      "name": "北方",
+      "nameUpstream": "北方",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "ming-bencao-zhe-zheng": {
+      "name": "荆地、江南",
+      "nameUpstream": "荊地、江南",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "ming-yehuo-shanren": {
+      "name": "广西、贵州",
+      "nameUpstream": "廣西、貴州",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "qing-tongsu-budai": {
+      "name": "浙江",
+      "nameUpstream": "浙江",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "qing-tongsu-yilang": {
+      "name": "北方、南方",
+      "nameUpstream": "北方、南方",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "yuan-zhongyuan": {
+      "name": "中原",
+      "nameUpstream": "中原",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "yuan-minhai": {
+      "name": "闽、海",
+      "nameUpstream": "閩、海",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "yuan-nanfang": {
+      "name": "南方",
+      "nameUpstream": "南方",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "yuan-wuren": {
+      "name": "吴",
+      "nameUpstream": "吳",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "nansong-zhufan-penghu": {
+      "name": "泉州、澎湖",
+      "nameUpstream": "泉州、澎湖",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "yuan-yunnan-jinchi": {
+      "name": "金齿",
+      "nameUpstream": "金齒",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "nansong-guihai-li": {
+      "name": "海南四郡",
+      "nameUpstream": "海南四郡",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "yuan-fangyan-li": {
+      "name": "不带地域标签的方音举例",
+      "nameUpstream": "世有稱「往」為「網」、「桂」為「寄」、「羨」為「選」、「到」為「豆」、「叢」為「從」",
+      "precision": "范围待考",
+      "unlocated": true
+    },
+    "yuan-zhiwang": {
+      "name": "诸方语之病",
+      "nameUpstream": "庶無『之』、『知』不辨，『王』、『楊』不分，及諸方語之病矣",
+      "precision": "范围待考",
+      "unlocated": true
     }
   },
   "passages": [

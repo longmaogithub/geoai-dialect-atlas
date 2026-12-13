@@ -8,8 +8,8 @@
     "inferred": "县级方言表里没有可以直接对应的行，取值靠名称或定位精度判断；basis 写明理由。"
   },
   "counts": {
-    "places": 483,
-    "data": 434,
+    "places": 490,
+    "data": 441,
     "county-table": 47,
     "inferred": 2
   },
@@ -3441,6 +3441,55 @@
       "province": "广西壮族自治区",
       "city": "柳州市",
       "county": "融水苗族自治县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-023": {
+      "province": "江苏省",
+      "city": "徐州市",
+      "county": "",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-024": {
+      "province": "江苏省",
+      "city": "徐州市",
+      "county": "贾汪区",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-025": {
+      "province": "江苏省",
+      "city": "徐州市",
+      "county": "沛县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-026": {
+      "province": "江苏省",
+      "city": "徐州市",
+      "county": "睢宁县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-027": {
+      "province": "江苏省",
+      "city": "徐州市",
+      "county": "邳州市",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-028": {
+      "province": "江苏省",
+      "city": "徐州市",
+      "county": "丰县",
+      "source": "data",
+      "dataset": "survey-corpus-ext.json"
+    },
+    "p-mcp-029": {
+      "province": "江苏省",
+      "city": "徐州市",
+      "county": "新沂市",
       "source": "data",
       "dataset": "survey-corpus-ext.json"
     }
