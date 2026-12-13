@@ -489,8 +489,14 @@
     const group = settings.group || "";
     const area = settings.area || "";
     const placeId = settings.placeId || "";
-    const sourceId = settings.sourceId || "";
-    const filtered = Boolean(era || group || area || placeId || sourceId);
+    // 省市范围：传进来的是一组调查地 id（全省或全市的调查点），和按单个调查地筛走同一条规则。
+    const placeIds = Array.isArray(settings.placeIds) ? new Set(settings.placeIds) : null;
+    // 来源：同一部书按卷/条拆成多个 sourceId，下拉只留一项，筛的时候传这一组 id 的并集。
+    // 传字符串仍是原来的「按单个来源筛」；传数组表示这一组，空数组等于没筛。
+    const sourceIds = Array.isArray(settings.sourceId) && settings.sourceId.length
+      ? new Set(settings.sourceId) : null;
+    const sourceId = sourceIds ? "" : (settings.sourceId || "");
+    const filtered = Boolean(era || group || area || placeId || placeIds || sourceId || sourceIds);
     const tools = index.pinyinTools || null;
     const results = [];
     for (const record of index.records) {
@@ -498,7 +504,8 @@
       if (group && record.group !== group) continue;
       if (area && record.region !== area) continue;
       if (placeId && record.placeId !== placeId) continue;
-      if (sourceId && record.sourceId !== sourceId) continue;
+      if (placeIds && !placeIds.has(record.placeId)) continue;
+      if (sourceIds ? !sourceIds.has(record.sourceId) : (sourceId && record.sourceId !== sourceId)) continue;
       if (record.entry === "character") {
         // 字音只在两种情况下出现：检索词里有这个汉字本身，或者读者已经按地点、来源等筛过一遍。
         // 平时按概念查词、或者什么都不填时，它们不进结果。
