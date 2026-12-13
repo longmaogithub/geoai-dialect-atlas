@@ -1,5 +1,7 @@
 # 0005 按文献时期和空间精度分别表示历史资料
 
+> 2026-12-13 更新：历史四期要素已由 25 项扩充到 163 项（汉代 59、魏晋南北朝 41、宋代 26、明清 37），新增来源见 [docs/sources-historical-a.md](../sources-historical-a.md) 与 [docs/sources-historical-b.md](../sources-historical-b.md)。[0004](0004-contact-study.md) 的交界调查已从网站下线，下文提到的「回到近现代时恢复交界调查」不再适用。
+
 ## 决策
 
 沿用 [0002](0002-interactive-basemap-leaflet-osm.md) 的现代底图和同视野时间轴。历史层过去共用三条接触曲线、三条迁徙线和旧词表的区域中心，容易把跨世纪事件或宽泛地名误读为同一时点的调查记录。现在每期由独立清单驱动，切换时清除上期形状、标签、检索标记和气泡，保持中心、缩放和底图。回到近现代时恢复 [0003](0003-dialect-evidence-layers.md) 的分区与县级归属和 [0004](0004-contact-study.md) 的交界调查。

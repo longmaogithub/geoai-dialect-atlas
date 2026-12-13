@@ -1,0 +1,8 @@
+# 运行时产物：数据库、发布暂存、导出的临时文件
+var/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+__pycache__/
+*.pyc

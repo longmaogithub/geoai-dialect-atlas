@@ -34,9 +34,13 @@ def exercise(browser, base, width, shared=False, automatic=False):
         header = f"if(window._AMapSecurityConfig.{expected} !== '{PROXY if shared else DEMO}') throw Error('credentials');"
         route.fulfill(content_type="text/javascript",body=header+SDK)
     page.route(VIEW_RE,fake)
-    page.goto(base+("/classroom.html?map=amap" if shared else "/?configure=1#atlas"))
+    # 旧的多页入口 classroom.html 已随改版删除；两种模式都走同一个单页。
+    page.goto(base+("/#atlas" if shared else "/?configure=1#atlas"))
     wait_points(page)
-    assert page.url.endswith("/#atlas"),page.url
+    # 深链接会把时期、中心和倍数写进地址栏，锚点 #atlas 被状态参数取代；
+    # 这里只要求仍停在同一个单页上，没有跳到别的页面。
+    root, _, anchor = page.url.partition("#")
+    assert root.endswith(("/","/?configure=1")) and (anchor=="atlas" or anchor.startswith("era=")), page.url
     assert not page.locator("iframe,.standard-map,#basemapSwitcher").count()
     if not shared:
         assert not [url for url in requests if url.startswith("https:")]
@@ -102,7 +106,7 @@ def exercise(browser, base, width, shared=False, automatic=False):
         assert len([url for url in requests if VIEW_RE.match(url)])==1
         page.click("#amapGate")
         assert form.is_visible() and form.locator("#amapCode").input_value()==""
-    print("PASS",width,"安全代理和旧入口" if shared else "单页输入，单图，切换，刷新清除")
+    print("PASS",width,"代理注入与运行时下发" if shared else "单页输入，单图，切换，刷新清除")
     ctx.close()
 
 

@@ -4,12 +4,100 @@ let currentSearchResults = [];
 let renderedCount = 0;
 let firstResult = 0;
 let distribution = null;
-const MATCH_LABELS = { form: "词形", concept: "概念", place: "地点", reading: "音标", reference: "原记录" };
+let copyQuickWords = [];
+let coverageContext = null;
+
+/* 页面文案一律来自 data/site-copy.json；读不到时用这里的默认值，站点照常工作。 */
+function copyText(path, fallback = "") {
+  const value = window.SiteCopy ? window.SiteCopy.path(path) : undefined;
+  return typeof value === "string" && value !== "" ? value : fallback;
+}
+
+function fill(template, values) {
+  return String(template).replace(/\{(\w+)\}/g, (all, key) => (key in values ? values[key] : all));
+}
+
+function matchLabel(field) {
+  const labels = window.SiteCopy && window.SiteCopy.path("search.record.matchLabels");
+  return (labels && labels[field]) || { form: "词形", concept: "概念", place: "地点", reading: "音标", reference: "原记录" }[field] || field;
+}
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>'"]/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
   })[char]);
+}
+
+function renderQuickWords(words) {
+  const quickWords = document.getElementById("quickWords");
+  if (!quickWords || !Array.isArray(words) || !words.length) return;
+  quickWords.replaceChildren();
+  words.forEach(word => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = word;
+    button.addEventListener("click", () => {
+      const input = document.getElementById("wordSearch");
+      input.value = input.value === word ? "" : word;
+      renderSearchResults();
+    });
+    quickWords.appendChild(button);
+  });
+}
+
+/* 说明、出处和页脚链接都来自 data/site-copy.json，缺失时保留 HTML 里的默认值。 */
+function renderSiteCopy() {
+  const copy = window.SiteCopy && window.SiteCopy.get();
+  if (!copy) return;
+  const about = document.getElementById("aboutParagraphs");
+  const paragraphs = copy.about && Array.isArray(copy.about.paragraphs) ? copy.about.paragraphs : [];
+  if (about && paragraphs.length) {
+    about.replaceChildren(...paragraphs.map(text => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      return p;
+    }));
+  }
+  const list = document.getElementById("sourceList");
+  if (list && Array.isArray(copy.sources)) {
+    list.replaceChildren(...copy.sources.map(item => {
+      const li = document.createElement("li");
+      if (item && item.url) {
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = item.name || item.url;
+        li.append(link);
+      } else {
+        li.textContent = (item && item.name) || "";
+      }
+      return li;
+    }));
+  }
+  const links = document.getElementById("footerLinks");
+  const footerLinks = copy.footer && Array.isArray(copy.footer.links) ? copy.footer.links : [];
+  if (links && footerLinks.length) {
+    links.replaceChildren(...footerLinks.map(item => {
+      const link = document.createElement("a");
+      link.href = item.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = item.label;
+      return link;
+    }));
+  }
+  const quick = copy.search && Array.isArray(copy.search.quickWords) ? copy.search.quickWords : [];
+  if (quick.length) {
+    copyQuickWords = quick;
+    renderQuickWords(quick);
+  }
+  // 文案到位后重画一次，检索区和调查点清单都改用外置文案。
+  if (lexiconIndex) {
+    renderProvenance();
+    renderSearchResults();
+    if (coverageContext) renderCoverage();
+  }
 }
 
 function focusSearchRecord(record) {
@@ -39,41 +127,46 @@ function backToResults() {
   target.scrollIntoView({block: "center", behavior: "instant"});
 }
 
+function addOption(select, value, text) {
+  // 「来源」筛选项按历史文献/近现代语料分成两个 optgroup，这里要同时兼容 select 与 optgroup。
+  const options = select.options ? [...select.options] : [...select.children].filter(node => node.tagName === "OPTION");
+  if (options.some(option => option.value === value)) return;
+  select.append(new Option(text, value));
+}
+
+/* 筛选项可以重复调用：扩展语料到达后只补新的选项，读者已有的选择不动。 */
 function populateSearchFilters(places, sources) {
   const eraFilter = document.getElementById("eraFilter");
-  lexiconIndex.eras.forEach(era => {
-    const option = document.createElement("option");
-    option.value = era;
-    option.textContent = era;
-    eraFilter.appendChild(option);
-  });
+  lexiconIndex.eras.forEach(era => addOption(eraFilter, era, era));
   const dialectFilter = document.getElementById("dialectFilter");
-  lexiconIndex.groups.forEach(group => {
-    const option = document.createElement("option");
-    option.value = group;
-    option.textContent = group;
-    dialectFilter.appendChild(option);
-  });
+  lexiconIndex.groups.forEach(group => addOption(dialectFilter, group, group));
   const placeFilter = document.getElementById("placeFilter");
-  places.forEach(place => placeFilter.add(new Option([place.province, place.name].filter(Boolean).join(" · "), place.id)));
-  const works = document.createElement("optgroup");
-  works.label = "历史文献";
+  places.forEach(place => addOption(placeFilter, place.id, place.province
+    ? fill(copyText("search.placeOption", "{name}（{province}）"), { name: place.name, province: place.province })
+    : place.name));
+  const sourceFilter = document.getElementById("sourceFilter");
+  const group = (key, label) => {
+    let node = sourceFilter.querySelector(`optgroup[data-group="${key}"]`);
+    if (!node) {
+      node = document.createElement("optgroup");
+      node.dataset.group = key;
+      node.label = label;
+      sourceFilter.append(node);
+    }
+    return node;
+  };
+  const works = group("historical", copyText("search.historicalWorksLabel", "历史文献"));
+  const modern = group("modern", copyText("search.modernWorksLabel", "近现代补充语料"));
+  // 只有真正带记录的来源进「来源」筛选项；只提供调查点坐标的专著在地图气泡里列出。
+  const withRecords = new Set(lexiconIndex.records.map(record => record.sourceId));
   for (const [key, source] of Object.entries(sources)) {
-    if (source.locator) works.append(new Option(source.name, key));
+    if (source.modern) {
+      if (withRecords.has(key)) addOption(modern, key, source.name);
+    } else if (source.locator) {
+      addOption(works, key, source.name);
+    }
   }
-  document.getElementById("sourceFilter").append(works);
-  const quickWords = document.getElementById("quickWords");
-  lexiconIndex.examples.forEach(word => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = word;
-    button.addEventListener("click", () => {
-      const input = document.getElementById("wordSearch");
-      input.value = input.value === word ? "" : word;
-      renderSearchResults();
-    });
-    quickWords.appendChild(button);
-  });
+  renderQuickWords(copyQuickWords.length ? copyQuickWords : lexiconIndex.examples);
 }
 
 function renderProvenance() {
@@ -81,12 +174,14 @@ function renderProvenance() {
   const upstream = meta.upstream;
   const counts = meta.counts;
   const line = document.getElementById("lexiconProvenance");
+  line.replaceChildren();
   const link = document.createElement("a");
   link.href = upstream.doiUrl;
   link.target = "_blank";
   link.rel = "noopener";
   link.textContent = `${upstream.name} ${upstream.version}`;
-  line.append(`共 ${counts.records} 条记录（现代调查 ${counts.survey} 条，历史文献 ${counts.historical} 条）。`,
+  line.append(
+    fill(copyText("search.provenancePrefix", "共 {records} 条记录（现代调查 {survey} 条，历史文献 {historical} 条）。"), counts),
     meta.original.citationZh, `调查年代 ${meta.original.surveyPeriod}。 `, link, `（${upstream.license}）。`);
   if (meta.supplement) {
     const source = meta.supplement;
@@ -94,6 +189,9 @@ function renderProvenance() {
     liu.href = source.url;
     liu.textContent = source.edition;
     line.append(source.detail, "调查年代未注明。", liu, `（${source.license}）。`);
+  }
+  if (meta.ext) {
+    line.append(" ", fill(copyText("search.provenanceExt", "另有近现代补充语料 {records} 条、{places} 个调查点，已并入检索与地图。"), meta.ext));
   }
 }
 
@@ -110,7 +208,7 @@ function selectSurvey({placeId = "", region = ""}) {
 async function showCoverage(payload, places) {
   const output = document.getElementById("coverageDetail");
   if (payload.supplementMissing) {
-    output.textContent = "补充词表未载入。当前地图和检索使用北大词表，请刷新重试。";
+    output.textContent = copyText("search.coverageMissing", "补充词表未载入。当前地图和检索使用北大词表，请刷新重试。");
     document.querySelector('#sourceFilter option[value="liu2007"]').disabled = true;
     return;
   }
@@ -120,62 +218,216 @@ async function showCoverage(payload, places) {
   if (!response.ok) throw new Error("未载入调查点清单");
   const report = await response.json();
   const entries = new Map(report.nodes.map(n => [n.id, n]));
-  for (const [level, label] of [["group", "方言大区"], ["area", "方言区"]]) {
+  for (const [level, label] of [["group", copyText("search.coverageGroupLabel", "方言大区")], ["area", copyText("search.coverageAreaLabel", "方言区")]]) {
     const options = document.createElement("optgroup");
     options.label = label;
     report.nodes.filter(n => n.level === level).forEach(node => {
-      options.append(new Option(`${node.name} · ${node.after.points} 处`, node.id));
+      options.append(new Option(fill(copyText("search.coverageOption", "{name}（{points} 处）"), { name: node.name, points: node.after.points }), node.id));
       if (level === "area" && !lexiconIndex.groups.includes(node.name) && node.after.points) {
-        dialect.add(new Option(node.name, node.id));
+        addOption(dialect, node.id, node.name);
       }
     });
     select.append(options);
   }
-  const join = list => list.join("、") || "无";
-  function render() {
-    const node = entries.get(select.value);
-    const {before, after} = node || report.total;
-    const sourceNames = row => join(row.sourceIds.map(id => payload.sources[id].short));
-    output.replaceChildren();
-    const line = text => {
-      const p = document.createElement("p");
-      p.textContent = text;
-      output.append(p);
-    };
-    line(`北大词表 → 两部词表　地点 ${before.points} → ${after.points}　概念 ${before.concepts} → ${after.concepts}　来源 ${before.sources}（${sourceNames(before)}）→ ${after.sources}（${sourceNames(after)}）`);
-    const links = document.createElement("div");
-    links.className = "coverage-places";
-    function button(text, filter, added) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = text;
-      b.classList.toggle("added", added);
-      b.onclick = () => selectSurvey(filter);
-      links.append(b);
-    }
-    if (node && after.points) {
-      const region = node.level === "group" || lexiconIndex.groups.includes(node.name) ? node.name : node.id;
-      button("检索全区", {region}, false);
-    }
-    for (const place of places.filter(p => after.places.includes(p.id))) {
-      const added = !before.places.includes(place.id);
-      button((added ? "＋" : "") + place.name, {placeId: place.id}, added);
-    }
-    output.append(links);
-    if (!node) {
-      const pending = report.nodes.filter(n => n.level === "area" && !n.after.points);
-      line(`＋ 为新增调查地。选择地点查看词例。待补方言区有${join(pending.map(n => n.name))}。`);
-    } else {
-      if (!after.points) line("该区尚无可核对的词表调查点。");
-      line(`待补省区按地图集统计。扩充前为${join(before.missing)}，扩充后为${join(after.missing)}。`);
-      if (after.places.includes("Guilin")) line("桂林按刘等整理版的 Pinghua 标签列入平话。");
-      if (node.id.includes(":mandarin")) line("官话细分参照地图集，完整清单列出参考行号。");
-    }
-    line("同地多词、多来源合计一处。概念按校订后的中文检索名去重，调查地不代表整个省区。");
-  }
+  coverageContext = { report, entries, places, payload };
   select.disabled = false;
-  select.onchange = render;
-  render();
+  select.onchange = renderCoverage;
+  renderCoverage();
+}
+
+function renderCoverage() {
+  if (!coverageContext) return;
+  const { report, entries, places, payload } = coverageContext;
+  const output = document.getElementById("coverageDetail");
+  const select = document.getElementById("coverageSelect");
+  const node = entries.get(select.value);
+  const before = node ? node.before : report.total.before;
+  const after = node ? node.after : report.total.after;
+  const none = copyText("search.coverageNone", "无");
+  const join = list => list.join("、") || none;
+  const sourceNames = row => join(row.sourceIds.map(id => payload.sources[id].short));
+  output.replaceChildren();
+  const line = text => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    output.append(p);
+  };
+  const values = {
+    name: node ? node.name : "",
+    points: after.points, beforePoints: before.points,
+    concepts: after.concepts, beforeConcepts: before.concepts,
+    sources: after.sources, names: sourceNames(after)
+  };
+  line(node
+    ? fill(copyText("search.coverageNode", "「{name}」有 {points} 个调查点（{beforePoints} → {points}），{concepts} 个概念，资料来自 {names}。"), values)
+    : fill(copyText("search.coverageTotal", "一共 {points} 个调查点（{beforePoints} → {points}），{concepts} 个概念（{beforeConcepts} → {concepts}），资料来自 {names}。"), values));
+  const links = document.createElement("div");
+  links.className = "coverage-places";
+  function button(text, filter, added) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    b.classList.toggle("added", added);
+    b.onclick = () => selectSurvey(filter);
+    links.append(b);
+  }
+  if (node && after.points) {
+    const region = node.level === "group" || lexiconIndex.groups.includes(node.name) ? node.name : node.id;
+    button(copyText("search.coverageSearchArea", "检索全区"), { region }, false);
+  }
+  let addedCount = 0;
+  for (const place of places.filter(p => after.places.includes(p.id))) {
+    const added = !before.places.includes(place.id);
+    if (added) addedCount += 1;
+    button((added ? "＋" : "") + place.name, { placeId: place.id }, added);
+  }
+  output.append(links);
+  if (addedCount) line(copyText("search.coverageAdded", "标 ＋ 的是新加的调查地，点一下可以看这个地方的词例。"));
+  if (!node) {
+    const pending = report.nodes.filter(n => n.level === "area" && !n.after.points);
+    if (pending.length) line(fill(copyText("search.coveragePendingAreas", "还没有调查点的方言区：{names}。"), { names: join(pending.map(n => n.name)) }));
+  } else {
+    if (!after.points) line(copyText("search.coverageEmpty", "这个方言区尚无词表调查点。"));
+    if (after.missing.length) line(fill(copyText("search.coveragePendingProvinces", "还没有调查点的省区：{names}。"), { names: join(after.missing) }));
+    if (after.places.includes("Guilin")) line(copyText("search.coverageGuilin", "桂林的调查点按 Pinghua 归入平话。"));
+    if (node.id.includes(":mandarin")) line(copyText("search.coverageMandarin", "官话按通行范围细分，完整清单里列出了参考行号。"));
+  }
+  line(copyText("search.coverageFootnote", "同一个地点的多个词、多个来源合在一起算一个调查点。调查点只代表这个地点，不代表整个省区。"));
+  const ext = lexiconIndex.meta && lexiconIndex.meta.ext;
+  if (ext) {
+    line(fill(copyText("search.coverageExtNote", "另有 {points} 个近现代补充语料调查点只在地图和检索里，不计入这份清单。"), { points: ext.places }));
+  }
+}
+
+function locatorDisplay(record) {
+  const text = record.locatorText || "";
+  const cut = text.indexOf(" — ");
+  // 逐条出处开头是数据集地址，卡片里只留后面的条目定位，地址放在「打开资料出处」链接上。
+  return cut > 0 ? text.slice(cut + 3) : text.replace(/^https?:\/\/\S+\s*/, "");
+}
+
+/* ---------- 导出 CSV 与资料反馈 ---------- */
+
+// 列顺序固定，历史词例和现代调查缺的字段留空，整行不会错位。
+const CSV_COLUMNS = ["id", "originalId", "type", "concept", "form", "sourceForm", "ipa", "place",
+  "placeUpstream", "era", "source", "locator", "url"];
+
+function csvCell(value) {
+  const text = String(value == null ? "" : value);
+  return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+}
+
+function recordTypeLabel(record) {
+  if (record.entry === "character") return copyText("search.record.characterChip", "");
+  return record.type === "historical"
+    ? copyText("search.record.historicalChip", "")
+    : copyText("search.record.surveyChip", "");
+}
+
+function csvLocator(record) {
+  const parts = [];
+  if (record.page !== "" && record.page != null) {
+    const page = fill(copyText("search.exportCsv.pageLabel", ""), { page: record.page });
+    if (page) parts.push(page);
+  }
+  if (record.sourceLine) {
+    const line = fill(copyText("search.record.sourceLineLabel", ""), { line: record.sourceLine });
+    if (line) parts.push(line);
+  }
+  if (record.locatorText) parts.push(record.locatorText);
+  else if (record.locator) parts.push(record.locator);
+  return parts.join(" / ");
+}
+
+const CSV_FIELDS = {
+  id: record => record.id,
+  originalId: record => record.originalId,
+  type: recordTypeLabel,
+  concept: record => record.concept,
+  form: record => record.form,
+  sourceForm: record => record.sourceForm,
+  ipa: record => record.ipa,
+  place: record => record.placeName,
+  placeUpstream: record => record.placeNameUpstream,
+  era: record => record.era,
+  source: record => record.sourceName,
+  locator: csvLocator,
+  url: record => record.sourceUrl
+};
+
+function exportFileName() {
+  const prefix = copyText("search.exportCsv.filenamePrefix", "");
+  const query = document.getElementById("wordSearch").value.trim();
+  const era = document.getElementById("eraFilter").value;
+  const subject = [query, era].filter(Boolean).join("_") || copyText("search.exportCsv.allLabel", "");
+  const now = new Date();
+  const pad = value => String(value).padStart(2, "0");
+  const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+  const clean = text => text.replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 40);
+  return [prefix, clean(subject), stamp].filter(Boolean).join("_") + ".csv";
+}
+
+/* 导出当前检索命中的全部记录，不是当前页。UTF-8 带 BOM，Excel 打开中文不乱码。 */
+function exportRecordsCsv() {
+  if (!lexiconIndex || !currentSearchResults.length) return false;
+  const headers = window.SiteCopy && window.SiteCopy.path("search.exportCsv.headers");
+  if (!headers || typeof headers !== "object") return false;
+  const rows = [CSV_COLUMNS.map(column => csvCell(headers[column] || column))];
+  for (const record of currentSearchResults) {
+    rows.push(CSV_COLUMNS.map(column => csvCell(CSV_FIELDS[column](record))));
+  }
+  const csv = "\uFEFF" + rows.map(row => row.join(",")).join("\r\n") + "\r\n";
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = exportFileName();
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+  return true;
+}
+
+function updateExportButton() {
+  const button = document.getElementById("exportCsv");
+  if (!button) return;
+  const label = copyText("search.exportCsv.label", "");
+  if (label) button.textContent = label;
+  button.hidden = !label || !currentSearchResults.length;
+}
+
+function feedbackValues(record) {
+  return {
+    id: record.id || "",
+    originalId: record.originalId || "",
+    place: record.placeName || "",
+    form: record.form || "",
+    concept: record.concept || "",
+    era: record.era || "",
+    source: record.sourceName || "",
+    locator: csvLocator(record),
+    url: record.sourceUrl || ""
+  };
+}
+
+/* 静态站没有可写的后端，纠错走 GitHub Issue 预填链接，仓库地址由文案文件给出。 */
+function feedbackLink(record) {
+  const repo = window.SiteCopy && window.SiteCopy.path("feedback.repo");
+  const label = copyText("feedback.label", "");
+  const title = copyText("feedback.title", "");
+  const body = copyText("feedback.body", "");
+  if (typeof repo !== "string" || !repo || !label || !title || !body) return null;
+  const base = /^https?:\/\//i.test(repo)
+    ? repo.replace(/\/+$/, "")
+    : `https://github.com/${repo.replace(/^\/+|\/+$/g, "")}`;
+  const values = feedbackValues(record);
+  const link = document.createElement("a");
+  link.className = "record-report";
+  link.href = `${base}/issues/new?title=${encodeURIComponent(fill(title, values))}&body=${encodeURIComponent(fill(body, values))}`;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = label;
+  return link;
 }
 
 function createRecordCard(record, query) {
@@ -184,36 +436,68 @@ function createRecordCard(record, query) {
   card.dataset.recordId = record.id;
   card.tabIndex = -1;
   const field = query ? LexiconSearch.matchField(record, query) : "";
-  const chips = [
-    `<span class="chip-concept">概念：${escapeHtml(record.concept)}</span>`,
-    `<span>${escapeHtml(record.era)}</span>`,
-    `<span>${record.type === "survey" ? "现代调查" : "历史文献"}</span>`
-  ];
-  if (field) chips.push(`<span class="chip-match">按${MATCH_LABELS[field]}命中</span>`);
-  const unmapped = record.unlocated || distribution?.unmapped.has(record);
-  if (unmapped) chips.push('<span class="chip-unmapped">位置待考 · 未上图</span>');
-  const lines = [];
-  if (record.ipa) lines.push(`<p class="record-reading">音标：${escapeHtml(record.ipa)}</p>`);
-  if (record.sourceForm && record.sourceForm !== record.form) {
-    lines.push(`<p class="record-variant">原书词形：${escapeHtml(record.sourceForm)}</p>`);
-  }
   const historical = record.type === "historical";
-  if (historical) {
-    lines.push(`<p>原称：${escapeHtml(record.placeNameUpstream)} · ${escapeHtml(record.precision)}</p>`,
-      `<p class="record-reading">原文：${escapeHtml(record.quote)}</p>`);
+  const character = record.entry === "character";
+  const chips = [
+    character
+      ? `<span class="chip-char">${escapeHtml(copyText("search.record.characterChip", "字音"))}</span>`
+      : `<span class="chip-concept">${escapeHtml(fill(copyText("search.record.conceptChip", "概念：{concept}"), { concept: record.concept }))}</span>`,
+    `<span>${escapeHtml(record.era)}</span>`,
+    `<span>${escapeHtml(historical ? copyText("search.record.historicalChip", "历史文献") : copyText("search.record.surveyChip", "现代调查"))}</span>`
+  ];
+  if (field) chips.push(`<span class="chip-match">${escapeHtml(fill(copyText("search.record.matchChip", "按{field}命中"), { field: matchLabel(field) }))}</span>`);
+  const unmapped = record.unlocated || distribution?.unmapped.has(record);
+  if (unmapped) chips.push(`<span class="chip-unmapped">${escapeHtml(copyText("search.record.unmappedChip", "位置待考，未上图"))}</span>`);
+  const lines = [];
+  if (record.ipa) {
+    // 字音的 gloss 是「嚴式／宽式」这类记音方式，跟在读音后面。
+    const notation = character && record.glossText ? `（${escapeHtml(record.glossText)}）` : "";
+    lines.push(`<p class="record-reading">${escapeHtml(copyText("search.record.readingLabel", "音标："))}${escapeHtml(record.ipa)}${notation}</p>`);
   }
-  if (record.note) lines.push(`<p class="record-variant">${historical ? "释义" : "原书注"}：${escapeHtml(record.note)}</p>`);
-  const page = record.page ? `，第 ${escapeHtml(record.page)} 页` : "";
-  const source = record.type === "survey"
-    ? `<p class="record-source">出处：${escapeHtml(record.sourceName)}${page}</p>` +
-      `<p class="record-source-meta">调查年代：${escapeHtml(record.surveyPeriod)} · ${escapeHtml(record.publishedYear)} 年出版 · ${escapeHtml(record.precision)}</p>` +
-      `<p class="record-source-meta">${escapeHtml(record.edition)} · ${escapeHtml(record.originalId)}</p>`
-    : `<p class="record-source">出处：${escapeHtml(record.sourceName)}${escapeHtml(record.locator)}</p>` +
+  if (record.sourceForm && record.sourceForm !== record.form) {
+    lines.push(`<p class="record-variant">${escapeHtml(copyText("search.record.sourceFormLabel", "原书词形："))}${escapeHtml(record.sourceForm)}</p>`);
+  }
+  if (historical) {
+    lines.push(`<p>${escapeHtml(fill(copyText("search.record.originalNameLabel", "原称：{name}（{precision}）"), { name: record.placeNameUpstream, precision: record.precision }))}</p>`,
+      `<p class="record-reading">${escapeHtml(copyText("search.record.quoteLabel", "原文："))}${escapeHtml(record.quote)}</p>`);
+  }
+  if (record.note) {
+    lines.push(`<p class="record-variant">${escapeHtml(historical ? copyText("search.record.glossLabel", "释义：") : copyText("search.record.noteLabel", "原书注："))}${escapeHtml(record.note)}</p>`);
+  }
+  // 字音的释义就是 concept；词条的概念释义来自扩展语料的 gloss 字段。
+  const meaning = character ? record.concept : record.ext ? record.glossText : "";
+  if (meaning) {
+    lines.push(`<p class="record-gloss" title="${escapeHtml(meaning)}">${escapeHtml(copyText("search.record.glossLabel", "释义："))}${escapeHtml(meaning)}</p>`);
+  }
+  if (!record.written && record.form) {
+    lines.push(`<p class="record-variant">${escapeHtml(copyText("search.record.glyphLabel", "字形描述："))}${escapeHtml(record.form)}</p>`);
+  }
+  const page = record.page ? fill(copyText("search.record.pageLabel", "，第 {page} 页"), { page: escapeHtml(record.page) }) : "";
+  let source;
+  if (record.ext) {
+    const locator = locatorDisplay(record);
+    const period = [
+      record.surveyPeriod && `调查年代：${record.surveyPeriod}`,
+      record.publishedYear && `${record.publishedYear} 年出版`,
+      record.precision
+    ].filter(Boolean).join("，");
+    source = `<p class="record-source">${escapeHtml(copyText("search.record.sourceLabel", "出处："))}${escapeHtml(record.sourceName)}</p>` +
+      (locator ? `<p class="record-source-meta">${escapeHtml(copyText("search.record.locatorLabel", "逐条出处："))}${escapeHtml(locator)}</p>` : "") +
+      (period ? `<p class="record-source-meta">${escapeHtml(period)}</p>` : "") +
+      (record.confidenceText ? `<p class="record-source-meta">${escapeHtml(fill(copyText("search.record.confidenceLabel", "可信度：{confidence}"), { confidence: record.confidenceText }))}</p>` : "");
+  } else if (record.type === "survey") {
+    source = `<p class="record-source">${escapeHtml(copyText("search.record.sourceLabel", "出处："))}${escapeHtml(record.sourceName)}${page}</p>` +
+      `<p class="record-source-meta">${escapeHtml(fill(copyText("search.record.surveyPeriodLabel", "调查年代：{period}，{year} 年出版，{precision}"), { period: record.surveyPeriod, year: record.publishedYear, precision: record.precision }))}</p>` +
+      `<p class="record-source-meta">${escapeHtml(fill(copyText("search.record.editionLabel", "{edition}（{id}）"), { edition: record.edition, id: record.originalId }))}</p>`;
+  } else {
+    source = `<p class="record-source">${escapeHtml(copyText("search.record.sourceLabel", "出处："))}${escapeHtml(record.sourceName)}${escapeHtml(record.locator)}</p>` +
       `<p class="record-source-meta">${escapeHtml(record.edition)}</p>`;
-  const place = historical ? [record.scope || record.placeName, record.date].map(escapeHtml).join(" · ")
+  }
+  const place = historical
+    ? [record.scope || record.placeName, record.date].map(escapeHtml).join(" · ")
     : [...new Set([record.province, record.placeName, record.group, record.region])].filter(Boolean).map(escapeHtml).join("｜");
   card.innerHTML = `
-      <div class="record-form${record.written ? "" : " unwritten"}">${escapeHtml(record.written ? record.form : "无字形")}</div>
+      <div class="record-form${record.written ? "" : " unwritten"}">${escapeHtml(record.written ? record.form : copyText("search.record.noWrittenForm", "无字形"))}</div>
       <div>
         <div class="record-meta">${chips.join("")}</div>
         <h4>${place}</h4>
@@ -224,7 +508,7 @@ function createRecordCard(record, query) {
   const actions = card.querySelector(".record-actions");
   const mapButton = document.createElement("button");
   mapButton.type = "button";
-  mapButton.textContent = record.unlocated ? "查看待考名录" : "在地图中查看";
+  mapButton.textContent = record.unlocated ? copyText("search.showUnlocated", "查看待考名录") : copyText("search.showOnMap", "在地图中查看");
   mapButton.addEventListener("click", () => focusSearchRecord(record));
   if (!unmapped || record.unlocated) actions.appendChild(mapButton);
   card.addEventListener("click", event => {
@@ -239,15 +523,18 @@ function createRecordCard(record, query) {
     link.textContent = title;
     actions.appendChild(link);
   }
-  if (record.sourceUrl) addSource(record.sourceUrl, historical ? "打开原文" : "打开资料出处");
-  for (const {url, edition} of record.parallels || []) addSource(url, "对读 · " + edition);
+  if (record.sourceUrl) addSource(record.sourceUrl, historical ? copyText("search.record.openOriginal", "打开原文") : copyText("search.record.openSource", "打开资料出处"));
+  for (const {url, edition} of record.parallels || []) addSource(url, fill(copyText("search.record.parallelLabel", "对读：{edition}"), { edition }));
   if (record.sourceLine) {
     const link = document.createElement("a");
     link.href = "data/upstream/liusinitic/cldf/forms.csv";
-    link.textContent = `原表第 ${record.sourceLine} 行`;
+    link.textContent = fill(copyText("search.record.sourceLineLabel", "原表第 {line} 行"), { line: record.sourceLine });
     link.download = "liusinitic-forms.csv";
     actions.append(link);
   }
+  // 纠错入口放在卡片最末，只是一个小字链接，不挤占主要信息。
+  const report = feedbackLink(record);
+  if (report) actions.appendChild(report);
   return card;
 }
 
@@ -275,11 +562,18 @@ function updateSearchStatus() {
   const total = currentSearchResults.length;
   const summary = LexiconSearch.summarize(currentSearchResults);
   document.getElementById("searchCount").textContent = total;
-  document.getElementById("searchTitle").textContent = query ? `“${query}”的时空记录` : "全部词语记录";
-  const progress = firstResult ? `第 ${firstResult + 1}–${renderedCount} 条` : `已显示 ${renderedCount} 条`;
+  document.getElementById("searchTitle").textContent = query
+    ? fill(copyText("search.resultTitle", "“{query}”的记录"), { query })
+    : copyText("search.allTitle", "全部词语记录");
+  const shown = firstResult ? `${firstResult + 1}–${renderedCount}` : String(renderedCount);
+  const ext = lexiconIndex.meta && lexiconIndex.meta.ext;
+  const hiddenCharacters = ext && ext.characters ? Math.max(0, ext.characters - summary.characters) : 0;
+  const hint = hiddenCharacters
+    ? " " + fill(copyText("search.characterHint", "另有 {count} 条字音记录，按汉字检索可见。"), { count: hiddenCharacters })
+    : "";
   document.getElementById("searchMeta").textContent = total
-    ? `${summary.concepts} 个概念 · ${progress}，每页 ${LexiconSearch.PAGE_SIZE} 条`
-    : "没有符合条件的记录";
+    ? fill(copyText("search.metaLine", "{concepts} 个概念，已显示 {shown} 条，每页 {page} 条"), { concepts: summary.concepts, shown, page: LexiconSearch.PAGE_SIZE }) + hint
+    : copyText("search.noResults", "没有符合条件的记录") + hint;
   document.querySelectorAll(".quick-words button").forEach(button => {
     button.classList.toggle("active", button.textContent === query);
   });
@@ -287,7 +581,8 @@ function updateSearchStatus() {
   document.getElementById("searchEarlier").hidden = !firstResult;
   const more = document.getElementById("searchMore");
   more.hidden = remaining <= 0;
-  document.getElementById("loadMore").textContent = `加载更多（剩余 ${remaining} 条）`;
+  document.getElementById("loadMore").textContent = fill(copyText("search.loadMore", "加载更多（剩余 {count} 条）"), { count: remaining });
+  updateExportButton();
 }
 
 function renderSearchResults() {
@@ -305,13 +600,14 @@ function renderSearchResults() {
   document.getElementById("resultLink").hidden = !active;
   if (active) {
     const {total, points, regions, unmapped} = distribution;
-    const count = `${total} 条 · ${points} 个调查点 · ${regions} 个文献区域 · ${unmapped.size} 条位置待考`;
+    const count = fill(copyText("search.resultCounts", "{total} 条记录，{points} 个调查点，{regions} 个文献区域，{unmapped} 条位置待考"),
+      { total, points, regions, unmapped: unmapped.size });
     document.getElementById("resultCounts").textContent = count;
-    document.getElementById("resultSummary").textContent = count + "。同地多条合为一处。";
+    document.getElementById("resultSummary").textContent = count + copyText("search.resultCountsNote", "同一个地点的多条记录合在一起显示。");
     const tags = ["eraFilter", "dialectFilter", "placeFilter", "sourceFilter"]
       .map(id => document.getElementById(id)).filter(node => node.value)
       .map(node => node.selectedOptions[0].text);
-    document.getElementById("resultQuery").textContent = [query && `“${query}”`, ...tags].filter(Boolean).join(" · ");
+    document.getElementById("resultQuery").textContent = [query && `“${query}”`, ...tags].filter(Boolean).join("，");
     document.getElementById("showDistribution").hidden = !distribution.groups.size || !window.atlasMap?.map;
   }
   window.atlasMap?.showResults(distribution, era, selectSearchRecord);
@@ -320,7 +616,7 @@ function renderSearchResults() {
   if (!currentSearchResults.length) {
     const empty = document.createElement("div");
     empty.className = "empty-search";
-    empty.textContent = "换一个概念、称谓或地区继续查找";
+    empty.textContent = copyText("search.emptyText", "换一个概念、称谓或地区继续查找");
     results.insertBefore(empty, more);
     updateSearchStatus();
     return;
@@ -340,25 +636,56 @@ function observeSearchEnd() {
   observer.observe(more);
 }
 
+function surveyPlaces(payload) {
+  return payload.places.filter(p => p.kind === "survey").sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
+}
+
+/* 扩展语料有 1.1 万条、3.7MB。首屏先出地图和词表检索，语料放到空闲时再取，
+   到达后重建索引、补筛选项并重画调查点。读不到或数据损坏时保持原样。 */
+function scheduleCorpus(payload) {
+  const done = records => { window.__atlasCorpus = { loaded: true, records }; };
+  const start = () => {
+    LexiconSearch.loadExtended().then(merged => {
+      if (!merged || merged === payload || merged.records.length === payload.records.length) return done(0);
+      const places = surveyPlaces(merged);
+      window.atlasMap?.reloadPoints(merged);
+      lexiconIndex = LexiconSearch.createIndex(merged);
+      populateSearchFilters(places, merged.sources);
+      renderProvenance();
+      renderSearchResults();
+      if (coverageContext) {
+        coverageContext.payload = merged;
+        coverageContext.places = places;
+        renderCoverage();
+      }
+      done(merged.meta.ext ? merged.meta.ext.records : 0);
+    }).catch(() => done(0));
+  };
+  if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 1200 });
+  else window.setTimeout(start, 300);
+}
+
 async function initializeLexicon() {
   const results = document.getElementById("searchResults");
   const more = document.getElementById("searchMore");
   try {
     const payload = await LexiconSearch.load();
-    const places = payload.places.filter(p => p.kind === "survey").sort((a,b) => a.name.localeCompare(b.name, "zh-CN"));
+    const places = surveyPlaces(payload);
     lexiconIndex = LexiconSearch.createIndex(payload);
     populateSearchFilters(places, payload.sources);
     renderProvenance();
     renderSearchResults();
     observeSearchEnd();
     showCoverage(payload, places).catch(() => {
-      document.getElementById("coverageDetail").textContent = "清单未载入，可打开完整清单核对。";
+      document.getElementById("coverageDetail").textContent = copyText("search.coverageFailed", "清单未载入，可打开完整清单核对。");
     });
+    scheduleCorpus(payload);
   } catch (error) {
-    document.getElementById("coverageDetail").textContent = "词表未载入，可打开完整清单核对。";
+    window.__atlasCorpus = { loaded: true, records: 0 };
+    document.getElementById("coverageDetail").textContent = copyText("search.coverageFailed", "清单未载入，可打开完整清单核对。");
     const empty = document.createElement("div");
     empty.className = "empty-search";
-    empty.textContent = "词语数据载入失败，请确认 data/lexicon-records.json 可以读取";
+    empty.textContent = copyText("search.loadError", "词语数据载入失败，请确认 data/lexicon-records.json 可以读取");
     results.insertBefore(empty, more);
     more.hidden = true;
   }
@@ -380,6 +707,7 @@ document.getElementById("clearSearch").addEventListener("click", () => {
 });
 document.getElementById("loadMore").addEventListener("click", () => appendSearchResults());
 document.getElementById("loadEarlier").addEventListener("click", () => appendSearchResults(true));
+document.getElementById("exportCsv")?.addEventListener("click", exportRecordsCsv);
 document.getElementById("showDistribution").addEventListener("click", () => window.atlasMap.fitResults(true));
 document.getElementById("backToResults").addEventListener("click", backToResults);
 document.getElementById("exitResults").addEventListener("click", () => document.getElementById("clearSearch").click());
@@ -389,3 +717,4 @@ document.getElementById("allResultEras").addEventListener("click", () => {
 });
 
 initializeLexicon();
+if (window.SiteCopy) window.SiteCopy.load().then(renderSiteCopy);

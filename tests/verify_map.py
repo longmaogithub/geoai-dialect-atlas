@@ -22,8 +22,10 @@ import threading
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from analysis.build_dialect_regions import gcj_to_wgs
 
+import expected
 from playwright.sync_api import sync_playwright
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -33,6 +35,13 @@ if hasattr(sys.stdout, "reconfigure"):
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "output" / "map-verify"
 VIEW_RE = re.compile(r"https://webapi\.amap\.com/maps\?")
+
+# 期望值全部从 data/ 推导：调查点数量、每个时期的区域与图例条目。
+PAYLOAD = expected.load_payload()
+SURVEY_POINTS = len(expected.survey_place_ids(PAYLOAD))
+ERAS = expected.era_expectations()
+ATLAS_ERAS = expected.atlas_data()["eras"]
+
 SDK = """
 window.AMap={Map:class {
   constructor(host,cfg) {
@@ -193,6 +202,33 @@ def wait_points(page, timeout=20000):
     page.wait_for_function("() => window.atlasMap && window.atlasMap.points.length > 0", timeout=timeout)
 
 
+def wait_corpus(page, timeout=30000):
+    """扩展语料是空闲时才取的，到达后调查点和检索索引都会重建。"""
+    page.wait_for_function("() => window.__atlasCorpus && window.__atlasCorpus.loaded", timeout=timeout)
+
+
+def point_accounting(page):
+    """地图上的调查点：未聚合的标记和聚合块里包含的点数。
+
+    缩放到城区以下时 map.js 会把相邻调查点并成一块，图例和提示写明「N 个调查点」，
+    所以 DOM 里的标记数不等于调查点数，必须把聚合块里的点数一起算。
+    """
+    return page.evaluate(
+        """() => {
+            const map = window.atlasMap.map;
+            let clusters = 0, clustered = 0, unclustered = 0;
+            Object.values(map._layers).forEach(layer => {
+                const node = layer.getElement && layer.getElement();
+                if (!node || !node.classList || !node.classList.contains('evidence-dot')) return;
+                const tip = layer.getTooltip && layer.getTooltip();
+                const hit = tip ? String(tip.getContent()).match(/^(\\d+) 个调查点$/) : null;
+                if (hit) { clusters += 1; clustered += Number(hit[1]); } else unclustered += 1;
+            });
+            return { clusters, clustered, unclustered, total: unclustered + clustered };
+        }"""
+    )
+
+
 def map_state(page):
     return page.evaluate(
         """() => {
@@ -208,7 +244,16 @@ def map_box(page):
     return page.locator("#atlasMap").bounding_box()
 
 
-def point_selector(name):
+def point_selector(place_id):
+    """调查点按 ID 定位：补充语料里有同名地点，按名称会点到别的点。"""
+    return f'.evidence-dot[data-place-id="{place_id}"]'
+
+
+def history_selector(record_id):
+    return f'.evidence-dot[data-history="{record_id}"]'
+
+
+def name_selector(name):
     return f'.evidence-dot[aria-label^="{name}，"]'
 
 
@@ -236,8 +281,8 @@ def popup_text(page):
     )
 
 
-def click_point(page, name):
-    locator = page.locator(point_selector(name))
+def click_point(page, selector):
+    locator = page.locator(selector)
     try:
         locator.click(timeout=4000)
     except Exception:
@@ -277,6 +322,7 @@ def open_page(context, base, state, marks, json_mode="file", block_leaflet=False
 def test_desktop(context, base, state, marks, report):
     page, log = open_page(context, base, state, marks)
     wait_points(page)
+    wait_corpus(page)
     wait_idle(page)
 
     info = page.evaluate(
@@ -308,17 +354,30 @@ def test_desktop(context, base, state, marks, report):
     )
     report.check("桌面：Leaflet 引擎载入", info["hasL"], f"Leaflet {info['version']}")
     report.check("桌面：底图视野载入", info["tiles"] > 0, f"{info['tiles']} 个已载入视野")
+    modern = ERAS[-1]
     report.check(
-        "桌面：近现代显示区域和交界调查，不混入历史迁徙线",
-        info["level"] == "nation" and info["regions"] == 10 and info["transitions"] == 1 and info["lines"] == 1 and not info["legacy"] and info["migrations"] == 0 and info["arrows"] == 0,
+        "桌面：近现代只画方言分区和调查点，不混入历史图形",
+        info["level"] == "nation"
+        and info["regions"] == modern["dialectRanges"]
+        and info["transitions"] == modern["belts"]
+        and info["lines"] == 0
+        and not info["legacy"]
+        and info["migrations"] == modern["migrations"]
+        and info["arrows"] == modern["migrations"],
         f"level={info['level']} 区域={info['regions']} 接触带={info['transitions']} 迁徙={info['migrations']} 箭头={info['arrows']}",
     )
     report.check("桌面：尺度标签与说明", info["zoomText"].startswith("全国") and "资料点" in info["precision"], f"{info['zoomText']}｜{info['precision']}")
     kinds = [point["kind"] for point in info["points"]]
+    accounting = point_accounting(page)
     report.check(
         "桌面：资料点数量与标记一致",
-        info["dots"] == len(info["points"]) and kinds.count("survey") == 25 and kinds.count("historical") == 0,
-        f"共 {len(info['points'])} 个，调查点 {kinds.count('survey')}，历史资料点 {kinds.count('historical')}",
+        len(info["points"]) == SURVEY_POINTS
+        and kinds.count("survey") == SURVEY_POINTS
+        and kinds.count("historical") == 0
+        and accounting["total"] == SURVEY_POINTS
+        and info["dots"] == accounting["unclustered"] + accounting["clusters"],
+        f"数据 {len(info['points'])} 个；地图上 {accounting['unclustered']} 个单点 + "
+        f"{accounting['clusters']} 块聚合（内含 {accounting['clustered']} 点）",
     )
     report.check(
         "桌面：底图署名可见且含版权链接",
@@ -330,7 +389,8 @@ def test_desktop(context, base, state, marks, report):
         info["attribution"].replace("\n", " "),
     )
     report.check("桌面：比例尺显示公制", re.match(r"^\d+ (km|m)$", info["scale"]) is not None, info["scale"])
-    report.check("桌面：图例区分调查点与历史资料点", "现代调查点 25 个" in info["legendPoints"] and "历史" not in info["legendPoints"], info["legendPoints"].replace("\n", "｜"))
+    legend_label = f"{expected.layer_label('survey-points')} {SURVEY_POINTS} 个"
+    report.check("桌面：图例区分调查点与历史资料点", legend_label in info["legendPoints"] and "历史" not in info["legendPoints"], info["legendPoints"].replace("\n", "｜"))
 
     # 标签互不重叠
     rects = page.evaluate(
@@ -344,7 +404,7 @@ def test_desktop(context, base, state, marks, report):
             a, b = rects[i], rects[j]
             if a["left"] < b["right"] and a["right"] > b["left"] and a["top"] < b["bottom"] and a["bottom"] > b["top"]:
                 overlaps.append(f"{a['text']}×{b['text']}")
-    report.check("桌面：区域名称互不重叠", len(rects) == 10 and not overlaps, "、".join(overlaps) or f"{len(rects)} 个标签")
+    report.check("桌面：区域名称互不重叠", len(rects) == modern["dialectRanges"] and not overlaps, "、".join(overlaps) or f"{len(rects)} 个标签")
     page.screenshot(path=str(OUT / "desktop-nation.png"))
 
     # 滚轮缩放（连续）
@@ -426,12 +486,13 @@ def test_desktop(context, base, state, marks, report):
         )
         tiles = views(page)
         zs = sorted({tile["z"] for tile in tiles})
-        expected = {
+        wanted = {
             "nation": detail["regions"] > 0 and detail["lines"] == 0 and detail["labels"] == 0,
             "city": detail["regions"] == 0 and detail["lines"] == 0 and detail["labels"] > 0,
             "street": detail["regions"] == 0 and detail["lines"] == 0 and detail["labels"] > 0,
         }[level]
-        ok = detail["level"] == level and expected and zs == [zoom] and detail["zoomText"].startswith({"nation": "全国", "city": "城区", "street": "街巷"}[level])
+        ok = detail["level"] == level and wanted and zs == [zoom] and detail["zoomText"].startswith({"nation": "全国", "city": "城区", "street": "街巷"}[level])
+
         level_ok = level_ok and ok
         level_rows.append(f"z{zoom} {detail['level']} 区域{detail['regions']} 线{detail['lines']} 点名{detail['labels']} 视野{zs}")
         page.screenshot(path=str(OUT / f"desktop-{level}.png"))
@@ -442,7 +503,7 @@ def test_desktop(context, base, state, marks, report):
     # 点击调查点
     page.evaluate("([lat, lng]) => { window.atlasMap.map.setView([lat, lng], 11, { animate: false }); }", [suzhou["latitude"], suzhou["longitude"]])
     wait_idle(page)
-    click_point(page, "苏州")
+    click_point(page, point_selector(suzhou["id"]))
     survey = popup_text(page)
     report.check(
         "桌面：点击调查点显示地名、时期、来源",
@@ -464,10 +525,12 @@ def test_desktop(context, base, state, marks, report):
     page.evaluate("() => { window.atlasMap.map.closePopup(); }")
 
     # 广域记录不再使用中心点。按城址点击长安。
+    changan = next(record["id"] for record in ATLAS_ERAS[0]["records"]
+                   if record.get("kind") == "site" and record.get("name") == "长安" and record.get("coordinates"))
     page.evaluate("atlasMap.setEra(0)")
     page.evaluate("() => { window.atlasMap.map.setView([34.32, 108.89], 7, { animate: false }); }")
     wait_idle(page)
-    click_point(page, "长安")
+    click_point(page, history_selector(changan))
     historical = popup_text(page)
     report.check(
         "桌面：历史资料点与底图地名区分",
@@ -486,8 +549,7 @@ def test_desktop(context, base, state, marks, report):
     before = map_state(page)
     era_rows = []
     era_ok = True
-    expected_regions = [2, 2, 3, 2, 10]
-    for index in range(5):
+    for index, era in enumerate(ERAS):
         page.locator(".timeline button").nth(index).click()
         page.wait_for_timeout(120)
         after = map_state(page)
@@ -499,20 +561,28 @@ def test_desktop(context, base, state, marks, report):
                 legend: document.querySelectorAll('#legend .legend-item, #legend .history-region').length
             })"""
         )
-        era_name = ["汉代", "魏晋南北朝", "宋代", "明清", "近现代"][index]
-        expected_current = [1, 2, 1, 1, 25][index]
+        expected_regions = era["dialectRanges"] or era["regions"]
+        expected_legend = era["dialectRanges"] or era["legend"]
+        if era["dialectRanges"]:
+            # 近现代的调查点在低级别下会聚合，当期资料点按聚合后的总数核对。
+            current = point_accounting(page)
+            current_ok = current["total"] == SURVEY_POINTS and detail["current"] == current["unclustered"]
+            current_note = f"{current['unclustered']} 单点 + {current['clustered']} 聚合内 = {current['total']}/{SURVEY_POINTS}"
+        else:
+            current_ok = detail["current"] == era["sites"]
+            current_note = f"{detail['current']}/{era['sites']}"
         ok = (
             abs(after["zoom"] - before["zoom"]) < 1e-9
             and abs(after["lat"] - before["lat"]) < 1e-9
             and abs(after["lng"] - before["lng"]) < 1e-9
-            and detail["title"] == era_name
-            and detail["regions"] == expected_regions[index]
-            and detail["legend"] == expected_regions[index]
-            and detail["current"] == expected_current
+            and detail["title"] == era["name"]
+            and detail["regions"] == expected_regions
+            and detail["legend"] == expected_legend
+            and current_ok
         )
         era_ok = era_ok and ok
         era_rows.append(
-            f"{era_name} 区域{detail['regions']} 图例{detail['legend']} 当期资料点{detail['current']}/{expected_current} "
+            f"{era['name']} 区域{detail['regions']} 图例{detail['legend']} 当期资料点 {current_note} "
             f"Δ中心({after['lat'] - before['lat']:.2e},{after['lng'] - before['lng']:.2e}) Δ缩放{after['zoom'] - before['zoom']:.2e}"
             + ("" if ok else " ✗")
         )
@@ -532,27 +602,58 @@ def test_desktop(context, base, state, marks, report):
             index += 1
     report.check("桌面：引擎投影与独立的 GCJ-02 和 Web 墨卡托公式一致", worst < 1e-6, f"最大偏差 {worst:.2e} 像素")
 
+    # 叠加位置：逐个核对画在视野里的单点标记。
+    # 聚合成块的标记位置是块的重心，视野外的 SVG 路径在浏览器里量到的坐标会被截到边缘，
+    # 这两种都不参与核对；因此每个级别换几个中心点，保证量到的是真的画出来的点。
+    coordinates = {point["id"]: (point["longitude"], point["latitude"]) for point in info["points"]}
+    ordered = sorted(info["points"], key=lambda point: (point["longitude"], point["latitude"]))
+    anchors = ordered[::max(1, len(ordered) // 6)][:6]
     follow_rows = []
-    for name in ["北京", "苏州", "广州", "成都", "福州", "济南"]:
-        point = next(item for item in info["points"] if item["name"] == name)
-        lon,lat = point["longitude"], point["latitude"]
-        for zoom in (5, 11, 16, 18):
-            page.evaluate("([lat,lon,z])=>atlasMap.map.setView([lat+.0002,lon+.0003],z,{animate:false}) && true", [lat,lon,zoom])
+    checked = {5: 0, 11: 0, 16: 0, 18: 0}
+    for zoom in (5, 11, 16, 18):
+        for anchor in anchors:
+            page.evaluate("([lat,lon,z])=>atlasMap.map.setView([lat+.0002,lon+.0003],z,{animate:false}) && true", [anchor["latitude"], anchor["longitude"], zoom])
             wait_idle(page)
-            measured = page.evaluate("""selector => {
-                const frame = document.querySelector('#geoBase[data-ready]');
-                const params = frame.dataset, r = frame.getBoundingClientRect();
-                const dot = document.querySelector(selector).getBoundingClientRect();
-                return [+params.lng,+params.lat,+params.z,
-                        dot.left+dot.width/2-r.left-r.width/2, dot.top+dot.height/2-r.top-r.height/2];
-            }""", point_selector(name))
-            cx,cy,z,dx,dy=measured
-            x,y=mercator_px(lon,lat,zoom)
-            size=256*2**z
-            error=max(abs(x-(cx+180)*size/360-dx),abs(y-(1-math.asinh(math.tan(math.radians(cy)))/math.pi)*size/2-dy))
-            if error>1.5 or z!=zoom:
-                follow_rows.append(f"{name} z{zoom} 误差 {error:.2f}px")
-    report.check("桌面：资料点与高德视野的坐标和比例尺同步",not follow_rows,"；".join(follow_rows) or "24 组，最大偏差在 1.5 像素内")
+            measured = page.evaluate(
+                """() => {
+                    const frame = document.querySelector('#geoBase[data-ready]');
+                    if (!frame) return null;
+                    const params = frame.dataset, r = frame.getBoundingClientRect();
+                    const dots = [...document.querySelectorAll('.evidence-dot[data-place-id]')]
+                        .map(node => { const b = node.getBoundingClientRect(); return [node.dataset.placeId, b.left + b.width / 2 - r.left - r.width / 2, b.top + b.height / 2 - r.top - r.height / 2]; });
+                    return {
+                        lng: +params.lng, lat: +params.lat, z: +params.z,
+                        halfWidth: r.width / 2, halfHeight: r.height / 2, dots
+                    };
+                }"""
+            )
+            if measured is None:
+                follow_rows.append(f"z{zoom} 没有已载入的视野")
+                continue
+            cx, cy, z = measured["lng"], measured["lat"], measured["z"]
+            size = 256 * 2 ** zoom
+            for place_id, dx, dy in measured["dots"]:
+                if place_id not in coordinates:
+                    follow_rows.append(f"{place_id} 不在数据里")
+                    continue
+                lon, lat = coordinates[place_id]
+                x, y = mercator_px(lon, lat, zoom)
+                ex = x - (cx + 180) * size / 360
+                ey = y - (1 - math.asinh(math.tan(math.radians(cy))) / math.pi) * size / 2
+                # 视野外的 SVG 路径在浏览器里量到的坐标会被截到边缘，只核对应当落在视野内的点。
+                if abs(ex) > measured["halfWidth"] - 12 or abs(ey) > measured["halfHeight"] - 12:
+                    continue
+                error = max(abs(ex - dx), abs(ey - dy))
+                checked[zoom] += 1
+                if error > 1.5 or z != zoom:
+                    follow_rows.append(f"{place_id} z{zoom} 误差 {error:.2f}px")
+    # 城区级别以上不聚合，中心点自己的标记一定画在视野里。
+    minimum = 3 * len(anchors)
+    report.check(
+        "桌面：资料点与高德视野的坐标和比例尺同步",
+        not follow_rows and sum(checked.values()) >= minimum,
+        "；".join(follow_rows[:6]) or f"共核对 {sum(checked.values())} 组（{checked}），最大偏差在 1.5 像素内",
+    )
 
     # 从词语检索定位到地图
     page.evaluate("() => { window.atlasMap.map.setView([35, 105], 4.5, { animate: false }); }")
@@ -611,7 +712,7 @@ def test_desktop(context, base, state, marks, report):
         failed["text"].replace("\n", "｜"),
     )
     page.screenshot(path=str(OUT / "desktop-basemap-failed.png"))
-    click_point(page, "北京")
+    click_point(page, point_selector(beijing["id"]))
     offline_popup = popup_text(page)
     report.check("桌面：底图失败时资料点仍可查看", offline_popup is not None and "北京" in offline_popup["text"])
     page.evaluate("() => { window.atlasMap.map.closePopup(); }")
@@ -695,7 +796,7 @@ def test_data_missing(context, base, state, marks, report):
         )
         report.check(
             "桌面：资料点数据缺失时给出提示且区域仍显示",
-            "资料点没有载入" in detail["text"] and detail["regions"] == 10 and detail["dots"] == 0,
+            "资料点没有载入" in detail["text"] and detail["regions"] == ERAS[-1]["dialectRanges"] and detail["dots"] == 0,
             detail["text"].replace("\n", "｜"),
         )
         report.check("桌面：资料点数据缺失时没有脚本错误", not log["pageerrors"], "；".join(log["pageerrors"])[:200])
@@ -712,7 +813,7 @@ def test_legacy(context, base, state, marks, report):
         names = {point["name"] for point in points}
         page.evaluate("() => { window.atlasMap.map.setView([31.32, 120.62], 11, { animate: false }); }")
         wait_idle(page)
-        click_point(page, "苏州")
+        click_point(page, name_selector("苏州"))
         survey = popup_text(page)
         page.evaluate("() => { window.atlasMap.map.closePopup(); }")
         page.evaluate("() => { window.atlasMap.map.setView([33.5, 113.5], 7, { animate: false }); }")
@@ -756,6 +857,7 @@ def test_mobile(browser, base, state, marks, report):
     client = context.new_cdp_session(page)
     client.send("Emulation.setTouchEmulationEnabled", {"enabled": True, "maxTouchPoints": 5})
     wait_points(page)
+    wait_corpus(page)
     wait_idle(page)
 
     home = page.evaluate(
@@ -869,7 +971,7 @@ def test_mobile(browser, base, state, marks, report):
     # 点按资料点
     page.evaluate("([lat, lng]) => { window.atlasMap.map.setView([lat, lng], 12, { animate: false }); }", [suzhou["latitude"], suzhou["longitude"]])
     wait_idle(page)
-    page.tap(point_selector("苏州"), timeout=8000)
+    page.tap(point_selector(suzhou["id"]), timeout=8000)
     page.wait_for_selector(".leaflet-popup-content .point-popup", timeout=5000)
     page.wait_for_timeout(400)
     tapped = popup_text(page)

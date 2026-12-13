@@ -1,7 +1,23 @@
 """词语分布的桌面、触屏双向定位验收。底图使用本机 JS API 测试替身，不保存截图。"""
 from playwright.sync_api import sync_playwright
 
-from verify_map import load_marks, map_state, open_page, start_server, wait_points
+import expected
+from verify_map import (
+    PAYLOAD, SURVEY_POINTS, load_marks, map_state, open_page, point_accounting, start_server,
+    wait_corpus, wait_points,
+)
+
+INDEX = expected.Index(PAYLOAD)
+ERAS = expected.atlas_data()["eras"]
+
+
+def expected_distribution(**filters):
+    """按数据推导一次检索的命中与分布，页面显示的数量必须与它一致。"""
+    return expected.distribution(INDEX.search(**filters), ERAS)
+
+
+def era_name(era_id):
+    return next(era["name"] for era in ERAS if era["id"] == era_id)
 
 
 def exercise(browser, base, width):
@@ -10,6 +26,8 @@ def exercise(browser, base, width):
     page, log = open_page(context, base, {"mode": "ok", "requests": []}, load_marks())
     page.set_default_timeout(5500)
     wait_points(page)
+    # 扩展语料到达后索引会重建，分布数量必须按合并后的数据核对。
+    wait_corpus(page)
     click = page.tap if mobile else page.click
     initial = map_state(page)
     cards = page.locator("#searchResults .record-card")
@@ -18,81 +36,106 @@ def exercise(browser, base, width):
     regions = page.locator("#atlasMap .result-region")
     popup = page.locator(".result-popup")
 
-    def counts(total, surveys, areas, missing=0):
+    def counts(**filters):
+        data = expected_distribution(**filters)
+        total, surveys, areas, missing = data["total"], data["points"], data["regions"], len(data["unmapped"])
         assert page.locator("#searchCount").inner_text() == str(total)
-        label = page.locator("#resultCounts").inner_text()
-        assert label == f"{total} 条 · {surveys} 个调查点 · {areas} 个文献区域 · {missing} 条位置待考", label
+        label = expected.result_counts_label(total, surveys, areas, missing)
+        assert page.locator("#resultCounts").inner_text() == label, label
         assert label in page.locator("#resultSummary").inner_text()
         assert points.count() == surveys and regions.count() == areas
         records = page.locator("#atlasMap [data-result-key]").evaluate_all("ns=>ns.map(n=>Number(n.dataset.count))")
         assert sum(records) == total - missing
         assert not page.locator(".evidence-dot,.contact-site,.dialect-range").count()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        return data
 
     def selected(key):
         assert current.get_attribute("data-record-id") == popup.get_attribute("data-record-id") == key
         assert page.locator("#atlasMap [data-result-key].is-selected").count() == 1
 
+    def timeline(era_id):
+        index = next(i for i, era in enumerate(ERAS) if era["id"] == era_id)
+        button = page.locator("#timeline button").nth(index)
+        button.tap() if mobile else button.click()
+
     page.fill("#wordSearch", "太阳")
-    counts(48, 25, 0)
-    assert cards.count() == 40
+    sun = counts(query="太阳")
+    assert cards.count() == min(expected.PAGE_SIZE, sun["total"])
     click("#showDistribution")
+    changsha = sun["groups"]["survey:Changsha"]
+    sun_first = expected.first_in_group(changsha)
+    # 逐条出处的写法只有带原表行号的记录才有，气泡里核对的也是这一条。
+    sun_other = next(record for record in changsha["records"]
+                     if record["id"] != sun_first["id"] and record["sourceLine"])
     click('#atlasMap [data-result-key="survey:Changsha"]')
-    selected("Changsha-1_sun-1")
-    assert cards.count() == 8
-    page.select_option(".result-choices", "liu2007:Changsha-133_sun-1")
-    selected("liu2007:Changsha-133_sun-1")
-    assert "原表第" in popup.inner_text() and "zenodo.13254682" in popup.locator("a").first.get_attribute("href")
+    selected(sun_first["id"])
+    # 选中的记录落在第二页：列表只剩最后一页，跨页定位后仍能逐条核对。
+    assert cards.count() == sun["total"] - expected.PAGE_SIZE
+    assert f"{expected.PAGE_SIZE + 1}–{sun['total']}" in page.locator("#searchMeta").inner_text()
+    page.select_option(".result-choices", sun_other["id"])
+    selected(sun_other["id"])
+    assert f"原表第 {sun_other['sourceLine']} 行" in popup.inner_text()
+    assert sun_other["sourceUrl"] in popup.locator("a").first.get_attribute("href")
     click("#backToResults")
     assert page.locator("#wordSearch").input_value() == "太阳"
     assert current.bounding_box()["y"] < 810
     click("#loadEarlier")
-    assert cards.count() == 48 and len(set(cards.evaluate_all("ns=>ns.map(n=>n.dataset.recordId)"))) == 48
-    counts(48, 25, 0)
+    assert cards.count() == sun["total"]
+    assert len(set(cards.evaluate_all("ns=>ns.map(n=>n.dataset.recordId)"))) == sun["total"]
+    counts(query="太阳")
     page.fill("#wordSearch", "茄子")
-    counts(24, 18, 3)
-    click('#searchResults [data-record-id="Suzhou-159_eggplant-2"] .record-form')
-    selected("Suzhou-159_eggplant-2")
+    qiezi = counts(query="茄子")
+    suzhou = qiezi["groups"]["survey:Suzhou"]
+    suzhou_first = expected.first_in_group(suzhou)
+    suzhou_other = next(record for record in suzhou["records"] if record["id"] != suzhou_first["id"])
+    click(f'#searchResults [data-record-id="{suzhou_other["id"]}"] .record-form')
+    selected(suzhou_other["id"])
     assert map_state(page)["zoom"] >= 13
-    page.select_option(".result-choices", "Suzhou-159_eggplant-1")
-    selected("Suzhou-159_eggplant-1")
-    assert "綠素" in popup.inner_text() and "页" in popup.inner_text()
+    page.select_option(".result-choices", suzhou_first["id"])
+    selected(suzhou_first["id"])
+    assert suzhou_first["form"] in popup.inner_text() and "页" in popup.inner_text()
     click("#resetMap")
     assert popup.count() == 0 and regions.first.is_visible()
-    click("#timeline button:nth-child(4)")
-    counts(2, 0, 1)
-    assert page.locator("#eraFilter").input_value() == "明清"
-    click('#atlasMap [data-result-key="region:mingqing-yue"]')
-    selected("hist-guangdongxinyu-mingqing-hebaoqie")
-    page.select_option(".result-choices", "hist-guangdongxinyu-mingqing-aigua")
-    selected("hist-guangdongxinyu-mingqing-aigua")
-    assert "矮瓜" in popup.inner_text() and "广东新语" in popup.inner_text()
+    timeline("mingqing")
+    yue = counts(query="茄子", era=era_name("mingqing"))
+    assert page.locator("#eraFilter").input_value() == era_name("mingqing")
+    region_key, region_group = next((key, group) for key, group in yue["groups"].items() if group["region"])
+    region_first = expected.first_in_group(region_group)
+    region_other = next(record for record in region_group["records"] if record["id"] != region_first["id"])
+    click(f'#atlasMap [data-result-key="{region_key}"]')
+    selected(region_first["id"])
+    page.select_option(".result-choices", region_other["id"])
+    selected(region_other["id"])
+    assert region_other["form"] in popup.inner_text() and region_other["sourceName"] in popup.inner_text()
     click("#backToResults")
     click('#searchResults [aria-current] button')
-    selected("hist-guangdongxinyu-mingqing-aigua")
+    selected(region_other["id"])
     assert not page.locator(".search-pin").count() and map_state(page)["zoom"] < 9
     click("#allResultEras")
-    counts(24, 18, 3)
+    counts(query="茄子")
     page.select_option("#dialectFilter", "吴语")
-    counts(3, 2, 0)
-    page.select_option("#eraFilter", "宋代")
-    counts(0, 0, 0)
+    counts(query="茄子", group="吴语")
+    page.select_option("#eraFilter", era_name("song"))
+    counts(query="茄子", group="吴语", era=era_name("song"))
     assert not cards.count() and not popup.count() and not current.count()
-    assert "没有符合" in page.locator("#searchMeta").inner_text()
+    assert expected.copy_text("search.noResults") in page.locator("#searchMeta").inner_text()
     click("#clearSearch")
     page.fill("#wordSearch", "老虎")
-    counts(22, 18, 2, 1)
-    card = cards.filter(has_text="未上图")
-    assert "伯都" in card.inner_text()
-    click('#searchResults [data-record-id="hist-fangyan-han-bodu"] button')
-    assert "自關東西" in page.locator("#historyList").inner_text() and not popup.count()
+    tiger = counts(query="老虎")
+    unmapped = tiger["unmapped"][0]
+    card = cards.filter(has_text=expected.copy_text("search.record.unmappedChip"))
+    assert unmapped["form"] in card.inner_text()
+    click(f'#searchResults [data-record-id="{unmapped["id"]}"] button')
+    assert expected.history_items()[unmapped["historyId"]]["original"] in page.locator("#historyList").inner_text()
+    assert not page.locator(".leaflet-popup,.search-pin").count()
     page.fill("#wordSearch", "伯都")
-    counts(1, 0, 0, 1)
+    counts(query="伯都")
     assert not page.locator("#historyList article").count()
     click("#exitResults")
     assert page.locator("#resultBar").is_hidden() and page.locator("#resultLink").is_hidden()
-    assert page.locator("#searchCount").inner_text() == "22379"
-    assert page.locator("#atlasMap .evidence-dot").count() == 25 and not points.count()
+    assert page.locator("#searchCount").inner_text() == str(len(INDEX.search()))
+    assert point_accounting(page)["total"] == SURVEY_POINTS and not points.count()
     assert map_state(page) == initial
     assert not log["pageerrors"] and not log["errors"], log
     context.close()
