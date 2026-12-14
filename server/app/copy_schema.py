@@ -178,7 +178,6 @@ STRING_KEYS: tuple[str, ...] = (
     "search.record.surveyPeriodLabel",
     "search.record.unmappedChip",
     "search.resultCounts",
-    "search.resultCountsNote",
     "search.resultTitle",
     "search.showDistribution",
     "search.showOnMap",

@@ -828,10 +828,10 @@ function renderSearchResults() {
   document.getElementById("resultLink").hidden = !active;
   if (active) {
     const {total, points, regions, unmapped} = distribution;
-    const count = fill(copyText("search.resultCounts", "{total} 条记录，{points} 个调查点，{regions} 个文献区域，{unmapped} 条位置待考"),
+    const count = fill(copyText("search.resultCounts", "{total} 条记录，{points} 条来自调查点，{regions} 条来自文献，{unmapped} 条位置待考"),
       { total, points, regions, unmapped: unmapped.size });
     document.getElementById("resultCounts").textContent = count;
-    document.getElementById("resultSummary").textContent = count + copyText("search.resultCountsNote", "同一个地点的多条记录合在一起显示。");
+    document.getElementById("resultSummary").textContent = count;
     const pick = id => {
       const node = document.getElementById(id);
       const option = node && node.value ? node.selectedOptions[0] : null;
