@@ -18,7 +18,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.sync_api import sync_playwright
 
 import expected
-from verify_map import REPO, load_marks, open_page, start_server, wait_idle, wait_points
+from verify_map import PAYLOAD, REPO, load_marks, open_page, start_server, wait_idle, wait_points
+
+INDEX = expected.Index(PAYLOAD)
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -104,6 +106,9 @@ def test_deeplink(context, base, state, marks, report):
     page, log = open_with_hash(context, base, state, marks, "era=近现代&lat=39.9&lon=116.4&x=32&sel=point:Beijing")
     wait_points(page)
     wait_idle(page)
+    # 扩展语料是空闲时才取的，到达后 map.js 会重画调查点并重新弹出选中的气泡、回到该点。
+    # 不等它就接着平移，语料一到就会把视野拉回北京，下面的「平移后地址栏跟着变」就成了竞态。
+    wait_corpus(page)
     point = page.evaluate(
         """() => {
             const map = window.atlasMap.map;
@@ -343,6 +348,71 @@ def test_feedback(context, base, state, marks, report):
     page.close()
 
 
+def test_branch_filter(context, base, state, marks, report):
+    """方言片 / 小片筛选：选项只列有调查点的层级，片可单独使用，选大区或区后收窄。"""
+    page, log = open_page(context, base, state, marks)
+    wait_points(page)
+    wait_corpus(page)
+
+    rows = expected.hierarchy(INDEX)
+    branches = {row["branch"] for row in rows if row["branch"]}
+    subs = {row["sub"] for row in rows if row["sub"]}
+
+    values = page.locator("#branchFilter option").evaluate_all("ns => ns.map(n => n.value)")
+    report.check(
+        "方言片：选项只列有调查点的片",
+        values[0] == "" and set(values[1:]) == branches,
+        f"{len(values) - 1} 个片",
+    )
+    sub_values = page.locator("#subFilter option").evaluate_all("ns => ns.map(n => n.value)")
+    report.check(
+        "小片：选项只列有调查点的小片",
+        sub_values[0] == "" and set(sub_values[1:]) == subs,
+        f"{len(sub_values) - 1} 个小片",
+    )
+    labels = (page.locator('label[for="branchFilter"]').inner_text().strip(),
+              page.locator('label[for="subFilter"]').inner_text().strip())
+    report.check(
+        "方言片：两个下拉的标签来自 site-copy.json",
+        labels == (expected.copy_text("search.branchLabel"), expected.copy_text("search.subLabel")),
+        "｜".join(labels),
+    )
+
+    branch = max(sorted(branches), key=lambda name: len(INDEX.search(branch=name)))
+    page.select_option("#branchFilter", branch)
+    total = int(page.locator("#searchCount").inner_text())
+    report.check(
+        "方言片：不选大区或区也能单独按片筛选",
+        total == len(INDEX.search(branch=branch)) > 0,
+        f"{branch} → {total} 条",
+    )
+
+    group = max(sorted({row["group"] for row in rows if row["branch"]}),
+                key=lambda name: len(INDEX.search(group=name)))
+    page.click("#clearSearch")
+    page.select_option("#dialectFilter", group)
+    narrowed = page.locator("#branchFilter option").evaluate_all("ns => ns.map(n => n.value)")
+    report.check(
+        "方言片：选大区后片选项收窄",
+        set(narrowed[1:]) == {row["branch"] for row in rows if row["group"] == group and row["branch"]},
+        f"{group} → {len(narrowed) - 1} 个片",
+    )
+
+    # 归一后 region 里已经没有片名，片名仍要能按文字搜到。
+    page.click("#clearSearch")
+    page.fill("#wordSearch", "广府片")
+    page.wait_for_timeout(400)
+    free_text = len(INDEX.search("广府片"))
+    report.check(
+        "方言片：片名仍可按文字检索",
+        free_text > 0 and int(page.locator("#searchCount").inner_text()) == free_text,
+        f"{free_text} 条",
+    )
+    report.check("方言片：全程没有脚本错误", not log["pageerrors"] and not log["errors"],
+                 "；".join(log["pageerrors"] + log["errors"])[:300])
+    page.close()
+
+
 def test_mobile(browser, base, state, marks, report):
     context = browser.new_context(viewport={"width": 390, "height": 780}, is_mobile=True, has_touch=True)
     page, log = open_page(context, base, state, marks)
@@ -396,6 +466,7 @@ def main():
                 test_deeplink(context, base, state, marks, report)
                 test_export(context, base, state, marks, report)
                 test_feedback(context, base, state, marks, report)
+                test_branch_filter(context, base, state, marks, report)
             finally:
                 context.close()
             test_mobile(browser, base, state, marks, report)

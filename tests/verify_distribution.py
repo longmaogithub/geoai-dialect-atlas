@@ -126,6 +126,12 @@ def exercise(browser, base, width):
     assert not cards.count() and not popup.count() and not current.count()
     assert expected.copy_text("search.noResults") in page.locator("#searchMeta").inner_text()
     click("#clearSearch")
+    # 方言片：不选大区也不选区，片可以单独筛，命中与分布仍按数据复算。
+    branch = max(sorted({row["branch"] for row in expected.hierarchy(INDEX) if row["branch"]}),
+                 key=lambda name: len(INDEX.search(branch=name)))
+    page.select_option("#branchFilter", branch)
+    counts(branch=branch)
+    click("#clearSearch")
     page.fill("#wordSearch", "老虎")
     tiger = counts(query="老虎")
     unmapped = tiger["unmapped"][0]
@@ -144,7 +150,7 @@ def exercise(browser, base, width):
     assert map_state(page) == initial
     assert not log["pageerrors"] and not log["errors"], log
     context.close()
-    print(f"PASS {width}px · 全量分布、跨页选词、词形出处、分期、区域、待考、未命中及恢复")
+    print(f"PASS {width}px · 全量分布、跨页选词、词形出处、分期、区域、方言片、待考、未命中及恢复")
 
 
 if __name__ == "__main__":

@@ -308,7 +308,7 @@
         record.glossText
       ],
       place: [record.placeName, record.placeNameUpstream, record.placeKey, record.scope,
-        record.group, record.region, record.province],
+        record.group, record.region, record.branch, record.sub, record.province],
       reading: [record.ipa, character ? record.glossText : ""]
     };
   }
@@ -385,6 +385,9 @@
       group: place.atlasGroup || place.group || "",
       groupUpstream: place.groupUpstream || "",
       region: place.region || "",
+      // 调查点的层级已按地图集节点树归一：region=区、branch=片、sub=小片。
+      branch: place.subregion || "",
+      sub: place.sub || "",
       province: place.province || "",
       precision: place.precision || "",
       longitude: place.longitude,
@@ -455,10 +458,23 @@
       a.localeCompare(b, "zh-CN")
     );
 
+    // 调查点实际落到的层级组合（大区/区/片/小片），去重后只留有调查点的取值。
+    // 建索引时算一次，筛选下拉按当前大区/区收窄时不必再扫全表。
+    const hierarchy = [];
+    const seenHierarchy = new Set();
+    for (const record of records) {
+      if (!record.branch && !record.sub) continue;
+      const key = [record.group, record.region, record.branch, record.sub].join("\u0001");
+      if (seenHierarchy.has(key)) continue;
+      seenHierarchy.add(key);
+      hierarchy.push({group: record.group, region: record.region, branch: record.branch, sub: record.sub});
+    }
+
     return {
       meta: payload.meta,
       eras: payload.eras,
       groups,
+      hierarchy,
       examples: payload.meta.examples || [],
       records,
       // 没加载 data/pinyin-index.js 时两者都是 null，检索退回纯子串匹配。
@@ -488,6 +504,9 @@
     const era = settings.era || "";
     const group = settings.group || "";
     const area = settings.area || "";
+    // 方言片与小片：调查点记录才有值，主词表记录为空串，选了自然筛不出东西。
+    const branch = settings.branch || "";
+    const sub = settings.sub || "";
     const placeId = settings.placeId || "";
     // 省市范围：传进来的是一组调查地 id（全省或全市的调查点），和按单个调查地筛走同一条规则。
     const placeIds = Array.isArray(settings.placeIds) ? new Set(settings.placeIds) : null;
@@ -496,13 +515,15 @@
     const sourceIds = Array.isArray(settings.sourceId) && settings.sourceId.length
       ? new Set(settings.sourceId) : null;
     const sourceId = sourceIds ? "" : (settings.sourceId || "");
-    const filtered = Boolean(era || group || area || placeId || placeIds || sourceId || sourceIds);
+    const filtered = Boolean(era || group || area || branch || sub || placeId || placeIds || sourceId || sourceIds);
     const tools = index.pinyinTools || null;
     const results = [];
     for (const record of index.records) {
       if (era && record.era !== era) continue;
       if (group && record.group !== group) continue;
       if (area && record.region !== area) continue;
+      if (branch && record.branch !== branch) continue;
+      if (sub && record.sub !== sub) continue;
       if (placeId && record.placeId !== placeId) continue;
       if (placeIds && !placeIds.has(record.placeId)) continue;
       if (sourceIds ? !sourceIds.has(record.sourceId) : (sourceId && record.sourceId !== sourceId)) continue;

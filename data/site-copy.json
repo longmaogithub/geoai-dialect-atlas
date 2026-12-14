@@ -56,7 +56,15 @@
     "basemapName": "高德地图（现代地名）",
     "reloadBase": "刷新底图",
     "connectAmap": "连接高德",
-    "precisionRing": "圈的大小表示这个地点的定位精度"
+    "precisionRing": "圈的大小表示这个地点的定位精度",
+    "branchColorLabel": "按方言片着色",
+    "branchColorHint": "放大到县级尺度后，按方言片着色才生效",
+    "branchTreeNote": "只有官话八区与晋语细分到方言片；其余大区只列到大区与方言区。",
+    "branchEvidence": "证据 {grade} · 干净县 {clean} · 与大区示意范围吻合 {rate}",
+    "branchNoCleanCounty": "无单一归属县，不出几何",
+    "branchGradeHigh": "高",
+    "branchGradeMid": "中",
+    "branchGradeLow": "低"
   },
   "layers": [
     {
@@ -122,6 +130,10 @@
     "eraAllLabel": "全部时代",
     "dialectLabel": "方言类别",
     "dialectAllLabel": "全部",
+    "branchLabel": "方言片",
+    "branchAllLabel": "全部方言片",
+    "subLabel": "小片",
+    "subAllLabel": "全部小片",
     "placeLabel": "调查地",
     "placeAllLabel": "全部地点",
     "provinceLabel": "省份",

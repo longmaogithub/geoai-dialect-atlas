@@ -382,6 +382,8 @@ class Index:
             "placeNameUpstream": place.get("nameUpstream") or "",
             "group": place.get("atlasGroup") or place.get("group") or "",
             "region": place.get("region") or "",
+            "branch": place.get("subregion") or "",
+            "sub": place.get("sub") or "",
             "province": place.get("province") or "",
             "precision": place.get("precision") or "",
             "longitude": place.get("longitude"),
@@ -439,7 +441,7 @@ class Index:
             ],
             "place": [
                 record["placeName"], record["placeNameUpstream"], record["placeKey"], record["scope"],
-                record["group"], record["region"], record["province"],
+                record["group"], record["region"], record["branch"], record["sub"], record["province"],
             ],
             "reading": [record["ipa"], record["glossText"] if character else ""],
         }
@@ -495,6 +497,7 @@ class Index:
         return ""
 
     def search(self, query: str = "", era: str = "", group: str = "", area: str = "",
+               branch: str = "", sub: str = "",
                place_id: str = "", source_id="") -> list:
         terms = [term for term in _normalize(query).split() if term]
         # 来源：传字符串是按单个来源筛；传一组 id 是按这一组的并集筛（同名书合并成一项），
@@ -505,7 +508,7 @@ class Index:
         else:
             source_ids = {value for value in source_id if value} or None
             single_source = ""
-        filtered = bool(era or group or area or place_id or single_source or source_ids)
+        filtered = bool(era or group or area or branch or sub or place_id or single_source or source_ids)
         tools = self.pinyin_tools
         results = []
         for record in self.records:
@@ -514,6 +517,10 @@ class Index:
             if group and record["group"] != group:
                 continue
             if area and record["region"] != area:
+                continue
+            if branch and record["branch"] != branch:
+                continue
+            if sub and record["sub"] != sub:
                 continue
             if place_id and record["placeId"] != place_id:
                 continue
@@ -566,6 +573,24 @@ def distribution(records: list, eras: list) -> dict:
         groups[key]["records"].append(record)
     return {"groups": groups, "unmapped": unmapped, "points": points,
             "regions": len(groups) - points, "total": len(records)}
+
+
+def hierarchy(index: "Index") -> list:
+    """lexicon-search.js 的 createIndex().hierarchy：去重后的 大区/区/片/小片 组合。
+
+    只有真正带调查点记录的层级才进列表；顺序与 JS 一样不保证，下拉按名称排序后再比对。
+    """
+    seen: set = set()
+    rows: list = []
+    for record in index.records:
+        if not record["branch"] and not record["sub"]:
+            continue
+        key = (record["group"], record["region"], record["branch"], record["sub"])
+        if key in seen:
+            continue
+        seen.add(key)
+        rows.append({"group": key[0], "region": key[1], "branch": key[2], "sub": key[3]})
+    return rows
 
 
 def summarize(records: list) -> dict:

@@ -176,6 +176,7 @@ function populateSearchFilters(places, sources) {
   }
   renderQuickWords(copyQuickWords.length ? copyQuickWords : lexiconIndex.examples);
   renderPlaceCascade(places, sources);
+  renderBranchOptions();
 }
 
 /* ---------- 调查地：省 → 市 → 区县三级联动 ---------- */
@@ -423,9 +424,12 @@ function selectSurvey({placeId = "", region = ""}) {
   document.getElementById("wordSearch").value = "";
   document.getElementById("eraFilter").value = "近现代";
   document.getElementById("dialectFilter").value = region;
+  document.getElementById("branchFilter").value = "";
+  document.getElementById("subFilter").value = "";
   document.getElementById("placeFilter").value = placeId;
   document.getElementById("sourceFilter").value = "";
   syncPlaceCascade();
+  renderBranchOptions();
   renderSearchResults();
   document.getElementById("lexiconWorkspace").scrollIntoView({block: "start"});
 }
@@ -445,6 +449,39 @@ async function addDialectAreaOptions(payload) {
     if (node.level !== "area" || !node.after.points || lexiconIndex.groups.includes(node.name)) continue;
     addOption(dialect, node.id, node.name);
   }
+}
+
+/* 「方言片」「小片」两个下拉：选项只来自真正有调查点的层级组合（lexicon-search 建索引时
+   去重算好的 hierarchy），按「方言类别」里当前选的大区或区收窄；不选大区/区时列出全部，
+   所以片可以单独筛。重画时保留第一个占位项（带 data-copy），原选中项还在就留着。 */
+function dialectScope() {
+  const value = document.getElementById("dialectFilter").value;
+  if (!value) return () => true;
+  if (value.startsWith("a:")) {
+    const area = value.split(":")[2];
+    return row => row.region === area;
+  }
+  return row => row.group === value;
+}
+
+function refillSelect(select, values) {
+  const keep = select.value;
+  const first = select.options[0];
+  const options = first ? [first] : [];
+  for (const value of sortByName(new Set(values))) options.push(new Option(value, value));
+  select.replaceChildren(...options);
+  select.value = options.some(option => option.value === keep) ? keep : "";
+}
+
+function renderBranchOptions() {
+  const branchSelect = document.getElementById("branchFilter");
+  const subSelect = document.getElementById("subFilter");
+  if (!lexiconIndex || !branchSelect || !subSelect) return;
+  const rows = (lexiconIndex.hierarchy || []).filter(dialectScope());
+  refillSelect(branchSelect, rows.map(row => row.branch).filter(Boolean));
+  const branch = branchSelect.value;
+  refillSelect(subSelect, rows.filter(row => !branch || row.branch === branch)
+    .map(row => row.sub).filter(Boolean));
 }
 
 function locatorDisplay(record) {
@@ -738,15 +775,17 @@ function renderSearchResults() {
   const query = document.getElementById("wordSearch").value.trim();
   const era = document.getElementById("eraFilter").value;
   const group = document.getElementById("dialectFilter").value;
+  const branch = document.getElementById("branchFilter").value;
+  const sub = document.getElementById("subFilter").value;
   const placeId = document.getElementById("placeFilter").value;
   const sourceId = document.getElementById("sourceFilter").value;
   // 选中的是合并后的一项：按这一组 sourceId 的并集筛；静态的单个来源仍是原来的单 id。
   const sourceFilter = sourceId ? (sourceOptionGroups.get(sourceId) || [sourceId]) : sourceId;
   const placeIds = placeScopeIds();
   const region = group.startsWith("a:") ? {area: group.split(":")[2]} : {group};
-  currentSearchResults = LexiconSearch.search(lexiconIndex, { query, era, placeId, placeIds, sourceId: sourceFilter, ...region });
+  currentSearchResults = LexiconSearch.search(lexiconIndex, { query, era, placeId, placeIds, sourceId: sourceFilter, branch, sub, ...region });
   resetSearchPage(0);
-  const active = Boolean(query || era || group || placeId || placeIds || sourceId);
+  const active = Boolean(query || era || group || branch || sub || placeId || placeIds || sourceId);
   distribution = active ? LexiconSearch.distribution(currentSearchResults, window.ATLAS_DATA?.eras || []) : null;
   document.getElementById("resultLink").hidden = !active;
   if (active) {
@@ -760,7 +799,8 @@ function renderSearchResults() {
       const option = node && node.value ? node.selectedOptions[0] : null;
       return option ? option.text : "";
     };
-    const tags = [pick("eraFilter"), pick("dialectFilter"), ...placeScopeTags(), pick("sourceFilter")].filter(Boolean);
+    const tags = [pick("eraFilter"), pick("dialectFilter"), pick("branchFilter"), pick("subFilter"),
+      ...placeScopeTags(), pick("sourceFilter")].filter(Boolean);
     document.getElementById("resultQuery").textContent = [query && `“${query}”`, ...tags].filter(Boolean).join("，");
     document.getElementById("showDistribution").hidden = !distribution.groups.size || !window.atlasMap?.map;
   }
@@ -842,7 +882,17 @@ async function initializeLexicon() {
 
 document.getElementById("wordSearch").addEventListener("input", renderSearchResults);
 document.getElementById("eraFilter").addEventListener("change", renderSearchResults);
-document.getElementById("dialectFilter").addEventListener("change", renderSearchResults);
+document.getElementById("dialectFilter").addEventListener("change", () => {
+  // 换了方言大区或方言区，片与小片的可选项跟着收窄，再重画结果。
+  renderBranchOptions();
+  renderSearchResults();
+});
+document.getElementById("branchFilter").addEventListener("change", () => {
+  // 选定片之后，小片只留这个片下面的。
+  renderBranchOptions();
+  renderSearchResults();
+});
+document.getElementById("subFilter").addEventListener("change", renderSearchResults);
 document.getElementById("placeFilter").addEventListener("change", () => {
   // 先让三级联动回到与调查地一致的位置，再重画：省、市也是筛选条件，顺序反了会按旧范围筛一遍。
   if (!cascadeDriving) syncPlaceCascade();
@@ -873,9 +923,12 @@ document.getElementById("clearSearch").addEventListener("click", () => {
   document.getElementById("wordSearch").value = "";
   document.getElementById("eraFilter").value = "";
   document.getElementById("dialectFilter").value = "";
+  document.getElementById("branchFilter").value = "";
+  document.getElementById("subFilter").value = "";
   document.getElementById("placeFilter").value = "";
   document.getElementById("sourceFilter").value = "";
   syncPlaceCascade();
+  renderBranchOptions();
   renderSearchResults();
 });
 document.getElementById("loadMore").addEventListener("click", () => appendSearchResults());

@@ -44,7 +44,7 @@
                 <p class="layer-panel-hint" data-copy="map.layersHint">勾选决定地图上是否显示，点名称可以定位到对应内容</p>
                 <ul class="layer-list" id="legendCounty"></ul>
                 <ul class="layer-list" id="legendPoints"></ul>
-                <ul class="layer-list" id="legend"></ul>
+                <div class="dialect-legend" id="legend"></div>
                 <div class="layer-tree" id="legendTree" hidden></div>
                 <p class="layer-note" id="legendNote"></p>
                 <p class="layer-note" id="unlocatedNote" hidden></p>
@@ -98,6 +98,10 @@
             <select id="eraFilter"><option value="" data-copy="search.eraAllLabel">全部时代</option></select>
             <label for="dialectFilter" data-copy="search.dialectLabel">方言类别</label>
             <select id="dialectFilter"><option value="" data-copy="search.dialectAllLabel">全部</option></select>
+            <label for="branchFilter" data-copy="search.branchLabel">方言片</label>
+            <select id="branchFilter"><option value="" data-copy="search.branchAllLabel">全部方言片</option></select>
+            <label for="subFilter" data-copy="search.subLabel">小片</label>
+            <select id="subFilter"><option value="" data-copy="search.subAllLabel">全部小片</option></select>
             <div class="place-cascade" id="placeCascade">
               <label for="provinceFilter" data-copy="search.provinceLabel">省份</label>
               <select id="provinceFilter"><option value="" data-copy="search.provinceAllLabel">全部省份</option></select>

@@ -11,6 +11,7 @@
 近现代图例里「现代调查点」排第二位、390px 窄屏可点、全程无脚本错误。
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -184,6 +185,379 @@ GROUP_STATE = """() => {
 
 def group_state(page):
     return page.evaluate(GROUP_STATE)
+
+
+# ---------------------------------------------------------------- 方言片三级树
+
+# 源表「未给片」时用大区名或区名自填的占位片：不是真实的片，图例里不列。
+BRANCH_PLACEHOLDERS = [
+    "b:hakka:客家话:客家话",
+    "b:gan:赣语:赣语",
+    "b:mandarin:西南官话:西南官话",
+]
+# 只有这两个大区细分到片。
+BRANCH_GROUPS = ["mandarin", "jin"]
+NEUTRAL = "#b8b0a1"
+
+DIALECT_ATLAS = load_js_json("data/dialect-atlas.js", "window.DIALECT_ATLAS = ")
+ATLAS_NODES = {node["id"]: node for node in DIALECT_ATLAS["nodes"]}
+
+
+def clean_count_by_branch():
+    """与 map.js 的 branchClean 同一口径：县级精度、边界可匹配、(大区, 区, 片) 唯一。"""
+    counts = {}
+    for unit in DIALECT_ATLAS["units"]:
+        keys = {(r["group"], r["area"], r["branch"]) for r in unit["records"]
+                if r.get("group") and r.get("area") and r.get("branch")}
+        if len(keys) != 1:
+            continue
+        group, area, branch = next(iter(keys))
+        if unit.get("precision") != "县级" or unit.get("matchMode") == "none":
+            continue
+        key = f"b:{group}:{area}:{branch}"
+        counts[key] = counts.get(key, 0) + 1
+    return counts
+
+
+def ambiguous_unit_ids():
+    """按片着色时必须是中性色的单位：跨大区并列，或官话 / 晋语里并列多个片。
+
+    与 map.js 的 unitAmbiguous 同一口径；其余大区并列多个片时仍按大区取色，不算在内。
+    """
+    out = []
+    for unit in DIALECT_ATLAS["units"]:
+        groups = unit.get("groupIds") or []
+        if len(groups) != 1 or unit.get("multiGroup"):
+            out.append(unit["id"])
+            continue
+        keys = {(r["group"], r["area"], r["branch"]) for r in unit["records"]
+                if r.get("group") and r.get("area") and r.get("branch")}
+        if groups[0] in BRANCH_GROUPS and len(keys) != 1:
+            out.append(unit["id"])
+    return out
+
+
+CLEAN_COUNTS = clean_count_by_branch()
+AMBIGUOUS_UNITS = set(ambiguous_unit_ids())
+
+# 期望的树：大区节点 id → 方言区节点 id → 方言片节点 id（只有官话八区与晋语有片）。
+EXPECTED_TREE = {}
+for group in DIALECT_ATLAS["nodes"]:
+    if group["level"] != "group":
+        continue
+    areas = {}
+    for area_id in group.get("childIds", []):
+        area = ATLAS_NODES.get(area_id)
+        if not area:
+            continue
+        branches = [b for b in area.get("childIds", []) if b not in BRANCH_PLACEHOLDERS]
+        areas[area_id] = branches if group["groupId"] in BRANCH_GROUPS else []
+    EXPECTED_TREE[group["id"]] = areas
+
+
+def evidence_pattern():
+    """证据文案的形状：等级取自文案文件，干净县是数字，吻合率是百分比。"""
+    template = expected.copy_text(
+        "map.branchEvidence", "证据 {grade} · 干净县 {clean} · 与大区示意范围吻合 {rate}")
+    grades = [expected.copy_text(f"map.branchGrade{key}", key)
+              for key in ("High", "Mid", "Low")]
+    parts = []
+    for part in re.split(r"(\{grade\}|\{clean\}|\{rate\})", template):
+        if part == "{grade}":
+            parts.append("(?:" + "|".join(re.escape(g) for g in grades) + ")")
+        elif part == "{clean}":
+            parts.append(r"\d+")
+        elif part == "{rate}":
+            parts.append(r"\d+%")
+        else:
+            parts.append(re.escape(part))
+    return re.compile("^" + "".join(parts) + "$")
+
+
+EVIDENCE_RE = evidence_pattern()
+NO_CLEAN_NOTE = expected.copy_text("map.branchNoCleanCounty", "无单一归属县，不出几何")
+
+# 图例里的方言树：大区（沿用图层条目）→ 方言区 → 方言片，外加「按方言片着色」开关。
+BRANCH_STATE = """() => {
+    const root = document.getElementById('legend');
+    if (!root) return null;
+    const box = root.querySelector('.dialect-branch-check');
+    const hint = root.querySelector('.dialect-branch-hint');
+    const groups = [...root.querySelectorAll('.dialect-node[data-node]')]
+        .filter(node => !node.classList.contains('dialect-area'))
+        .map(node => ({
+            group: node.dataset.node || '',
+            layerId: (node.querySelector('.layer-item') || { dataset: {} }).dataset.layerId || '',
+            areas: [...node.querySelectorAll(':scope > .dialect-node-body > .dialect-area')].map(area => ({
+                area: area.dataset.node || '',
+                name: (area.querySelector('.dialect-node-name') || {}).textContent || '',
+                leaf: area.querySelector('.dialect-node-head').classList.contains('is-leaf'),
+                branches: [...area.querySelectorAll('.branch-item')].map(li => ({
+                    id: li.dataset.branchId || '',
+                    name: (li.querySelector('.branch-text') || {}).textContent || '',
+                    empty: li.classList.contains('is-empty'),
+                    evidence: (li.querySelector('.branch-evidence') || {}).textContent || '',
+                    note: (li.querySelector('.branch-note') || {}).textContent || '',
+                    gaps: (li.querySelector('.branch-gaps') || {}).textContent || '',
+                    swatch: (li.querySelector('.branch-swatch') || { style: {} }).style.background || '',
+                    isLayerItem: li.classList.contains('layer-item')
+                }))
+            }))
+        }));
+    return {
+        hidden: root.hidden,
+        toggle: box ? {
+            checked: box.checked,
+            disabled: box.disabled,
+            label: (root.querySelector('.dialect-branch-text') || {}).textContent || '',
+            hint: hint ? hint.textContent : '',
+            hintShown: hint ? getComputedStyle(hint).display !== 'none' : false
+        } : null,
+        note: (root.querySelector('.dialect-tree-note') || {}).textContent || '',
+        groups,
+        layerItems: root.querySelectorAll('.layer-item').length,
+        selected: [...root.querySelectorAll('.is-dialect-selected')].map(n => n.dataset.dialectNode || ''),
+        featureSelected: [...document.querySelectorAll('.layer-item.is-selected')].map(n => n.dataset.layerId || '')
+    };
+}"""
+
+# 县级图层每个要素当前的填色与虚线；图层引用只取一次，摘下地图后照样能读。
+COUNTY_STYLE = """() => {
+    if (!window.__countyGeo) {
+        const layers = Object.values(window.atlasMap.map._layers || {});
+        window.__countyGeo = layers.find(
+            l => l.options && l.options.pane === 'countiesPane' && typeof l.eachLayer === 'function'
+        ) || null;
+    }
+    const geo = window.__countyGeo;
+    if (!geo) return null;
+    const rows = [];
+    geo.eachLayer(layer => {
+        const props = layer.feature && layer.feature.properties;
+        if (!props) return;
+        rows.push({
+            unitId: props.unitId,
+            fill: layer.options.fillColor || '',
+            dash: layer.options.dashArray || ''
+        });
+    });
+    return rows;
+}"""
+
+# 给 map.project 装计数器：切换开关不允许重新投影。
+PROJECT_COUNTER = """() => {
+    const map = window.atlasMap.map;
+    if (!map.__projectCounted) {
+        const original = map.project.bind(map);
+        window.__projectCalls = 0;
+        map.project = function (...args) { window.__projectCalls += 1; return original(...args); };
+        map.__projectCounted = true;
+    }
+    window.__projectCalls = 0;
+    return 0;
+}"""
+
+SHAPE_STATE = """() => ({
+    paths: document.querySelectorAll('#atlasMap path').length,
+    tooltips: document.querySelectorAll('#atlasMap .leaflet-tooltip').length,
+    countyFeatures: window.atlasMap.dialect.state.countyFeatures
+})"""
+
+
+def branch_state(page):
+    return page.evaluate(BRANCH_STATE)
+
+
+def county_style(page):
+    return page.evaluate(COUNTY_STYLE)
+
+
+def flatten_branches(state):
+    return [branch for group in state["groups"] for area in group["areas"] for branch in area["branches"]]
+
+
+def test_branch_tree(browser, base, state, marks, report):
+    """方言片三级树与「按方言片着色」开关的验收。"""
+    context = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+    page, log = open_ready(context, base, state, marks)
+
+    tree = branch_state(page)
+    toggle = tree["toggle"]
+    report.check("桌面：图例里有「按方言片着色」开关，默认关闭",
+                 toggle is not None and not toggle["checked"],
+                 f"开关文案 {toggle['label'] if toggle else '没有'}，勾选 {toggle['checked'] if toggle else '?'}")
+    report.check("桌面：全国尺度下开关置灰并提示放大到县级尺度",
+                 toggle is not None and toggle["disabled"] and toggle["hintShown"],
+                 f"禁用 {toggle['disabled'] if toggle else '?'}，提示「{toggle['hint'] if toggle else ''}」")
+    report.check("桌面：图例写明只有官话八区与晋语细分到片",
+                 tree["note"] == expected.copy_text("map.branchTreeNote", ""),
+                 tree["note"])
+
+    # 三级树：大区 → 区 → 片。
+    got = {group["group"]: {area["area"]: [b["id"] for b in area["branches"]]
+                            for area in group["areas"]}
+           for group in tree["groups"]}
+    want = {gid: areas for gid, areas in EXPECTED_TREE.items() if gid in got}
+    report.check("桌面：图例是三级树（大区 → 方言区 → 方言片），节点与源表一致",
+                 got == want and len(got) == 10,
+                 f"{len(got)} 个大区，" + "、".join(f"{gid}:{len(areas)}区" for gid, areas in sorted(got.items())))
+    scoped = sorted(gid.split(":", 1)[1] for gid, areas in got.items() if any(areas.values()))
+    report.check("桌面：只有官话与晋语展开到方言片",
+                 scoped == sorted(BRANCH_GROUPS),
+                 "、".join(scoped))
+    others_leaf = all(area["leaf"] for group in tree["groups"]
+                      if group["group"].split(":", 1)[1] not in BRANCH_GROUPS
+                      for area in group["areas"])
+    report.check("桌面：其余大区只到大区 + 方言区两级，方言区是叶子", others_leaf,
+                 f"{sum(len(g['areas']) for g in tree['groups'] if g['group'].split(':', 1)[1] not in BRANCH_GROUPS)} 个方言区")
+
+    branches = flatten_branches(tree)
+    ids = [b["id"] for b in branches]
+    report.check("桌面：占位片不出现在图例里",
+                 not any(pid in ids for pid in BRANCH_PLACEHOLDERS),
+                 f"{len(ids)} 个片，占位片 {[p for p in BRANCH_PLACEHOLDERS if p in ids] or '都不在'}")
+    report.check("桌面：片条目不是图层条目，不参与全选与反选",
+                 not any(b["isLayerItem"] for b in branches) and tree["layerItems"] == 10,
+                 f"片 {len(branches)} 条，图层条目 {tree['layerItems']} 条")
+
+    # 证据等级与缺口。
+    evidence_ok = all(EVIDENCE_RE.match(b["evidence"]) for b in branches)
+    report.check("桌面：每个片都显示证据等级、干净县数与范围吻合率", evidence_ok,
+                 branches[0]["evidence"] if branches else "没有片")
+    clean_ok = all(
+        f"干净县 {CLEAN_COUNTS.get(b['id'], 0)}" in b["evidence"] for b in branches
+    )
+    report.check("桌面：干净县数与 atlas.units 现算结果一致", clean_ok,
+                 f"{len(branches)} 个片逐个核对")
+    gaps_ok = all(b["gaps"] for b in branches)
+    report.check("桌面：每个片都写出缺口", gaps_ok,
+                 branches[0]["gaps"][:40] if branches else "没有片")
+
+    empty = [b for b in branches if b["empty"]]
+    want_empty = [bid for bid in ids if CLEAN_COUNTS.get(bid, 0) == 0]
+    empty_ok = (
+        sorted(b["id"] for b in empty) == sorted(want_empty)
+        and all(b["note"] == NO_CLEAN_NOTE and b["name"] for b in empty)
+    )
+    report.check("桌面：0 干净县的片保留名称但置灰，并标注不出几何", empty_ok,
+                 "、".join(f"{b['name']}（{b['note']}）" for b in empty) or "没有 0 干净县的片")
+
+    # 放大到县级尺度：开关可用，提示消失。
+    page.evaluate("() => window.atlasMap.map.setZoom(8, { animate: false })")
+    page.wait_for_function("() => window.atlasMap.dialect.state.countyStatus === 'ready'", timeout=30000)
+    page.wait_for_timeout(600)
+    local = branch_state(page)
+    report.check("桌面：县级尺度下开关可用，提示消失",
+                 local["toggle"] is not None and not local["toggle"]["disabled"]
+                 and not local["toggle"]["hintShown"],
+                 f"禁用 {local['toggle']['disabled'] if local['toggle'] else '?'}")
+
+    before_shapes = page.evaluate(SHAPE_STATE)
+    before_fill = county_style(page)
+    page.evaluate(PROJECT_COUNTER)
+    page.evaluate("() => window.atlasMap.dialect.setBranchColoring(true)")
+    page.wait_for_timeout(500)
+    after_shapes = page.evaluate(SHAPE_STATE)
+    project_calls = page.evaluate("() => window.__projectCalls")
+    after_fill = county_style(page)
+
+    report.check("桌面：切换开关不重建县级图层、不新增几何",
+                 after_shapes == before_shapes,
+                 f"要素 {before_shapes['countyFeatures']} → {after_shapes['countyFeatures']}，"
+                 f"路径 {before_shapes['paths']} → {after_shapes['paths']}，"
+                 f"标签 {before_shapes['tooltips']} → {after_shapes['tooltips']}")
+    report.check("桌面：切换开关不触发重新投影", project_calls == 0, f"map.project 调用 {project_calls} 次")
+
+    off_map = {row["unitId"]: row for row in before_fill}
+    on_map = {row["unitId"]: row for row in after_fill}
+    changed = sum(1 for uid, row in on_map.items() if off_map[uid]["fill"] != row["fill"])
+    report.check("桌面：打开开关后县级填色按片重算", changed > 0 and len({r["fill"] for r in after_fill})
+                 > len({r["fill"] for r in before_fill}),
+                 f"{changed} 个县换色，颜色数 {len({r['fill'] for r in before_fill})} → "
+                 f"{len({r['fill'] for r in after_fill})}")
+
+    ambiguous_ok = all(on_map[uid]["fill"] == NEUTRAL for uid in AMBIGUOUS_UNITS if uid in on_map)
+    report.check("桌面：多片县保持中性色，不按多数票分给任何一片", ambiguous_ok,
+                 f"{len([u for u in AMBIGUOUS_UNITS if u in on_map])} 个多片县全部是 {NEUTRAL}")
+    dashed = [row for row in after_fill if row["dash"] == "3 2"]
+    report.check("桌面：多片县沿用虚线描边", bool(dashed) and all(row["fill"] == NEUTRAL for row in dashed),
+                 f"{len(dashed)} 个县是中性色 + 虚线")
+    rest_ok = all(row["fill"] != NEUTRAL for uid, row in on_map.items() if uid not in AMBIGUOUS_UNITS)
+    report.check("桌面：单一归属的县不会被误涂成中性色", rest_ok,
+                 f"{len(on_map) - len([u for u in AMBIGUOUS_UNITS if u in on_map])} 个单一归属县")
+
+    # 点片条目：选中该片、切到县级尺度、图层的选中态清空。
+    page.locator('.dialect-area[data-node="a:mandarin:西南官话"] .layer-node-caret').first.click()
+    page.wait_for_timeout(200)
+    page.locator('.branch-item[data-branch-id="b:mandarin:西南官话:云南片"] .branch-name').first.click()
+    page.wait_for_timeout(900)
+    picked = page.evaluate("() => window.atlasMap.dialect.state")
+    picked_tree = branch_state(page)
+    report.check("桌面：点片条目选中该片并切到县级尺度",
+                 picked["selectedNodeId"] == "b:mandarin:西南官话:云南片" and picked["scale"] == "county",
+                 f"选中 {picked['selectedNodeId']}，尺度 {picked['scale']}")
+    report.check("桌面：点片条目后图例高亮落在该片上，图层选中态清空",
+                 picked_tree["selected"] == ["b:mandarin:西南官话:云南片"]
+                 and picked_tree["featureSelected"] == [],
+                 f"片高亮 {picked_tree['selected']}，图层高亮 {picked_tree['featureSelected']}")
+
+    # 关掉开关：回到按大区取色。
+    page.evaluate("() => window.atlasMap.dialect.setBranchColoring(false)")
+    page.wait_for_timeout(400)
+    off_again = county_style(page)
+    report.check("桌面：关闭开关后回到按大区取色",
+                 {r["unitId"]: r["fill"] for r in off_again} == {r["unitId"]: r["fill"] for r in before_fill},
+                 f"颜色数 {len({r['fill'] for r in off_again})}")
+
+    # 片级颜色只在县级尺度生效：回到全国尺度，县级图层整个摘下，地图上没有任何片色。
+    page.evaluate("() => window.atlasMap.dialect.setBranchColoring(true)")
+    page.evaluate("() => window.atlasMap.map.setZoom(4, { animate: false })")
+    page.wait_for_timeout(500)
+    national = page.evaluate("""() => {
+        const state = window.atlasMap.dialect.state;
+        return {
+            scale: state.scale,
+            local: state.local,
+            attached: window.atlasMap.map.hasLayer(window.__countyGeo || null),
+            paths: document.querySelectorAll('#atlasMap path').length
+        };
+    }""")
+    report.check("桌面：全国尺度下片级颜色不生效（县级图层整体摘下）",
+                 national["scale"] == "range" and not national["local"] and not national["attached"],
+                 f"尺度 {national['scale']}，县级图层挂在地图上 {national['attached']}，路径 {national['paths']}")
+
+    report.check("桌面：方言片验收全程没有脚本错误", not log["pageerrors"] and not log["errors"],
+                 "；".join(log["pageerrors"] + log["errors"])[:300])
+    context.close()
+
+    # 390px：开关与片条目完整落在视口内，可以点按。
+    context = browser.new_context(viewport={"width": 390, "height": 780}, is_mobile=True, has_touch=True)
+    page, log = open_ready(context, base, state, marks)
+    page.evaluate("() => window.atlasMap.map.setZoom(8, { animate: false })")
+    page.wait_for_function("() => window.atlasMap.dialect.state.countyStatus === 'ready'", timeout=30000)
+    page.wait_for_timeout(600)
+    page.tap("#legendBranchColor")
+    page.wait_for_timeout(300)
+    page.locator('.dialect-area[data-node="a:jin:晋语"] .layer-node-caret').first.tap()
+    page.wait_for_timeout(200)
+    box = page.evaluate("""() => {
+        const rows = [...document.querySelectorAll('#legend .branch-item .branch-name')];
+        const rects = rows.map(node => node.getBoundingClientRect()).filter(r => r.width > 0);
+        return {
+            count: rects.length,
+            left: Math.min(...rects.map(r => r.left)),
+            right: Math.max(...rects.map(r => r.right)),
+            viewport: innerWidth,
+            coloring: window.atlasMap.dialect.state.branchColoring
+        };
+    }""")
+    report.check("手机：开关可点按，片条目完整落在视口内",
+                 box["coloring"] and box["count"] > 0
+                 and box["left"] >= -0.5 and box["right"] <= box["viewport"] + 0.5,
+                 f"{box['count']} 个片，最右 {box['right']:.0f}/{box['viewport']}")
+    report.check("手机：方言片验收全程没有脚本错误", not log["pageerrors"] and not log["errors"],
+                 "；".join(log["pageerrors"] + log["errors"])[:300])
+    context.close()
 
 
 def group_row(state, key):
@@ -711,6 +1085,7 @@ def main():
                 test_desktop(browser, base, state, marks, report)
                 test_mobile(browser, base, state, marks, report)
                 test_groups(browser, base, state, marks, report)
+                test_branch_tree(browser, base, state, marks, report)
             finally:
                 browser.close()
     finally:

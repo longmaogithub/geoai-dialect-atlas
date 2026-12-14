@@ -35,6 +35,15 @@
       basemapLoading: "底图载入中", basemapName: "高德地图（现代地名）",
       reloadBase: "刷新底图", connectAmap: "连接高德",
       precisionRing: "圈的大小表示这个地点的定位精度",
+      // 方言片：着色开关、三级图例的说明与片级证据。
+      branchColorLabel: "按方言片着色",
+      branchColorHint: "放大到县级尺度后，按方言片着色才生效",
+      branchTreeNote: "只有官话八区与晋语细分到方言片；其余大区只列到大区与方言区。",
+      branchEvidence: "证据 {grade} · 干净县 {clean} · 与大区示意范围吻合 {rate}",
+      branchNoCleanCounty: "无单一归属县，不出几何",
+      branchGradeHigh: "高",
+      branchGradeMid: "中",
+      branchGradeLow: "低",
       // 图例多级菜单的文案：年代 → 副标题（分类）→ 要素，每一级都能勾选。
       legendGroups: {
         region: "方言区", site: "城址", contact: "接触带", migration: "迁徙方向",
@@ -183,6 +192,21 @@
     hakka: "#117733", ping: "#882255", danzhou: "#332288", xianghua: "#44AA99",
     junhua: "#999933", changliu: "#DDCC77", danjia: "#88CCEE", mai: "#AA4499"
   };
+
+  // 县级图层上「并列多个方言」的单位一律用这个中性色，不按多数票分给任何一方。
+  const NEUTRAL_UNIT_COLOR = "#b8b0a1";
+
+  // 片级着色只覆盖官话八区与晋语：这两处的县级归属有 94.4% / 93.9% 的面积是单一归属。
+  // 其余大区（客家 26.3%、徽语 23.0%、粤语 16.3%、平话和土话 0.0%）按片着色只会得到
+  // 大片留白加几个碎片，比不画更容易误导，所以它们保持按大区取色。
+  const BRANCH_COLOR_GROUPS = new Set(["mandarin", "jin"]);
+
+  // 源表「未给片」时用大区名或区名自填的占位片：不是真实的片，图例里不列、地图上不按它取色。
+  const BRANCH_PLACEHOLDERS = new Set([
+    "b:hakka:客家话:客家话",
+    "b:gan:赣语:赣语",
+    "b:mandarin:西南官话:西南官话"
+  ]);
 
   // 定位精度圈半径（米）。放大后用它说明这个点只能精确到多大范围。
   const PRECISION_RADIUS_M = {
@@ -534,6 +558,13 @@
   let countyLoadPromise = null;
   let countyLoadError = "";
   let countyEnabled = true;
+  // 「按方言片着色」开关：默认关闭，保持按大区着色的默认观感。
+  let branchColoring = false;
+  let branchToggleBox = null;
+  let branchToggleWrap = null;
+  let branchToggleKey = "";
+  // 细分到片的两个大区在图例里的折叠节点，打开开关时顺手展开，读者马上看得到片。
+  let branchFolds = [];
   let pointsVisible = true;
   let resultsVisible = true;
   const features = new Map();
@@ -764,6 +795,8 @@
       renderCountyNote();
       if (local !== wasLocal) updateDialectRangeStyles();
     }
+    // 开关的可用性跟着 dialectScale 走；键没变就直接返回，缩放动画的每一帧不会碰 DOM。
+    syncBranchToggle();
     if (deferText || signature === levelTextSignature) return;
     levelTextSignature = signature;
     const times = currentTimes();
@@ -820,26 +853,119 @@
     const nodes = new Map(atlas.nodes.map(node => [node.id, node]));
     const units = new Map(atlas.units.map(unit => [unit.id, unit]));
     const nodeUnits = new Map();
+    // unitBranches：单位 → 它唯一的 (大区, 区, 片) 三元组对应的片 id；
+    // 三元组不唯一（同一大区里并列多个片）时留空，地图上按中性色处理，绝不按多数票分片。
+    const unitBranches = new Map();
+    // branchClean：每个片的「干净县」数 —— 县级精度、边界可匹配、且 (大区, 区, 片) 唯一。
+    const branchClean = new Map();
     atlas.units.forEach(unit => {
       const ids = new Set();
+      const keys = new Set();
       unit.records.forEach(record => {
         ids.add(`g:${record.group}`);
         ids.add(`a:${record.group}:${record.area}`);
         ids.add(`b:${record.group}:${record.area}:${record.branch}`);
         if (record.sub) ids.add(`s:${record.group}:${record.area}:${record.branch}:${record.sub}`);
+        if (record.group && record.area && record.branch) {
+          keys.add(`${record.group}\u0000${record.area}\u0000${record.branch}`);
+        }
       });
       ids.forEach(id => {
         if (!nodeUnits.has(id)) nodeUnits.set(id, new Set());
         nodeUnits.get(id).add(unit.id);
       });
+      const single = keys.size === 1 ? [...keys][0].split("\u0000") : null;
+      const branchId = single ? `b:${single[0]}:${single[1]}:${single[2]}` : "";
+      unitBranches.set(unit.id, branchId);
+      if (branchId && unit.precision === "县级" && unit.matchMode !== "none") {
+        branchClean.set(branchId, (branchClean.get(branchId) || 0) + 1);
+      }
     });
     dialectIndex = {
       nodes,
       units,
       nodeUnits,
+      unitBranches,
+      branchClean,
+      branchColors: buildBranchColors(nodes),
       colors: new Map(atlas.meta.legend.map(item => [item.id, dialectColor(item.id, item.color)]))
     };
     return dialectIndex;
+  }
+
+  /* ---------- 方言片取色：父大区色相内做明度与饱和度梯度 ---------- */
+
+  function hexToHsl(hex) {
+    const raw = String(hex || "").replace("#", "");
+    const full = raw.length === 3 ? raw.split("").map(ch => ch + ch).join("") : raw;
+    if (full.length !== 6) return null;
+    const parts = [0, 2, 4].map(offset => parseInt(full.slice(offset, offset + 2), 16) / 255);
+    if (parts.some(value => !Number.isFinite(value))) return null;
+    const [r, g, b] = parts;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    const d = max - min;
+    if (d === 0) return { h: 0, s: 0, l };
+    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    let h;
+    if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    return { h: h * 60, s, l };
+  }
+
+  function hslToHex(h, s, l) {
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const hp = (((h % 360) + 360) % 360) / 60;
+    const x = c * (1 - Math.abs((hp % 2) - 1));
+    let r = 0, g = 0, b = 0;
+    if (hp < 1) { r = c; g = x; }
+    else if (hp < 2) { r = x; g = c; }
+    else if (hp < 3) { g = c; b = x; }
+    else if (hp < 4) { g = x; b = c; }
+    else if (hp < 5) { r = x; b = c; }
+    else { r = c; b = x; }
+    const m = l - c / 2;
+    const toHex = value => Math.round(Math.min(1, Math.max(0, value + m)) * 255).toString(16).padStart(2, "0");
+    return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+  }
+
+  // 片级配色只在父大区的色相里做明度与饱和度梯度，色相不动：
+  // 序号相邻的片一个落在量程低端、一个落在高端（至少隔开半个量程），
+  // 所以同一个大区里相邻的片靠明度就能分开，同时一眼看得出它们同属这个大区。
+  function branchShade(baseColor, index, count) {
+    const hsl = hexToHsl(baseColor);
+    if (!hsl || count <= 0) return baseColor;
+    const half = Math.ceil(count / 2);
+    const slot = index % 2 === 0 ? index / 2 : half + (index - 1) / 2;
+    const t = count > 1 ? slot / (count - 1) : 0;
+    const low = Math.min(0.78, Math.max(0.18, hsl.l - 0.2));
+    const high = Math.min(0.88, Math.max(0.24, hsl.l + 0.34));
+    const l = low + (high - low) * t;
+    const s = Math.min(1, Math.max(0.22, hsl.s * (1 - 0.42 * t)));
+    return hslToHex(hsl.h, s, l);
+  }
+
+  // 每个大区按「区 → 片」的源表顺序给片编号；占位片不参与编号，也不取色。
+  function buildBranchColors(nodes) {
+    const colors = new Map();
+    if (!atlas) return colors;
+    atlas.nodes.filter(node => node.level === "group").forEach(group => {
+      if (!BRANCH_COLOR_GROUPS.has(group.groupId)) return;
+      const base = dialectColor(group.groupId, "");
+      const ids = [];
+      (group.childIds || []).forEach(areaId => {
+        const area = nodes.get(areaId);
+        if (!area) return;
+        (area.childIds || []).forEach(branchId => {
+          if (!nodes.has(branchId) || BRANCH_PLACEHOLDERS.has(branchId)) return;
+          ids.push(branchId);
+        });
+      });
+      ids.forEach((id, index) => colors.set(id, branchShade(base, index, ids.length)));
+    });
+    return colors;
   }
 
   function currentDialectNode() {
@@ -876,7 +1002,9 @@
       countyError: countyLoadError,
       countyFeatures: countyLayer ? countyLayer.getLayers().length : 0,
       hasCountyGeometry: Boolean(countyLayer),
-      countyEnabled
+      countyEnabled,
+      branchColoring,
+      branchToggleUsable: isModernEra() && dialectScale === "county"
     };
   }
 
@@ -963,6 +1091,7 @@
         layers: [{ layer, parent: layers.regions }, { layer: anchor, parent: layers.regions }],
         onFocus: () => {
           if (hiddenFeatures.has(id)) setFeatureVisible(id, true);
+          markDialectNode("");
           selectDialectNode(`g:${properties.id}`, { fit: true, scale: "range" });
         }
       });
@@ -973,8 +1102,26 @@
   }
 
   function unitColor(unit) {
-    if (!unit || unit.multiGroup || unit.groupIds.length !== 1) return "#b8b0a1";
-    return dialectIndex.colors.get(unit.groupIds[0]) || "#b8b0a1";
+    if (!unit || unit.multiGroup || unit.groupIds.length !== 1) return NEUTRAL_UNIT_COLOR;
+    const groupColor = dialectIndex.colors.get(unit.groupIds[0]) || NEUTRAL_UNIT_COLOR;
+    // 片级颜色只在县级尺度（zoom >= DIALECT_LOCAL_ZOOM）且开关打开时生效。
+    if (!branchColoring || dialectScale !== "county") return groupColor;
+    // 范围之外的大区保持按大区取色。
+    if (!BRANCH_COLOR_GROUPS.has(unit.groupIds[0])) return groupColor;
+    const branchId = dialectIndex.unitBranches.get(unit.id);
+    // 同一大区里并列多个片的县：中性色 + 虚线，不按多数票分给任何一片。
+    if (!branchId) return NEUTRAL_UNIT_COLOR;
+    // 占位片（源表未给片）没有片级颜色，退回大区色。
+    return dialectIndex.branchColors.get(branchId) || groupColor;
+  }
+
+  // 这个单位在地图上是不是「归属不唯一」：跨大区的多方言县，或按片着色时同大区多片的县。
+  function unitAmbiguous(unit) {
+    if (!unit) return false;
+    if (unit.multiGroup || unit.groupIds.length !== 1) return true;
+    if (!branchColoring || dialectScale !== "county") return false;
+    if (!BRANCH_COLOR_GROUPS.has(unit.groupIds[0])) return false;
+    return dialectIndex.unitBranches.get(unit.id) === "";
   }
 
   function countyStyle(feature) {
@@ -984,6 +1131,7 @@
     const member = node ? dialectIndex.nodeUnits.get(node.id)?.has(unit.id) ?? false : true;
     const isSelected = selectedDialectUnitId === unit.id;
     const isCity = unit.precision === "地级";
+    const ambiguous = unitAmbiguous(unit);
     let fillOpacity = isCity ? 0.06 : 0.5;
     let opacity = isCity ? 0.9 : 0.78;
     if (!member) {
@@ -996,15 +1144,38 @@
     }
     return {
       pane: "countiesPane",
-      color: isSelected ? "#172b28" : unit.multiGroup ? "#776d5f" : "#fffaf0",
+      color: isSelected ? "#172b28" : ambiguous ? "#776d5f" : "#fffaf0",
       weight: isSelected ? 2.6 : isCity ? 1.2 : 0.7,
       opacity,
       fillColor: unitColor(unit),
       fillOpacity,
-      dashArray: isCity ? "6 4" : unit.multiGroup ? "3 2" : null,
+      dashArray: isCity ? "6 4" : ambiguous ? "3 2" : null,
       lineCap: "round",
       lineJoin: "round"
     };
+  }
+
+  // 「按方言片着色」开关。只改填色：countyLayer.setStyle 走 Canvas 渲染器的 _updateStyle
+  // （解析虚线 + 请求重画），不调用 _project，投影仍按 cacheCountyProjection 的缓存键复用，
+  // 所以不重建县级图层、不重新投影、也不新增任何几何。
+  function setBranchColoring(on) {
+    branchColoring = Boolean(on);
+    if (branchToggleBox) branchToggleBox.checked = branchColoring;
+    if (branchToggleWrap) branchToggleWrap.classList.toggle("is-on", branchColoring);
+    if (branchColoring) branchFolds.forEach(fold => fold.setCollapsed(false));
+    updateCountyStyles();
+    return branchColoring;
+  }
+
+  // 开关只在近现代 + 县级尺度可用；其余时候置灰，旁边的提示写明原因。
+  function syncBranchToggle() {
+    if (!branchToggleBox) return;
+    const usable = isModernEra() && dialectScale === "county";
+    const key = usable ? "usable" : "off";
+    if (key === branchToggleKey) return;
+    branchToggleKey = key;
+    branchToggleBox.disabled = !usable;
+    if (branchToggleWrap) branchToggleWrap.classList.toggle("is-disabled", !usable);
   }
 
   function countyFeatureBounds(features) {
@@ -1743,6 +1914,195 @@
     syncSelectionTools();
   }
 
+  /* ---------- 近现代图例：大区 → 方言区 → 方言片 三级树 ---------- */
+
+  // 证据等级只看两件事：有多少个县能干净地归到这一片，以及这一片和大区示意范围合不合。
+  const BRANCH_GRADE_FALLBACK = { high: "高", mid: "中", low: "低" };
+
+  function branchGrade(clean, rate) {
+    if (clean >= 20 && rate !== null && rate >= 0.9) return "high";
+    if (clean >= 5) return "mid";
+    return "low";
+  }
+
+  function branchEvidenceText(node, clean) {
+    const match = node.stats && node.stats.rangeMatch;
+    const rate = match && Number.isFinite(match.rate) ? match.rate : null;
+    const grade = branchGrade(clean, rate);
+    const gradeLabel = copyText(
+      `map.branchGrade${grade.charAt(0).toUpperCase()}${grade.slice(1)}`,
+      BRANCH_GRADE_FALLBACK[grade]
+    );
+    return copyText("map.branchEvidence", "证据 {grade} · 干净县 {clean} · 与大区示意范围吻合 {rate}")
+      .replace("{grade}", gradeLabel)
+      .replace("{clean}", String(clean))
+      .replace("{rate}", rate === null ? "—" : `${Math.round(rate * 100)}%`);
+  }
+
+  // 点方言节点（大区 / 区 / 片）时的高亮只落在我们自己的行上，用单独的类名，
+  // 免得和图层的 .is-selected 混在一起，被「全选 / 反选」的验收当成图层条目。
+  function markDialectNode(id) {
+    if (!legendDialects) return;
+    legendDialects.querySelectorAll("[data-dialect-node]").forEach(node => {
+      node.classList.toggle("is-dialect-selected", Boolean(id) && node.dataset.dialectNode === id);
+    });
+  }
+
+  function focusDialectNode(id, options) {
+    // 点方言节点时清掉图层的选中态：两套高亮同时亮着会让人以为选中了两个东西。
+    selectFeature("");
+    markDialectNode(id);
+    return selectDialectNode(id, options);
+  }
+
+  // 可折叠的方言节点：折叠箭头挂在 head 上（大区放在勾选框之后，区放在名称之前），
+  // body 默认收起，所以默认图例高度和扁平版一样，读者想看方言片再自己展开。
+  function buildDialectFold(node, head, body, options = {}) {
+    const caret = el("button", "layer-node-caret dialect-node-caret");
+    caret.type = "button";
+    caret.setAttribute("aria-label", `${copyText("map.collapseLabel", "收起")}：${node.name}`);
+    const setCollapsed = collapsed => {
+      body.hidden = collapsed;
+      caret.setAttribute("aria-expanded", String(!collapsed));
+      head.classList.toggle("is-collapsed", collapsed);
+    };
+    caret.addEventListener("click", () => setCollapsed(!body.hidden));
+    if (options.caretFirst) head.prepend(caret);
+    else head.append(caret);
+    setCollapsed(options.collapsed !== false);
+    return { body, caret, setCollapsed };
+  }
+
+  // 片条目：色块 + 片名 + 证据等级 + 缺口。0 干净县的片保留名称但置灰，写明不出几何。
+  function buildBranchItem(node, index) {
+    const clean = index.branchClean.get(node.id) || 0;
+    const empty = clean === 0;
+    const li = el("li", "branch-item" + (empty ? " is-empty" : ""));
+    li.dataset.branchId = node.id;
+    const name = el("button", "branch-name");
+    name.type = "button";
+    name.dataset.dialectNode = node.id;
+    const swatch = el("i", "legend-swatch branch-swatch");
+    const color = index.branchColors.get(node.id);
+    if (color) swatch.style.background = color;
+    else swatch.classList.add("is-none");
+    name.append(swatch, el("span", "branch-text", node.name));
+    name.addEventListener("click", () => focusDialectNode(node.id, { fit: true, scale: "county" }));
+    li.append(name, el("span", "branch-evidence", branchEvidenceText(node, clean)));
+    if (empty) {
+      li.append(el("span", "branch-note", copyText("map.branchNoCleanCounty", "无单一归属县，不出几何")));
+    }
+    const gaps = node.gaps || [];
+    if (gaps.length) li.append(el("span", "branch-gaps", gaps.join("")));
+    return li;
+  }
+
+  function buildDialectArea(area, branches, index) {
+    const wrap = el("div", "dialect-node dialect-area");
+    wrap.dataset.node = area.id;
+    const head = el("div", "dialect-node-head");
+    const name = el("button", "dialect-node-name", area.name);
+    name.type = "button";
+    name.dataset.dialectNode = area.id;
+    name.addEventListener("click", () => focusDialectNode(area.id, { fit: true, scale: "county" }));
+    head.append(name);
+    wrap.append(head);
+    if (!branches.length) {
+      // 不细分到片的大区：方言区就是这一支的叶子，不给箭头。
+      head.classList.add("is-leaf");
+      return wrap;
+    }
+    const list = el("ul", "branch-list");
+    branches.forEach(branch => list.append(buildBranchItem(branch, index)));
+    const body = el("div", "dialect-node-body");
+    body.append(list);
+    wrap.append(body);
+    buildDialectFold(area, head, body, { caretFirst: true });
+    return wrap;
+  }
+
+  // 图例里的方言树：开关在最上面，下面是大区（沿用原有的图层条目，勾选与全选 / 反选照旧可用），
+  // 大区展开是方言区，官话八区与晋语的方言区再展开是方言片；其余大区只到大区 + 方言区两级。
+  function renderDialectTree(items) {
+    if (!legendDialects) return;
+    legendDialects.replaceChildren();
+    branchToggleBox = null;
+    branchToggleWrap = null;
+    branchToggleKey = "";
+    branchFolds = [];
+    if (!items.length) {
+      legendDialects.hidden = true;
+      return;
+    }
+    legendDialects.hidden = false;
+    const index = ensureDialectIndex();
+    if (!index) {
+      const list = el("ul", "layer-list");
+      items.forEach(item => list.append(buildLayerItem(item)));
+      legendDialects.append(list);
+      return;
+    }
+
+    const toggle = el("div", "dialect-branch-toggle");
+    const box = el("input", "dialect-branch-check");
+    box.type = "checkbox";
+    box.id = "legendBranchColor";
+    box.checked = branchColoring;
+    const label = el("label", "dialect-branch-label");
+    label.htmlFor = box.id;
+    label.append(el("span", "dialect-branch-text", copyText("map.branchColorLabel", "按方言片着色")));
+    box.addEventListener("change", () => setBranchColoring(box.checked));
+    toggle.append(
+      box,
+      label,
+      el("p", "dialect-branch-hint", copyText("map.branchColorHint", "放大到县级尺度后，按方言片着色才生效"))
+    );
+    branchToggleBox = box;
+    branchToggleWrap = toggle;
+    legendDialects.append(toggle);
+
+    const byGroup = new Map(items.map(item => [item.id.replace(/^dialect:/, ""), item]));
+    const tree = el("div", "dialect-tree");
+    legendDialects.append(tree);
+
+    atlas.nodes.filter(node => node.level === "group").forEach(group => {
+      const item = byGroup.get(group.groupId);
+      if (!item) return;
+      const scoped = BRANCH_COLOR_GROUPS.has(group.groupId);
+      const areas = (group.childIds || []).map(id => index.nodes.get(id)).filter(Boolean)
+        .map(area => ({
+          area,
+          branches: scoped
+            ? (area.childIds || []).map(id => index.nodes.get(id)).filter(Boolean)
+                .filter(branch => !BRANCH_PLACEHOLDERS.has(branch.id))
+            : []
+        }))
+        // 子级全空的节点不显示。
+        .filter(entry => !scoped || entry.branches.length);
+      const wrap = el("div", "dialect-node");
+      wrap.dataset.node = group.id;
+      const list = el("ul", "layer-list dialect-group-list");
+      const row = buildLayerItem(item);
+      list.append(row);
+      wrap.append(list);
+      if (areas.length) {
+        const body = el("div", "dialect-node-body");
+        areas.forEach(entry => body.append(buildDialectArea(entry.area, entry.branches, index)));
+        wrap.append(body);
+        row.classList.add("has-caret");
+        const fold = buildDialectFold(group, row, body);
+        if (scoped) branchFolds.push({ groupId: group.groupId, setCollapsed: fold.setCollapsed });
+      }
+      tree.append(wrap);
+    });
+
+    legendDialects.append(
+      el("p", "layer-note dialect-tree-note",
+        copyText("map.branchTreeNote", "只有官话八区与晋语细分到方言片；其余大区只列到大区与方言区。"))
+    );
+    syncBranchToggle();
+  }
+
   function renderPanel() {
     legendGroups = [];
     if (legendCounty) legendCounty.replaceChildren();
@@ -1765,8 +2125,8 @@
     };
     fillFlat(legendCounty, buckets.legendCounty);
     fillFlat(legendPoints, buckets.legendPoints);
-    fillFlat(legendDialects, buckets.legend);
     fillFlat(legendBase, buckets.legendBase);
+    renderDialectTree(buckets.legend);
     renderHistoryTree(buckets.legendTree);
     if (isModernEra() && atlas) {
       const countyOnly = atlas.meta.legend.filter(item => !item.hasRange);
@@ -3726,6 +4086,7 @@
       selectNode: selectDialectNode,
       selectUnit: selectDialectUnit,
       setScale: setDialectScale,
+      setBranchColoring,
       retryCounty: retryCountyLayer,
       clear() {
         selectedDialectNodeId = "";

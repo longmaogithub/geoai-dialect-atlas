@@ -112,6 +112,62 @@ def cascade(page, width):
     assert province.input_value() == "" and city.is_disabled() and county.is_disabled()
 
 
+def branch_filters(page):
+    """方言片 / 小片：选项只列有调查点的层级；选大区或区之后收窄，片也能单独用。"""
+    rows = expected.hierarchy(INDEX)
+    branches = {row["branch"] for row in rows if row["branch"]}
+    subs = {row["sub"] for row in rows if row["sub"]}
+
+    def options(selector):
+        values = page.locator(f"{selector} option").evaluate_all("ns => ns.map(n => n.value)")
+        assert values[0] == "", values[:2]
+        return set(values[1:])
+
+    def same(actual, wanted, label):
+        assert actual == wanted, (label, sorted(wanted - actual), sorted(actual - wanted))
+
+    same(options("#branchFilter"), branches, "片选项")
+    same(options("#subFilter"), subs, "小片选项")
+    assert page.locator("#branchFilter").input_value() == ""
+    assert page.locator("#subFilter").input_value() == ""
+
+    # 片单独用：不选大区也不选区，条数与数据复算一致。
+    branch = max(sorted(branches), key=lambda name: len(INDEX.search(branch=name)))
+    page.select_option("#branchFilter", branch)
+    assert page.locator("#searchCount").inner_text() == str(len(INDEX.search(branch=branch)))
+    # 选定片之后，小片只留这个片下面的。
+    assert options("#subFilter") == {row["sub"] for row in rows if row["branch"] == branch and row["sub"]}
+
+    # 选大区：片选项收窄到该大区下有调查点的片。
+    group = max(sorted({row["group"] for row in rows if row["branch"]}),
+                key=lambda name: len(INDEX.search(group=name)))
+    page.click("#clearSearch")
+    page.select_option("#dialectFilter", group)
+    assert options("#branchFilter") == {row["branch"] for row in rows if row["group"] == group and row["branch"]}
+    assert page.locator("#searchCount").inner_text() == str(len(INDEX.search(group=group)))
+
+    # 选方言区：同样收窄，条数按区复算。
+    pairs = page.locator("#dialectFilter option").evaluate_all(
+        "ns => ns.map(n => [n.value, n.textContent.trim()])")
+    area = next(text for value, text in pairs if value.startswith("a:") and text == "中原官话")
+    area_id = next(value for value, text in pairs if text == area and value.startswith("a:"))
+    page.select_option("#dialectFilter", area_id)
+    assert options("#branchFilter") == {row["branch"] for row in rows if row["region"] == area and row["branch"]}
+    assert page.locator("#searchCount").inner_text() == str(len(INDEX.search(area=area)))
+
+    # 归一后 region 不再是片名，片名仍要能按文字搜到。
+    page.click("#clearSearch")
+    page.fill("#wordSearch", "广府片")
+    assert len(INDEX.search("广府片")) > 0
+    assert page.locator("#searchCount").inner_text() == str(len(INDEX.search("广府片")))
+
+    page.click("#clearSearch")
+    assert page.locator("#branchFilter").input_value() == ""
+    assert page.locator("#subFilter").input_value() == ""
+    assert options("#branchFilter") == branches
+    assert page.locator("#searchCount").inner_text() == str(len(INDEX.search()))
+
+
 def exercise(browser, base, width):
     context = browser.new_context(viewport={"width": width, "height": 840}, reduced_motion="reduce")
     page, log = open_page(context, base, {"mode": "ok", "requests": []}, load_marks())
@@ -120,6 +176,7 @@ def exercise(browser, base, width):
     # 扩展语料到达后调查点和筛选项都会重画，数量必须按合并后的数据核对。
     wait_corpus(page)
     cascade(page, width)
+    branch_filters(page)
     provenance(page)
     assert page.locator("#searchCount").inner_text() == str(len(INDEX.search()))
     # 选中一个调查地：现代调查、这一个地点，后面的词形与地图互查都建立在这个范围上。
@@ -157,7 +214,7 @@ def exercise(browser, base, width):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not log["pageerrors"] and not log["errors"], log
     context.close()
-    print(f"PASS {width}px · 出处说明、省市区三级联动、调查地、词形与地图互查")
+    print(f"PASS {width}px · 出处说明、省市区三级联动、方言片与小片筛选、调查地、词形与地图互查")
 
 
 if __name__ == "__main__":
