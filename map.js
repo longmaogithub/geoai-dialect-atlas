@@ -1499,6 +1499,8 @@
     const nation = shell.dataset.level === "nation";
     if (nation || searchView) {
       regionLabels.concat(contextLabels).forEach(item => {
+        // 隐藏年代 / 未勾选的标签不参与避让：既不量宽高，也不占位。
+        if (item.entry && !item.entry.tipShown) return;
         const tooltip = item.layer.getTooltip();
         const node = tooltip && tooltip._container;
         if (!node || !node.offsetWidth) return;
@@ -2525,6 +2527,21 @@
     };
   }
 
+  // 常驻 tooltip 自己订阅了 Leaflet 的 zoom / viewreset，每一格都要走一次 _setPosition，
+  // 里面读 offsetWidth / offsetHeight 逼浏览器把整棵文档重排一遍。隐藏年代（未勾选 /
+  // 非本年代）的标签是 display:none，读出来的宽高恒为 0，纯粹白读；一百多个这样的标签
+  // 叠起来就是整合后缩放翻倍的大头。按 entry.tipShown 跳过，重新显示时再补排一次。
+  function skipTooltipWhenHidden(tooltip, entry) {
+    if (!tooltip || typeof tooltip._updatePosition !== "function") return;
+    if (tooltip.__atlasHiddenSkip) return;
+    tooltip.__atlasHiddenSkip = true;
+    const update = tooltip._updatePosition;
+    tooltip._updatePosition = function () {
+      if (!entry.tipShown) return;
+      update.call(this);
+    };
+  }
+
   /* ---------- 历史要素：全部记录建一次，按期切换显示 ---------- */
 
   const historyEntries = new Map();
@@ -2549,9 +2566,11 @@
         id, record, color,
         layers: drawn.layers, labels: drawn.labels, main: drawn.main,
         geometry: drawn.geometry,
-        shown: false
+        shown: false,
+        tipShown: false
       };
       entry.layers.forEach(item => skipWhenHidden(item.layer, entry));
+      skipTooltipWhenHidden(entry.main.getTooltip && entry.main.getTooltip(), entry);
       historyEntries.set(id, entry);
     });
   }
@@ -2631,7 +2650,10 @@
       const shown = Boolean(item) && item.visible !== false && !hiddenFeatures.has(featureId);
       const inherited = Boolean(item && item.inherited);
       const wasShown = entry.shown;
+      const wasTipShown = entry.tipShown;
       entry.shown = shown;
+      // 「以往各年代」的旧证据只是叠加层：图形画出来，常驻标签照样收着。
+      entry.tipShown = shown && !inherited;
       entry.layers.forEach(({ layer }) => {
         const node = layer.getElement && layer.getElement();
         if (node) {
@@ -2641,13 +2663,17 @@
         // 旧证据默认不写常驻标签：把 tooltip 也收起来，declutterLabels 量不到宽度自然跳过。
         const tooltip = layer.getTooltip && layer.getTooltip();
         const tipNode = tooltip && (tooltip.getElement ? tooltip.getElement() : tooltip._container);
-        if (tipNode) tipNode.style.display = shown && !inherited ? "" : "none";
+        if (tipNode) tipNode.style.display = entry.tipShown ? "" : "none";
       });
-      // 隐藏期间跳过了投影和重建路径，重新勾上时补画一次。
+      // 隐藏期间跳过了投影和重建路径，重新勾上时补画一次；标签位置同理补排一次。
       if (shown && !wasShown) {
         entry.layers.forEach(({ layer }) => {
           if (layer._map && typeof layer.redraw === "function") layer.redraw();
         });
+      }
+      if (entry.tipShown && !wasTipShown) {
+        const tip = entry.main && entry.main.getTooltip && entry.main.getTooltip();
+        if (tip && tip._map) tip._updatePosition();
       }
       if (entry.main && typeof entry.main.setRadius === "function") {
         entry.main.setRadius(inherited ? 4 : 7);
@@ -2681,7 +2707,8 @@
     const next = [current[0] - previous[0] + dx, current[1] - previous[1] + dy];
     if (current[0] === next[0] && current[1] === next[1]) return;
     tip.options.offset = next;
-    if (!tip._map || typeof tip.update !== "function") return;
+    // 标签收着的时候不必让 Leaflet 重排：update() 里那两次 offsetWidth 白读。
+    if (!tip._map || typeof tip.update !== "function" || !entry.tipShown) return;
     // Leaflet 的 update() 会把容器的 visibility 清空，避让排好的「隐藏」要原样放回去。
     const tipNode = tip.getElement ? tip.getElement() : tip._container;
     const visibility = tipNode ? tipNode.style.visibility : "";
