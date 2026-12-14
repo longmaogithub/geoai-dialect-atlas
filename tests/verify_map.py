@@ -923,15 +923,12 @@ def map_label_text(record, link=None):
     """map.js drawHistory 的常驻标签文字（tooltip 的 textContent）。
 
     显示名走 recordDisplayName：命名表给了方言区名（dialectName）就用它，否则退回政区名；
-    政区代理且没有方言区名的记录（isPendingProxy）再挂「政区代理」小标；
-    A/B 档最后另起「 · 今多属…」。三段按 map.js 的顺序拼接，中间不加别的分隔符。
+    A/B 档最后另起「 · 今多属…」。两段按 map.js 的顺序拼接，中间不加别的分隔符。
     """
     record = record or {}
     dialect = record.get("dialectName")
     dialect_name = dialect.strip() if isinstance(dialect, str) else ""
     text = dialect_name or record.get("name") or ""
-    if not dialect_name and record.get("precision") == "政区代理示意":
-        text += expected.copy_text("map.proxyBadge", "政区代理")
     if link and link.get("show"):
         text += " · " + link["label"]
     return text
@@ -1061,9 +1058,11 @@ def test_modern_links(context, base, state, marks, report):
                 return null;
             }"""
         )
+        want_wuyang = map_label_text(items.get("han-wuyang"), LINK_RECORDS.get("han-wuyang"))
         report.check(
-            "今多属：汉代「吴扬之间」地图标签为「吴扬之间 · 今多属吴语」且没被挤掉",
-            tip is not None and tip["text"] == "吴扬之间 · 今多属吴语" and tip["shown"] and not tip["hidden"],
+            f"今多属：汉代「吴扬之间」地图标签为「{want_wuyang}」且没被挤掉",
+            tip is not None and tip["text"] == want_wuyang and want_wuyang.endswith(" · 今多属吴语")
+            and tip["shown"] and not tip["hidden"],
             str(tip),
         )
         page.screenshot(path=str(OUT / "modern-link-han-wuyang.png"))
@@ -1106,7 +1105,7 @@ def test_modern_links(context, base, state, marks, report):
             "今多属：C 档「南人」的气泡、标签和图例都不含「今多属」",
             "今多属" not in text
             and card.locator(".history-modern-link").count() == 0
-            and labels.get("song-nan") == "南人"
+            and labels.get("song-nan") == map_label_text(items.get("song-nan"), None)
             and notes.get("song-nan", "") == "",
             f"标签={labels.get('song-nan')!r} 图例括注={notes.get('song-nan', '')!r}",
         )

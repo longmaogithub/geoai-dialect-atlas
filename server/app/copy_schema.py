@@ -65,7 +65,7 @@ STRING_KEYS: tuple[str, ...] = (
     "map.modernLinkContinuity",
     "map.modernLinkLabel",
     "map.precisionRing",
-    "map.proxyBadge",
+    "map.rangeProxyNote",
     "map.reloadBase",
     "map.resetLabel",
     "map.selectAllLabel",

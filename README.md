@@ -48,6 +48,7 @@ python -m http.server 8000
 ## 数据从哪来
 
 - 历史四期：逐条来源与回查方式见 [docs/sources-historical-a.md](docs/sources-historical-a.md) 和 [docs/sources-historical-b.md](docs/sources-historical-b.md)，分期与口径见 [docs/adr/0005-historical-geography.md](docs/adr/0005-historical-geography.md) 与 [docs/adr/0008-historical-lexicon.md](docs/adr/0008-historical-lexicon.md)。
+- 历史方言区的名字与出处：见 [docs/historical-dialect-names.md](docs/historical-dialect-names.md)。
 - 近现代补充语料：58 个来源的作者、年份、定位与许可见 [docs/sources-modern.md](docs/sources-modern.md)。
 - 词表调查点覆盖：见 [docs/survey-coverage.md](docs/survey-coverage.md)。
 - 近现代分区：数量与质量标记见 [docs/language-atlas-import-report.md](docs/language-atlas-import-report.md)。

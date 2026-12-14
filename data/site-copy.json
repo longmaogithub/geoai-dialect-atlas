@@ -55,7 +55,7 @@
     "reloadBase": "刷新底图",
     "connectAmap": "连接高德",
     "precisionRing": "圈的大小表示这个地点的定位精度",
-    "proxyBadge": "政区代理",
+    "rangeProxyNote": "范围按当时政区示意",
     "branchColorLabel": "按方言片着色",
     "branchColorHint": "放大到县级尺度后，按方言片着色才生效",
     "branchTreeNote": "只有官话八区与晋语细分到方言片；其余大区只列到大区与方言区。",

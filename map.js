@@ -34,7 +34,7 @@
       },
       reloadBase: "刷新底图", connectAmap: "连接高德",
       precisionRing: "圈的大小表示这个地点的定位精度",
-      proxyBadge: "政区代理",
+      rangeProxyNote: "范围按当时政区示意",
       // 方言片：着色开关、三级图例的说明与片级证据。
       branchColorLabel: "按方言片着色",
       branchColorHint: "放大到县级尺度后，按方言片着色才生效",
@@ -46,7 +46,7 @@
       branchGradeLow: "证据偏少",
       // 图例多级菜单的文案：年代 → 副标题（分类）→ 要素，每一级都能勾选。
       legendGroups: {
-        region: "方言区", regionProxy: "政区代理（方言区待考）", site: "城址", contact: "接触带",
+        region: "方言区", site: "城址", contact: "接触带",
         migration: "迁徙方向", unlocated: "待考", current: "本年代", earlier: "以往各年代",
         count: "{count} 条",
         toggle: "勾选或取消整组：{group}（{count} 条）"
@@ -101,11 +101,10 @@
     return typeof value === "string" && value !== "" ? value : fallback;
   }
 
-  /* ---------- 政区代理：范围按政区取，文献没给方言区名 ---------- */
+  /* ---------- 范围按当时政区示意：文献没给方言区名 ---------- */
 
   // 这批记录的范围是按州／郡／国／路／府／省取的，文献本身只说政区。
   const PROXY_PRECISION = "政区代理示意";
-  const PROXY_GROUP_KEY = "regionProxy";
 
   function isProxyRecord(record) {
     return Boolean(record) && record.precision === PROXY_PRECISION;
@@ -122,18 +121,14 @@
     return recordDialectName(record) || record.name || "";
   }
 
-  // 待考：政区代理且没有方言区名。图例单独归组、弱化显示，地图标签挂「政区代理」。
-  function isPendingProxy(record) {
-    return isProxyRecord(record) && !recordDialectName(record);
+  // 气泡「范围」一行后面括注的说法：范围是按当时政区示意的。
+  function rangeProxyNoteText() {
+    return copyText("map.rangeProxyNote", "范围按当时政区示意");
   }
 
-  function proxyBadgeText() {
-    return copyText("map.proxyBadge", "政区代理");
-  }
-
-  // 图例副标题的分组键：待考的政区代理单独成组，不与真正的方言区混在一起。
+  // 图例副标题的分组键：一律按记录类型分组。
   function historyGroupKey(record) {
-    return isPendingProxy(record) ? PROXY_GROUP_KEY : record.kind;
+    return record.kind;
   }
 
   function loadCopy() {
@@ -1753,7 +1748,7 @@
     if (item.nameClass) name.className += " " + item.nameClass;
     const text = el("span", "layer-name-text", item.label);
     if (item.labelNote || item.sourceNote || item.tag || item.badge) {
-      // 带「今多属」括注、来源年代、「承袭」或「政区代理」小标签的条目允许换行，不会被省略号截掉。
+      // 带「今多属」括注、来源年代或「承袭」小标签的条目允许换行，不会被省略号截掉。
       text.classList.add("has-note");
       if (item.labelNote) text.append(el("span", "legend-modern-link", item.labelNote));
       if (item.sourceNote) text.append(el("span", "legend-source-period", item.sourceNote));
@@ -1778,8 +1773,8 @@
   // 每一期重绘后重建：{ key, parent, level, row, box, ids, body }。检索视图不分组，数组为空。
   let legendGroups = [];
 
-  // 分类顺序：方言区在前，政区代理（方言区待考）紧跟其后，其余按类型排。
-  const GROUP_ORDER = ["region", PROXY_GROUP_KEY, "site", "contact", "migration", "unlocated"];
+  // 分类顺序：方言区在前，其余按类型排。
+  const GROUP_ORDER = ["region", "site", "contact", "migration", "unlocated"];
 
   function groupRank(key) {
     const index = GROUP_ORDER.indexOf(key);
@@ -1787,7 +1782,6 @@
   }
 
   function groupLabel(key) {
-    if (key === PROXY_GROUP_KEY) return copyGroup(PROXY_GROUP_KEY, "政区代理（方言区待考）");
     return copyGroup(key, HISTORY_KIND[key] || key);
   }
 
@@ -2421,7 +2415,7 @@
       if (index) value.append(el("span", "history-lineage-arrow", " → "));
       const entry = recordIndex.get(id);
       if (!entry) return;
-      const text = `${entry.record.name}（${recordPeriodName(id) || ""}）`;
+      const text = `${recordDisplayName(entry.record)}（${recordPeriodName(id) || ""}）`;
       if (id === record.id) {
         value.append(el("strong", "history-lineage-current", text));
         return;
@@ -2443,14 +2437,15 @@
     card.dataset.history = record.id;
     card.dataset.geometry = record.kind;
     card.append(el("p", "popup-kind", [word?.era || era.name, record.date, HISTORY_KIND[record.kind]].join("，")));
-    // 标题优先写方言区名；政区代理记录的范围另起一行写明是按政区取的。
+    // 标题优先写方言区名；范围按当时政区示意的记录另起一行写明。
     card.append(el("h4", "", recordDisplayName(record)));
     if (word) card.append(el("strong", "", [word.concept, word.form].filter(Boolean).join("，")));
     const meta = el("dl", "popup-meta");
     const row = (key, value) => meta.append(el("dt", "", key), el("dd", "", value));
     row("原称", record.original);
-    row("精度", record.precision);
-    if (isProxyRecord(record)) row("范围", `${record.name}（${proxyBadgeText()}）`);
+    // 范围按当时政区示意的记录不写「精度」：说法已经在下面「范围」一行里。
+    if (!isProxyRecord(record)) row("精度", record.precision);
+    if (isProxyRecord(record)) row("范围", `${record.name}（${rangeProxyNoteText()}）`);
     if (record.dialectNameBasis) row("命名依据", record.dialectNameBasis);
     // 「今多属」只写今日构成；A 档有承袭依据时补「（承袭）」，其余一律不加说明句。
     const modern = modernLink(record.id);
@@ -2605,12 +2600,10 @@
     // 「今多属」另起一行写在地名下面：长标注不会把地图上的区域名撑宽。
     const link = modernLink(record.id);
     const display = recordDisplayName(record);
-    const badge = isPendingProxy(record) ? proxyBadgeText() : "";
     let tip = display;
-    if (link || badge) {
+    if (link) {
       tip = el("span", "map-label-name", display);
-      if (badge) tip.append(el("span", "map-label-proxy", badge));
-      if (link) tip.append(el("span", "map-label-modern", " · " + link.label));
+      tip.append(el("span", "map-label-modern", " · " + link.label));
     }
     layer.bindTooltip(tip, { permanent: true, direction: "center", className: tooltip, pane: "labelsPane", offset: base });
     // 区域标签锚点：绑定时就写进 tooltip，避让用的锚点（mountHistory）取的是同一个点。
@@ -2758,7 +2751,7 @@
       if (node) {
         node.dataset.history = entry.record.id;
         // aria-label 带上来源年代：旧证据叠加上来时读屏也能听出它是哪个年代留下的。
-        const parts = [entry.record.name, HISTORY_KIND[entry.record.kind], entry.record.date];
+        const parts = [recordDisplayName(entry.record), HISTORY_KIND[entry.record.kind], entry.record.date];
         const source = recordPeriodName(entry.record.id);
         if (source) parts.push("来自" + source);
         node.setAttribute("aria-label", parts.join("，"));
@@ -3127,7 +3120,7 @@
       inherited: Boolean(inherited),
       sourceIndex: index,
       // 图例条目的类型前缀与副标题同源（map.legendGroups.*）；气泡和读屏里的类型名仍用 HISTORY_KIND。
-      label: `${groupLabel(record.kind)} ${record.name}`,
+      label: `${groupLabel(record.kind)} ${recordDisplayName(record)}`,
       // 图例里给 A/B 档加括注，C 档（show=false）什么都不加。
       labelNote: link ? `（${link.label}）` : "",
       // 旧证据在图例里直接标明来自哪个年代。
