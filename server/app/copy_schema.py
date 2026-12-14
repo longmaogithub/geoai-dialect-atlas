@@ -8,7 +8,7 @@
 - 每个键允许写什么类型（写成别的类型会让站点渲染出错）。
 
 `data/site-copy.json` 里还有 8 个不在后台开放编辑的键。`version`、`site.tagline`、
-`search.coverageSelectLabel`、`search.record.historicalPlace`、`search.resultBarQuery`
+`search.record.historicalPlace`、`search.resultBarQuery`
 站点已不再读取；`extensionEntries.*` 是补充语料的来源分类（词条还是字音），归语料库
 管理，不属于文案。它们照旧保存在库里并原样写回文件。
 """
@@ -81,27 +81,6 @@ STRING_KEYS: tuple[str, ...] = (
     "search.clearLabel",
     "search.countLabel",
     "search.countyLabel",
-    "search.coverageAdded",
-    "search.coverageAllLabel",
-    "search.coverageAreaLabel",
-    "search.coverageEmpty",
-    "search.coverageExtNote",
-    "search.coverageFailed",
-    "search.coverageFootnote",
-    "search.coverageGroupLabel",
-    "search.coverageGuilin",
-    "search.coverageListLink",
-    "search.coverageLoading",
-    "search.coverageMandarin",
-    "search.coverageMissing",
-    "search.coverageNode",
-    "search.coverageNone",
-    "search.coverageOption",
-    "search.coveragePendingAreas",
-    "search.coveragePendingProvinces",
-    "search.coverageSearchArea",
-    "search.coverageTitle",
-    "search.coverageTotal",
     "search.dialectAllLabel",
     "search.dialectLabel",
     "search.emptyText",

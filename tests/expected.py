@@ -717,25 +717,3 @@ def history_items() -> dict:
     """atlas-data.js 里按 id 索引的历史资料条目。"""
     return {item["id"]: item for era in atlas_data()["eras"] for item in era.get("records") or []}
 
-
-def coverage_report() -> dict:
-    return load_json("survey-coverage.json")
-
-
-def coverage_line(node: dict, payload: dict) -> str:
-    """覆盖清单里一条说明文字，与 app.js 的 renderCoverage 拼法一致。"""
-    report = coverage_report()
-    before = node["before"] if node else report["total"]["before"]
-    after = node["after"] if node else report["total"]["after"]
-    names = "、".join(
-        payload["sources"][key].get("short") or key for key in after["sourceIds"]
-    ) or copy_text("search.coverageNone", "无")
-    values = {
-        "name": node["name"] if node else "",
-        "points": after["points"], "beforePoints": before["points"],
-        "concepts": after["concepts"], "beforeConcepts": before["concepts"],
-        "sources": after["sources"], "names": names,
-    }
-    template = copy_text("search.coverageNode") if node else copy_text("search.coverageTotal")
-    return fill(template, values)
-

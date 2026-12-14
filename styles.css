@@ -819,29 +819,6 @@ button { font: inherit; }
 }
 .search-more button:hover { color: var(--coral); border-color: rgba(199, 107, 75, 0.4); }
 
-#surveyCoverage {
-  scroll-margin-top: 20px;
-  margin: 22px 0 0;
-  padding: 20px 24px;
-  background: #fffaf1;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-}
-.coverage-head, .coverage-places { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.coverage-head h3 { margin: 0 auto 0 0; font-family: SimSun, serif; font-size: 22px; }
-.coverage-head a { color: var(--green); font-size: 14px; text-decoration: underline; }
-.coverage-head select, .coverage-places button {
-  padding: 7px 10px;
-  color: var(--green);
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  cursor: pointer;
-}
-.coverage-places { margin: 12px 0; }
-.coverage-places button:hover, .coverage-places button:focus-visible { color: #fff; background: var(--green); }
-#coverageDetail p { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
-#coverageDetail p:first-child { color: var(--ink); font-size: 15px; font-weight: 600; }
 .lexicon-provenance { margin: 18px 0 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .lexicon-provenance a { color: var(--ink); border-bottom: 1px solid var(--line); }
 
@@ -911,7 +888,6 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .search-results .record-card { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 12px; }
   .search-results-head { display: block; }
   .search-results-head span { display: block; margin-top: 6px; }
-  #surveyCoverage { padding: 16px; }
   #resultBar { flex-wrap: wrap; padding: 8px 12px; gap: 4px; }
   #resultBar > div { flex-basis: 100%; }
   #resultBar button { flex: 1; padding: 7px 2px; }

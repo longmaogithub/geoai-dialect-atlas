@@ -3614,7 +3614,7 @@
   }
 
   // 这些节点由脚本随时改写，文案文件晚到时不能覆盖它们的内容。
-  const COPY_SKIP = new Set(["basemapCaption", "coverageDetail", "resetMap", "searchTitle", "searchMeta", "searchCount"]);
+  const COPY_SKIP = new Set(["basemapCaption", "resetMap", "searchTitle", "searchMeta", "searchCount"]);
 
   // 把 site-copy.json 里的文案写进带 data-copy 的节点。
   function applyCopy() {
