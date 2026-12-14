@@ -20,7 +20,7 @@
 | `upstream/mcpdict/` | 从上游取回 | MCPDict 漢字音典提交 d8e44cd3 的固定副本：`_詳情.json` 与 120 份字表 TSV（MIT），扩充语料里 MCPDict 字表部分的唯一来源，说明见 `upstream/mcpdict/SOURCE.md` |
 | `survey-supplement.json` | `python analysis/build_surveys.py` | 两表 25 个调查地、两种来源、刘等 203 个概念和 4,302 条词例 |
 | `survey-coverage.json` | 同上 | 按 16 个方言大区、24 个方言区和各调查地分列扩充前后覆盖，见[可读清单](../docs/survey-coverage.md)；另有 `corpus` 一节按 `atlasGroup` 统计补充语料的 16 大区分布 |
-| `historical-lexicon.json` | 按原文逐段核对 + `python analysis/merge_historical_ext.py` | 四期文献的底本、对读本、历史地名和 380 条词例（48 种来源、136 段引文、134 个地名），见[逐期核对清单](../docs/adr/0008-historical-lexicon.md) |
+| `historical-lexicon.json` | 按原文逐段核对 + `python analysis/merge_historical_ext.py` | 四期文献的底本、对读本、历史地名表（280 条）和 380 条词例（48 种来源、136 段引文），见[逐期核对清单](../docs/adr/0008-historical-lexicon.md) |
 | `lexicon-records.json` | `python analysis/build_lexicon.py` | 词语时空检索数据 |
 | `lexicon-import-report.json` | `python analysis/build_lexicon.py` | 导入数量、合并、无法索引和清理记录 |
 | `dialect-atlas.js` | `python analysis/build_dialect_regions.py` | 近现代分区：16 个方言大区、260 个层级节点、2,982 个单位、10 个示意范围、统计与来源，网页直接加载 |
