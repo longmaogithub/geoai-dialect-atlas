@@ -155,9 +155,17 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+class TestServer(http.server.ThreadingHTTPServer):
+    # socketserver 默认的监听队列只有 5。页面一次要拉二十来个资源（dialect-atlas.js 2.3 MB、
+    # lexicon-records.json 4.0 MB、county-geometry.json 4.8 MB……），机器一忙 accept 跟不上，
+    # 队列溢出之后 Chromium 对任意资源都会拿到 net::ERR_CONNECTION_REFUSED：少了
+    # dialect-atlas.js 就没有方言分区，图例里的方言条目整块不渲染，验收脚本只能干等到超时。
+    request_queue_size = 128
+
+
 def start_server():
     handler = functools.partial(QuietHandler, directory=str(REPO))
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    server = TestServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server, f"http://127.0.0.1:{server.server_address[1]}"
 
@@ -263,6 +271,30 @@ def point_selector(place_id):
 
 def history_selector(record_id):
     return f'.evidence-dot[data-history="{record_id}"]'
+
+
+def expand_legend_item(page, record_id):
+    """副标题（方言区 / 城址 / 接触带 / 迁徙方向 / 待考）默认收起：先展开包着它的副标题。"""
+    opened = page.evaluate(
+        """(id) => {
+            const name = document.querySelector('#legendTree button.layer-name[data-history="' + id + '"]');
+            if (!name) return -1;
+            let body = name.closest('.layer-node-body');
+            let opened = 0;
+            while (body && body.hidden) {
+                const row = body.previousElementSibling;
+                const caret = row && row.querySelector('.layer-node-caret');
+                if (!caret) break;
+                caret.click();
+                opened += 1;
+                body = body.parentElement ? body.parentElement.closest('.layer-node-body') : null;
+            }
+            return opened;
+        }""",
+        record_id,
+    )
+    assert opened >= 1, f"{record_id} 没有被收起的副标题包住"
+    return opened
 
 
 def name_selector(name):
@@ -576,12 +608,14 @@ def test_desktop(context, base, state, marks, report):
         after = map_state(page)
         detail = page.evaluate(
             """() => ({
-                title: document.getElementById('eraTitle').textContent,
-                years: document.getElementById('eraYears').textContent,
+                active: (document.querySelector('.timeline button.active') || {textContent: ''}).textContent,
                 regions: [...document.querySelectorAll('#atlasMap .region-shape')]
                     .filter(node => node.style.display !== 'none').length,
                 current: [...document.querySelectorAll('#atlasMap .evidence-dot.is-current')]
-                    .filter(node => node.style.display !== 'none').length,
+                    .filter(node => node.style.display !== 'none' && !node.classList.contains('is-clustered')).length,
+                clusters: [...document.querySelectorAll('#atlasMap .evidence-dot.site-cluster')]
+                    .filter(node => node.style.display !== 'none')
+                    .reduce((sum, node) => sum + Number(node.dataset.clusterSize || 0), 0),
                 own: document.querySelectorAll('#legendTree .layer-item:not(.is-earlier)').length,
                 earlier: document.querySelectorAll('#legendTree .layer-item.is-earlier').length,
                 earlierChecked: [...document.querySelectorAll('#legendTree .layer-item.is-earlier .layer-check')]
@@ -594,8 +628,9 @@ def test_desktop(context, base, state, marks, report):
             current_ok = current["total"] == SURVEY_POINTS and detail["current"] == current["unclustered"]
             current_note = f"{current['unclustered']} 单点 + {current['clustered']} 聚合内 = {current['total']}/{SURVEY_POINTS}"
         else:
-            current_ok = detail["current"] == period["sites"]
-            current_note = f"{detail['current']}/{period['sites']}"
+            # 历史城址在低级别下聚合成大圈：单个圆点加聚合圈里的成员才是本年代的城址数。
+            current_ok = detail["current"] + detail["clusters"] == period["sites"]
+            current_note = f"{detail['current']} 单点 + {detail['clusters']} 聚合内 = {period['sites']}"
         # 默认只画本年代自己的证据：「以往各年代」的条目全部在图例里，但一个都没勾。
         legend_ok = (
             detail["own"] == period["own"]
@@ -606,8 +641,7 @@ def test_desktop(context, base, state, marks, report):
             abs(after["zoom"] - before["zoom"]) < 1e-9
             and abs(after["lat"] - before["lat"]) < 1e-9
             and abs(after["lng"] - before["lng"]) < 1e-9
-            and detail["title"] == period["name"]
-            and detail["years"] == period["years"]
+            and period["name"] in detail["active"] and period["years"] in detail["active"]
             and detail["regions"] == (period["dialectRanges"] or period["regions"])
             and legend_ok
             and current_ok
@@ -885,6 +919,24 @@ def test_legacy(context, base, state, marks, report):
 
 # ---------------------------------------------------------------- 「今多属」
 
+def map_label_text(record, link=None):
+    """map.js drawHistory 的常驻标签文字（tooltip 的 textContent）。
+
+    显示名走 recordDisplayName：命名表给了方言区名（dialectName）就用它，否则退回政区名；
+    政区代理且没有方言区名的记录（isPendingProxy）再挂「政区代理」小标；
+    A/B 档最后另起「 · 今多属…」。三段按 map.js 的顺序拼接，中间不加别的分隔符。
+    """
+    record = record or {}
+    dialect = record.get("dialectName")
+    dialect_name = dialect.strip() if isinstance(dialect, str) else ""
+    text = dialect_name or record.get("name") or ""
+    if not dialect_name and record.get("precision") == "政区代理示意":
+        text += expected.copy_text("map.proxyBadge", "政区代理")
+    if link and link.get("show"):
+        text += " · " + link["label"]
+    return text
+
+
 def history_labels(page):
     """每条历史记录在地图上的地名标签文字。
 
@@ -975,7 +1027,7 @@ def test_modern_links(context, base, state, marks, report):
         bad = []
         for rid, record in drawn.items():
             link = LINK_RECORDS.get(rid)
-            want = record["name"] + (" · " + link["label"] if link and link.get("show") else "")
+            want = map_label_text(record, link)
             if labels.get(rid) != want:
                 bad.append(f"{rid} 标签 {labels.get(rid)!r} ≠ {want!r}")
         report.check(
@@ -1016,6 +1068,7 @@ def test_modern_links(context, base, state, marks, report):
         )
         page.screenshot(path=str(OUT / "modern-link-han-wuyang.png"))
 
+        expand_legend_item(page, "han-wuyang")
         page.locator('button[data-history="han-wuyang"]').click()
         card = page.locator('.history-card[data-history="han-wuyang"]')
         card.wait_for()
@@ -1043,6 +1096,7 @@ def test_modern_links(context, base, state, marks, report):
         # C 档：南人（song-nan）什么都不加。
         page.evaluate("id => { atlasMap.setPeriod(id); }", periods['records']['song-nan']['periodId'])
         page.wait_for_timeout(240)
+        expand_legend_item(page, "song-nan")
         page.locator('button[data-history="song-nan"]').click()
         card = page.locator('.history-card[data-history="song-nan"]')
         card.wait_for()

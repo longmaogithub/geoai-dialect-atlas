@@ -86,16 +86,6 @@ def earlier_period_ids(period):
     return ids
 
 
-def expected_summary(period):
-    """本年代没有 own 时换成占位说明；否则用数据里的说明（展示层把「本期」改成「本年代」）。"""
-    if not period["own"]:
-        key = "map.modernPeriodSummary" if is_modern(period) else "map.emptyPeriodSummary"
-        return expected.copy_text(key, "")
-    text = period.get("summary") or ERA_BY_NAME[period["eraName"]]["summary"]
-    return text.replace("此前各期", "以往各年代").replace("本期", "本年代") \
-        .replace("上一期", "上一年代").replace("这一期", "这个年代")
-
-
 def frame(page):
     page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
 
@@ -115,9 +105,6 @@ def dom_ids(page):
 
 
 ERA_STATE = """() => ({
-    title: document.getElementById('eraTitle').textContent.trim(),
-    years: document.getElementById('eraYears').textContent.trim(),
-    summary: document.getElementById('eraSummary').textContent.trim(),
     active: (document.querySelector('#timeline button.active') || {dataset: {}}).dataset.period || '',
     pressed: [...document.querySelectorAll('#timeline button[aria-pressed="true"]')].map(n => n.dataset.period || ''),
     period: window.atlasMap.period,
@@ -240,9 +227,9 @@ def check_period(page, index, period, previous):
     page.locator("#timeline button").nth(index).click()
     frame(page)
     state = era_state(page)
-    assert state["title"] == period["name"], (period["id"], state["title"])
-    assert state["years"] == period["years"], (period["id"], state["years"])
-    assert state["summary"] == expected_summary(period), (period["id"], state["summary"][:40])
+    # 年代名和年代跨度现在只写在时间轴按钮上：选中的那个按钮要同时带着这两样。
+    active_text = page.locator("#timeline button.active").text_content()
+    assert period["name"] in active_text and period["years"] in active_text, (period["id"], active_text)
     assert state["active"] == period["id"] == state["periodId"], (period["id"], state)
     assert state["pressed"] == [period["id"]], state["pressed"]
     assert state["period"] == period["name"], (period["id"], state["period"])
@@ -308,12 +295,37 @@ def check_period(page, index, period, previous):
     return shown
 
 
+def expand_item(page, record_id):
+    """副标题（方言区 / 城址 / 接触带 / 迁徙方向 / 待考）默认收起：先展开包着它的副标题。"""
+    opened = page.evaluate(
+        """(id) => {
+            const name = document.querySelector('#legendTree button.layer-name[data-history="' + id + '"]');
+            if (!name) return -1;
+            let body = name.closest('.layer-node-body');
+            let opened = 0;
+            while (body && body.hidden) {
+                const row = body.previousElementSibling;
+                const caret = row && row.querySelector('.layer-node-caret');
+                if (!caret) break;
+                caret.click();
+                opened += 1;
+                body = body.parentElement ? body.parentElement.closest('.layer-node-body') : null;
+            }
+            return opened;
+        }""",
+        record_id,
+    )
+    assert opened >= 1, f"{record_id} 没有被收起的副标题包住"
+    return opened
+
+
 def check_legend_focus(page, period):
     """点图例条目能定位到地图并弹出气泡；「以往各年代」勾上才画，勾掉就收。"""
     target = next(rid for rid in period["own"]
                   if rid in DRAWN and RECORDS[rid]["kind"] in {"region", "site"})
     button = page.locator(f'#legendTree button.layer-name[data-history="{target}"]')
     assert button.count() == 1, (target, button.count())
+    expand_item(page, target)
     button.click()
     card = page.locator(f'.history-card[data-history="{target}"]')
     card.wait_for(timeout=5000)
@@ -346,9 +358,10 @@ def check_legend_focus(page, period):
         rid,
     ), rid
 
-    # 单条取消 → 从图上消失；再勾回来。
+    # 单条取消 → 从图上消失；再勾回来。副标题默认收起，条目要先展开才勾得到。
     page.locator(f'#legendTree .layer-node--period:has(.layer-item[data-layer-id="history:{rid}"])'
                  " > .layer-group .layer-node-caret").click()
+    expand_item(page, rid)
     box = page.locator(f'#legendTree .layer-item[data-layer-id="history:{rid}"] .layer-check')
     assert box.count() == 1
     box.uncheck()
@@ -507,8 +520,7 @@ def exercise(browser, base, width):
     texts = page.evaluate(
         """() => ({
             timeline: document.getElementById('timeline').innerText,
-            panel: document.getElementById('layerPanelBody').innerText,
-            card: document.getElementById('eraCard').innerText
+            panel: document.getElementById('layerPanelBody').innerText
         })"""
     )
     for key, value in texts.items():
@@ -530,7 +542,7 @@ def exercise(browser, base, width):
         wait_ready(deep, expected_id)
         got = era_state(deep)
         assert got["periodId"] == expected_id, (params, got["periodId"])
-        assert got["title"] == PERIOD_BY_ID[expected_id]["name"], (params, got["title"])
+        assert got["active"] == expected_id, (params, got["active"])
         assert visible_ids(deep) == expected_visible(PERIOD_BY_ID[expected_id]), params
         assert not deep_log["pageerrors"] and not deep_log["errors"], deep_log
         deep.close()

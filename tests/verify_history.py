@@ -68,6 +68,50 @@ def shown_count(page, selector):
     )
 
 
+# 城址在低级别下会聚合成大圈：图上真正画着的圆点数不等于城址数，必须把聚合圈里的成员一起算。
+SITE_ACCOUNTING = """() => {
+    const drawn = node => node.style.display !== 'none' && !node.classList.contains('is-clustered');
+    const dots = [...document.querySelectorAll('#atlasMap .evidence-dot[data-history]')].filter(drawn);
+    const clusters = [...document.querySelectorAll('#atlasMap .evidence-dot.site-cluster')].filter(drawn);
+    return {
+        dots: dots.map(node => node.dataset.history),
+        clusters: clusters.map(node => Number(node.dataset.clusterSize || 0)),
+        clustered: clusters.map(node => (node.dataset.clusterIds || '').split(' ').filter(Boolean)),
+        zoom: window.atlasMap.map.getZoom()
+    };
+}"""
+
+
+def site_accounting(page):
+    return page.evaluate(SITE_ACCOUNTING)
+
+
+# 副标题（方言区 / 城址 / 接触带 / 迁徙方向 / 待考）默认收起：条目按钮要先展开才点得到。
+EXPAND_ITEM = """(id) => {
+    const name = document.querySelector('#legendTree button.layer-name[data-history="' + id + '"]');
+    if (!name) return -1;
+    let body = name.closest('.layer-node-body');
+    let opened = 0;
+    while (body && body.hidden) {
+        const row = body.previousElementSibling;
+        const caret = row && row.querySelector('.layer-node-caret');
+        if (!caret) break;
+        caret.click();
+        opened += 1;
+        body = body.parentElement ? body.parentElement.closest('.layer-node-body') : null;
+    }
+    return opened;
+}"""
+
+
+def click_legend_item(page, key):
+    """先展开包着这条记录的副标题，再点条目名称。返回展开了几层。"""
+    opened = page.evaluate(EXPAND_ITEM, key)
+    assert opened >= 1, f"{key} 没有被收起的副标题包住"
+    page.locator(f'#legendTree button.layer-name[data-history="{key}"]').click()
+    return opened
+
+
 def period_button(page, record_id):
     """该记录所属期的时间轴按钮。"""
     return page.locator("#timeline button").nth(PERIOD_INDEX[RECORD_PERIOD[record_id]["periodId"]])
@@ -127,7 +171,8 @@ def exercise(browser, base, width):
     for period in PERIOD_LIST:
         page.locator("#timeline button").nth(PERIOD_INDEX[period["id"]]).click()
         assert before == map_state(page)
-        assert "现代地名" in page.locator("#basemapCaption").inner_text()
+        assert "高德地图" in page.locator(".leaflet-control-attribution").inner_text()
+        assert page.locator("#basemapCaption").count() == 0
         if period["name"] == MODERN_ERA:
             assert shown_ids(page) == set(), period["id"]
             continue
@@ -139,7 +184,29 @@ def exercise(browser, base, width):
         assert shown_count(page, "#atlasMap .migration-line") == shown_count(page, "#atlasMap .migration-arrow") \
             == kinds.count("migration")
         assert shown_count(page, "#atlasMap .history-belt") == kinds.count("contact")
-        assert shown_count(page, "#atlasMap .evidence-dot") == kinds.count("site")
+        # 城址在低级别下聚合成大圈：单个圆点加聚合圈里的成员，必须正好是本年代的城址。
+        sites = site_accounting(page)
+        drawn_sites = set(sites["dots"]) | {rid for group in sites["clustered"] for rid in group}
+        assert drawn_sites == {rid for rid in expected_ids if records_by_id[rid]["kind"] == "site"}, (
+            period["id"], sorted(drawn_sites ^ {rid for rid in expected_ids if records_by_id[rid]["kind"] == "site"})
+        )
+        assert sum(sites["clusters"]) == kinds.count("site") - len(sites["dots"]), (
+            period["id"], sites["dots"], sites["clusters"]
+        )
+        # 阈值以下才聚合；放大到阈值以上必须全部展开成单个圆点。
+        # 城址太少又彼此离得远的年代（魏晋只有 4 个）本来就不成团，不强求有聚合圈。
+        if sites["zoom"] < 6:
+            assert len(sites["clusters"]) > 0 or kinds.count("site") < 10, (period["id"], sites)
+        else:
+            assert not sites["clusters"], (period["id"], sites["clusters"])
+    # 放大到阈值（6 级）以上：西汉的聚合圈全部散开成单个圆点。
+    page.locator("#timeline button").nth(PERIOD_INDEX["xihan"]).click()
+    page.evaluate("() => { atlasMap.map.setZoom(7, {animate: false}); }")
+    page.wait_for_timeout(120)
+    expanded = site_accounting(page)
+    own_sites = sorted(rid for rid in PERIOD_LIST[PERIOD_INDEX["xihan"]]["own"]
+                       if rid in drawn and records_by_id[rid]["kind"] == "site")
+    assert not expanded["clusters"] and sorted(expanded["dots"]) == own_sites, expanded
     # 在汉代区域内部点击，不触发其他时期和词表的定位点。
     # 同一处可能叠着几条汉代图形，弹出的是压在最上面的一条；这里按数据核对它确实盖住点击点。
     click_lat, click_lng = 34, 114
@@ -155,7 +222,7 @@ def exercise(browser, base, width):
     assert not page.locator(".search-pin").count()
     for _, key, original, source in CASES:
         period_button(page, key).click()
-        page.locator(f'button[data-history="{key}"]').click()
+        click_legend_item(page, key)
         card = page.locator(f'.history-card[data-history="{key}"]')
         card.wait_for()
         assert all(term in card.inner_text() for term in [original, source, "原称", "精度", "释地", "现代地名"])
@@ -167,7 +234,7 @@ def exercise(browser, base, width):
     page.evaluate("atlasMap.setPeriod('xihan')")
     page.wait_for_selector(".history-card", state="detached")
     before = map_state(page)
-    page.locator('button[data-history="han-pass"]').click()
+    click_legend_item(page, "han-pass")
     assert "自關東西" in page.locator("#historyList").inner_text()
     assert before == map_state(page) and not page.locator(".leaflet-popup").count()
     # 逐条核对时代、地名、精度和图层。词例可以挂在区域、待考名录、城址或接触带上：

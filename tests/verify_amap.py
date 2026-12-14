@@ -59,6 +59,13 @@ def exercise(browser, base, width, shared=False, automatic=False):
     geo=page.locator("#geoBase")
     # 真实滚轮事件。分别读取 SDK 应用后的级别和专题图级别，不能只检查上层。
     if width >= 1000:
+        # 刷新底图排在署名左边；底图级别和底图名称不再显示。
+        tools, attribution = page.locator("#basemapTools"), page.locator(".leaflet-control-attribution")
+        t_box, a_box = tools.bounding_box(), attribution.bounding_box()
+        assert t_box["x"] + t_box["width"] <= a_box["x"] + 1, (t_box, a_box)
+        assert abs(t_box["y"] - a_box["y"]) < 6, (t_box, a_box)
+        assert page.locator("#amapLevel").count() == 0
+        assert page.locator("#basemapCaption").count() == 0
         frame=page.locator("#atlasMap")
         frame.scroll_into_view_if_needed()
         rect=frame.bounding_box()
@@ -77,7 +84,6 @@ def exercise(browser, base, width, shared=False, automatic=False):
             actual=float(geo.get_attribute("data-z"))
             target=page.evaluate("atlasMap.map.getZoom()")
             assert abs(target-actual)<1e-5 and (actual-initial)*delta<0,(initial,actual,target)
-            assert f"{actual:.1f}" in page.locator("#amapLevel").inner_text()
             initial=actual
         before=float(geo.get_attribute("data-lng"))
         page.mouse.down()

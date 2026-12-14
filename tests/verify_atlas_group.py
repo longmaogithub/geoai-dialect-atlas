@@ -33,10 +33,24 @@ def exercise(browser, base, width):
         if not INDEX.search(group=name):
             assert name not in options, name
 
+    # 方言类别没选：片与小片禁用且没有任何选项。
+    assert page.locator("#branchFilter").is_disabled()
+    assert page.locator("#branchFilter option").count() == 0
+    assert page.locator("#subFilter").is_disabled()
+    assert page.locator("#subFilter option").count() == 0
+
     for name in NEW_GROUPS:
         page.select_option("#dialectFilter", name)
         assert page.locator("#searchCount").inner_text() == str(len(INDEX.search(group=name))), name
+        # 选了类别但没选片：小片仍然禁用且没有选项。
+        assert page.locator("#subFilter").is_disabled(), name
+        assert page.locator("#subFilter option").count() == 0, name
     page.click("#clearSearch")
+    # 清除后方言类别回到「全部」，片与小片重新禁用。
+    assert page.locator("#branchFilter").is_disabled()
+    assert page.locator("#branchFilter option").count() == 0
+    assert page.locator("#subFilter").is_disabled()
+    assert page.locator("#subFilter option").count() == 0
 
     # 检索卡片：地点行的大区取 atlasGroup。
     place = next(item for item in RECLASSIFIED if item["name"] == "八所军话")

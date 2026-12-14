@@ -126,11 +126,15 @@ def exercise(browser, base, width):
     assert not cards.count() and not popup.count() and not current.count()
     assert expected.copy_text("search.noResults") in page.locator("#searchMeta").inner_text()
     click("#clearSearch")
-    # 方言片：不选大区也不选区，片可以单独筛，命中与分布仍按数据复算。
-    branch = max(sorted({row["branch"] for row in expected.hierarchy(INDEX) if row["branch"]}),
-                 key=lambda name: len(INDEX.search(branch=name)))
+    # 方言片：片依赖方言类别，选定大区后再选片，命中与分布仍按数据复算。
+    group = max(sorted({row["group"] for row in expected.hierarchy(INDEX) if row["branch"]}),
+                key=lambda name: len(INDEX.search(group=name)))
+    page.select_option("#dialectFilter", group)
+    branch = max(sorted({row["branch"] for row in expected.hierarchy(INDEX)
+                         if row["group"] == group and row["branch"]}),
+                 key=lambda name: len(INDEX.search(group=group, branch=name)))
     page.select_option("#branchFilter", branch)
-    counts(branch=branch)
+    counts(group=group, branch=branch)
     click("#clearSearch")
     page.fill("#wordSearch", "老虎")
     tiger = counts(query="老虎")

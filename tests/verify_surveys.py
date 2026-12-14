@@ -113,10 +113,8 @@ def cascade(page, width):
 
 
 def branch_filters(page):
-    """方言片 / 小片：选项只列有调查点的层级；选大区或区之后收窄，片也能单独用。"""
+    """方言片 / 小片：与省市区联动一致，父级没选时子级禁用且没有任何选项。"""
     rows = expected.hierarchy(INDEX)
-    branches = {row["branch"] for row in rows if row["branch"]}
-    subs = {row["sub"] for row in rows if row["sub"]}
 
     def options(selector):
         values = page.locator(f"{selector} option").evaluate_all("ns => ns.map(n => n.value)")
@@ -126,33 +124,65 @@ def branch_filters(page):
     def same(actual, wanted, label):
         assert actual == wanted, (label, sorted(wanted - actual), sorted(actual - wanted))
 
-    same(options("#branchFilter"), branches, "片选项")
-    same(options("#subFilter"), subs, "小片选项")
-    assert page.locator("#branchFilter").input_value() == ""
-    assert page.locator("#subFilter").input_value() == ""
+    def empty_and_disabled(selector):
+        node = page.locator(selector)
+        assert node.is_disabled(), selector
+        assert node.locator("option").count() == 0, selector
+        assert node.input_value() == "", selector
 
-    # 片单独用：不选大区也不选区，条数与数据复算一致。
-    branch = max(sorted(branches), key=lambda name: len(INDEX.search(branch=name)))
-    page.select_option("#branchFilter", branch)
-    assert page.locator("#searchCount").inner_text() == str(len(INDEX.search(branch=branch)))
-    # 选定片之后，小片只留这个片下面的。
-    assert options("#subFilter") == {row["sub"] for row in rows if row["branch"] == branch and row["sub"]}
+    # 没选方言类别：片与小片都禁用，连占位项都不留。
+    empty_and_disabled("#branchFilter")
+    empty_and_disabled("#subFilter")
 
-    # 选大区：片选项收窄到该大区下有调查点的片。
+    # 选大区：片只列该大区下有调查点的片；没选片之前小片仍然禁用。
     group = max(sorted({row["group"] for row in rows if row["branch"]}),
                 key=lambda name: len(INDEX.search(group=name)))
-    page.click("#clearSearch")
     page.select_option("#dialectFilter", group)
-    assert options("#branchFilter") == {row["branch"] for row in rows if row["group"] == group and row["branch"]}
+    same(options("#branchFilter"), {row["branch"] for row in rows if row["group"] == group and row["branch"]},
+         "片选项")
+    empty_and_disabled("#subFilter")
     assert page.locator("#searchCount").inner_text() == str(len(INDEX.search(group=group)))
 
-    # 选方言区：同样收窄，条数按区复算。
+    # 换到真的带小片的大区，验第三级。
+    deep = max(sorted({row["group"] for row in rows if row["sub"]}),
+               key=lambda name: len(INDEX.search(group=name)))
+    page.select_option("#dialectFilter", deep)
+    scoped = [row for row in rows if row["group"] == deep]
+    deep_branches = {row["branch"] for row in scoped if row["branch"]}
+    same(options("#branchFilter"), deep_branches, "片选项")
+    empty_and_disabled("#subFilter")
+    assert page.locator("#searchCount").inner_text() == str(len(INDEX.search(group=deep)))
+
+    # 选片：小片只列这个片下面的，条数按片复算。
+    with_subs = sorted(name for name in deep_branches
+                       if any(row["branch"] == name and row["sub"] for row in scoped))
+    assert len(with_subs) >= 2, (deep, with_subs)
+    branch = max(with_subs, key=lambda name: len(INDEX.search(group=deep, branch=name)))
+    page.select_option("#branchFilter", branch)
+    same(options("#subFilter"), {row["sub"] for row in scoped if row["branch"] == branch and row["sub"]}, "小片选项")
+    assert page.locator("#searchCount").inner_text() == str(len(INDEX.search(group=deep, branch=branch)))
+
+    # 选小片：条数按小片复算。
+    sub = sorted(options("#subFilter"))[0]
+    page.select_option("#subFilter", sub)
+    assert page.locator("#searchCount").inner_text() == str(len(INDEX.search(group=deep, branch=branch, sub=sub)))
+
+    # 片一变，小片的选择作废，候选换成新片下面的。
+    other = sorted(set(with_subs) - {branch})[0]
+    page.select_option("#branchFilter", other)
+    assert page.locator("#subFilter").input_value() == ""
+    same(options("#subFilter"), {row["sub"] for row in scoped if row["branch"] == other and row["sub"]}, "小片选项")
+
+    # 方言类别一变，片与小片的选择都作废；选方言区同样收窄。
     pairs = page.locator("#dialectFilter option").evaluate_all(
         "ns => ns.map(n => [n.value, n.textContent.trim()])")
     area = next(text for value, text in pairs if value.startswith("a:") and text == "中原官话")
     area_id = next(value for value, text in pairs if text == area and value.startswith("a:"))
     page.select_option("#dialectFilter", area_id)
-    assert options("#branchFilter") == {row["branch"] for row in rows if row["region"] == area and row["branch"]}
+    assert page.locator("#branchFilter").input_value() == ""
+    assert page.locator("#subFilter").input_value() == ""
+    empty_and_disabled("#subFilter")
+    same(options("#branchFilter"), {row["branch"] for row in rows if row["region"] == area and row["branch"]}, "片选项")
     assert page.locator("#searchCount").inner_text() == str(len(INDEX.search(area=area)))
 
     # 归一后 region 不再是片名，片名仍要能按文字搜到。
@@ -161,10 +191,10 @@ def branch_filters(page):
     assert len(INDEX.search("广府片")) > 0
     assert page.locator("#searchCount").inner_text() == str(len(INDEX.search("广府片")))
 
+    # 清除后回到初始状态：片与小片重新禁用且没有选项。
     page.click("#clearSearch")
-    assert page.locator("#branchFilter").input_value() == ""
-    assert page.locator("#subFilter").input_value() == ""
-    assert options("#branchFilter") == branches
+    empty_and_disabled("#branchFilter")
+    empty_and_disabled("#subFilter")
     assert page.locator("#searchCount").inner_text() == str(len(INDEX.search()))
 
 

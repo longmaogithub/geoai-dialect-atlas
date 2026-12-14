@@ -32,22 +32,22 @@
         city: "显示资料点名称",
         street: "显示资料点名称和定位精度圈"
       },
-      basemapLoading: "底图载入中", basemapName: "高德地图（现代地名）",
       reloadBase: "刷新底图", connectAmap: "连接高德",
       precisionRing: "圈的大小表示这个地点的定位精度",
+      proxyBadge: "政区代理",
       // 方言片：着色开关、三级图例的说明与片级证据。
       branchColorLabel: "按方言片着色",
       branchColorHint: "放大到县级尺度后，按方言片着色才生效",
       branchTreeNote: "只有官话八区与晋语细分到方言片；其余大区只列到大区与方言区。",
-      branchEvidence: "证据 {grade} · 干净县 {clean} · 与大区示意范围吻合 {rate}",
-      branchNoCleanCounty: "无单一归属县，不出几何",
-      branchGradeHigh: "高",
-      branchGradeMid: "中",
-      branchGradeLow: "低",
+      branchEvidence: "{grade} {clean}个县全域属于此片 此片{rate}属于所属方言大类范围",
+      branchNoCleanCounty: "没有全域属于此片的县，地图上不着色",
+      branchGradeHigh: "证据充足",
+      branchGradeMid: "证据中等",
+      branchGradeLow: "证据偏少",
       // 图例多级菜单的文案：年代 → 副标题（分类）→ 要素，每一级都能勾选。
       legendGroups: {
-        region: "方言区", site: "城址", contact: "接触带", migration: "迁徙方向",
-        unlocated: "待考", current: "本年代", earlier: "以往各年代",
+        region: "方言区", regionProxy: "政区代理（方言区待考）", site: "城址", contact: "接触带",
+        migration: "迁徙方向", unlocated: "待考", current: "本年代", earlier: "以往各年代",
         count: "{count} 条",
         toggle: "勾选或取消整组：{group}（{count} 条）"
       },
@@ -77,6 +77,8 @@
 
   let copy = COPY_FALLBACK;
   let copyPromise = null;
+  // 文案换过一轮之后，靠文案建出来的 DOM 缓存要作废。
+  let copyVersion = 0;
 
   function copyPath(path) {
     return String(path).split(".").reduce((node, key) => (node == null ? node : node[key]), copy);
@@ -99,6 +101,41 @@
     return typeof value === "string" && value !== "" ? value : fallback;
   }
 
+  /* ---------- 政区代理：范围按政区取，文献没给方言区名 ---------- */
+
+  // 这批记录的范围是按州／郡／国／路／府／省取的，文献本身只说政区。
+  const PROXY_PRECISION = "政区代理示意";
+  const PROXY_GROUP_KEY = "regionProxy";
+
+  function isProxyRecord(record) {
+    return Boolean(record) && record.precision === PROXY_PRECISION;
+  }
+
+  // 方言区名：只在命名表里给了值才显示，否则退回政区名。
+  function recordDialectName(record) {
+    if (!record || typeof record.dialectName !== "string") return "";
+    return record.dialectName.trim();
+  }
+
+  function recordDisplayName(record) {
+    if (!record) return "";
+    return recordDialectName(record) || record.name || "";
+  }
+
+  // 待考：政区代理且没有方言区名。图例单独归组、弱化显示，地图标签挂「政区代理」。
+  function isPendingProxy(record) {
+    return isProxyRecord(record) && !recordDialectName(record);
+  }
+
+  function proxyBadgeText() {
+    return copyText("map.proxyBadge", "政区代理");
+  }
+
+  // 图例副标题的分组键：待考的政区代理单独成组，不与真正的方言区混在一起。
+  function historyGroupKey(record) {
+    return isPendingProxy(record) ? PROXY_GROUP_KEY : record.kind;
+  }
+
   function loadCopy() {
     if (copyPromise) return copyPromise;
     const request = window.__atlasSiteCopy ||
@@ -111,6 +148,7 @@
         if (payload && typeof payload === "object") {
           copy = { ...COPY_FALLBACK, ...payload, map: { ...COPY_FALLBACK.map, ...(payload.map || {}) } };
         }
+        copyVersion += 1;
         return copy;
       })
       .catch(() => COPY_FALLBACK);
@@ -132,7 +170,6 @@
   const viewport = document.getElementById("mapViewport");
   const zoomState = document.getElementById("zoomState");
   const precisionText = document.getElementById("precisionText");
-  const basemapCaption = document.getElementById("basemapCaption");
   const basemapStatus = document.getElementById("basemapStatus");
   const timeline = document.getElementById("timeline");
   const legendCounty = document.getElementById("legendCounty");
@@ -184,6 +221,15 @@
   const HISTORY_DOT_MIN_GAP_PX = 18;
   // 重合的一组没有方向可借时，取固定的右上方向（与调查点的 COINCIDENT_SHIFT 同向）。
   const HISTORY_DOT_FALLBACK_ANGLE = -Math.PI / 4;
+  // 历史城址的低级别聚合：做法与调查点的 updatePointLayers 相同（按整数级别投影、投进
+  // 边长 HISTORY_CLUSTER_CELL 的格子、格子里 2 个以上就在质心画一个大圈），但阈值必须
+  // 单独定，不能照抄 CLUSTER_MAX_ZOOM：调查点是几百个点铺满全国，缩到 10 级以下就成团；
+  // 历史城址最多的一期（西汉）只有 29 个，而且彼此常只隔几公里——实测 6 级起两两相距
+  // 不足 46 px 的城址已经只剩两对，继续聚合只会把本来就分开的城址硬并成一个圈。
+  // 全国视图（桌面约 4.6 级、手机约 3 级）和再放大一格仍是一团乱点，所以 6 级以下聚合，
+  // 6 级及以上一律展开成单个圆点，交给 layoutHistorySiteDots 环形错开。
+  const HISTORY_CLUSTER_MAX_ZOOM = 6;
+  const HISTORY_CLUSTER_CELL = 46;
 
   // Okabe-Ito 与 Paul Tol 的色盲友好色，按大区固定分配，图例与地图共用同一份。
   const DIALECT_COLORS = {
@@ -721,6 +767,9 @@
     layers.context = L.layerGroup().addTo(map);
     layers.precision = L.layerGroup().addTo(map);
     layers.points = L.layerGroup().addTo(map);
+    // 历史城址的聚合圆：和城址圆点同在 pointsPane，但单独一组，
+    // 增量对账时不必碰 context 组里的接触带和迁徙线。
+    layers.historyClusters = L.layerGroup().addTo(map);
     layers.pin = L.layerGroup().addTo(map);
     layers.results = L.featureGroup().addTo(map);
     L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
@@ -735,12 +784,16 @@
     map.on("move", schedulePointMountSync);
     map.setView([35, 105], 4, { animate: false });
     goHome();
+    map.attributionControl.setPrefix(false);
+    map.attributionControl.addAttribution('<a href="https://www.amap.com/" target="_blank" rel="noopener">高德地图</a> | <a href="https://map.amap.com/doc/serviceitem.html" target="_blank" rel="noopener">服务条款</a> | <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+    // 刷新底图和署名同在右下角这一行，排在署名左边：同处一个控件角、右浮动且不换行。
+    const tools = el("div", "leaflet-control basemap-tools");
+    tools.id = "basemapTools";
     const refresh = el("button", "reload-base", copyText("map.reloadBase", "刷新底图"));
     refresh.type = "button";
     refresh.addEventListener("click", () => retryBasemap());
-    basemapCaption.replaceChildren(copyText("map.basemapName", "高德地图（现代地名）"), refresh);
-    map.attributionControl.setPrefix(false);
-    map.attributionControl.addAttribution('<a href="https://www.amap.com/" target="_blank" rel="noopener">高德地图</a> | <a href="https://map.amap.com/doc/serviceitem.html" target="_blank" rel="noopener">服务条款</a> | <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+    tools.append(refresh);
+    map.attributionControl.getContainer().parentNode.append(tools);
     retryBasemap = AtlasBase.attach(map, document.getElementById("geoBase"), state => {
       problems.tiles = state;
       refreshStatus();
@@ -814,8 +867,8 @@
       if (map.getZoom() >= (site ? 12 : 9)) historyPopup.remove();
     }
     updatePointLayers();
-    // 级别变了，历史城址点之间的屏幕距离也跟着变：先重算错开，再排标签。
-    layoutHistorySiteDots();
+    // 级别变了，历史城址点之间的屏幕距离也跟着变：先重算聚合与错开，再排标签。
+    updateHistorySiteClusters();
     scheduleDeclutter();
   }
 
@@ -1034,7 +1087,13 @@
   }
 
   function updateCountyStyles() {
-    if (countyLayer) countyLayer.setStyle(countyStyle);
+    if (!countyLayer) return;
+    countyStyleContext = { node: currentDialectNode() };
+    try {
+      countyLayer.setStyle(countyStyle);
+    } finally {
+      countyStyleContext = null;
+    }
   }
 
   // 方言分区与历史要素共用 layers.regions，切换时期时只摘分区，不动历史要素。
@@ -1124,10 +1183,15 @@
     return dialectIndex.unitBranches.get(unit.id) === "";
   }
 
+  // setStyle 会对 2957 个要素逐个调 countyStyle。选中的节点和它的成员集合在一次
+  // setStyle 里是常量，提出来查一次就够，省得每个要素再走一遍 Map 查找。
+  let countyStyleContext = null;
+
   function countyStyle(feature) {
     const unit = dialectIndex && dialectIndex.units.get(feature.properties.unitId);
     if (!unit) return { opacity: 0, fillOpacity: 0 };
-    const node = currentDialectNode();
+    const ctx = countyStyleContext;
+    const node = ctx ? ctx.node : currentDialectNode();
     const member = node ? dialectIndex.nodeUnits.get(node.id)?.has(unit.id) ?? false : true;
     const isSelected = selectedDialectUnitId === unit.id;
     const isCity = unit.precision === "地级";
@@ -1498,15 +1562,28 @@
     }
     const nation = shell.dataset.level === "nation";
     if (nation || searchView) {
-      regionLabels.concat(contextLabels).forEach(item => {
+      const labels = regionLabels.concat(contextLabels);
+      // 先把要参与避让的标签尺寸一次量完再统一排：量一个、写一个 transform、下一个再量，
+      // 浏览器每次都要把整棵文档重排一遍。尺寸跟文字走，不随缩放变化，量过就缓存。
+      labels.forEach(item => {
         // 隐藏年代 / 未勾选的标签不参与避让：既不量宽高，也不占位。
-        if (item.entry && !item.entry.tipShown) return;
+        if (item.entry && !item.entry.tipShown) { item.labelSize = null; return; }
         const tooltip = item.layer.getTooltip();
         const node = tooltip && tooltip._container;
-        if (!node || !node.offsetWidth) return;
+        if (!node) { item.labelSize = null; return; }
+        if (item.labelSize) return;
+        if (!node.offsetWidth) { item.labelSize = null; return; }
+        item.labelSize = { width: node.offsetWidth, height: node.offsetHeight };
+      });
+      labels.forEach(item => {
+        const size = item.labelSize;
+        if (!size) return;
+        const tooltip = item.layer.getTooltip();
+        const node = tooltip && tooltip._container;
+        if (!node) return;
         const anchor = map.latLngToContainerPoint(item.latlng);
-        const width = node.offsetWidth;
-        const height = node.offsetHeight;
+        const width = size.width;
+        const height = size.height;
         const step = height + 4;
         const half = width / 2 + 12;
         const candidates = [
@@ -1571,6 +1648,8 @@
   // 字体晚到之后量过的标签尺寸要作废重量，否则避让会按旧宽度排。
   function resetLabelSizes() {
     points.forEach(point => { point.labelSize = null; });
+    const labels = regionLabels.concat(contextLabels, dialectRangeLabels, historyRegionLabels, historyContextLabels);
+    labels.forEach(item => { if (item) item.labelSize = null; });
   }
 
   /* ---------- 图层面板：勾选决定显示，点名称定位并高亮 ---------- */
@@ -1673,12 +1752,13 @@
     if (item.dataset) Object.entries(item.dataset).forEach(([key, value]) => { name.dataset[key] = value; });
     if (item.nameClass) name.className += " " + item.nameClass;
     const text = el("span", "layer-name-text", item.label);
-    if (item.labelNote || item.sourceNote || item.tag) {
-      // 带「今多属」括注、来源年代或「承袭」小标签的条目允许换行，不会被省略号截掉。
+    if (item.labelNote || item.sourceNote || item.tag || item.badge) {
+      // 带「今多属」括注、来源年代、「承袭」或「政区代理」小标签的条目允许换行，不会被省略号截掉。
       text.classList.add("has-note");
       if (item.labelNote) text.append(el("span", "legend-modern-link", item.labelNote));
       if (item.sourceNote) text.append(el("span", "legend-source-period", item.sourceNote));
       if (item.tag) text.append(el("span", "legend-lineage-tag", item.tag));
+      if (item.badge) text.append(el("span", "legend-proxy-tag", item.badge));
     }
     name.append(swatchFor(item), text);
     const hint = item.hint || copyLayer(item.kind).hint;
@@ -1698,8 +1778,8 @@
   // 每一期重绘后重建：{ key, parent, level, row, box, ids, body }。检索视图不分组，数组为空。
   let legendGroups = [];
 
-  // 分类顺序：区域在前，其余按类型排。
-  const GROUP_ORDER = ["region", "site", "contact", "migration", "unlocated"];
+  // 分类顺序：方言区在前，政区代理（方言区待考）紧跟其后，其余按类型排。
+  const GROUP_ORDER = ["region", PROXY_GROUP_KEY, "site", "contact", "migration", "unlocated"];
 
   function groupRank(key) {
     const index = GROUP_ORDER.indexOf(key);
@@ -1707,6 +1787,7 @@
   }
 
   function groupLabel(key) {
+    if (key === PROXY_GROUP_KEY) return copyGroup(PROXY_GROUP_KEY, "政区代理（方言区待考）");
     return copyGroup(key, HISTORY_KIND[key] || key);
   }
 
@@ -1919,7 +2000,7 @@
   /* ---------- 近现代图例：大区 → 方言区 → 方言片 三级树 ---------- */
 
   // 证据等级只看两件事：有多少个县能干净地归到这一片，以及这一片和大区示意范围合不合。
-  const BRANCH_GRADE_FALLBACK = { high: "高", mid: "中", low: "低" };
+  const BRANCH_GRADE_FALLBACK = { high: "证据充足", mid: "证据中等", low: "证据偏少" };
 
   function branchGrade(clean, rate) {
     if (clean >= 20 && rate !== null && rate >= 0.9) return "high";
@@ -1935,10 +2016,25 @@
       `map.branchGrade${grade.charAt(0).toUpperCase()}${grade.slice(1)}`,
       BRANCH_GRADE_FALLBACK[grade]
     );
-    return copyText("map.branchEvidence", "证据 {grade} · 干净县 {clean} · 与大区示意范围吻合 {rate}")
+    const template = copyText(
+      "map.branchEvidence",
+      "{grade} {clean}个县全域属于此片 此片{rate}属于所属方言大类范围"
+    );
+    // 没有范围对照时整段吻合率从句不渲染，只留等级与整县归属两段，不出现占位的「—」。
+    // 从句写成「此片{rate}…」，{rate} 前面还有字，所以截到 {rate} 之前最近的空格。
+    let text = template;
+    if (rate === null) {
+      const at = template.indexOf("{rate}");
+      if (at >= 0) {
+        const cut = template.lastIndexOf(" ", at);
+        text = (cut < 0 ? template.slice(0, at) : template.slice(0, cut))
+          .replace(/\s*·\s*$/, "");
+      }
+    }
+    return text
       .replace("{grade}", gradeLabel)
       .replace("{clean}", String(clean))
-      .replace("{rate}", rate === null ? "—" : `${Math.round(rate * 100)}%`);
+      .replace("{rate}", rate === null ? "" : `${Math.round(rate * 100)}%`);
   }
 
   // 点方言节点（大区 / 区 / 片）时的高亮只落在我们自己的行上，用单独的类名，
@@ -1975,7 +2071,7 @@
     return { body, caret, setCollapsed };
   }
 
-  // 片条目：色块 + 片名 + 证据等级 + 缺口。0 干净县的片保留名称但置灰，写明不出几何。
+  // 片条目：色块 + 片名 + 证据等级。0 干净县的片保留名称但置灰，写明不出几何。
   function buildBranchItem(node, index) {
     const clean = index.branchClean.get(node.id) || 0;
     const empty = clean === 0;
@@ -1992,10 +2088,8 @@
     name.addEventListener("click", () => focusDialectNode(node.id, { fit: true, scale: "county" }));
     li.append(name, el("span", "branch-evidence", branchEvidenceText(node, clean)));
     if (empty) {
-      li.append(el("span", "branch-note", copyText("map.branchNoCleanCounty", "无单一归属县，不出几何")));
+      li.append(el("span", "branch-note", copyText("map.branchNoCleanCounty", "没有全域属于此片的县，地图上不着色")));
     }
-    const gaps = node.gaps || [];
-    if (gaps.length) li.append(el("span", "branch-gaps", gaps.join("")));
     return li;
   }
 
@@ -2019,8 +2113,47 @@
     const body = el("div", "dialect-node-body");
     body.append(list);
     wrap.append(body);
-    buildDialectFold(area, head, body, { caretFirst: true });
+    // 折叠器挂在节点上：子树被缓存复用时要能把它按「刚建好」的默认状态收回。
+    wrap.__atlasFold = buildDialectFold(area, head, body, { caretFirst: true });
     return wrap;
+  }
+
+  // 方言区 / 方言片这一层只依赖 atlas、索引与文案，跟时期、图层条目都无关；
+  // renderPanel 每次切期、每次语料到达都要重画整棵图例树，这里把建好的子树按大区缓存下来，
+  // 外面那层跟着图层条目走的行照旧重建。切期时不再销毁 / 重建四百多个节点和一百多个监听器。
+  const dialectAreaCache = { index: null, copyVersion: -1, groups: new Map() };
+
+  function dialectAreaBodies(index) {
+    if (dialectAreaCache.index === index && dialectAreaCache.copyVersion === copyVersion) {
+      return dialectAreaCache.groups;
+    }
+    const groups = new Map();
+    atlas.nodes.filter(node => node.level === "group").forEach(group => {
+      const scoped = BRANCH_COLOR_GROUPS.has(group.groupId);
+      const areas = (group.childIds || []).map(id => index.nodes.get(id)).filter(Boolean)
+        .map(area => ({
+          area,
+          branches: scoped
+            ? (area.childIds || []).map(id => index.nodes.get(id)).filter(Boolean)
+                .filter(branch => !BRANCH_PLACEHOLDERS.has(branch.id))
+            : []
+        }))
+        // 子级全空的节点不显示。
+        .filter(entry => !scoped || entry.branches.length);
+      if (!areas.length) return;
+      const body = el("div", "dialect-node-body");
+      const folds = [];
+      areas.forEach(entry => {
+        const wrap = buildDialectArea(entry.area, entry.branches, index);
+        if (wrap.__atlasFold) folds.push(wrap.__atlasFold);
+        body.append(wrap);
+      });
+      groups.set(group.groupId, { body, folds, scoped });
+    });
+    dialectAreaCache.index = index;
+    dialectAreaCache.copyVersion = copyVersion;
+    dialectAreaCache.groups = groups;
+    return groups;
   }
 
   // 图例里的方言树：开关在最上面，下面是大区（沿用原有的图层条目，勾选与全选 / 反选照旧可用），
@@ -2066,34 +2199,28 @@
     const byGroup = new Map(items.map(item => [item.id.replace(/^dialect:/, ""), item]));
     const tree = el("div", "dialect-tree");
     legendDialects.append(tree);
+    const cachedGroups = dialectAreaBodies(index);
 
     atlas.nodes.filter(node => node.level === "group").forEach(group => {
       const item = byGroup.get(group.groupId);
       if (!item) return;
-      const scoped = BRANCH_COLOR_GROUPS.has(group.groupId);
-      const areas = (group.childIds || []).map(id => index.nodes.get(id)).filter(Boolean)
-        .map(area => ({
-          area,
-          branches: scoped
-            ? (area.childIds || []).map(id => index.nodes.get(id)).filter(Boolean)
-                .filter(branch => !BRANCH_PLACEHOLDERS.has(branch.id))
-            : []
-        }))
-        // 子级全空的节点不显示。
-        .filter(entry => !scoped || entry.branches.length);
+      const cached = cachedGroups.get(group.groupId);
       const wrap = el("div", "dialect-node");
       wrap.dataset.node = group.id;
       const list = el("ul", "layer-list dialect-group-list");
       const row = buildLayerItem(item);
       list.append(row);
       wrap.append(list);
-      if (areas.length) {
-        const body = el("div", "dialect-node-body");
-        areas.forEach(entry => body.append(buildDialectArea(entry.area, entry.branches, index)));
-        wrap.append(body);
+      if (cached) {
+        // 复用的子树要回到「刚建好」的状态：区级折叠全部收起，方言节点高亮清空。
+        cached.folds.forEach(fold => fold.setCollapsed(true));
+        cached.body.querySelectorAll(".is-dialect-selected").forEach(node => {
+          node.classList.remove("is-dialect-selected");
+        });
+        wrap.append(cached.body);
         row.classList.add("has-caret");
-        const fold = buildDialectFold(group, row, body);
-        if (scoped) branchFolds.push({ groupId: group.groupId, setCollapsed: fold.setCollapsed });
+        const fold = buildDialectFold(group, row, cached.body);
+        if (cached.scoped) branchFolds.push({ groupId: group.groupId, setCollapsed: fold.setCollapsed });
       }
       tree.append(wrap);
     });
@@ -2205,12 +2332,19 @@
     });
     [...kinds.keys()].sort((a, b) => groupRank(a) - groupRank(b)).forEach(kind => {
       const list = kinds.get(kind);
-      body.append(buildGroupRow(`${prefix}:${kind}`, groupLabel(kind), list.map(item => item.id), {
-        level, parent: prefix
-      }));
+      // 副标题默认收起：一个年代动辄几十条资料，全摊开时整块图例只剩条目，
+      // 读者要先点箭头才看得到具体是哪几条。勾上整组时照旧自动展开。
+      // 收起只影响图例：图层显示只看勾选，不看折叠。
+      const kindBody = el("div", "layer-node-body");
       const ul = el("ul", "layer-list");
       list.forEach(item => ul.append(buildLayerItem(item)));
-      body.append(ul);
+      kindBody.append(ul);
+      body.append(
+        buildGroupRow(`${prefix}:${kind}`, groupLabel(kind), list.map(item => item.id), {
+          level, parent: prefix, body: kindBody, collapsed: true
+        }),
+        kindBody
+      );
     });
   }
 
@@ -2309,12 +2443,15 @@
     card.dataset.history = record.id;
     card.dataset.geometry = record.kind;
     card.append(el("p", "popup-kind", [word?.era || era.name, record.date, HISTORY_KIND[record.kind]].join("，")));
-    card.append(el("h4", "", record.name));
+    // 标题优先写方言区名；政区代理记录的范围另起一行写明是按政区取的。
+    card.append(el("h4", "", recordDisplayName(record)));
     if (word) card.append(el("strong", "", [word.concept, word.form].filter(Boolean).join("，")));
     const meta = el("dl", "popup-meta");
     const row = (key, value) => meta.append(el("dt", "", key), el("dd", "", value));
     row("原称", record.original);
     row("精度", record.precision);
+    if (isProxyRecord(record)) row("范围", `${record.name}（${proxyBadgeText()}）`);
+    if (record.dialectNameBasis) row("命名依据", record.dialectNameBasis);
     // 「今多属」只写今日构成；A 档有承袭依据时补「（承袭）」，其余一律不加说明句。
     const modern = modernLink(record.id);
     if (modern) {
@@ -2383,6 +2520,9 @@
       minWidth: width, maxWidth: width, maxHeight: Math.max(115, viewport.clientHeight - inset - below - 24),
       autoPanPaddingTopLeft: [12, inset], autoPanPaddingBottomRight: [12, below], offset: [0, -6]
     }).setLatLng(location).setContent(content).openOn(map);
+    // 上面 setView / fitBounds 已经触发过一次 zoomend：那一次聚合时气泡还没开，
+    // 这条记录可能已经被并进聚合圆。气泡开出来之后再对一次账，把它放回图上。
+    updateHistorySiteClusters();
     notifySelection("history", record.id);
   }
 
@@ -2439,7 +2579,7 @@
 
   // 只建图层、不上图：历史要素常驻 DOM，显示与否由 applyHistoryVisibility 改 display。
   function drawHistory(record, color) {
-    const { kind, name, coordinates } = record;
+    const { kind, coordinates } = record;
     if (!map || !coordinates) return null;
     const site = kind === "site";
     const region = kind === "region";
@@ -2464,10 +2604,13 @@
     const base = site ? [0, -17] : [0, -6];
     // 「今多属」另起一行写在地名下面：长标注不会把地图上的区域名撑宽。
     const link = modernLink(record.id);
-    let tip = name;
-    if (link) {
-      tip = el("span", "map-label-name", name);
-      tip.append(el("span", "map-label-modern", " · " + link.label));
+    const display = recordDisplayName(record);
+    const badge = isPendingProxy(record) ? proxyBadgeText() : "";
+    let tip = display;
+    if (link || badge) {
+      tip = el("span", "map-label-name", display);
+      if (badge) tip.append(el("span", "map-label-proxy", badge));
+      if (link) tip.append(el("span", "map-label-modern", " · " + link.label));
     }
     layer.bindTooltip(tip, { permanent: true, direction: "center", className: tooltip, pane: "labelsPane", offset: base });
     // 区域标签锚点：绑定时就写进 tooltip，避让用的锚点（mountHistory）取的是同一个点。
@@ -2638,6 +2781,8 @@
     });
     historyMounted = true;
     syncLabelSets();
+    // 图层组被摘下再挂回时 Leaflet 会重建 SVG 节点，聚合圆和被并走的城址都要重算。
+    historyClusterState = "";
   }
 
   // 图层常驻 DOM，显示与否只看图例里勾没勾（features 里的条目 + hiddenFeatures）。
@@ -2679,7 +2824,125 @@
         entry.main.setRadius(inherited ? 4 : 7);
       }
     });
-    // 显示集合变了（换年代、勾选图例），重叠关系也跟着变：重算一次屏幕错开。
+    // 显示集合变了（换年代、勾选图例），聚合与屏幕错开都要跟着重算。
+    updateHistorySiteClusters();
+  }
+
+  /* ---------- 历史城址的低级别聚合 ---------- */
+  // 近现代之前的年代里，城址只有几十个却常常挤在中原一带：缩小之后圆点叠成一团，
+  // 再被环形错开排成一个个小圈，很难看。这里照调查点的那一套（见 updatePointLayers），
+  // 把相近的城址并成一个大圈，放大到 HISTORY_CLUSTER_MAX_ZOOM 及以上再展开成单个圆点。
+  // 只动城址：区域色块、接触带、迁徙线一律不参与。
+  // 聚合圆按整数级别重算，并且只对集合做增量对账（swapLayerGroup）；
+  // 成员完全相同的一组在跨整数级别时复用同一个图层对象，只挪位置和半径。
+  const historySiteClusters = new Map();
+  let historyClusterState = "";
+
+  // 被并进聚合圆的城址：圆点和它的常驻标签一起收起来。
+  // 用 class 而不是内联 display，是因为内联 display 归 applyHistoryVisibility 管
+  // （图例勾没勾），自动化和读屏都按它判断这条记录在不在图上。
+  function setSiteClustered(entry, clustered) {
+    entry.clustered = clustered;
+    const node = entry.main && entry.main.getElement && entry.main.getElement();
+    if (node) node.classList.toggle("is-clustered", clustered);
+    const tip = entry.main && entry.main.getTooltip && entry.main.getTooltip();
+    const tipNode = tip && (tip.getElement ? tip.getElement() : tip._container);
+    if (tipNode) tipNode.classList.toggle("is-clustered", clustered);
+  }
+
+  // 气泡开着的城址不参与聚合，否则读者正看着的那一颗会凭空消失。
+  function historyPopupRecordId() {
+    if (!historyPopup || !map || !map.hasLayer(historyPopup)) return "";
+    const content = historyPopup.getContent();
+    return content && content.dataset ? content.dataset.history || "" : "";
+  }
+
+  function updateHistorySiteClusters(force) {
+    if (!map || !historyMounted || !layers.historyClusters) return;
+    const zoom = map.getZoom();
+    const clustered = zoom < HISTORY_CLUSTER_MAX_ZOOM && !searchView;
+    // 聚合格子按整数级别划分，结果随级别变：签名里必须带上它，
+    // 否则滚轮一格格缩小跨过阈值之后，聚合会停在跨线那一格的结果上。
+    const cellZoom = clustered ? Math.round(zoom) : 0;
+    const pinned = historyPopupRecordId();
+    const sites = [];
+    historyEntries.forEach(entry => {
+      if (entry.record.kind !== "site" || !entry.shown) return;
+      if (!entry.main || typeof entry.main.getLatLng !== "function") return;
+      sites.push(entry);
+    });
+    const state = `${searchView ? "search" : clustered ? "z" + cellZoom : "off"}|${pinned}|`
+      + sites.map(entry => entry.id).sort().join(",");
+    if (!force && state === historyClusterState) {
+      // 聚合结果没变，可以跳过重建；但屏幕错开是按连续级别算像素的，
+      // 必须每次都重算——否则从 5 级滑到 7 级，圆点会停在旧的错开位置上互相压住。
+      layoutHistorySiteDots();
+      return;
+    }
+    historyClusterState = state;
+
+    const absorbed = new Set();
+    const wanted = [];
+    if (clustered) {
+      const cells = new Map();
+      sites.forEach(entry => {
+        if (entry.id === pinned) return;
+        const projected = map.project(entry.main.getLatLng(), cellZoom);
+        const key = Math.floor(projected.x / HISTORY_CLUSTER_CELL) + ":"
+          + Math.floor(projected.y / HISTORY_CLUSTER_CELL);
+        if (!cells.has(key)) cells.set(key, []);
+        cells.get(key).push(entry);
+      });
+      cells.forEach(group => {
+        if (group.length < 2) return;
+        const lat = group.reduce((sum, entry) => sum + entry.main.getLatLng().lat, 0) / group.length;
+        const lon = group.reduce((sum, entry) => sum + entry.main.getLatLng().lng, 0) / group.length;
+        const radius = 9 + Math.log2(group.length) * 3;
+        // 成员 id 排序后拼成签名：跨整数级别时成员不变就复用同一个聚合圆。
+        const signature = group.map(entry => entry.id).sort().join("|");
+        let cluster = historySiteClusters.get(signature);
+        if (cluster) {
+          cluster.setLatLng([lat, lon]);
+          cluster.setRadius(radius);
+          cluster.setTooltipContent(`${group.length} 个城址`);
+        } else {
+          cluster = L.circleMarker([lat, lon], {
+            pane: "pointsPane",
+            radius,
+            className: "evidence-dot point-historical site-cluster"
+          });
+          cluster.bindTooltip(`${group.length} 个城址`, {
+            direction: "top", className: "site-cluster-label", pane: "labelsPane"
+          });
+          // 成员写在节点上：读屏知道这一圈是哪些城址，自动化也能按成员核对聚合结果。
+          cluster.on("add", () => {
+            const node = cluster.getElement();
+            if (!node) return;
+            node.dataset.clusterSize = String(group.length);
+            node.dataset.clusterIds = group.map(entry => entry.id).sort().join(" ");
+            node.setAttribute("aria-label", `${group.length} 个城址，缩小后聚合，点一下放大展开`);
+          });
+          cluster.on("click", () => {
+            map.fitBounds(L.latLngBounds(group.map(entry => entry.main.getLatLng())), {
+              paddingTopLeft: [36, topInset() + 18], paddingBottomRight: [36, bottomInset() + 18],
+              maxZoom: HISTORY_CLUSTER_MAX_ZOOM + 2, animate: false
+            });
+          });
+          historySiteClusters.set(signature, cluster);
+        }
+        wanted.push(cluster);
+        group.forEach(entry => absorbed.add(entry.id));
+      });
+    }
+    swapLayerGroup(layers.historyClusters, wanted);
+    // 换年代之后用不上的聚合圆从缓存里摘掉，免得越攒越多。
+    const keep = new Set(wanted);
+    historySiteClusters.forEach((layer, key) => {
+      if (!keep.has(layer)) historySiteClusters.delete(key);
+    });
+    historyEntries.forEach(entry => {
+      if (entry.record.kind === "site") setSiteClustered(entry, absorbed.has(entry.id));
+    });
     layoutHistorySiteDots();
   }
 
@@ -2724,8 +2987,8 @@
     historyEntries.forEach(entry => {
       if (entry.record.kind !== "site") return;
       const main = entry.main;
-      // 没显示的旧证据既不参与判定，也不留位移。
-      if (!entry.shown || !main || typeof main.getLatLng !== "function") {
+      // 没显示的旧证据、已经并进聚合圆的城址既不参与判定，也不留位移。
+      if (!entry.shown || entry.clustered || !main || typeof main.getLatLng !== "function") {
         applyHistoryDotShift(entry, 0, 0);
         return;
       }
@@ -3016,36 +3279,6 @@
     });
   }
 
-  // 数据文件里的分期说明仍写「本期 / 上一期」，展示层统一改成「本年代 / 上一年代」。
-  // 数据文件不在这一批的改动范围内，所以只在渲染时做替换。
-  function periodWording(text) {
-    return String(text || "")
-      .replace(/此前各期/g, "以往各年代")
-      .replace(/本期/g, "本年代")
-      .replace(/上一期/g, "上一年代")
-      .replace(/这一期/g, "这个年代");
-  }
-
-  // 本年代没有自己的资料时，数据里那句「沿用上一期状态」已经不成立，
-  // 这里直接换成占位说明；近现代没有历史文献要素，也在这里说清楚。
-  function periodSummary(period) {
-    if (!period) return "";
-    const own = Array.isArray(period.own) ? period.own : [];
-    if (!own.length) {
-      return periodIsModern(period)
-        ? copyText("map.modernPeriodSummary", COPY_FALLBACK.map.modernPeriodSummary)
-        : copyText("map.emptyPeriodSummary", COPY_FALLBACK.map.emptyPeriodSummary);
-    }
-    const era = periodEra(period);
-    return periodWording(period.summary || (era && era.summary) || "");
-  }
-
-  function updateEraCard(period) {
-    document.getElementById("eraYears").textContent = (period && period.years) || "";
-    document.getElementById("eraTitle").textContent = (period && period.name) || "";
-    setEraSummary(periodSummary(period));
-  }
-
   function setPeriod(idOrIndex) {
     const index = resolvePeriodIndex(idOrIndex);
     if (index < 0) return false;
@@ -3066,7 +3299,6 @@
       map.closePopup();
     }
     currentPeriod = index;
-    updateEraCard(period);
     renderPeriod(period);
     syncTimelineButtons();
     updatePointLayers();
@@ -3586,20 +3818,6 @@
   let searchView = null;
   let originalView = null;
 
-  function resultOverview() {
-    const {points, regions, unmapped, total} = searchView;
-    if (!total) return "没有符合条件的词条。返回检索更换词语、时期或区域。";
-    if (!points && !regions) return "词条位置待考，原称和出处保留在检索列表。";
-    return unmapped.size ? "位置待考的词条保留在列表。" : "";
-  }
-
-  // 时期说明为空时整行收起，免得在卡片里留一条空行。
-  function setEraSummary(text) {
-    const node = document.getElementById("eraSummary");
-    node.textContent = text || "";
-    node.style.display = text ? "" : "none";
-  }
-
   function resultForm(record) {
     return record.form || record.ipa || "有音无字";
   }
@@ -3702,6 +3920,7 @@
       searchView = null;
       layers.regions.addTo(map);
       layers.context.addTo(map);
+      layers.historyClusters.addTo(map);
       if (pointsVisible && isModernEra()) {
         layers.points.addTo(map);
         layers.precision.addTo(map);
@@ -3714,6 +3933,7 @@
     if (!searchView) {
       layers.regions.remove();
       layers.context.remove();
+      layers.historyClusters.remove();
       layers.points.remove();
       layers.precision.remove();
     }
@@ -3721,9 +3941,6 @@
     features.clear();
     hiddenFeatures.clear();
     selectedFeatureId = "";
-    document.getElementById("eraYears").textContent = "词语检索 " + (era || "全部时代");
-    document.getElementById("eraTitle").textContent = document.getElementById("resultQuery").textContent;
-    setEraSummary(resultOverview());
     document.getElementById("allResultEras").setAttribute("aria-pressed", String(!era));
     timeline.querySelectorAll("button[data-period]").forEach(button => {
       const index = resolvePeriodIndex(button.dataset.period);

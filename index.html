@@ -56,17 +56,11 @@
 
             <div class="basemap-status" id="basemapStatus" role="status" aria-live="polite" hidden></div>
             <button type="button" class="exit-search" id="exitSearch" data-copy="map.exitSearchLabel" title="按 Esc 也可以退出">退出检索</button>
-            <div class="map-caption"><span id="basemapCaption" data-copy="map.basemapLoading">底图载入中</span></div>
             <span id="zoomState" class="sr-only" aria-live="polite"></span>
             <span id="precisionText" class="sr-only"></span>
           </div>
 
           <div class="map-bottom">
-            <div class="era-card" id="eraCard" aria-live="polite">
-              <span class="era-years" id="eraYears"></span>
-              <strong class="era-title" id="eraTitle"></strong>
-              <p class="era-summary" id="eraSummary"></p>
-            </div>
             <div id="resultBar" hidden>
               <div aria-live="polite"><strong id="resultQuery"></strong><span id="resultCounts"></span></div>
               <button id="allResultEras" type="button" data-copy="search.allEras">全部时代</button>

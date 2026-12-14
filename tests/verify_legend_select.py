@@ -256,26 +256,40 @@ for group in DIALECT_ATLAS["nodes"]:
 
 
 def evidence_pattern():
-    """证据文案的形状：等级取自文案文件，干净县是数字，吻合率是百分比。"""
+    """证据文案的形状：等级取自文案文件，全域归属是数字，吻合率从句可整段缺席。
+
+    没有范围对照的片只渲染前两段，所以「此片{rate}属于所属方言大类范围」整体是可选的。
+    从句的起点是 {rate} 之前最近的空格，口径和 map.js 的截断一致。
+    """
     template = expected.copy_text(
-        "map.branchEvidence", "证据 {grade} · 干净县 {clean} · 与大区示意范围吻合 {rate}")
+        "map.branchEvidence", "{grade} {clean}个县全域属于此片 此片{rate}属于所属方言大类范围")
     grades = [expected.copy_text(f"map.branchGrade{key}", key)
               for key in ("High", "Mid", "Low")]
+    at = template.find("{rate}")
+    if at < 0:
+        head, prefix, suffix = template, "", ""
+    else:
+        cut = template.rfind(" ", 0, at)
+        head = template[:cut] if cut >= 0 else template[:at]
+        prefix = template[cut:at] if cut >= 0 else ""
+        suffix = template[at + len("{rate}"):]
     parts = []
-    for part in re.split(r"(\{grade\}|\{clean\}|\{rate\})", template):
+    for part in re.split(r"(\{grade\}|\{clean\})", head):
         if part == "{grade}":
             parts.append("(?:" + "|".join(re.escape(g) for g in grades) + ")")
         elif part == "{clean}":
             parts.append(r"\d+")
-        elif part == "{rate}":
-            parts.append(r"\d+%")
         else:
             parts.append(re.escape(part))
-    return re.compile("^" + "".join(parts) + "$")
+    core = "".join(parts)
+    if at < 0:
+        return re.compile("^" + core + "$")
+    clause = re.escape(prefix) + r"\d+%" + re.escape(suffix)
+    return re.compile("^" + core + "(?:" + clause + ")?$")
 
 
 EVIDENCE_RE = evidence_pattern()
-NO_CLEAN_NOTE = expected.copy_text("map.branchNoCleanCounty", "无单一归属县，不出几何")
+NO_CLEAN_NOTE = expected.copy_text("map.branchNoCleanCounty", "没有全域属于此片的县，地图上不着色")
 
 # 图例里的方言树：大区（沿用图层条目）→ 方言区 → 方言片，外加「按方言片着色」开关。
 BRANCH_STATE = """() => {
@@ -420,17 +434,17 @@ def test_branch_tree(browser, base, state, marks, report):
                  not any(b["isLayerItem"] for b in branches) and tree["layerItems"] == 10,
                  f"片 {len(branches)} 条，图层条目 {tree['layerItems']} 条")
 
-    # 证据等级与缺口。
+    # 证据等级与全域归属数。
     evidence_ok = all(EVIDENCE_RE.match(b["evidence"]) for b in branches)
-    report.check("桌面：每个片都显示证据等级、干净县数与范围吻合率", evidence_ok,
+    report.check("桌面：每个片都显示证据等级与全域归属数；有范围对照的片再写出吻合率", evidence_ok,
                  branches[0]["evidence"] if branches else "没有片")
     clean_ok = all(
-        f"干净县 {CLEAN_COUNTS.get(b['id'], 0)}" in b["evidence"] for b in branches
+        f"{CLEAN_COUNTS.get(b['id'], 0)}个县全域属于此片" in b["evidence"] for b in branches
     )
-    report.check("桌面：干净县数与 atlas.units 现算结果一致", clean_ok,
+    report.check("桌面：全域归属数与 atlas.units 现算结果一致", clean_ok,
                  f"{len(branches)} 个片逐个核对")
-    gaps_ok = all(b["gaps"] for b in branches)
-    report.check("桌面：每个片都写出缺口", gaps_ok,
+    gaps_ok = all(not b["gaps"] for b in branches)
+    report.check("桌面：图例里不再渲染缺口说明", gaps_ok,
                  branches[0]["gaps"][:40] if branches else "没有片")
 
     empty = [b for b in branches if b["empty"]]
@@ -439,7 +453,7 @@ def test_branch_tree(browser, base, state, marks, report):
         sorted(b["id"] for b in empty) == sorted(want_empty)
         and all(b["note"] == NO_CLEAN_NOTE and b["name"] for b in empty)
     )
-    report.check("桌面：0 干净县的片保留名称但置灰，并标注不出几何", empty_ok,
+    report.check("桌面：没有整县归属的片保留名称但置灰，并写明地图上不着色", empty_ok,
                  "、".join(f"{b['name']}（{b['note']}）" for b in empty) or "没有 0 干净县的片")
 
     # 放大到县级尺度：开关可用，提示消失。
@@ -916,13 +930,49 @@ def toggle_group(page, key, target):
 
 
 def expand_node(page, key):
-    """展开带折叠箭头的节点（第一级与年代一级）。"""
+    """展开带折叠箭头的节点（第一级、年代一级与副标题一级）；已经展开的不再点，免得又收起来。"""
     caret = page.locator(
         f'#legendTree .layer-group[data-group="{key}"] .layer-node-caret'
     ).first
-    if caret.count():
+    if caret.count() and caret.get_attribute("aria-expanded") == "false":
         caret.click()
         page.wait_for_timeout(120)
+
+
+def check_subtitles_collapsed(report, page, tag):
+    """副标题（方言区 / 城址 / 接触带 / 迁徙方向 / 待考）默认收起，点箭头才展开。"""
+    detail = page.evaluate(
+        """() => {
+            const read = row => {
+                const body = row.nextElementSibling;
+                const caret = row.querySelector('.layer-node-caret');
+                return {
+                    key: row.dataset.group || '',
+                    body: Boolean(body && body.classList.contains('layer-node-body')),
+                    hidden: Boolean(body && body.hidden),
+                    caret: Boolean(caret),
+                    expanded: caret ? caret.getAttribute('aria-expanded') : null
+                };
+            };
+            return {
+                subtitles: [...document.querySelectorAll('#legendTree .layer-group[data-level="2"]')]
+                    .filter(row => (row.dataset.group || '').startsWith('current:')).map(read),
+                current: [...document.querySelectorAll('#legendTree .layer-group[data-group="current"]')].map(read)
+            };
+        }"""
+    )
+    subs = detail["subtitles"]
+    ok = bool(subs) and all(
+        item["body"] and item["hidden"] and item["caret"] and item["expanded"] == "false" for item in subs
+    )
+    report.check(f"{tag}：副标题默认收起且带折叠箭头", ok,
+                 "、".join(f"{item['key']}={'收起' if item['hidden'] else '展开'}" for item in subs) or "没有副标题")
+    # 「本年代」这一层保持默认展开。
+    current = detail["current"]
+    ok_current = bool(current) and all(item["hidden"] is False and item["expanded"] == "true" for item in current)
+    report.check(f"{tag}：「本年代」这一层默认展开", ok_current,
+                 "、".join(f"{item['key']}={'收起' if item['hidden'] else '展开'}" for item in current) or "没有本年代节点")
+    return subs
 
 
 def check_group_members(report, page, tag, key, expect_visible):
@@ -964,6 +1014,7 @@ def test_groups(browser, base, state, marks, report):
     page.locator(".timeline button").nth(PERIOD_INDEX["qing"]).click()
     page.wait_for_timeout(320)
     check_group_structure(report, page, "桌面", period)
+    check_subtitles_collapsed(report, page, "桌面")
 
     # 整组取消 → 整组勾回：本年代一级与副标题二级都试一遍。
     for key in ("current", "current:region"):
@@ -988,7 +1039,9 @@ def test_groups(browser, base, state, marks, report):
     check_group_members(report, page, "桌面·点文字", "current:site", True)
 
     # 组内只取消一条 → 副标题半选，父级也跟着半选；再点副标题 → 整组勾回。
-    page.locator('#legendTree .layer-group[data-group="current:region"] + .layer-list '
+    # 副标题默认收起，条目要先展开才勾得到。
+    expand_node(page, "current:region")
+    page.locator('#legendTree .layer-group[data-group="current:region"] + .layer-node-body .layer-list '
                  '.layer-check:not(:disabled)').first.uncheck()
     page.wait_for_timeout(160)
     partial = group_state(page)
@@ -1009,7 +1062,8 @@ def test_groups(browser, base, state, marks, report):
     # 「全选」把半选和整组取消的条目全部拉回来，但不动「以往各年代」。
     before_select = panel_state(page)
     toggle_group(page, "current:site", False)
-    page.locator('#legendTree .layer-group[data-group="current:contact"] + .layer-list '
+    expand_node(page, "current:contact")
+    page.locator('#legendTree .layer-group[data-group="current:contact"] + .layer-node-body .layer-list '
                  '.layer-check:not(:disabled)').first.uncheck()
     page.wait_for_timeout(160)
     page.click(SELECT_ALL)

@@ -101,6 +101,8 @@ function renderSiteCopy() {
     renderProvenance();
     renderSearchResults();
   }
+  // 占位项的文案也是外置的：下拉外壳的显示要跟着换。
+  refreshFilterCombos();
 }
 
 function focusSearchRecord(record) {
@@ -449,11 +451,13 @@ async function addDialectAreaOptions(payload) {
     if (node.level !== "area" || !node.after.points || lexiconIndex.groups.includes(node.name)) continue;
     addOption(dialect, node.id, node.name);
   }
+  refreshFilterCombos();
 }
 
 /* 「方言片」「小片」两个下拉：选项只来自真正有调查点的层级组合（lexicon-search 建索引时
-   去重算好的 hierarchy），按「方言类别」里当前选的大区或区收窄；不选大区/区时列出全部，
-   所以片可以单独筛。重画时保留第一个占位项（带 data-copy），原选中项还在就留着。 */
+   去重算好的 hierarchy）。联动口径与调查地的省 → 市 → 区县一致：父级没选时子级禁用、
+   没有任何选项；父级一变，子级原来的选择就作废。占位项（「全部方言片」「全部小片」）节点
+   留一份引用，重画时原样放回去，data-copy 与已套用的文案都不会丢。 */
 function dialectScope() {
   const value = document.getElementById("dialectFilter").value;
   if (!value) return () => true;
@@ -464,24 +468,280 @@ function dialectScope() {
   return row => row.group === value;
 }
 
-function refillSelect(select, values) {
+/* 每个下拉的占位项节点：禁用期间它不在 DOM 里，但引用留着，重画时原样放回。 */
+const dialectPlaceholders = new Map();
+
+function dialectPlaceholder(select) {
+  if (!dialectPlaceholders.has(select)) {
+    const first = select.querySelector("option");
+    if (first) dialectPlaceholders.set(select, first);
+  }
+  return dialectPlaceholders.get(select) || null;
+}
+
+/* 占位项的显示文字：节点可能已经摘出 DOM，这里按文案键现取，免得晚到的文案刷不到。 */
+function placeholderText(select) {
+  const placeholder = dialectPlaceholder(select);
+  if (!placeholder) return "";
+  const key = placeholder.dataset.copy;
+  const text = placeholder.textContent.trim();
+  return key ? copyText(key, text) : text;
+}
+
+/* values 为 null 表示父级没选：整块禁用、连占位项都不留；否则是占位项 + 排序后的取值，
+   原来的选中项还在就留着，不在了就回到占位项。 */
+function fillCascadeSelect(select, values) {
+  // 先把占位项节点留住：下面清空选项之后它就不在 DOM 里了。
+  const placeholder = dialectPlaceholder(select);
+  if (!values) {
+    select.replaceChildren();
+    select.selectedIndex = -1;
+    select.disabled = true;
+    return;
+  }
   const keep = select.value;
-  const first = select.options[0];
-  const options = first ? [first] : [];
+  const options = [];
+  if (placeholder) {
+    const key = placeholder.dataset.copy;
+    if (key) placeholder.textContent = copyText(key, placeholder.textContent.trim());
+    options.push(placeholder);
+  }
   for (const value of sortByName(new Set(values))) options.push(new Option(value, value));
   select.replaceChildren(...options);
+  select.disabled = false;
   select.value = options.some(option => option.value === keep) ? keep : "";
 }
 
+/* 小片只取决于「方言片」：没选片就禁用，选了片只列这个片下面的。 */
+function renderSubOptions() {
+  const subSelect = document.getElementById("subFilter");
+  if (!subSelect) return;
+  const branch = document.getElementById("branchFilter").value;
+  const rows = lexiconIndex ? (lexiconIndex.hierarchy || []).filter(dialectScope()) : [];
+  fillCascadeSelect(subSelect, branch
+    ? rows.filter(row => row.branch === branch).map(row => row.sub).filter(Boolean)
+    : null);
+  refreshFilterCombos();
+}
+
+/* 方言片只取决于「方言类别」：没选类别就禁用，选了类别只列该大区 / 方言区下面的片。 */
 function renderBranchOptions() {
   const branchSelect = document.getElementById("branchFilter");
-  const subSelect = document.getElementById("subFilter");
-  if (!lexiconIndex || !branchSelect || !subSelect) return;
-  const rows = (lexiconIndex.hierarchy || []).filter(dialectScope());
-  refillSelect(branchSelect, rows.map(row => row.branch).filter(Boolean));
-  const branch = branchSelect.value;
-  refillSelect(subSelect, rows.filter(row => !branch || row.branch === branch)
-    .map(row => row.sub).filter(Boolean));
+  if (!branchSelect) return;
+  const dialect = document.getElementById("dialectFilter").value;
+  const rows = lexiconIndex ? (lexiconIndex.hierarchy || []).filter(dialectScope()) : [];
+  fillCascadeSelect(branchSelect, dialect ? rows.map(row => row.branch).filter(Boolean) : null);
+  renderSubOptions();
+}
+
+/* ---------- 方言三个下拉的可搜索外壳（combobox） ---------- */
+
+/* 原生 <select> 仍是唯一数据源：id、选项与 data-copy 都不动，只是视觉上收起来。
+   外壳只负责「点开能搜」：显示当前选中项的文字，选项变化时跟着刷新。 */
+const FILTER_COMBO_IDS = ["dialectFilter", "branchFilter", "subFilter"];
+const filterCombos = new Map();
+
+function comboDisplayText(select) {
+  const option = select.selectedOptions[0];
+  if (option) return option.textContent.trim();
+  // 禁用且没有选项时显示占位文案，免得变成一个空白框，看着像坏了。
+  return placeholderText(select);
+}
+
+function paintComboActive(combo) {
+  const nodes = [...combo.list.querySelectorAll(".filter-combo-option")];
+  nodes.forEach((node, index) => node.classList.toggle("is-active", index === combo.active));
+  const active = nodes[combo.active];
+  if (active) {
+    combo.search.setAttribute("aria-activedescendant", active.id);
+    active.scrollIntoView({ block: "nearest" });
+  } else {
+    combo.search.removeAttribute("aria-activedescendant");
+  }
+}
+
+function renderComboOptions(combo) {
+  const query = combo.search.value.trim().toLowerCase();
+  const items = [...combo.select.options]
+    .filter(option => option.textContent.trim().toLowerCase().includes(query));
+  combo.items = items;
+  combo.list.replaceChildren();
+  if (!items.length) {
+    const empty = document.createElement("p");
+    empty.className = "filter-combo-empty";
+    empty.textContent = copyText("search.comboNoMatch", "没有匹配的选项");
+    combo.list.append(empty);
+    combo.active = -1;
+    combo.search.removeAttribute("aria-activedescendant");
+    return;
+  }
+  items.forEach((option, index) => {
+    const node = document.createElement("div");
+    node.className = "filter-combo-option";
+    node.id = `${combo.select.id}ComboOption${index}`;
+    node.setAttribute("role", "option");
+    node.setAttribute("aria-selected", String(option.value === combo.select.value));
+    node.textContent = option.textContent.trim();
+    node.addEventListener("click", () => chooseComboOption(combo, option.value));
+    combo.list.append(node);
+  });
+  const selected = items.findIndex(option => option.value === combo.select.value);
+  combo.active = selected >= 0 ? selected : 0;
+  paintComboActive(combo);
+}
+
+function moveComboActive(combo, step) {
+  const count = combo.items.length;
+  if (!count) return;
+  combo.active = (combo.active + step + count) % count;
+  paintComboActive(combo);
+}
+
+function openCombo(combo) {
+  if (combo.select.disabled || combo.open) return;
+  filterCombos.forEach(other => { if (other !== combo) closeCombo(other); });
+  combo.open = true;
+  combo.popup.hidden = false;
+  combo.trigger.setAttribute("aria-expanded", "true");
+  combo.search.value = "";
+  renderComboOptions(combo);
+  combo.search.focus({ preventScroll: true });
+}
+
+function closeCombo(combo, focusTrigger = false) {
+  if (!combo.open) return;
+  combo.open = false;
+  combo.popup.hidden = true;
+  combo.trigger.setAttribute("aria-expanded", "false");
+  combo.search.removeAttribute("aria-activedescendant");
+  if (focusTrigger) combo.trigger.focus({ preventScroll: true });
+}
+
+/* 外壳里选中一项：写回原生 select 并派发 change，脚本与后台逻辑照旧按原口径走。 */
+function chooseComboOption(combo, value) {
+  const select = combo.select;
+  if (select.disabled) return;
+  const changed = select.value !== value;
+  select.value = value;
+  if (changed) select.dispatchEvent(new Event("change", { bubbles: true }));
+  closeCombo(combo, true);
+  refreshFilterCombo(combo);
+}
+
+function refreshFilterCombo(combo) {
+  const { select, trigger, value } = combo;
+  value.textContent = comboDisplayText(select);
+  trigger.setAttribute("aria-disabled", String(select.disabled));
+  trigger.classList.toggle("is-disabled", select.disabled);
+  if (select.disabled) closeCombo(combo);
+  else if (combo.open) renderComboOptions(combo);
+}
+
+function refreshFilterCombos() {
+  filterCombos.forEach(refreshFilterCombo);
+}
+
+function buildFilterCombo(select) {
+  if (filterCombos.has(select)) return filterCombos.get(select);
+  // 占位项节点必须先留一份引用：禁用期间它会被摘出 DOM，晚了就找不回来。
+  dialectPlaceholder(select);
+  const label = document.querySelector(`label[for="${select.id}"]`);
+  const labelText = label ? label.textContent.trim() : "";
+
+  const wrap = document.createElement("div");
+  wrap.className = "filter-combo";
+  wrap.dataset.comboFor = select.id;
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "filter-combo-trigger";
+  trigger.setAttribute("aria-haspopup", "listbox");
+  trigger.setAttribute("aria-expanded", "false");
+  trigger.setAttribute("aria-controls", `${select.id}ComboList`);
+  const value = document.createElement("span");
+  value.className = "filter-combo-value";
+  const caret = document.createElement("span");
+  caret.className = "filter-combo-caret";
+  caret.setAttribute("aria-hidden", "true");
+  trigger.append(value, caret);
+  if (label) {
+    label.id = label.id || `${select.id}Label`;
+    value.id = `${select.id}Value`;
+    trigger.setAttribute("aria-labelledby", `${label.id} ${value.id}`);
+  } else {
+    trigger.setAttribute("aria-label", labelText || "选择");
+  }
+
+  const popup = document.createElement("div");
+  popup.className = "filter-combo-popup";
+  popup.hidden = true;
+  const search = document.createElement("input");
+  search.type = "text";
+  search.className = "filter-combo-search";
+  search.autocomplete = "off";
+  search.setAttribute("aria-label", `搜索${labelText || "选项"}`);
+  const list = document.createElement("div");
+  list.className = "filter-combo-list";
+  list.id = `${select.id}ComboList`;
+  list.setAttribute("role", "listbox");
+  popup.append(search, list);
+
+  wrap.append(trigger, popup);
+  select.after(wrap);
+  // 外壳建好之后原生下拉才收起来：中途出错时界面仍是原来的下拉。
+  select.classList.add("sr-only");
+  select.tabIndex = -1;
+  select.setAttribute("aria-hidden", "true");
+
+  const combo = { select, wrap, trigger, value, popup, search, list, open: false, active: -1, items: [] };
+  filterCombos.set(select, combo);
+
+  trigger.addEventListener("click", () => (combo.open ? closeCombo(combo) : openCombo(combo)));
+  trigger.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      openCombo(combo);
+    } else if (event.key === "Escape") {
+      closeCombo(combo);
+    }
+  });
+  search.addEventListener("input", () => renderComboOptions(combo));
+  search.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeCombo(combo, true);
+    } else if (event.key === "ArrowDown") {
+      event.preventDefault();
+      moveComboActive(combo, 1);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      moveComboActive(combo, -1);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      const option = combo.items[combo.active];
+      if (option) chooseComboOption(combo, option.value);
+    }
+  });
+  // 脚本或 Playwright 直接改原生 select 时，外壳的显示要跟着回去。
+  select.addEventListener("change", () => refreshFilterCombo(combo));
+  if ("MutationObserver" in window) {
+    new MutationObserver(() => refreshFilterCombo(combo))
+      .observe(select, { childList: true, subtree: true });
+  }
+  refreshFilterCombo(combo);
+  return combo;
+}
+
+function initFilterCombos() {
+  FILTER_COMBO_IDS.forEach(id => {
+    const select = document.getElementById(id);
+    if (select) buildFilterCombo(select);
+  });
+  document.addEventListener("click", event => {
+    filterCombos.forEach(combo => {
+      if (combo.open && !combo.wrap.contains(event.target)) closeCombo(combo);
+    });
+  });
 }
 
 function locatorDisplay(record) {
@@ -883,13 +1143,16 @@ async function initializeLexicon() {
 document.getElementById("wordSearch").addEventListener("input", renderSearchResults);
 document.getElementById("eraFilter").addEventListener("change", renderSearchResults);
 document.getElementById("dialectFilter").addEventListener("change", () => {
-  // 换了方言大区或方言区，片与小片的可选项跟着收窄，再重画结果。
+  // 换了方言大区或方言区，片与小片原来的选择都作废：范围变了，再留着旧片会和新范围打架。
+  document.getElementById("branchFilter").value = "";
+  document.getElementById("subFilter").value = "";
   renderBranchOptions();
   renderSearchResults();
 });
 document.getElementById("branchFilter").addEventListener("change", () => {
-  // 选定片之后，小片只留这个片下面的。
-  renderBranchOptions();
+  // 换了片，小片的选择同样作废，只留新片下面的小片。
+  document.getElementById("subFilter").value = "";
+  renderSubOptions();
   renderSearchResults();
 });
 document.getElementById("subFilter").addEventListener("change", renderSearchResults);
@@ -942,5 +1205,8 @@ document.getElementById("allResultEras").addEventListener("click", () => {
   renderSearchResults();
 });
 
+initFilterCombos();
+// 数据没到之前，片与小片先按「父级没选」置灰，不给读者一个只有占位项的空下拉。
+renderBranchOptions();
 initializeLexicon();
 if (window.SiteCopy) window.SiteCopy.load().then(renderSiteCopy);
