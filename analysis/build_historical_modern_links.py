@@ -12,7 +12,7 @@
 
 输入：
 
-* ``data/atlas-data.js``        163 条历史要素，本表只取其中 ``kind=region`` 的 47 条
+* ``data/atlas-data.js``        416 条历史要素，本表只取其中 ``kind=region`` 的 158 条
 * ``data/dialect-atlas.js``     近现代县级归属（《中国语言地图集（第2版）》）
 * ``data/historical-years.js``  只取 ``lineage``（判断承袭链是否成立）
 
@@ -52,6 +52,7 @@ ATLAS_JS = DATA / "atlas-data.js"
 MODERN_JS = DATA / "dialect-atlas.js"
 YEARS_JS = DATA / "historical-years.js"
 LINKS_JS = DATA / "historical-modern-links.js"
+COUNTY_LIST_JSON = DATA / "historical-region-counties.json"
 
 ATLAS_PREFIX = "window.ATLAS_DATA = "
 MODERN_PREFIX = "window.DIALECT_ATLAS = "
@@ -379,22 +380,31 @@ def build(atlas: dict, modern: dict, years: dict) -> dict:
             if not spec["reason"]:
                 raise SourceError(f"{name} 里 {record_id} 没有写 reason")
 
+    county_list = {}
+    if COUNTY_LIST_JSON.exists():
+        county_list = json.loads(COUNTY_LIST_JSON.read_text(encoding="utf-8")) or {}
     records: dict[str, dict] = {}
     for record in region_records(atlas):
         record_id = record["id"]
         polygon = record.get("coordinates")
         if not polygon:
             raise SourceError(f"{record_id} 是文献区域却没有 coordinates")
-        min_lat, max_lat, min_lon, max_lon = bbox(polygon)
-        hit = [unit for unit in units
-               if min_lat <= unit["geometry"]["centerLat"] <= max_lat
-               and min_lon <= unit["geometry"]["centerLon"] <= max_lon
-               and inside(unit["geometry"]["centerLat"], unit["geometry"]["centerLon"], polygon)]
+        listed = county_list.get(record_id)
+        if listed:
+            listed_ids = set(listed)
+            hit = [unit for unit in units if unit["id"] in listed_ids]
+            covered = []
+        else:
+            min_lat, max_lat, min_lon, max_lon = bbox(polygon)
+            hit = [unit for unit in units
+                   if min_lat <= unit["geometry"]["centerLat"] <= max_lat
+                   and min_lon <= unit["geometry"]["centerLon"] <= max_lon
+                   and inside(unit["geometry"]["centerLat"], unit["geometry"]["centerLon"], polygon)]
+            covered = [province for province, (lat, lon) in probes.items()
+                       if inside(lat, lon, polygon)]
         group_pairs, area_pairs = distribution(hit)
         total = sum(count for _, count in area_pairs)
 
-        covered = [province for province, (lat, lon) in probes.items()
-                   if inside(lat, lon, polygon)]
         lead_area = area_pairs[0][0] if area_pairs else None
         lead_share = area_pairs[0][1] / total if total else 0.0
         lead_group = area_group.get(lead_area) if lead_area else None

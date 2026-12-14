@@ -51,7 +51,7 @@ SOURCE_FIELDS = [
 PLACE_FIELDS = [
     "id", "name", "adminPath", "province", "city", "county", "town", "village",
     "latitude", "longitude", "precision", "coordSource", "group", "region",
-    "subregion", "atlasGroup", "surveyYear", "sourceIds", "notes",
+    "subregion", "sub", "atlasGroup", "surveyYear", "sourceIds", "notes",
 ]
 ATLAS_PATH = ROOT / "data" / "dialect-atlas.js"
 

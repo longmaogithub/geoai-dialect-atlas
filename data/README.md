@@ -2,7 +2,7 @@
 
 | 文件 | 生成方式 | 内容 |
 | --- | --- | --- |
-| `atlas-data.js` | 手工维护 + `python analysis/merge_historical_ext.py` | 地图叠加层：五个大时期、方言区域、接触带、迁徙线、证据点；历史四期共 163 条要素、107 个来源 |
+| `atlas-data.js` | 手工维护 + `python analysis/merge_historical_ext.py` | 地图叠加层：五个大时期、方言区域、接触带、迁徙线、证据点；历史四期共 416 条要素、262 个来源 |
 | `historical-periods.js` | `python analysis/build_historical_periods.py` | 离散时间轴的 11 期分期表：每期 `own`（本期新增）与 `visible`（截至本期期末仍显示，累积）、所属大时期 `eraId`/`eraName`、`gap`（空档期）、`summary`；`records` 给出每条记录的出现年、退场年与所属期。说明见 [docs/historical-periods.md](../docs/historical-periods.md) |
 | `historical-years.js` | `python analysis/build_historical_years.py` | 年代旁挂表：每条历史记录的出现年、到达年与同源替换关系（`lineage`），分期脚本据此切分 11 期 |
 | `historical-ext-han-weijin.json`、`historical-ext-song-mingqing.json`、`historical-ext-mingqing.json` | 按文献逐条整理 | 历史扩充数据，结构见 [工单附录](../docs/work-order-2026-12.md)；由 `analysis/merge_historical_ext.py` 幂等合并进 `atlas-data.js` 与 `historical-lexicon.json` |

@@ -71,7 +71,7 @@ import numpy as np
 import shapely
 from shapely import STRtree
 from shapely.geometry import LineString, Point, Polygon
-from shapely.ops import unary_union
+from shapely.ops import polylabel, unary_union
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -137,6 +137,11 @@ COUNTYLIST_GROUP_SUFFIX = "-countylist"  # 清单驱动分组的组键：<era.id
 COUNTYLIST_VERTEX_BUDGET = 2000  # 清单驱动分组的单区域顶点数预算（独立于 VERTEX_BUDGET）
 COUNTYLIST_SIZE_BUDGET_MB = 0.8  # 清单驱动分组自身的体积预算（MB，独立于 SIZE_BUDGET_MB）
 ARC_EPS_KM = 0.02  # 弧段拼接容差
+# —— 共享弧段平滑后的「局部退回」——
+REVERT_BATCH_SHARE = 0.25  # 部件重建无效时，每轮退回它剩余弧段的这个比例（至少 1 条）
+REVERT_SHARE_LIMIT = 0.5  # 累计退回的弧段超过全部弧段的这个比例就放弃共享弧段，退回逐区域独立简化
+REVERT_PROBE_LIMIT = 4000  # 「只退回一条」逐条试探的候选弧段上限（按偏离从大到小取前这么多）
+POLYLABEL_TOLERANCE_DEG = 0.01  # 清单分组标签锚点 polylabel 的收敛容差（度，≈1.1 km）
 NODE_MIN_SEGMENT_KM = 1.0  # 共用边界短于它就不设 noding 节点（碎段不参与共享弧段）
 LAND_MASK_MIN_PART = 5e-4  # 平方度，约 5 km²（与 build_dialect_regions 一致）
 COUNTY_GAP_CLOSE_DEG = 0.01  # 离线掩膜填缝半径（≈1.1 km）
@@ -1288,48 +1293,118 @@ def prepare_arcs(regions: dict[str, object], eps: float = ARC_EPS_KM) -> Prepare
     return PreparedArcs(ids=ids, ring_owner=ring_owner, arcset=build_arcs(rings, eps), part_count=part_count)
 
 
+def arc_deviation(original: list[tuple[float, float]], current: list[tuple[float, float]]) -> float:
+    """平滑后的弧段偏离原始弧段多远（km，Hausdorff 距离）；退回时从偏离最大的开始。"""
+    if list(original) == list(current):
+        return 0.0
+    try:
+        return LineString(original).hausdorff_distance(LineString(current))
+    except (shapely.errors.GEOSException, ValueError):
+        return 0.0
+
+
 def smooth_with_arcs(prepared: PreparedArcs, level: dict):
     """按弧段平滑后重建全部多边形。
 
-    返回 ``(几何或 None, 被退回原始坐标的弧段数)``。重建后自相交的部件会把用到的弧段
-    退回原始坐标重算，所以只有结构性问题才会返回 None。
+    返回 ``(几何或 None, 被退回原始坐标的弧段数)``。重建后自相交的部件**只退回自己引用的
+    弧段**：先逐条试「只退回一条」（挑补回顶点最少的），一条就能修好就绝不多退；单条都
+    修不好才按「偏离原始弧段的程度」从大到小分批退回（每批约 ``REVERT_BATCH_SHARE``，至少
+    1 条），直到该部件重新有效为止——弧段是跨区域共享的，一次性退回整部件会把邻居一起拖回
+    原始坐标（级联），粗容差档位下整片区域会直接回到原始顶点数。只有「该部件的弧段全部
+    退回后仍然无效」或「累计退回超过 ``REVERT_SHARE_LIMIT``」才返回 None（退回逐区域独立
+    简化）。
     """
     arcset = prepared.arcset
+    total_arcs = len(arcset.arcs)
+    revert_limit = math.ceil(total_arcs * REVERT_SHARE_LIMIT)
     smoothed = [
         smooth_coords(arc, level, free_ring=arcset.free[index])
         for index, arc in enumerate(arcset.arcs)
     ]
     reverted: set[int] = set()
-    while True:
-        rebuilt_rings: dict[tuple[str, int], dict] = defaultdict(lambda: {"exterior": None, "holes": []})
-        for owner, refs in zip(prepared.ring_owner, arcset.ring_refs):
-            coords = rebuild_ring_coords(refs, smoothed)
-            slot = rebuilt_rings[(owner[0], owner[1])]
-            if owner[2]:
-                slot["exterior"] = coords
-            else:
-                slot["holes"].append(coords)
+    deviation: dict[int, float] = {}
 
-        broken: list[tuple[str, int]] = []
-        for record_id in prepared.ids:
-            for part_index in range(prepared.part_count[record_id]):
-                slot = rebuilt_rings[(record_id, part_index)]
-                if not slot["exterior"] or len(slot["exterior"]) < 4:
-                    broken.append((record_id, part_index))
-                    continue
-                if not Polygon(slot["exterior"], slot["holes"]).is_valid:
-                    broken.append((record_id, part_index))
+    part_rings: dict[tuple[str, int], list[int]] = defaultdict(list)
+    for ring_index, owner in enumerate(prepared.ring_owner):
+        part_rings[(owner[0], owner[1])].append(ring_index)
+
+    def build_part(record_id: str, part_index: int):
+        exterior = None
+        holes: list[list[tuple[float, float]]] = []
+        for ring_index in part_rings.get((record_id, part_index), ()):
+            coords = rebuild_ring_coords(arcset.ring_refs[ring_index], smoothed)
+            if prepared.ring_owner[ring_index][2]:
+                exterior = coords
+            else:
+                holes.append(coords)
+        if not exterior or len(exterior) < 4:
+            return None
+        return Polygon(exterior, holes)
+
+    def part_ok(record_id: str, part_index: int) -> bool:
+        poly = build_part(record_id, part_index)
+        return poly is not None and poly.is_valid
+
+    def revert_part(record_id: str, part_index: int) -> bool:
+        """分批退回该部件引用的弧段，直到它重新有效；全部退回后仍无效则返回 False。
+
+        先逐条试「只退回一条」（挑补回顶点最少的那条），一条就能修好时绝不多退；单条都
+        修不好才按偏离从大到小分批退回。弧段是跨区域共享的，退得越少邻居被拖回原始坐标
+        的越少。
+        """
+        arc_ids = {arc_id
+                   for ring_index in part_rings.get((record_id, part_index), ())
+                   for arc_id, _ in arcset.ring_refs[ring_index]}
+        pending = [arc_id for arc_id in arc_ids if arc_id not in reverted]
+        for arc_id in pending:
+            if arc_id not in deviation:
+                deviation[arc_id] = arc_deviation(arcset.arcs[arc_id], smoothed[arc_id])
+        # 平滑后没被改动过的弧段退回原始坐标是空操作，直接排除
+        pending = [arc_id for arc_id in pending if deviation[arc_id] > 0.0]
+        pending.sort(key=lambda arc_id: (-deviation[arc_id], arc_id))
+
+        cheapest: tuple[int, int] | None = None
+        for arc_id in pending[:REVERT_PROBE_LIMIT]:
+            current = smoothed[arc_id]
+            smoothed[arc_id] = list(arcset.arcs[arc_id])
+            fixed = part_ok(record_id, part_index)
+            smoothed[arc_id] = current
+            if fixed:
+                cost = len(arcset.arcs[arc_id]) - len(current)
+                if cheapest is None or cost < cheapest[0]:
+                    cheapest = (cost, arc_id)
+        if cheapest is not None:
+            arc_id = cheapest[1]
+            reverted.add(arc_id)
+            smoothed[arc_id] = list(arcset.arcs[arc_id])
+            return True
+
+        while pending:
+            batch = pending[:max(1, math.ceil(len(pending) * REVERT_BATCH_SHARE))]
+            pending = pending[len(batch):]
+            for arc_id in batch:
+                reverted.add(arc_id)
+                smoothed[arc_id] = list(arcset.arcs[arc_id])
+            if len(reverted) > revert_limit:
+                return False
+            if part_ok(record_id, part_index):
+                return True
+        return False
+
+    while True:
+        broken = [(record_id, part_index)
+                  for record_id in prepared.ids
+                  for part_index in range(prepared.part_count[record_id])
+                  if not part_ok(record_id, part_index)]
         if not broken:
             break
         changed = False
-        for owner, refs in zip(prepared.ring_owner, arcset.ring_refs):
-            if (owner[0], owner[1]) not in broken:
-                continue
-            for arc_id, _ in refs:
-                if arc_id not in reverted:
-                    reverted.add(arc_id)
-                    smoothed[arc_id] = list(arcset.arcs[arc_id])
-                    changed = True
+        for record_id, part_index in broken:
+            if part_ok(record_id, part_index):
+                continue  # 已被前一个部件的退回顺手修好
+            if not revert_part(record_id, part_index):
+                return None, len(reverted)
+            changed = True
         if not changed:
             return None, len(reverted)
 
@@ -1337,8 +1412,7 @@ def smooth_with_arcs(prepared: PreparedArcs, level: dict):
     for record_id in prepared.ids:
         parts = []
         for part_index in range(prepared.part_count[record_id]):
-            slot = rebuilt_rings[(record_id, part_index)]
-            parts.append(Polygon(slot["exterior"], slot["holes"]))
+            parts.append(build_part(record_id, part_index))
         rebuilt[record_id] = unary_union(parts) if len(parts) > 1 else parts[0]
     return rebuilt, len(reverted)
 
@@ -1563,10 +1637,24 @@ def to_leaflet(geom) -> list:
     return parts
 
 
-def label_point(geom) -> list[float]:
+def label_point(geom, use_polylabel: bool = False) -> list[float]:
+    """标签锚点。默认取最大部件的 ``representative_point()``（现有分组逐字节不变）。
+
+    显式现代县清单驱动分组的几何是「县并集」，形状往往又长又尖，``representative_point()``
+    会把标签甩到多边形尖端上；这类分组改用 ``polylabel()``（最大内切圆的圆心）。
+    """
     parts = polygons_of(geom)
     target = max(parts, key=lambda poly: poly.area)
-    point = target.representative_point()
+    point = None
+    if use_polylabel:
+        try:
+            point = polylabel(target, tolerance=POLYLABEL_TOLERANCE_DEG)
+        except (shapely.errors.GEOSException, ValueError, AttributeError):
+            point = None
+        if point is None or point.is_empty or not target.covers(point):
+            point = None
+    if point is None:
+        point = target.representative_point()
     return [round(point.y, COORD_DIGITS), round(point.x, COORD_DIGITS)]
 
 
@@ -1592,7 +1680,7 @@ def build_group_payload(state: GroupState, final_deg: dict[str, object], model: 
             "date": record.date,
             "precision": record.precision,
             "coordinates": to_leaflet(geom),
-            "labelPoint": label_point(geom),
+            "labelPoint": label_point(geom, use_polylabel=state.county_list),
             "centroid": centroid_point(geom),
             "areaKm2": round(final_km[record.record_id].area, 1),
             "vertices": count_vertices(geom),

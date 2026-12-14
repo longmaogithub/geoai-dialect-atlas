@@ -3039,7 +3039,7 @@
     "legacyGroups": [
       {
         "name": "官话",
-        "points": 169
+        "points": 171
       },
       {
         "name": "晋语",
@@ -3080,10 +3080,6 @@
       {
         "name": "乡话",
         "points": 6
-      },
-      {
-        "name": "西南官话",
-        "points": 2
       }
     ]
   }

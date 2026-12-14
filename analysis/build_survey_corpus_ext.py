@@ -35,10 +35,11 @@
   常量注释里；拿不准的不归类，由 `--review` 列出来。
 * `concept` 一律照录字表解釋（零编造），只有用户确认的 36 条释义例外：解釋与现有概念名
   逐字相同（繁简归一后）时，`concept` 写成现有概念名，原释义存进 `gloss`，可回退。
-* 分区标签一律保留 MCPDict 原值，写进 `notes`，不改写成仓库的 16 大区口径；
-  `group` / `region` / `subregion` 按「地圖集二分區」以「－」拆开并做繁简转换。
+* 分区标签原值一律保留在 `notes` 的「地圖集二分區=…」里；`group` / `region` /
+  `subregion` 先按「－」拆开并做繁简转换，再按 `data/dialect-atlas.js` 的节点树归一成
+  group=大区 / region=区 / subregion=片，并补出 `sub`=小片（见 `normalize_hierarchy`）。
 * 新增 `atlasGroup`：把每个调查点映射到 `data/dialect-atlas.js` 的 16 个方言大区之一。
-  `group` / `region` / `subregion` 与 `notes` 里的原值一律不动；只有 `TABLE_TO_ATLAS`
+  `atlasGroup` 与 `notes` 里的原值一律不动；只有 `TABLE_TO_ATLAS`
   点名的字表才改判，其余按 `group` 原值对齐。
 * 繁简转换只用仓库内的 `data/upstream/opencc/TSCharacters.txt`，不装任何依赖。
 * 字音管道里概念同样不做归一，`concept` 就是该字的「解釋」（`~` 换成本行字头）。
@@ -330,6 +331,172 @@ def with_atlas_group(place: dict) -> dict:
     if "atlasGroup" not in out:
         out["atlasGroup"] = value
     return out
+
+
+# --------------------------------------------------------------------------- #
+# 调查点层级归一：大区 / 区 / 片 / 小片
+# --------------------------------------------------------------------------- #
+# 调查点的 `group` / `region` / `subregion` 来自 MCPDict「地圖集二分區」按「－」拆开的结果，
+# 层级常常错位（262 个点把「片」名写进了 `region`）。这里按 `data/dialect-atlas.js` 的节点树
+# 归一成 group=大区 / region=区 / subregion=片，并补出 `sub`=小片。规则只认节点树，不做语义
+# 猜测；原值一律留在 `notes` 里（`地圖集二分區=…` 与下面这些「层级归一=…」留痕）。
+LEVEL_GROUP, LEVEL_AREA, LEVEL_BRANCH, LEVEL_SUB = "group", "area", "branch", "sub"
+TRACE_PREFIX = "层级归一="
+TRACE_GROUP_UP = TRACE_PREFIX + "group 原值「{value}」是方言区，上移为大区「{name}」"
+TRACE_GROUP_UNKNOWN = TRACE_PREFIX + "group 原值「{value}」在地图集节点树里对不上大区或方言区，保持原值"
+TRACE_GROUP_EMPTY = TRACE_PREFIX + "group 原值为空，保持为空"
+TRACE_REGION_UP = TRACE_PREFIX + "region 原值「{value}」是方言片，上移为方言区「{name}」"
+TRACE_REGION_UNKNOWN = TRACE_PREFIX + "region 原值「{value}」在「{group}」大区下既不是方言区也不是方言片，保持原值"
+TRACE_REGION_EMPTY = TRACE_PREFIX + "region 原值为空，保持为空"
+TRACE_SUB_FROM_SUBREGION = TRACE_PREFIX + "subregion 原值「{value}」是该片下的小片，写进 sub"
+TRACE_SUBREGION_KEPT = TRACE_PREFIX + "subregion 原值「{value}」不是该片下的小片，原值记于此"
+TRACE_SUBREGION_UP = TRACE_PREFIX + "subregion 原值「{value}」是小片，上移为方言片「{name}」"
+TRACE_SUBREGION_UNKNOWN = TRACE_PREFIX + "subregion 原值「{value}」在方言区「{area}」下既不是方言片也不是小片，保持原值"
+
+
+def atlas_tree() -> dict:
+    """`data/dialect-atlas.js` 的节点树：节点、父子关系与按 id 的索引。"""
+    text = ATLAS_PATH.read_text(encoding="utf-8")
+    atlas = json.loads(text.split("=", 1)[1].strip().rstrip(";"))
+    nodes = atlas["nodes"]
+    by_id = {node["id"]: node for node in nodes}
+    children: dict = {}
+    for node in nodes:
+        children.setdefault(node["parentId"], []).append(node)
+    return {"nodes": nodes, "by_id": by_id, "children": children}
+
+
+def _nodes(tree: dict, level: str) -> list:
+    return [node for node in tree["nodes"] if node["level"] == level]
+
+
+def _kids(tree: dict, node: dict, level: str) -> list:
+    return [child for child in tree["children"].get(node["id"], []) if child["level"] == level]
+
+
+def _named(nodes: list, name: str) -> list:
+    return [node for node in nodes if node["name"] == name]
+
+
+def _finish(place: dict, group: str, region: str, subregion: str, sub: str,
+            traces: list[str]) -> dict:
+    """写回四个层级字段；`sub` 跟在 subregion 之后，字段顺序与原文件一致。"""
+    out = dict(place)
+    out["group"] = group
+    out["region"] = region
+    out["subregion"] = subregion
+    if "sub" in out:
+        out["sub"] = sub
+    else:
+        rebuilt: dict = {}
+        for key, value in out.items():
+            rebuilt[key] = value
+            if key == "subregion":
+                rebuilt["sub"] = sub
+        if "sub" not in rebuilt:
+            rebuilt["sub"] = sub
+        out = rebuilt
+    notes = out.get("notes") or ""
+    for trace in traces:
+        # 留痕只写一次：重新生成时读到的已经是归一后的数据，规则不会二次命中。
+        if trace not in notes:
+            notes = f"{notes}；{trace}" if notes else trace
+    out["notes"] = notes
+    return out
+
+
+def normalize_hierarchy(place: dict, tree: dict) -> tuple[dict, list[str]]:
+    """把调查点归一成 group=大区 / region=区 / subregion=片 / sub=小片。
+
+    * group 是大区名 → 保持；是区名（只写到区级的写法）→ 上移成它所属的大区。
+    * region 是该大区下的区名 → 保持；是片名 → 上移成该片的父区名，片名写进 subregion。
+    * region 是片名时，原 subregion 命中该片下的小片就写进 sub，否则原值留在 notes。
+    * region 是区名时，subregion 是该区下的片名 → 保持；是小片名 → 上移成它所属的片名。
+    * 未知值与空值一律保持原值，只在 notes 里留痕，不猜。
+    同一名字在不同大区下重名时按本点的 group 消歧；仍歧义就保持原值并留痕。
+    """
+    traces: list[str] = []
+    group = place.get("group") or ""
+    region = place.get("region") or ""
+    subregion = place.get("subregion") or ""
+    sub = place.get("sub") or ""
+
+    group_nodes = _named(_nodes(tree, LEVEL_GROUP), group)
+    group_node = group_nodes[0] if len(group_nodes) == 1 else None
+    if group_node is None:
+        owners = {tree["by_id"][area["parentId"]]["id"]: tree["by_id"][area["parentId"]]
+                  for area in _named(_nodes(tree, LEVEL_AREA), group)}
+        if len(owners) == 1:
+            group_node = next(iter(owners.values()))
+            traces.append(TRACE_GROUP_UP.format(value=group, name=group_node["name"]))
+            group = group_node["name"]
+        elif group:
+            traces.append(TRACE_GROUP_UNKNOWN.format(value=group))
+        else:
+            traces.append(TRACE_GROUP_EMPTY)
+    if group_node is None:
+        return _finish(place, group, region, subregion, sub, traces), traces
+
+    areas = _kids(tree, group_node, LEVEL_AREA)
+    if not region:
+        traces.append(TRACE_REGION_EMPTY)
+        return _finish(place, group, region, subregion, sub, traces), traces
+
+    area_nodes = _named(areas, region)
+    if len(area_nodes) == 1:
+        # region 已经是区名：subregion 应当是该区下的片名。
+        area_node = area_nodes[0]
+        if not subregion:
+            return _finish(place, group, region, subregion, sub, traces), traces
+        branches = _kids(tree, area_node, LEVEL_BRANCH)
+        branch_nodes = _named(branches, subregion)
+        if len(branch_nodes) == 1:
+            # sub 只在它确实是该片下的小片时保留。
+            if sub and len(_named(_kids(tree, branch_nodes[0], LEVEL_SUB), sub)) != 1:
+                sub = ""
+            return _finish(place, group, region, subregion, sub, traces), traces
+        owners = [branch for branch in branches
+                  if _named(_kids(tree, branch, LEVEL_SUB), subregion)]
+        if len(owners) == 1:
+            traces.append(TRACE_SUBREGION_UP.format(value=subregion, name=owners[0]["name"]))
+            sub, subregion = subregion, owners[0]["name"]
+            return _finish(place, group, region, subregion, sub, traces), traces
+        traces.append(TRACE_SUBREGION_UNKNOWN.format(value=subregion, area=region))
+        return _finish(place, group, region, subregion, sub, traces), traces
+
+    branch_nodes = [branch for area in areas for branch in _named(_kids(tree, area, LEVEL_BRANCH), region)]
+    if len(branch_nodes) == 1:
+        # region 是片名：上移成父区名，片名落到 subregion。
+        branch_node = branch_nodes[0]
+        new_region = tree["by_id"][branch_node["parentId"]]["name"]
+        traces.append(TRACE_REGION_UP.format(value=region, name=new_region))
+        if subregion:
+            if len(_named(_kids(tree, branch_node, LEVEL_SUB), subregion)) == 1:
+                traces.append(TRACE_SUB_FROM_SUBREGION.format(value=subregion))
+                sub = subregion
+            else:
+                traces.append(TRACE_SUBREGION_KEPT.format(value=subregion))
+        return _finish(place, group, new_region, branch_node["name"], sub, traces), traces
+
+    traces.append(TRACE_REGION_UNKNOWN.format(value=region, group=group))
+    return _finish(place, group, region, subregion, sub, traces), traces
+
+
+def hierarchy_tags(traces: list[str]) -> set[str]:
+    """把留痕归成几类，供生成报告统计；只按留痕模板的固定片段判。"""
+    tags: set[str] = set()
+    for trace in traces:
+        if trace == TRACE_REGION_EMPTY:
+            tags.add("emptyRegion")
+        elif trace == TRACE_GROUP_EMPTY:
+            tags.add("emptyGroup")
+        elif trace.startswith(TRACE_PREFIX + "region 原值") and trace.endswith("保持原值"):
+            tags.add("unknownRegion")
+        elif trace.startswith(TRACE_PREFIX + "group 原值") and trace.endswith("保持原值"):
+            tags.add("unknownGroup")
+        elif trace.startswith(TRACE_PREFIX + "subregion 原值") and trace.endswith(("原值记于此", "保持原值")):
+            tags.add("unresolvedSubregion")
+    return tags
 
 
 def to_simplified(text: str, variants: dict[str, str]) -> str:
@@ -874,6 +1041,28 @@ def build():
     unknown = sorted({place["atlasGroup"] for place in places} - atlas_group_names())
     if unknown:
         fail(f"atlasGroup 出现 16 大区之外的取值：{unknown}")
+    # 层级归一：对全部调查点（含仓库里原有的）按节点树归成 大区 / 区 / 片 / 小片。
+    tree = atlas_tree()
+    hierarchy = {"groupUp": 0, "regionUp": 0, "subFilled": 0, "unknownRegion": 0,
+                 "emptyRegion": 0, "unknownGroup": 0, "emptyGroup": 0,
+                 "unresolvedSubregion": 0, "kept": 0}
+    normalized: list[dict] = []
+    for place in places:
+        fixed, traces = normalize_hierarchy(place, tree)
+        normalized.append(fixed)
+        tags = hierarchy_tags(traces)
+        if fixed["group"] != place["group"]:
+            hierarchy["groupUp"] += 1
+        if fixed["region"] != place["region"]:
+            hierarchy["regionUp"] += 1
+        if fixed["sub"] and not place.get("sub"):
+            hierarchy["subFilled"] += 1
+        for tag in ("unknownRegion", "emptyRegion", "unknownGroup", "emptyGroup",
+                    "unresolvedSubregion"):
+            hierarchy[tag] += tag in tags
+        if not traces:
+            hierarchy["kept"] += 1
+    places = normalized
     payload = {**corpus, "sources": sources, "places": places, "records": records}
     check_payload(payload)
     return payload, {
@@ -889,6 +1078,7 @@ def build():
         "annotationRules": annotation_rules,
         "mapped": mapped,
         "review": review,
+        "hierarchy": hierarchy,
     }
 
 
@@ -966,6 +1156,17 @@ def review_lines(stats: dict) -> list[str]:
     return lines
 
 
+def hierarchy_summary(stats: dict) -> str:
+    """层级归一的逐类计数：上移、写出小片、保持原值的原因。"""
+    item = stats["hierarchy"]
+    return (f"层级归一（按 dialect-atlas.js 节点树）：region 由片上移为区 {item['regionUp']} 点、"
+            f"group 由区上移为大区 {item['groupUp']} 点、写出 sub（小片）{item['subFilled']} 点；"
+            f"region 未知保持原值 {item['unknownRegion']} 点、region 为空保持为空 {item['emptyRegion']} 点、"
+            f"group 未知 {item['unknownGroup']} 点、group 为空 {item['emptyGroup']} 点、"
+            f"subregion 认不出保留在 notes {item['unresolvedSubregion']} 点；"
+            f"本来就对得上、没动 {item['kept']} 点")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="只核对已提交产物，不写回")
@@ -984,7 +1185,8 @@ def main() -> int:
     mapped = (f"概念映射：{len(stats['mapped'])} 条释义、{sum(stats['mapped'].values())} 条记录"
               f"写入现有概念名，原释义存 gloss")
     detail_lines = "\n".join(word_summary(stats))
-    tail = "\n".join([annotation_summary(stats), mapped, review_summary(stats)])
+    tail = "\n".join([annotation_summary(stats), mapped, review_summary(stats),
+                      hierarchy_summary(stats)])
     if args.review:
         print("\n".join(["待人工确认清单（不自动归类）：", *review_lines(stats)]))
         return 0

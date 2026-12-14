@@ -175,7 +175,7 @@ def coverage(atlas, places, sources, records):
 
 
 def corpus_coverage(atlas):
-    """补充语料按 atlasGroup 口径的 16 大区分布；`group` 原值分布一并保留。"""
+    """补充语料按 atlasGroup 口径的 16 大区分布；`group` 归一后的 16 大区分布一并保留。"""
     corpus = json.loads(CORPUS.read_text("utf8"))
     places = corpus["places"]
     names = {node["name"] for node in atlas["nodes"] if node["level"] == "group"}
@@ -280,7 +280,7 @@ def markdown(payload, report):
     legacy = {item["name"]: item["points"] for item in corpus["legacyGroups"]}
     lines += ["", "## 补充语料的大区映射（atlasGroup）", "",
               f"近现代补充语料 {corpus['points']} 个调查点、{corpus['records']:,} 条词条按仓库 16 大区口径统计，"
-              "取 `places[].atlasGroup`；`group` 仍保留 MCPDict「地圖集二分區」原值。"
+              "取 `places[].atlasGroup`；`group` 已按仓库 16 大区口径归一，不再保留 MCPDict「地圖集二分區」原值。"
               "补充语料不计入上面两部词表的清单。", "",
               "页面的大区筛选、检索结果里的「大区」与调查点弹窗都取 `atlasGroup`；"
               "改判过的点在弹窗里附带写出字表原标的大区。", "",
@@ -292,10 +292,10 @@ def markdown(payload, report):
     lines += ["", f"仍无调查点的大区：{joined(empty)}。", ""]
     filled = [group for group in corpus["groups"] if group["points"] and not legacy.get(group["name"])]
     if filled:
-        lines.append("按 `atlasGroup` 口径从 0 变成有点的大区（`group` 原值口径下为 0）：")
+        lines.append("按 `atlasGroup` 口径从 0 变成有点的大区（`group` 归一后的 16 大区口径下为 0）：")
         lines += [f"- {group['name']}：{'、'.join(group['places'])}" for group in filled]
         lines.append("")
-    lines.append("`group` 原值分布：" + "、".join(
+    lines.append("`group` 分布（已归一为 16 大区）：" + "、".join(
         f"{item['name']} {item['points']}" for item in corpus["legacyGroups"]) + "。")
     return "\n".join(lines) + "\n"
 

@@ -11,8 +11,8 @@
 
 输入：
 
-* ``data/atlas-data.js``          163 条历史要素（只读）
-* ``data/historical-dates.json``  47 个 ``date`` 字符串的归一结果（只读）
+* ``data/atlas-data.js``          416 条历史要素（只读）
+* ``data/historical-dates.json``  97 个 ``date`` 字符串的归一结果（只读）
 
 ``data/historical-dates.json`` 是日期归一阶段（``temporal-plan.md`` 阶段一）的产物，
 这里原样引用，**不重新归一**：``yearStart`` / ``yearEnd`` / ``precision`` /

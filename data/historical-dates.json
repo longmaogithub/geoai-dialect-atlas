@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13",
+  "generatedAt": "2026-12-14",
   "scope": {
-    "mapRecords": 321,
-    "mapDistinctDates": 88,
+    "mapRecords": 416,
+    "mapDistinctDates": 93,
     "passages": 136,
     "passageDistinctDates": 19,
     "lexiconHistoricalRecords": 380,
     "lexiconDistinctDates": 19,
-    "unionDistinctDates": 92,
-    "note": "88 个取值来自 data/atlas-data.js 的历史要素；另有 4 个取值只出现在 historical-lexicon.json 的引文或 lexicon-records.json 的历史词条中（六世纪末至七世纪初（序作于隋仁寿元年 601，记开皇初论音） / 北宋末 / 北宋末（追述崇宁至宣和年间） / 四世纪初（晋，郭璞 276–324）），一并归一，inMap=false。"
+    "unionDistinctDates": 97,
+    "note": "93 个取值来自 data/atlas-data.js 的历史要素；另有 4 个取值只出现在 historical-lexicon.json 的引文或 lexicon-records.json 的历史词条中（六世纪末至七世纪初（序作于隋仁寿元年 601，记开皇初论音） / 北宋末 / 北宋末（追述崇宁至宣和年间） / 四世纪初（晋，郭璞 276–324）），一并归一，inMap=false。"
   },
   "conventions": {
     "yearNumbering": "公元年，公元前用负数（如西汉初 = -202）。无公元 0 年，跨公元前的区间按算术差计算宽度。",
@@ -129,17 +129,26 @@
     },
     {
       "date": "北宋",
-      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 6,
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 20,
       "yearStart": 960, "yearEnd": 1127,
       "precision": "dynasty", "confidence": "high",
       "openEnded": false, "labelAmbiguous": false,
-      "attestation": { "yearStart": 1078, "yearEnd": 1119, "note": "本组来源的成书年：苏轼《东坡志林》所收为元丰至元符（1078—1100）间笔记（书为后人所辑）；朱彧《萍洲可谈》撰成于宣和元年（1119）。" },
+      "attestation": { "yearStart": 1078, "yearEnd": 1345, "note": "本组来源的成书年：苏轼《东坡志林》所收为元丰至元符（1078—1100）间笔记（书为后人所辑）；沈括《梦溪笔谈》约成于元祐年间（1086—1093）；朱彧《萍洲可谈》撰成于宣和元年（1119）；脱脱等《宋史》成于元至正五年（1345），地理志属追述。" },
       "anchors": [
         { "scope": "source:song-pingzhou-2", "yearStart": 1119, "yearEnd": 1119, "note": "《萍洲可谈》撰成于宣和元年（1119）。" },
         { "scope": "source:song-dongpo-3", "yearStart": 1078, "yearEnd": 1100, "note": "《东坡志林》所载为苏轼自元丰至元符二十年间杂说；书为后人所辑（一卷本 / 三卷本 / 五卷本赵开美万历刊本 / 十二卷本）。" },
-        { "scope": "source:song-dongpo-4", "yearStart": 1078, "yearEnd": 1100, "note": "同上。" }
+        { "scope": "source:song-dongpo-4", "yearStart": 1078, "yearEnd": 1100, "note": "同上。" },
+        { "scope": "source:mengxi-bubitan", "yearStart": 1086, "yearEnd": 1093, "note": "沈括《梦溪笔谈·补笔谈》；沈括（1031—1095）《梦溪笔谈》；胡道静主 1086—1093（元祐年间）成书，李裕民主 1082 起至迁居梦溪园初完书。" },
+        { "scope": "source:mengxi-5", "yearStart": 1086, "yearEnd": 1093, "note": "沈括《梦溪笔谈》卷五；沈括（1031—1095）《梦溪笔谈》；胡道静主 1086—1093（元祐年间）成书，李裕民主 1082 起至迁居梦溪园初完书。" },
+        { "scope": "source:songshi-85", "yearStart": 1345, "yearEnd": 1345, "note": "卷八五·地理一；脱脱等《宋史》成于元至正五年（1345），地理志属追述。" },
+        { "scope": "source:songshi-86", "yearStart": 1345, "yearEnd": 1345, "note": "卷八六·地理二；脱脱等《宋史》成于元至正五年（1345），地理志属追述。" },
+        { "scope": "source:songshi-87", "yearStart": 1345, "yearEnd": 1345, "note": "卷八七·地理三；脱脱等《宋史》成于元至正五年（1345），地理志属追述。" },
+        { "scope": "source:songshi-88", "yearStart": 1345, "yearEnd": 1345, "note": "卷八八·地理四；脱脱等《宋史》成于元至正五年（1345），地理志属追述。" },
+        { "scope": "source:songshi-89", "yearStart": 1345, "yearEnd": 1345, "note": "卷八九·地理五；脱脱等《宋史》成于元至正五年（1345），地理志属追述。" },
+        { "scope": "source:songshi-90", "yearStart": 1345, "yearEnd": 1345, "note": "卷九〇·地理六；脱脱等《宋史》成于元至正五年（1345），地理志属追述。" },
+        { "scope": "source:song-pingzhou-3", "yearStart": 1119, "yearEnd": 1119, "note": "朱彧《萍洲可谈》卷三；全书撰成于宣和元年（1119）。" }
       ],
-      "basis": "北宋自建隆元年（960）至靖康二年（1127），宽度 167 年，仅朝代级。来源成书年可进一步收窄，但标签本身只到朝代。",
+      "basis": "北宋自建隆元年（960）至靖康二年（1127），宽度 167 年，仅朝代级。来源成书年可进一步收窄，但标签本身只到朝代。本串另含 14 条以《宋史·地理志》所载路／府／州建置为代理的政区示意（precision=政区代理示意），现代县清单见 data/historical-region-counties.json；《宋史》成于元至正五年（1345），属追述，见 attestation。",
       "links": ["https://baike.baidu.com/item/东坡先生志林/61390300", "https://m.baike.com/wikiid/1062456423867908510"]
     },
     {
@@ -170,18 +179,23 @@
     },
     {
       "date": "南宋",
-      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 17,
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 23,
       "yearStart": 1127, "yearEnd": 1279,
       "precision": "dynasty", "confidence": "high",
       "openEnded": false, "labelAmbiguous": false,
-      "attestation": { "yearStart": 1133, "yearEnd": 1206, "note": "本组来源成书年跨度：庄绰《鸡肋编》自序绍兴三年（1133）、赵彦卫《云麓漫钞》开禧二年（1206）自序、陆游《老学庵笔记》约成书于淳熙末至绍熙初（约 1189—1190）、周去非《岭外代答》成书淳熙五年（1178）。" },
+      "attestation": { "yearStart": 1133, "yearEnd": 1345, "note": "本组来源成书年跨度：庄绰《鸡肋编》自序绍兴三年（1133）、周去非《岭外代答》成书淳熙五年（1178）、陆游《老学庵笔记》约成书于淳熙末至绍熙初（约 1189—1190）、赵彦卫《云麓漫钞》开禧二年（1206）自序、《爱日斋丛抄》卷五载楼钥（1137—1213）语故成书在其后（1213—1279）、脱脱等《宋史》成于元至正五年（1345）。" },
       "anchors": [
         { "scope": "source:lu", "yearStart": 1189, "yearEnd": 1194, "note": "陆游《老学庵笔记》成书于淳熙末至绍熙初；陆游 1125—1210，其子陆子遹称「先太史淳熙、绍熙间所著也」，绍定元年（1228）始刻。" },
         { "scope": "source:lingwai", "yearStart": 1178, "yearEnd": 1178, "note": "周去非《岭外代答》成书于淳熙五年（1178）；周去非约 1134—1189。" },
         { "scope": "source:song-yunlu", "yearStart": 1206, "yearEnd": 1206, "note": "赵彦卫《云麓漫钞》有开禧二年（1206）自序；初名《拥炉闲话》十卷，后增补为十五卷改名。" },
-        { "scope": "source:song-jilei-xia", "yearStart": 1133, "yearEnd": 1139, "note": "庄绰《鸡肋编》自序绍兴三年（1133）二月五日，书中记绍兴九年（1139）事，成书后有增补；庄绰生卒无考（一说 1079 年生）。" }
+        { "scope": "source:song-jilei-xia", "yearStart": 1133, "yearEnd": 1139, "note": "庄绰《鸡肋编》自序绍兴三年（1133）二月五日，书中记绍兴九年（1139）事，成书后有增补；庄绰生卒无考（一说 1079 年生）。" },
+        { "scope": "source:airizhai-5", "yearStart": 1213, "yearEnd": 1279, "note": "《爱日斋丛抄》不著撰人名氏，《四库全书总目》题宋人撰；卷五载楼钥（1137—1213）语，故成书当在楼钥卒后、南宋亡（1279）之前。" },
+        { "scope": "source:songshi-85", "yearStart": 1345, "yearEnd": 1345, "note": "卷八五·地理一；脱脱等《宋史》成于元至正五年（1345），地理志属追述。" },
+        { "scope": "source:songshi-88", "yearStart": 1345, "yearEnd": 1345, "note": "卷八八·地理四；脱脱等《宋史》成于元至正五年（1345），地理志属追述。" },
+        { "scope": "source:songshi-89", "yearStart": 1345, "yearEnd": 1345, "note": "卷八九·地理五；脱脱等《宋史》成于元至正五年（1345），地理志属追述。" },
+        { "scope": "source:songshi-90", "yearStart": 1345, "yearEnd": 1345, "note": "卷九〇·地理六；脱脱等《宋史》成于元至正五年（1345），地理志属追述。" }
       ],
-      "basis": "南宋自建炎元年（1127）至祥兴二年（1279），宽度 152 年，仅朝代级。17 条要素来自四部笔记，成书年可分别收窄（见 anchors），但标签本身只到朝代。",
+      "basis": "南宋自建炎元年（1127）至祥兴二年（1279），宽度 152 年，仅朝代级。23 条要素里 17 条来自四部笔记，另 6 条是以《宋史·地理志》所载路建置为代理的政区示意（precision=政区代理示意），现代县清单见 data/historical-region-counties.json；成书年可分别收窄（见 anchors），但标签本身只到朝代。",
       "links": ["https://baike.baidu.com/item/老学庵笔记/0", "https://bkso.baidu.com/item/老学庵笔记/1271651"]
     },
     {
@@ -1041,19 +1055,26 @@
     },
     {
       "date": "元",
-      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 5,
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 14,
       "yearStart": 1296, "yearEnd": 1310,
       "precision": "decade", "confidence": "medium",
       "openEnded": false, "labelAmbiguous": false,
-      "attestation": { "yearStart": 1301, "yearEnd": 1304, "note": "李京（1251—？），字景山，号鸠巢，河间人。大德五年（1301）春奉命为乌撒乌蒙道宣慰副使，「二年之间奔走几遍」乌蛮、六诏、金齿、白夷诸地；自序云「因以所见，参考众说，编集为《云南志略》四卷」。著录成书于大德七、八年（1303—1304）。原书早佚，今存《说郛》所辑《云南总叙》《诸夷风俗》及李京自序、虞集序、元明善序，不及一卷。" },
-      "anchors": [{"scope": "author:李京", "yearStart": 1251, "yearEnd": 1330, "note": "李京生于元宪宗元年（1251），卒年不详；大德五年（1301）奉使宣慰乌蛮。"}, {"scope": "work:《云南志略》", "yearStart": 1301, "yearEnd": 1304, "note": "大德五年（1301）春奉使，二年间遍走滇境；成书于大德七、八年（1303—1304），四卷。"}],
+      "attestation": { "yearStart": 1301, "yearEnd": 1441, "note": "本组来源的成书年：李京（1251—？）《云南志略》大德五年（1301）春奉使宣慰乌蛮，著录成书于大德七、八年（1303—1304），原书早佚，今存《说郛》辑本；宋濂等《元史》洪武二年（1369）成书、洪武三年（1370）补修；江讷庵《书中原音韵后》作于明正统辛酉（1441）。9 条元代政区代理记录的见证文本晚于本串按《云南志略》定的内容区间，见 note。" },
+      "anchors": [{"scope": "author:李京", "yearStart": 1251, "yearEnd": 1330, "note": "李京生于元宪宗元年（1251），卒年不详；大德五年（1301）奉使宣慰乌蛮。"}, {"scope": "work:《云南志略》", "yearStart": 1301, "yearEnd": 1304, "note": "大德五年（1301）春奉使，二年间遍走滇境；成书于大德七、八年（1303—1304），四卷。"},
+        { "scope": "source:yuan-yuanshi-58", "yearStart": 1369, "yearEnd": 1370, "note": "卷五十八·地理志一（中书省）；宋濂等《元史》洪武二年（1369）成书，洪武三年（1370）补修。" },
+        { "scope": "source:yuan-yuanshi-59", "yearStart": 1369, "yearEnd": 1370, "note": "卷五十九·地理志二（辽阳、河南江北等处行中书省）；宋濂等《元史》洪武二年（1369）成书，洪武三年（1370）补修。" },
+        { "scope": "source:yuan-yuanshi-60", "yearStart": 1369, "yearEnd": 1370, "note": "卷六十·地理志三（陕西、四川、甘肃等处行中书省）；宋濂等《元史》洪武二年（1369）成书，洪武三年（1370）补修。" },
+        { "scope": "source:yuan-yuanshi-62", "yearStart": 1369, "yearEnd": 1370, "note": "卷六十二·地理志五（江浙、江西等处行中书省）；宋濂等《元史》洪武二年（1369）成书，洪武三年（1370）补修。" },
+        { "scope": "source:yuan-yuanshi-63", "yearStart": 1369, "yearEnd": 1370, "note": "卷六十三·地理志六（湖广等处行中书省）；宋濂等《元史》洪武二年（1369）成书，洪武三年（1370）补修。" },
+        { "scope": "source:yuan-zhongyuan-yinyun-shuhou", "yearStart": 1441, "yearEnd": 1441, "note": "江讷庵《书中原音韵后》作于明正统辛酉（1441），是《中原音韵》的后序。" }
+      ],
       "basis": "元取 1271—1368（与仓库「北宋 960—1127 / 南宋 1127—1279」同类朝代区间口径相接），宽度 97 年，按 precisionRule 机械落 century 而非 dynasty——这是精度规则的机械结果，界面文案仍应称「元」。 成书年核对：李京大德五年（1301）春奉使宣慰乌蛮，二年间遍走滇境，成《云南志略》四卷，著录成书于大德七、八年（1303—1304）；原书早佚，今存《说郛》辑本。attestation 由 1301—1301 放宽为 1301—1304，status=verified。归一区间仍取元 1271—1368。",
       "links": ["https://baike.baidu.com/item/云南志略/23170351", "https://zh.wikipedia.org/zh-sg/李京"],
       "label": "元大德年间（1296—1310，李京《云南志略》）",
       "status": "partial",
       "ruling": "user-decided",
       "rulingBasis": "用户逐条拍板（见任务说明「本轮我对 7 个悬而未决 date 串的裁决」）。",
-      "note": "用户裁决：《云南志略》（李京）取元大德年间 1296—1310。本串只被 5 条《云南志略》记录用到（yuan-yunnan-bairen / luoluo / dali-title / moxie / jinchi），不含《中原音韵》记录，故可干净落到大德年间。",
+      "note": "用户裁决：《云南志略》（李京）取元大德年间 1296—1310。裁决时本串只被 5 条《云南志略》记录用到（yuan-yunnan-bairen / luoluo / dali-title / moxie / jinchi），不含《中原音韵》记录，故可干净落到大德年间。历史区域整合后本串另被 9 条元代政区代理记录用到（yuan-zhongshu / henan / jiangzhe / jiangxi / huguang / shanxi / sichuan / gansu / liaoyang），这 9 条的内容年代是整个元代（1271—1368），与 1296—1310 的裁决区间不一致；是否另立 date 串需拍板。",
       "needsHumanConfirm": true,
       "humanConfirmNote": "《永乐大典》卷 2270 引《云南志略·异龙湖》条记有「天历镇兵之变」（1329—1330），远晚于 1304；或为李京寿数较永、或为后人增补。须人工确认该条是否后人窜入。",
       "widthYears": 14,
@@ -1064,7 +1085,7 @@
       "proposalPrecision": "century",
       "proposalInterval": [1271, 1368],
       "proposalCompositionCheck": {"status": "verified", "composedYearStart": 1301, "composedYearEnd": 1304, "evidence": "李京（1251—？），字景山，号鸠巢，河间人。大德五年（1301）春奉命为乌撒乌蒙道宣慰副使，「二年之间奔走几遍」乌蛮、六诏、金齿、白夷诸地；自序云「因以所见，参考众说，编集为《云南志略》四卷」。著录成书于大德七、八年（1303—1304）。原书早佚，今存《说郛》所辑《云南总叙》《诸夷风俗》及李京自序、虞集序、元明善序，不及一卷。", "unresolvedReason": null},
-      "recordIds": ["yuan-yunnan-bairen", "yuan-yunnan-luoluo", "yuan-yunnan-dali-title", "yuan-yunnan-moxie", "yuan-yunnan-jinchi"]
+      "recordIds": ["yuan-yunnan-bairen", "yuan-yunnan-luoluo", "yuan-yunnan-dali-title", "yuan-yunnan-moxie", "yuan-yunnan-jinchi", "yuan-zhongshu", "yuan-henan", "yuan-jiangzhe", "yuan-jiangxi", "yuan-huguang", "yuan-shanxi", "yuan-sichuan", "yuan-gansu", "yuan-liaoyang"]
     },
     {
       "date": "三世纪末（《三国志》成书；裴注 429 年追记）",
@@ -1388,7 +1409,7 @@
     },
     {
       "date": "东汉末（刘熙《释名》）",
-      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 12,
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 11,
       "yearStart": 150, "yearEnd": 220,
       "precision": "century", "confidence": "medium",
       "openEnded": false, "labelAmbiguous": false,
@@ -1592,18 +1613,121 @@
       "needsHumanConfirm": false,
       "widthYears": 0,
       "recordIds": ["suitang-jiutangshu-177-huaman"]
+    },
+    {
+      "date": "东汉",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 14,
+      "yearStart": 9, "yearEnd": 220,
+      "precision": "dynasty", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 100, "yearEnd": 445, "note": "本组来源的成书年：许慎《说文解字》永元十二年（100）初成、建光元年（121）许冲上献；刘熙《释名》约 150—220；郡国志与百官志出司马彪《续汉书》（西晋，司马彪 243—306），由梁刘昭注补入范晔《后汉书》（纪传成于南朝宋元嘉二十二年 445）。14 条记录全部是政区代理示意，内容年代为东汉，见证年代跨东汉至南朝宋。" },
+      "anchors": [
+        { "scope": "source:houhanshu-109", "yearStart": 306, "yearEnd": 445, "note": "卷一〇九·郡国志一（司隶校尉部）；郡国志出司马彪《续汉书》（司马彪 243—306，西晋成书），后由梁刘昭注补入范晔《后汉书》；范晔纪传成于南朝宋元嘉二十二年（445）。" },
+        { "scope": "source:houhanshu-110", "yearStart": 306, "yearEnd": 445, "note": "卷一一〇·郡国志二（豫州、冀州刺史部）；郡国志出司马彪《续汉书》（司马彪 243—306，西晋成书），后由梁刘昭注补入范晔《后汉书》；范晔纪传成于南朝宋元嘉二十二年（445）。" },
+        { "scope": "source:houhanshu-111", "yearStart": 306, "yearEnd": 445, "note": "卷一一一·郡国志三（兖州、徐州刺史部）；郡国志出司马彪《续汉书》（司马彪 243—306，西晋成书），后由梁刘昭注补入范晔《后汉书》；范晔纪传成于南朝宋元嘉二十二年（445）。" },
+        { "scope": "source:houhanshu-112", "yearStart": 306, "yearEnd": 445, "note": "卷一一二·郡国志四（青州、荆州、扬州刺史部）；郡国志出司马彪《续汉书》（司马彪 243—306，西晋成书），后由梁刘昭注补入范晔《后汉书》；范晔纪传成于南朝宋元嘉二十二年（445）。" },
+        { "scope": "source:houhanshu-113", "yearStart": 306, "yearEnd": 445, "note": "卷一一三·郡国志五（益州、凉州、并州、幽州、交州刺史部）；郡国志出司马彪《续汉书》（司马彪 243—306，西晋成书），后由梁刘昭注补入范晔《后汉书》；范晔纪传成于南朝宋元嘉二十二年（445）。" },
+        { "scope": "source:houhanshu-118", "yearStart": 306, "yearEnd": 445, "note": "卷一一八·百官五；百官志出司马彪《续汉书》（司马彪 243—306，西晋成书），后由梁刘昭注补入范晔《后汉书》；范晔纪传成于南朝宋元嘉二十二年（445）。" },
+        { "scope": "source:shuowen-8", "yearStart": 100, "yearEnd": 121, "note": "许慎《说文解字》永元十二年（100）初成，建光元年（121）由许冲上献。" }
+      ],
+      "basis": "东汉自新莽始建国元年（9）至曹魏黄初元年（220），宽度 211 年，仅朝代级；本表按分期表把 9 记为东汉起、220 记为东汉止，与 analysis/build_historical_periods.py 的 donghan 期（9—220）首尾相接。14 条记录是以《后汉书》郡国志所载十三州刺史部建置为代理的政区示意（precision=政区代理示意），现代县清单见 data/historical-region-counties.json。",
+      "links": ["https://zh.wikisource.org/wiki/後漢書_(維基文庫點校本)", "https://zh.wikisource.org/wiki/說文解字"]
+    },
+    {
+      "date": "南北朝",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 13,
+      "yearStart": 317, "yearEnd": 589,
+      "precision": "dynasty", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 317, "yearEnd": 604, "note": "本组来源的成书年：常璩《华阳国志》成于东晋（仓库既有条目取 317—420，确切成书年未复核）；沈约《宋书》约成于南齐永明六年（488），沈约卒于 513；魏收《魏书》成于北齐天保五年（554）；颜之推《颜氏家训》约成书于 589—604。13 条记录全部是政区代理示意，内容年代为南北朝，见证年代跨东晋至隋。" },
+      "anchors": [
+        { "scope": "source:songshu-36", "yearStart": 488, "yearEnd": 513, "note": "卷三十六·州郡志二；沈约（441—513）《宋书》约成于南齐永明六年（488），州郡志诸卷成书稍晚，沈约卒于梁天监十二年（513）。" },
+        { "scope": "source:songshu-37", "yearStart": 488, "yearEnd": 513, "note": "卷三十七·州郡志三；沈约（441—513）《宋书》约成于南齐永明六年（488），州郡志诸卷成书稍晚，沈约卒于梁天监十二年（513）。" },
+        { "scope": "source:songshu-38", "yearStart": 488, "yearEnd": 513, "note": "卷三十八·州郡志四；沈约（441—513）《宋书》约成于南齐永明六年（488），州郡志诸卷成书稍晚，沈约卒于梁天监十二年（513）。" },
+        { "scope": "source:weishu-106a", "yearStart": 554, "yearEnd": 554, "note": "卷一〇六上·地形志上；魏收（506—572）《魏书》成于北齐天保五年（554）。" },
+        { "scope": "source:weishu-106b", "yearStart": 554, "yearEnd": 554, "note": "卷一〇六下·地形志下；魏收（506—572）《魏书》成于北齐天保五年（554）。" }
+      ],
+      "basis": "南北朝自东晋建武元年（317）至隋开皇九年（589），宽度 272 年，仅朝代级；本表与 analysis/build_historical_periods.py 的 nanbeichao 期（317—589）首尾相接。13 条记录是以《宋书·州郡志》与《魏书·地形志》所载州郡建置为代理的政区示意（precision=政区代理示意），现代县清单见 data/historical-region-counties.json。",
+      "links": ["https://zh.wikisource.org/wiki/宋書_(維基文庫點校本)", "https://zh.wikisource.org/wiki/魏書_(維基文庫點校本)"]
+    },
+    {
+      "date": "隋唐五代",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 7,
+      "yearStart": 590, "yearEnd": 959,
+      "precision": "dynasty", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 581, "yearEnd": 945, "note": "本组来源的成书年：陆法言《切韵序》记开皇初（581 年后）南北朝人论音，序作于隋仁寿元年（601）；魏徵等《隋书》纪传成于唐贞观十年（636）、志成于贞观十五年（641）；刘昫等《旧唐书》成于后晋开运二年（945）。7 条记录全部是政区代理示意，内容年代为隋唐五代，见证年代跨隋至后晋。" },
+      "anchors": [
+        { "scope": "source:suitang-suishu-29", "yearStart": 636, "yearEnd": 641, "note": "卷二十九·地理志上（梁州、雍州）；魏徵等《隋书》纪传成于唐贞观十年（636），志成于贞观十五年（641）。" },
+        { "scope": "source:suitang-suishu-30", "yearStart": 636, "yearEnd": 641, "note": "卷三十·地理志中（冀州、豫州、青州、兖州、徐州）；魏徵等《隋书》纪传成于唐贞观十年（636），志成于贞观十五年（641）。" },
+        { "scope": "source:suitang-suishu-31", "yearStart": 636, "yearEnd": 641, "note": "卷三十一·地理志下（扬州、荆州、岭南）；魏徵等《隋书》纪传成于唐贞观十年（636），志成于贞观十五年（641）。" },
+        { "scope": "source:suitang-jiutangshu-38", "yearStart": 945, "yearEnd": 945, "note": "卷三十八·地理志一（十道名目）；刘昫等《旧唐书》成于后晋开运二年（945）。" },
+        { "scope": "source:suitang-jiutangshu-39", "yearStart": 945, "yearEnd": 945, "note": "卷三十九·地理志二（河东道、河北道、山南道）；刘昫等《旧唐书》成于后晋开运二年（945）。" },
+        { "scope": "source:suitang-jiutangshu-41", "yearStart": 945, "yearEnd": 945, "note": "卷四十一·地理志四（剑南道、岭南道）；刘昫等《旧唐书》成于后晋开运二年（945）。" }
+      ],
+      "basis": "隋唐五代自隋开皇十年（590）至后周显德六年（959），宽度 369 年，仅朝代级；本表与 analysis/build_historical_periods.py 的 suitang 期（590—959）首尾相接。7 条记录是以《隋书·地理志》与《旧唐书·地理志》所载州郡／道建置为代理的政区示意（precision=政区代理示意），现代县清单见 data/historical-region-counties.json。",
+      "links": ["https://zh.wikisource.org/wiki/隋書_(維基文庫點校本)", "https://zh.wikisource.org/wiki/舊唐書_(維基文庫點校本)"]
+    },
+    {
+      "date": "明",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 13,
+      "yearStart": 1368, "yearEnd": 1643,
+      "precision": "dynasty", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1375, "yearEnd": 1739, "note": "本组来源的成书年：宋濂《洪武正韵》原序作于洪武八年（1375）；郎瑛《七修类稿》成书于嘉靖年间（1522—1566）；顾起元《客座赘语》1617 撰、1618 刻；《明史》雍正十三年（1735）定稿、乾隆四年（1739）刊行。13 条记录全部是政区代理示意，内容年代为明代，见证年代跨洪武至乾隆。" },
+      "anchors": [
+        { "scope": "source:mingshi-40", "yearStart": 1735, "yearEnd": 1739, "note": "卷四〇·地理一（京师、南京）；《明史》雍正十三年（1735）定稿，乾隆四年（1739）七月二十五日书成表进并刊行。" },
+        { "scope": "source:mingshi-41", "yearStart": 1735, "yearEnd": 1739, "note": "卷四一·地理二（山东、山西）；《明史》雍正十三年（1735）定稿，乾隆四年（1739）七月二十五日书成表进并刊行。" },
+        { "scope": "source:mingshi-42", "yearStart": 1735, "yearEnd": 1739, "note": "卷四二·地理三（河南、陕西）；《明史》雍正十三年（1735）定稿，乾隆四年（1739）七月二十五日书成表进并刊行。" },
+        { "scope": "source:mingshi-43", "yearStart": 1735, "yearEnd": 1739, "note": "卷四三·地理四（四川、江西）；《明史》雍正十三年（1735）定稿，乾隆四年（1739）七月二十五日书成表进并刊行。" },
+        { "scope": "source:mingshi-44", "yearStart": 1735, "yearEnd": 1739, "note": "卷四四·地理五（湖广、浙江）；《明史》雍正十三年（1735）定稿，乾隆四年（1739）七月二十五日书成表进并刊行。" },
+        { "scope": "source:mingshi-45", "yearStart": 1735, "yearEnd": 1739, "note": "卷四五·地理六（福建、广东、广西）；《明史》雍正十三年（1735）定稿，乾隆四年（1739）七月二十五日书成表进并刊行。" },
+        { "scope": "source:mingshi-46", "yearStart": 1735, "yearEnd": 1739, "note": "卷四六·地理七（云南、贵州）；《明史》雍正十三年（1735）定稿，乾隆四年（1739）七月二十五日书成表进并刊行。" },
+        { "scope": "source:ming-hongwuzhengyun-xu", "yearStart": 1375, "yearEnd": 1375, "note": "宋濂《洪武正韵》原序作于洪武八年（1375）三月十八日；该书洪武八年成书，洪武十二年（1379）另有重修八十韵本。" }
+      ],
+      "basis": "明代自洪武元年（1368）至崇祯十六年（1643），宽度 275 年，仅朝代级；本表按分期表把 1643 记为明末、1644 起记清，与 analysis/build_historical_periods.py 的 ming / qing 两期首尾相接。13 条记录是以《明史》地理志所载两京十三布政使司建置为代理的政区示意（precision=政区代理示意），现代县清单见 data/historical-region-counties.json。",
+      "links": ["https://zh.wikisource.org/wiki/明史_(維基文庫點校本)", "https://zh.wikisource.org/wiki/洪武正韻_(維基文庫點校本)"]
+    },
+    {
+      "date": "清",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 20,
+      "yearStart": 1644, "yearEnd": 1911,
+      "precision": "dynasty", "confidence": "high",
+      "openEnded": false, "labelAmbiguous": false,
+      "attestation": { "yearStart": 1647, "yearEnd": 1928, "note": "本组来源的成书年：周亮工《闽小记》顺治四年（1647）起在闽撰、康熙五年（1666）汪楫序；屈大均《广东新语》康熙十七年（1678）成书、康熙二十六年（1687）初刻；翟灝《通俗编》成书于乾隆十六年（1751）；《清史稿》民国十六年（1927）成书、民国十七年（1928）刊印。20 条记录全部是政区代理示意，内容年代为清代，见证年代跨清初至民国。" },
+      "anchors": [
+        { "scope": "source:qingshigao-54", "yearStart": 1927, "yearEnd": 1928, "note": "卷五四·志二十九 地理一 直隶；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-58", "yearStart": 1927, "yearEnd": 1928, "note": "卷五八·志三十三 地理五 江苏；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-59", "yearStart": 1927, "yearEnd": 1928, "note": "卷五九·志三十四 地理六 安徽；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-60", "yearStart": 1927, "yearEnd": 1928, "note": "卷六〇·志三十五 地理七 山西；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-61", "yearStart": 1927, "yearEnd": 1928, "note": "卷六一·志三十六 地理八 山东；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-62", "yearStart": 1927, "yearEnd": 1928, "note": "卷六二·志三十七 地理九 河南；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-63", "yearStart": 1927, "yearEnd": 1928, "note": "卷六三·志三十八 地理十 陕西；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-64", "yearStart": 1927, "yearEnd": 1928, "note": "卷六四·志三十九 地理十一 甘肃；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-65", "yearStart": 1927, "yearEnd": 1928, "note": "卷六五·志四十 地理十二 浙江；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-66", "yearStart": 1927, "yearEnd": 1928, "note": "卷六六·志四十一 地理十三 江西；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-67", "yearStart": 1927, "yearEnd": 1928, "note": "卷六七·志四十二 地理十四 湖北；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-68", "yearStart": 1927, "yearEnd": 1928, "note": "卷六八·志四十三 地理十五 湖南；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-69", "yearStart": 1927, "yearEnd": 1928, "note": "卷六九·志四十四 地理十六 四川；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-73", "yearStart": 1927, "yearEnd": 1928, "note": "卷七三·志四十八 地理二十 广西；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-74", "yearStart": 1927, "yearEnd": 1928, "note": "卷七四·志四十九 地理二十一 云南；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-75", "yearStart": 1927, "yearEnd": 1928, "note": "卷七五·志五十 地理二十二 贵州；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
+        { "scope": "source:qingshigao-dilizhi-xu", "yearStart": 1927, "yearEnd": 1928, "note": "《清史稿·地理志序》；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" }
+      ],
+      "basis": "清代自顺治元年（1644）至宣统三年（1911），宽度 267 年，仅朝代级；本表与 analysis/build_historical_periods.py 的 qing 期（1644—1911）首尾相接。20 条记录是以《清史稿》地理志所载各省／府建置为代理的政区示意（precision=政区代理示意），现代县清单见 data/historical-region-counties.json。",
+      "links": ["https://zh.wikisource.org/wiki/清史稿", "https://zh.wikisource.org/wiki/廣東新語/卷11"]
     }
   ],
   "stats": {
-    "byPrecisionAll92": { "year": 13, "decade": 13, "century": 50, "dynasty": 16 },
-    "byPrecisionMap88": { "year": 13, "decade": 12, "century": 47, "dynasty": 16 },
-    "byPrecisionRecords321": { "year": 32, "decade": 29, "century": 204, "dynasty": 56 },
-    "byConfidenceAll92": { "high": 22, "medium": 55, "low": 15 },
+    "byPrecisionAll97": { "year": 13, "decade": 13, "century": 50, "dynasty": 21 },
+    "byPrecisionMap93": { "year": 13, "decade": 12, "century": 47, "dynasty": 21 },
+    "byPrecisionRecords416": { "year": 32, "decade": 38, "century": 203, "dynasty": 143 },
+    "byConfidenceAll97": { "high": 27, "medium": 55, "low": 15 },
     "openEnded": 6,
     "labelAmbiguous": 38,
     "notes": [
-      "321 条地图要素中只有 32 条（10.0%）能精确到年，29 条（9.0%）到年代，204 条（63.6%）到世纪，56 条（17.4%）仅朝代。",
-      "朝代级的 56 条集中在「南宋」17、「西汉」13、「北宋」6 三项，合计 36 条，占 11.2%。",
+      "416 条地图要素中只有 32 条（7.7%）能精确到年，38 条（9.1%）到年代，203 条（48.8%）到世纪，143 条（34.4%）仅朝代。",
+      "朝代级的 143 条集中在「南宋」23、「北宋」20、「清」20 三项，合计 63 条，占 15.1%。",
       "区间重叠普遍：「南宋」与「南宋追述」完全重合；「六世纪后期」567—600 与「六世纪末至七世纪初」581—601 重叠 20 年；「西汉」-202—8 完全包含「西汉末前后」-50—20；「四世纪初（晋）」301—320 与「四世纪初（晋，郭璞 276–324）」301—324 重叠。区间显示模式会产生大量重复。",
       "38 个取值同时携带「内容年代」与「成书年代」两层语义，必须分列字段，界面不得只显示一个年份。"
     ]
