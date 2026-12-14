@@ -41,6 +41,16 @@
     python analysis/build_historical_region_shapes.py --offline --check   # 不联网
     python analysis/build_historical_region_shapes.py --out <仓库外路径>
     python analysis/build_historical_region_shapes.py --report-dir <仓库外目录>
+    python analysis/build_historical_region_shapes.py --county-list <仓库外清单.json>
+
+**显式现代县清单**（``--county-list``，默认 ``data/historical-region-counties.json``）：
+``{"<recordId>": ["d:江苏省:苏州市:吴中区", "320102", ...]}``——键只能是 ``unitId`` 或
+``code``，**不要用 name**（有 27 个重名）。命中的记录**短路**：直接取这些县的并集，
+``offboard_km = None``，跳过候选选择 / 连通分量 / 多数滤波 / 面积校准（显式清单是人工
+裁决，不该再被自动削）；``build_region_geometry()`` 与共享弧段简化照旧。命中的记录放进
+**独立分组** ``<era.id>-countylist``，用独立的顶点 / 体积预算，现有四个分组的共享弧段与
+预算完全不受影响。清单文件不存在或为空对象时，产物与没有这个功能时逐字节一致（``meta``
+不多任何键），``--check`` 仍与已提交产物一致。
 """
 
 from __future__ import annotations
@@ -121,6 +131,11 @@ DEDUP_MIN_SHARE = 0.02  # 同上，按占该市面积的比例
 CLOSE_KM = 0.45  # 并集闭合半径：合上县界之间 ≤ 0.9 km 的细缝
 VERTEX_BUDGET = 1500  # 单区域顶点数预算
 SIZE_BUDGET_MB = 2.5  # 整个产物体积预算
+# —— 显式现代县清单（--county-list）——
+COUNTY_LIST_JSON = DATA / "historical-region-counties.json"  # 清单默认路径
+COUNTYLIST_GROUP_SUFFIX = "-countylist"  # 清单驱动分组的组键：<era.id>-countylist
+COUNTYLIST_VERTEX_BUDGET = 2000  # 清单驱动分组的单区域顶点数预算（独立于 VERTEX_BUDGET）
+COUNTYLIST_SIZE_BUDGET_MB = 0.8  # 清单驱动分组自身的体积预算（MB，独立于 SIZE_BUDGET_MB）
 ARC_EPS_KM = 0.02  # 弧段拼接容差
 NODE_MIN_SEGMENT_KM = 1.0  # 共用边界短于它就不设 noding 节点（碎段不参与共享弧段）
 LAND_MASK_MIN_PART = 5e-4  # 平方度，约 5 km²（与 build_dialect_regions 一致）
@@ -207,6 +222,42 @@ def load_links() -> dict:
         return {}
     records = payload.get("records")
     return records if isinstance(records, dict) else {}
+
+
+def _display_path(path: Path) -> str:
+    """写进 meta 的路径：仓库内用相对路径，仓库外用原样路径。"""
+    try:
+        return path.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
+
+
+def load_county_list(path: Path | None) -> tuple[dict[str, list[str]], str | None]:
+    """读显式现代县清单：``{"<recordId>": ["d:省:市:县", "320102", ...]}``。
+
+    清单里的键只能是 ``unitId`` 或 ``code``——**不要用 name**（``county-geometry.json``
+    里有 27 个重名）。文件不存在（或没给路径）时返回 ``({}, None)``，此时整个流程与没有
+    这个功能时逐字节一致（不产生清单分组、``meta`` 也不多任何键）。
+    """
+    if path is None or not path.exists():
+        return {}, None
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise SystemExit(f"{path} 不是合法 JSON：{error}") from error
+    if not isinstance(payload, dict):
+        raise SystemExit(f"{path} 应为 {{recordId: [unitId 或 code, ...]}} 形式的对象")
+    out: dict[str, list[str]] = {}
+    for record_id, keys in payload.items():
+        if not isinstance(keys, (list, tuple)) or not keys:
+            raise SystemExit(f"{path}: {record_id} 的县清单应是非空数组")
+        cleaned: list[str] = []
+        for key in keys:
+            if not isinstance(key, str) or not key.strip():
+                raise SystemExit(f"{path}: {record_id} 的县清单里有空键或非字符串键")
+            cleaned.append(key.strip())
+        out[str(record_id)] = cleaned
+    return out, _display_path(path)
 
 
 def load_modern_attribution() -> dict[str, dict]:
@@ -544,6 +595,58 @@ def load_county_model(params: dict) -> CountyModel:
         raw_unit_count=raw_count,
         dedup=dedup,
     )
+
+
+# ---------- 显式现代县清单 ----------
+
+def _raw_county_keys() -> set[str]:
+    """``county-geometry.json`` 里出现过的全部 ``unitId`` / ``code``（只在报错路径读一次）。"""
+    payload = json.loads(COUNTY_GEOJSON.read_text(encoding="utf-8"))
+    keys: set[str] = set()
+    for feature in payload.get("features", []):
+        props = feature.get("properties") or {}
+        if props.get("unitId"):
+            keys.add(str(props["unitId"]))
+        if props.get("code"):
+            keys.add(str(props["code"]))
+    return keys
+
+
+def resolve_county_list(county_list: dict[str, list[str]], model: CountyModel) -> dict[str, set[int]]:
+    """把清单里的 ``unitId`` / ``code`` 解析成 ``CountyUnit.index``。
+
+    **必须在 ``load_county_model()`` 之后调用**：``dedupe_units()`` 会把 2957 个单元压成
+    2702 个互不重叠的分区并重新编号 ``unit.index``（``unit.index`` 不落盘，所以清单里
+    只能写 ``unitId`` / ``code``）。解析不出来的键直接报错——显式清单是人工裁决，悄悄少算
+    一个县比停下来更糟。
+    """
+    if not county_list:
+        return {}
+    by_unit_id = {unit.unit_id: unit.index for unit in model.units if unit.unit_id}
+    by_code = {unit.code: unit.index for unit in model.units if unit.code}
+    raw_keys: set[str] | None = None
+    out: dict[str, set[int]] = {}
+    for record_id, keys in county_list.items():
+        picked: set[int] = set()
+        missing: list[str] = []
+        for key in keys:
+            index = by_unit_id.get(key)
+            if index is None:
+                index = by_code.get(key)
+            if index is None:
+                missing.append(key)
+            else:
+                picked.add(index)
+        if missing:
+            if raw_keys is None:
+                raw_keys = _raw_county_keys()
+            hints = [
+                f"{key}（{'去重后被区县完全覆盖，已整块丢掉' if key in raw_keys else 'county-geometry.json 里没有这个 unitId / code'}）"
+                for key in missing
+            ]
+            raise SystemExit(f"县清单 {record_id}: 有 {len(missing)} 个键解析不出县级单元：{'; '.join(hints)}")
+        out[record_id] = picked
+    return out
 
 
 # ---------- 候选县选择 ----------
@@ -1286,6 +1389,9 @@ class GroupState:
     pre_km: dict[str, object]        # 县并集、陆地裁剪后（km）
     prepared: PreparedArcs | None
     issues: list[str]
+    vertex_budget: int = VERTEX_BUDGET          # 本组单区域顶点数预算（现有组 = params["vertexBudget"]）
+    size_budget_mb: float | None = None          # 本组自身体积预算（MB）；None = 只受全局预算约束
+    county_list: bool = False                   # 本组是否由显式现代县清单驱动
 
 
 def clip_land_deg(geom_deg, land):
@@ -1298,7 +1404,19 @@ def clip_land_deg(geom_deg, land):
         return bdr.clip_to_land(shapely.make_valid(geom_deg.buffer(0)), land, LAND_MASK_MIN_PART)
 
 
-def prepare_group(records: list[RegionRecord], model: CountyModel, links: dict, land, params: dict) -> GroupState:
+def prepare_group(records: list[RegionRecord], model: CountyModel, links: dict, land, params: dict,
+                  county_index: dict[str, set[int]] | None = None,
+                  group_key: str | None = None, era_name: str | None = None,
+                  vertex_budget: int | None = None,
+                  size_budget_mb: float | None = None) -> GroupState:
+    """把一组记录算成「县并集 + 陆地裁剪」后的公里平面几何。
+
+    ``county_index`` 命中的记录走**显式现代县清单**短路：直接用解析出来的县 index 集合，
+    ``offboard_km = None``，**跳过** ``select_counties`` / ``keep_components`` /
+    ``majority_filter`` / ``calibrate_area``——显式清单是人工裁决，不该再被自动削。
+    ``build_region_geometry()``（并集 → 闭合细缝 → 丢碎片 / 针孔）与后面的
+    ``prepare_arcs`` / ``smooth_group`` / ``finalize_group`` 一律照旧。
+    """
     issues: list[str] = []
     selected: dict[str, set[int]] = {}
     diagnostics: dict[str, dict] = {}
@@ -1307,13 +1425,29 @@ def prepare_group(records: list[RegionRecord], model: CountyModel, links: dict, 
 
     for record in records:
         link = links.get(record.record_id)
-        picked, diag, offboard_km = select_counties(record, model, link, params)
+        listed = county_index.get(record.record_id) if county_index else None
+        if listed:
+            picked = set(listed)
+            ring_km = ring_geometry_km(record, model.proj)
+            offboard_km = None
+            diag = {
+                "countyList": True,
+                "listedCounties": len(picked),
+                "selected": len(picked),
+                "ringAreaKm2": round(ring_km.area, 1) if ring_km is not None else None,
+                "offboardKm2": 0.0,
+                "reason": "显式现代县清单：跳过候选选择 / 连通分量 / 多数滤波 / 面积校准",
+            }
+        else:
+            picked, diag, offboard_km = select_counties(record, model, link, params)
+            ring_km = None
         diagnostics[record.record_id] = diag
         if not picked:
             issues.append(f"{record.record_id}: 没有选中任何县级单元（{diag.get('reason', '候选为空')}）")
             continue
 
-        ring_km = ring_geometry_km(record, model.proj)
+        if ring_km is None:
+            ring_km = ring_geometry_km(record, model.proj)
         if ring_km is not None:
             raw_km[record.record_id] = ring_km
 
@@ -1335,6 +1469,8 @@ def prepare_group(records: list[RegionRecord], model: CountyModel, links: dict, 
         if ring_km is not None and ring_km.area > 0:
             diag["preAreaKm2"] = round(back.area, 1)
             diag["preRatio"] = round(back.area / ring_km.area, 4)
+        if listed:
+            diag["countyListParts"] = len(polygons_of(back))
 
     prepared = prepare_arcs(pre_km, ARC_EPS_KM) if pre_km else None
     if prepared is not None and len(prepared.arcset.arcs) > params["maxArcs"]:
@@ -1343,8 +1479,8 @@ def prepare_group(records: list[RegionRecord], model: CountyModel, links: dict, 
         )
         prepared = None
     return GroupState(
-        era_id=records[0].era_id,
-        era_name=records[0].era_name,
+        era_id=group_key or records[0].era_id,
+        era_name=era_name or records[0].era_name,
         records=records,
         selected=selected,
         diagnostics=diagnostics,
@@ -1352,6 +1488,9 @@ def prepare_group(records: list[RegionRecord], model: CountyModel, links: dict, 
         pre_km=pre_km,
         prepared=prepared,
         issues=issues,
+        vertex_budget=params["vertexBudget"] if vertex_budget is None else vertex_budget,
+        size_budget_mb=size_budget_mb,
+        county_list=bool(county_index),
     )
 
 
@@ -1488,8 +1627,9 @@ def build_group_payload(state: GroupState, final_deg: dict[str, object], model: 
     }
 
 
-def build_payload(groups: list[dict], params: dict, land_source: str, skipped: list[dict], model: CountyModel) -> dict:
-    return {
+def build_payload(groups: list[dict], params: dict, land_source: str, skipped: list[dict], model: CountyModel,
+                  county_list: dict | None = None) -> dict:
+    payload = {
         "meta": {
             "generator": "analysis/build_historical_region_shapes.py",
             "model": (
@@ -1534,6 +1674,16 @@ def build_payload(groups: list[dict], params: dict, land_source: str, skipped: l
         },
         "groups": groups,
     }
+    if county_list:
+        # 只有清单真的命中了记录才写 meta：清单为空 / 文件不存在时，产物与改造前逐字节一致。
+        payload["meta"]["sources"] = list(payload["meta"]["sources"]) + [
+            f"{county_list['source']}（显式现代县清单：命中的记录直接取这些县的并集，"
+            "跳过候选选择 / 连通分量 / 多数滤波 / 面积校准；单独成组，不占现有分组的弧段与预算）"
+        ]
+        payload["meta"]["countyListSource"] = county_list["source"]
+        payload["meta"]["countyListRecords"] = list(county_list["records"])
+        payload["meta"]["countyListGroupKey"] = f"<era.id>{COUNTYLIST_GROUP_SUFFIX}"
+    return payload
 
 
 def compare_payloads(committed: dict, fresh: dict) -> list[str]:
@@ -1662,6 +1812,12 @@ def main() -> None:
     parser.add_argument("--max-arcs", type=int, default=120000, help="共享弧段数上限，超过就退回逐区域独立简化")
     parser.add_argument("--vertex-budget", type=int, default=VERTEX_BUDGET, help="单区域顶点数预算")
     parser.add_argument("--size-budget-mb", type=float, default=SIZE_BUDGET_MB, help="整个产物体积预算（MB）")
+    parser.add_argument("--county-list", type=Path, default=COUNTY_LIST_JSON,
+                        help="显式现代县清单 {recordId: [unitId 或 code, ...]}；文件不存在时行为与现在完全一致")
+    parser.add_argument("--countylist-vertex-budget", type=int, default=COUNTYLIST_VERTEX_BUDGET,
+                        help="清单驱动分组（<era>-countylist）的单区域顶点数预算，不影响现有分组")
+    parser.add_argument("--countylist-size-budget-mb", type=float, default=COUNTYLIST_SIZE_BUDGET_MB,
+                        help="清单驱动分组自身的体积预算（MB），不影响现有分组")
     parser.add_argument("--datav-zip", type=Path, default=None, help="本地 ChinaGeoJson zip")
     parser.add_argument("--offline", action="store_true", help="不联网：本机有校验通过的 ChinaGeoJson 归档就直接用，否则退回县级几何")
     parser.add_argument("--county-mask", action="store_true", help="强制用已提交的县级几何拼陆地掩膜（缺西藏/台湾，区域会缩水）")
@@ -1705,6 +1861,7 @@ def main() -> None:
     records, skipped = collect_regions(atlas)
     if not records:
         raise SystemExit("atlas-data.js 里没有 kind=region 的记录")
+    all_record_ids = {record.record_id for record in records}
     if args.only:
         wanted = set(args.only)
         records = [record for record in records if record.record_id in wanted]
@@ -1714,20 +1871,48 @@ def main() -> None:
     model = load_county_model(params)
     print(f"县级单元 {len(model.units)}，今日归属对不上 {model.unmatched_attribution}")
 
+    # 显式现代县清单：必须在 load_county_model() 之后解析（dedupe_units() 会重新编号 unit.index）。
+    county_list, county_list_source = load_county_list(args.county_list)
+    county_index = resolve_county_list(county_list, model)
+    if county_index:
+        # 只有清单真的命中了记录才把新键写进 meta.params，否则 --check 与已提交产物对不上。
+        params["countyListSource"] = county_list_source
+        params["countyListVertexBudget"] = args.countylist_vertex_budget
+        params["countyListSizeBudgetMb"] = args.countylist_size_budget_mb
+        params["countyListGroupSuffix"] = COUNTYLIST_GROUP_SUFFIX
+        unknown = sorted(set(county_index) - all_record_ids)
+        if unknown:
+            print(f"! 县清单里有 {len(unknown)} 个记录 id 不在 atlas-data.js 里，已忽略：{', '.join(unknown)}")
+        print(f"县清单 {county_list_source}：命中 {len(county_index)} 条记录，"
+              f"共 {sum(len(value) for value in county_index.values())} 个县")
+    elif county_list_source is not None:
+        print(f"县清单 {county_list_source} 为空，行为与未提供清单时一致")
+
     land_km = project(land, model.proj)
     model.land_km = land_km
 
+    # 命中清单的记录单独成组（组键 <era.id>-countylist）：现有四个分组的共享弧段简化与
+    # 顶点预算完全不受影响。
     grouped: dict[str, list[RegionRecord]] = defaultdict(list)
     for record in records:
-        grouped[record.era_id].append(record)
+        key = f"{record.era_id}{COUNTYLIST_GROUP_SUFFIX}" if record.record_id in county_index else record.era_id
+        grouped[key].append(record)
 
     states = []
-    for era_id in sorted(grouped):
-        state = prepare_group(grouped[era_id], model, links, land, params)
+    for group_key in sorted(grouped):
+        is_list = group_key.endswith(COUNTYLIST_GROUP_SUFFIX)
+        state = prepare_group(
+            grouped[group_key], model, links, land, params,
+            county_index=county_index if is_list else None,
+            group_key=group_key,
+            era_name=f"{grouped[group_key][0].era_name}（现代县清单）" if is_list else None,
+            vertex_budget=args.countylist_vertex_budget if is_list else None,
+            size_budget_mb=args.countylist_size_budget_mb if is_list else None,
+        )
         states.append(state)
         picked = sum(len(value) for value in state.selected.values())
         arcs = len(state.prepared.arcset.arcs) if state.prepared is not None else 0
-        print(f"[{era_id}] 区域 {len(state.pre_km)}，覆盖县 {picked}，弧段 {arcs}")
+        print(f"[{group_key}] 区域 {len(state.pre_km)}，覆盖县 {picked}，弧段 {arcs}")
         for issue in state.issues:
             print(f"    ! {issue}")
 
@@ -1748,40 +1933,58 @@ def main() -> None:
         )
 
     ladder = list(TOLERANCE_LADDER_KM) if args.simplify_km is None else [args.simplify_km]
+    countylist_states = [state for state in states if state.size_budget_mb is not None]
     payload = None
     final_by_era: dict[str, tuple[dict, float, int, int]] = {}
     for shift in range(len(ladder)):
-        rungs = ladder[shift:]
         groups = []
         final_by_era = {}
         for state in states:
             if not state.pre_km:
                 continue
+            # 只要存在清单分组，现有分组就锁在最细一档：清单区域的顶点数 / 体积不会把现有
+            # 62 个区域一起拖粗（清单为空时这条不生效，行为与改造前完全一致）。
+            rungs = list(ladder) if (countylist_states and state.size_budget_mb is None) else ladder[shift:]
             chosen = None
             for tolerance in rungs:
                 smoothed, arc_count, reverted = smooth_group(state, params, tolerance)
                 worst = max((count_vertices(geom) for geom in smoothed.values()), default=0)
-                if worst <= args.vertex_budget:
-                    chosen = (smoothed, tolerance, arc_count, reverted)
+                if worst > state.vertex_budget:
+                    continue
+                if state.size_budget_mb is None:
+                    chosen = (smoothed, tolerance, arc_count, reverted, None, None)
+                    break
+                trial_deg = finalize_group(state, smoothed, model, land, params)
+                trial_group = build_group_payload(state, trial_deg, model, tolerance, arc_count, reverted, land_km)
+                trial_mb = len(json.dumps(trial_group, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) / (1024 * 1024)
+                if trial_mb <= state.size_budget_mb:
+                    chosen = (smoothed, tolerance, arc_count, reverted, trial_deg, trial_group)
                     break
             if chosen is None:
                 smoothed, arc_count, reverted = smooth_group(state, params, rungs[-1])
-                chosen = (smoothed, rungs[-1], arc_count, reverted)
-            smoothed, tolerance, arc_count, reverted = chosen
-            final_deg = finalize_group(state, smoothed, model, land, params)
+                chosen = (smoothed, rungs[-1], arc_count, reverted, None, None)
+            smoothed, tolerance, arc_count, reverted, final_deg, group = chosen
+            if final_deg is None:
+                final_deg = finalize_group(state, smoothed, model, land, params)
+                group = build_group_payload(state, final_deg, model, tolerance, arc_count, reverted, land_km)
             final_by_era[state.era_id] = (final_deg, tolerance, arc_count, reverted)
-            groups.append(build_group_payload(state, final_deg, model, tolerance, arc_count, reverted, land_km))
-        payload = build_payload(groups, params, land_source, skipped, model)
+            groups.append(group)
+        payload = build_payload(
+            groups, params, land_source, skipped, model,
+            county_list={"source": county_list_source, "records": sorted(county_index)} if county_index else None,
+        )
         text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
         size_mb = len(text.encode("utf-8")) / (1024 * 1024)
         worst_vertices = max((group["stats"]["maxRegionVertices"] for group in groups), default=0)
         print(
-            f"  阶梯起点 {rungs[0]} km：单区域最多 {worst_vertices} 顶点，产物 {size_mb:.2f} MB"
+            f"  阶梯起点 {ladder[shift]} km：单区域最多 {worst_vertices} 顶点，产物 {size_mb:.2f} MB"
         )
         if size_mb <= args.size_budget_mb or args.simplify_km is not None or shift == len(ladder) - 1:
             break
 
     assert payload is not None
+    if size_mb > args.size_budget_mb:
+        print(f"! 产物 {size_mb:.2f} MB 超过体积预算 {args.size_budget_mb} MB（容差阶梯已用尽）")
 
     if args.check:
         if not OUT_JSON.exists():
