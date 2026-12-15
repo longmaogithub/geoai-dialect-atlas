@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-15",
   "scope": {
-    "mapRecords": 416,
-    "mapDistinctDates": 93,
+    "mapRecords": 429,
+    "mapDistinctDates": 95,
     "passages": 136,
     "passageDistinctDates": 19,
     "lexiconHistoricalRecords": 380,
     "lexiconDistinctDates": 19,
-    "unionDistinctDates": 97,
-    "note": "93 个取值来自 data/atlas-data.js 的历史要素；另有 4 个取值只出现在 historical-lexicon.json 的引文或 lexicon-records.json 的历史词条中（六世纪末至七世纪初（序作于隋仁寿元年 601，记开皇初论音） / 北宋末 / 北宋末（追述崇宁至宣和年间） / 四世纪初（晋，郭璞 276–324）），一并归一，inMap=false。"
+    "unionDistinctDates": 99,
+    "note": "95 个取值来自 data/atlas-data.js 的历史要素；另有 4 个取值只出现在 historical-lexicon.json 的引文或 lexicon-records.json 的历史词条中（六世纪末至七世纪初（序作于隋仁寿元年 601，记开皇初论音） / 北宋末 / 北宋末（追述崇宁至宣和年间） / 四世纪初（晋，郭璞 276–324）），一并归一，inMap=false。"
   },
   "conventions": {
     "yearNumbering": "公元年，公元前用负数（如西汉初 = -202）。无公元 0 年，跨公元前的区间按算术差计算宽度。",
@@ -213,7 +213,7 @@
     },
     {
       "date": "四世纪初（晋）",
-      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 7,
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 8,
       "yearStart": 301, "yearEnd": 320,
       "precision": "decade", "confidence": "medium",
       "openEnded": false, "labelAmbiguous": false,
@@ -221,7 +221,7 @@
       "anchors": [
         { "scope": "source:guopu", "yearStart": 317, "yearEnd": 324, "note": "郭璞注中「今江東」「今關西」「今長沙人」等语，均以东晋初年活语言立说。" }
       ],
-      "basis": "「四世纪初」取 301—320，宽度 19 年。7 条要素均出郭璞《方言注》，以晋代方言与扬雄所记汉代方言作历时对比。",
+      "basis": "「四世纪初」取 301—320，宽度 19 年。8 条要素均出郭璞《方言注》，以晋代方言与扬雄所记汉代方言作历时对比。",
       "links": ["https://zh.wikipedia.org/zh-cn/郭璞", "https://baike.baidu.com/item/方言注/11030480"]
     },
     {
@@ -526,13 +526,13 @@
     },
     {
       "date": "西汉末前后（扬雄《方言》成书）",
-      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 36,
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 39,
       "yearStart": -50, "yearEnd": 20,
       "precision": "century", "confidence": "medium",
       "openEnded": false, "labelAmbiguous": false,
       "attestation": { "yearStart": -13, "yearEnd": 15, "note": "扬雄（前 53—18）约前 13 年后游京师，历成、哀、平三朝；应劭《风俗通义序》称「二十七年尔乃治正」，据此推算《方言》约成于前 13 至 15 年之间。" },
       "anchors": [],
-      "basis": "与「西汉末前后」同值，取前 50—20。本条为全库最大的一组（36 条地图要素 + 77 条历史词条），全部依《方言》正文的地域限定。",
+      "basis": "与「西汉末前后」同值，取前 50—20。本条为全库最大的一组（39 条地图要素 + 77 条历史词条），全部依《方言》正文的地域限定。",
       "links": ["https://baike.baidu.com/item/扬雄/1218028", "https://zh.wikisource.org/wiki/方言/卷八"]
     },
     {
@@ -765,7 +765,7 @@
     },
     {
       "date": "六世纪前期（郦道元《水经注》，北魏）",
-      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 2,
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 3,
       "yearStart": 501, "yearEnd": 533,
       "precision": "century", "confidence": "medium",
       "openEnded": false, "labelAmbiguous": true,
@@ -1652,11 +1652,11 @@
     },
     {
       "date": "隋唐五代",
-      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 7,
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 8,
       "yearStart": 590, "yearEnd": 959,
       "precision": "dynasty", "confidence": "high",
       "openEnded": false, "labelAmbiguous": false,
-      "attestation": { "yearStart": 581, "yearEnd": 945, "note": "本组来源的成书年：陆法言《切韵序》记开皇初（581 年后）南北朝人论音，序作于隋仁寿元年（601）；魏徵等《隋书》纪传成于唐贞观十年（636）、志成于贞观十五年（641）；刘昫等《旧唐书》成于后晋开运二年（945）。7 条记录全部是政区代理示意，内容年代为隋唐五代，见证年代跨隋至后晋。" },
+      "attestation": { "yearStart": 581, "yearEnd": 945, "note": "本组来源的成书年：陆法言《切韵序》记开皇初（581 年后）南北朝人论音，序作于隋仁寿元年（601）；魏徵等《隋书》纪传成于唐贞观十年（636）、志成于贞观十五年（641）；刘昫等《旧唐书》成于后晋开运二年（945）。8 条记录全部是政区代理示意，内容年代为隋唐五代，见证年代跨隋至后晋。" },
       "anchors": [
         { "scope": "source:suitang-suishu-29", "yearStart": 636, "yearEnd": 641, "note": "卷二十九·地理志上（梁州、雍州）；魏徵等《隋书》纪传成于唐贞观十年（636），志成于贞观十五年（641）。" },
         { "scope": "source:suitang-suishu-30", "yearStart": 636, "yearEnd": 641, "note": "卷三十·地理志中（冀州、豫州、青州、兖州、徐州）；魏徵等《隋书》纪传成于唐贞观十年（636），志成于贞观十五年（641）。" },
@@ -1665,7 +1665,7 @@
         { "scope": "source:suitang-jiutangshu-39", "yearStart": 945, "yearEnd": 945, "note": "卷三十九·地理志二（河东道、河北道、山南道）；刘昫等《旧唐书》成于后晋开运二年（945）。" },
         { "scope": "source:suitang-jiutangshu-41", "yearStart": 945, "yearEnd": 945, "note": "卷四十一·地理志四（剑南道、岭南道）；刘昫等《旧唐书》成于后晋开运二年（945）。" }
       ],
-      "basis": "隋唐五代自隋开皇十年（590）至后周显德六年（959），宽度 369 年，仅朝代级；本表与 analysis/build_historical_periods.py 的 suitang 期（590—959）首尾相接。7 条记录是以《隋书·地理志》与《旧唐书·地理志》所载州郡／道建置为代理的政区示意（precision=政区代理示意），现代县清单见 data/historical-region-counties.json。",
+      "basis": "隋唐五代自隋开皇十年（590）至后周显德六年（959），宽度 369 年，仅朝代级；本表与 analysis/build_historical_periods.py 的 suitang 期（590—959）首尾相接。8 条记录是以《隋书·地理志》与《旧唐书·地理志》所载州郡／道建置为代理的政区示意（precision=政区代理示意），现代县清单见 data/historical-region-counties.json。",
       "links": ["https://zh.wikisource.org/wiki/隋書_(維基文庫點校本)", "https://zh.wikisource.org/wiki/舊唐書_(維基文庫點校本)"]
     },
     {
@@ -1716,20 +1716,42 @@
       ],
       "basis": "清代自顺治元年（1644）至宣统三年（1911），宽度 267 年，仅朝代级；本表与 analysis/build_historical_periods.py 的 qing 期（1644—1911）首尾相接。20 条记录是以《清史稿》地理志所载各省／府建置为代理的政区示意（precision=政区代理示意），现代县清单见 data/historical-region-counties.json。",
       "links": ["https://zh.wikisource.org/wiki/清史稿", "https://zh.wikisource.org/wiki/廣東新語/卷11"]
+    },
+    {
+      "date": "清康熙年间（李渔《闲情偶寄》，1671 年前后）",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 4,
+      "yearStart": 1662, "yearEnd": 1722,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": true,
+      "attestation": { "yearStart": 1671, "yearEnd": 1671, "note": "李渔（1611—1680），字笠翁，浙江兰溪人。《闲情偶寄》通行本称康熙间刻本，一般系于康熙十年（1671）前后；本轮未逐条复核版本著录，标为待人工确认。" },
+      "anchors": [],
+      "basis": "康熙年间取 1662—1722，宽度 60 年，与仓库既有条目「清康熙年间」同区间；本串是另一字符串，须单独建条目。括注「1671 年前后」作 attestation 锚点。appearYear 取区间中点 1692，落清期。本串为本次明清方言区重划新增，用于李渔《闲情偶寄》声容部·习技第四、词曲部·宾白第四所记的四条新增区域。",
+      "links": ["https://zh.wikisource.org/wiki/閑情偶寄"]
+    },
+    {
+      "date": "清末",
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 3,
+      "yearStart": 1875, "yearEnd": 1911,
+      "precision": "century", "confidence": "medium",
+      "openEnded": false, "labelAmbiguous": true,
+      "attestation": { "yearStart": 1916, "yearEnd": 1917, "note": "徐珂《清稗类钞》民国五年至六年（1916—1917）编成；方言类各条多录晚清至民初见闻，内容年代与成书年代相差数十年。" },
+      "anchors": [],
+      "basis": "「清末」取光绪元年至宣统三年 1875—1911，宽度 36 年，落 century；appearYear 取区间中点 1893，落清期。本串为本次明清方言区重划新增，用于《清稗类钞》方言类所记的三条新增区域。宽口径可收窄为宣统朝 1909—1911，但《清稗类钞》材料多出光绪朝，故不收窄。",
+      "links": ["https://zh.wikisource.org/wiki/清稗類鈔/046"]
     }
   ],
   "stats": {
-    "byPrecisionAll97": { "year": 13, "decade": 13, "century": 50, "dynasty": 21 },
-    "byPrecisionMap93": { "year": 13, "decade": 12, "century": 47, "dynasty": 21 },
-    "byPrecisionRecords416": { "year": 32, "decade": 38, "century": 203, "dynasty": 143 },
-    "byConfidenceAll97": { "high": 27, "medium": 55, "low": 15 },
+    "byPrecisionAll99": { "year": 13, "decade": 13, "century": 52, "dynasty": 21 },
+    "byPrecisionMap95": { "year": 13, "decade": 12, "century": 49, "dynasty": 21 },
+    "byPrecisionRecords429": { "year": 32, "decade": 39, "century": 214, "dynasty": 144 },
+    "byConfidenceAll99": { "high": 27, "medium": 57, "low": 15 },
     "openEnded": 6,
-    "labelAmbiguous": 38,
+    "labelAmbiguous": 40,
     "notes": [
-      "416 条地图要素中只有 32 条（7.7%）能精确到年，38 条（9.1%）到年代，203 条（48.8%）到世纪，143 条（34.4%）仅朝代。",
-      "朝代级的 143 条集中在「南宋」23、「北宋」20、「清」20 三项，合计 63 条，占 15.1%。",
+      "429 条地图要素中只有 32 条（7.5%）能精确到年，39 条（9.1%）到年代，214 条（49.9%）到世纪，144 条（33.6%）仅朝代。",
+      "朝代级的 144 条集中在「南宋」23、「北宋」20、「清」20 三项，合计 63 条，占 14.7%。",
       "区间重叠普遍：「南宋」与「南宋追述」完全重合；「六世纪后期」567—600 与「六世纪末至七世纪初」581—601 重叠 20 年；「西汉」-202—8 完全包含「西汉末前后」-50—20；「四世纪初（晋）」301—320 与「四世纪初（晋，郭璞 276–324）」301—324 重叠。区间显示模式会产生大量重复。",
-      "38 个取值同时携带「内容年代」与「成书年代」两层语义，必须分列字段，界面不得只显示一个年份。"
+      "40 个取值同时携带「内容年代」与「成书年代」两层语义，必须分列字段，界面不得只显示一个年份。"
     ]
   }
 }

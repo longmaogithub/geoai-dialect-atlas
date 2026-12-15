@@ -454,7 +454,7 @@
     "song-wu": {
       "name": "吴地",
       "nameUpstream": "吳人",
-      "precision": "区域示意"
+      "precision": "政区代理示意"
     },
     "song-guangxi": {
       "name": "广西",
@@ -680,7 +680,8 @@
     "han-guandong": {
       "name": "自关而东",
       "nameUpstream": "自關而東",
-      "precision": "跨地域示意"
+      "precision": "范围待考",
+      "unlocated": true
     },
     "han-sanfu": {
       "name": "三辅",
@@ -895,7 +896,7 @@
     "song-min": {
       "name": "闽",
       "nameUpstream": "閩人、閩音",
-      "precision": "跨地域示意"
+      "precision": "政区代理示意"
     },
     "song-qin": {
       "name": "秦地",
@@ -925,7 +926,7 @@
     "song-jiangnan": {
       "name": "江南",
       "nameUpstream": "江南",
-      "precision": "跨地域示意"
+      "precision": "政区代理示意"
     },
     "song-xibei": {
       "name": "西北",
@@ -1058,7 +1059,7 @@
     "mingqing-wu": {
       "name": "吴人",
       "nameUpstream": "吳人",
-      "precision": "跨地域示意"
+      "precision": "政区代理示意"
     },
     "mingqing-minren": {
       "name": "闽人",
@@ -1808,7 +1809,7 @@
     "yuan-yunnan-bairen": {
       "name": "中庆、威楚、大理、永昌",
       "nameUpstream": "中慶、楚威、大理、永昌",
-      "precision": "跨地域示意"
+      "precision": "政区代理示意"
     },
     "yuan-yunnan-luoluo": {
       "name": "顺元、曲靖、乌蒙、乌撒、越巂",
@@ -1828,7 +1829,7 @@
     "yuan-yunnan-moxie": {
       "name": "末些蛮",
       "nameUpstream": "末些蠻",
-      "precision": "跨地域示意"
+      "precision": "政区代理示意"
     },
     "nansong-guihai-shanliao": {
       "name": "邕州左右江",
@@ -1887,8 +1888,7 @@
     "yuan-minhai": {
       "name": "闽、海",
       "nameUpstream": "閩、海",
-      "precision": "范围待考",
-      "unlocated": true
+      "precision": "政区代理示意"
     },
     "yuan-nanfang": {
       "name": "南方",
@@ -1899,8 +1899,7 @@
     "yuan-wuren": {
       "name": "吴",
       "nameUpstream": "吳",
-      "precision": "范围待考",
-      "unlocated": true
+      "precision": "政区代理示意"
     },
     "nansong-zhufan-penghu": {
       "name": "泉州、澎湖",
@@ -1911,8 +1910,7 @@
     "yuan-yunnan-jinchi": {
       "name": "金齿",
       "nameUpstream": "金齒",
-      "precision": "范围待考",
-      "unlocated": true
+      "precision": "政区代理示意"
     },
     "nansong-guihai-li": {
       "name": "海南四郡",

@@ -65,7 +65,14 @@
       sourcePeriodNote: "来自：{period}（{detail}）",
       sourcePeriodPlain: "来自：{period}",
       lineageLabel: "承袭",
-      lineageTag: "承袭"
+      lineageTag: "承袭",
+      // 气泡里的「承袭关系」一行：同一方言区跨时期延续，与上面的「承袭」链（替换）不是一回事。
+      continuityLabel: "承袭关系",
+      continuityGradeStrong: "承袭关系强",
+      continuityGradeMid: "承袭关系中",
+      continuityGradeWeak: "承袭关系弱",
+      continuityPredecessorLabel: "前身",
+      continuitySuccessorLabel: "后继"
     },
     layers: [
       { id: "dialect-range", label: "方言分区", hint: "各主要方言的大致范围" },
@@ -280,6 +287,18 @@
       today,
       continuity: link.continuity === true
     };
+  }
+
+  // data/historical-modern-probs.js 是模型给出的今日方言区构成概率，只作参考。
+  // 只有「今多属」上屏的记录（A/B 档）才挂这一行：C 档什么都不写，模型没覆盖到的记录也跳过。
+  const modernProbs = window.HISTORICAL_MODERN_PROBS || null;
+
+  function modernProb(id) {
+    if (!modernLink(id)) return null;
+    const table = modernProbs && modernProbs.records;
+    const entry = table && Object.prototype.hasOwnProperty.call(table, id) ? table[id] : null;
+    if (!entry) return null;
+    return { n: entry.n, top: entry.top };
   }
 
   /* ---------- 离散分期 ---------- */
@@ -581,6 +600,36 @@
     });
     return chains;
   })();
+
+  // 承袭关系：data/historical-continuity.js 按记录 id 给出跨时期的承袭边（只含上屏的强、中两档）。
+  // 与上面的 lineage 链不是一回事：lineage 说「前身被后继替换」，这里说「同一方言区跨时期延续」。
+  // 每条记录记两条：它的前身（它在 to 端）与它的后继（它在 from 端），都按年代先后排。
+  const continuityEdges = (() => {
+    const pairs = window.ATLAS_CONTINUITY && Array.isArray(window.ATLAS_CONTINUITY.pairs)
+      ? window.ATLAS_CONTINUITY.pairs
+      : [];
+    const edges = new Map();
+    const push = (id, edge) => {
+      if (!recordIndex.has(id)) return;
+      if (!edges.has(id)) edges.set(id, []);
+      edges.get(id).push(edge);
+    };
+    pairs.forEach(pair => {
+      if (!pair || typeof pair.from !== "string" || typeof pair.to !== "string") return;
+      if (!recordIndex.has(pair.from) || !recordIndex.has(pair.to)) return;
+      const grade = pair.grade === "A" || pair.grade === "B" ? pair.grade : "C";
+      const note = typeof pair.note === "string" ? pair.note : "";
+      push(pair.to, { other: pair.from, role: "predecessor", grade, note });
+      push(pair.from, { other: pair.to, role: "successor", grade, note });
+    });
+    return edges;
+  })();
+
+  function continuityGradeText(grade) {
+    if (grade === "A") return copyText("map.continuityGradeStrong", "承袭关系强");
+    if (grade === "B") return copyText("map.continuityGradeMid", "承袭关系中");
+    return copyText("map.continuityGradeWeak", "承袭关系弱");
+  }
 
   let map = null;
   let retryBasemap = () => {};
@@ -2438,6 +2487,37 @@
     meta.append(el("dt", "history-lineage-label", copyText("map.lineageLabel", "承袭")), value);
   }
 
+  // 「承袭关系」一行：只列上屏的强、中两档边，每条边一行。
+  // 前身 = 这条记录承袭自的更早记录；后继 = 承袭它的更晚记录。名字可点，跳到那条记录自己的年代。
+  function appendContinuityRow(meta, record) {
+    const edges = continuityEdges.get(record.id);
+    if (!edges || !edges.length) return;
+    const ordered = edges.slice().sort((left, right) => {
+      if (left.role !== right.role) return left.role === "predecessor" ? -1 : 1;
+      return (recordPeriodIndex.get(left.other) ?? 0) - (recordPeriodIndex.get(right.other) ?? 0);
+    });
+    const value = el("dd");
+    ordered.forEach(edge => {
+      const entry = recordIndex.get(edge.other);
+      if (!entry) return;
+      const line = el("div", "history-lineage");
+      line.append(el("span", "history-lineage-arrow", edge.role === "predecessor"
+        ? copyText("map.continuityPredecessorLabel", "前身")
+        : copyText("map.continuitySuccessorLabel", "后继")));
+      const button = el("button", "history-lineage-link",
+        `${recordDisplayName(entry.record)}（${recordPeriodName(edge.other) || ""}）`);
+      button.type = "button";
+      button.dataset.history = edge.other;
+      button.addEventListener("click", () => focusHistory(edge.other));
+      line.append(button);
+      line.append(el("strong", "history-lineage-current", continuityGradeText(edge.grade)));
+      if (edge.note) line.append(el("span", "", edge.note));
+      value.append(line);
+    });
+    if (!value.childElementCount) return;
+    meta.append(el("dt", "history-lineage-label", copyText("map.continuityLabel", "承袭关系")), value);
+  }
+
   function historyContent(record, word) {
     // 气泡写记录自己所属的时期：累积模式下当前时期可能已经走到后面去了。
     const era = data.eras[eraIndexOfRecord(record)];
@@ -2463,6 +2543,20 @@
       value.textContent = modern.today.join("、") + (modern.continuity
         ? copyText("map.modernLinkContinuity", "（承袭）") : "");
       meta.append(el("dt", "history-modern-link-label", copyText("map.modernLinkLabel", "今多属")), value);
+    }
+    // 「模型概率」只跟在「今多属」后面，档位修饰符一律不加：它不是「今多属」的档位。
+    const prob = modernProb(record.id);
+    if (prob) {
+      const value = el("dd", "history-modern-link");
+      value.textContent = prob.top.slice(0, 3)
+        .map(item => item[0] + " " + (item[1] * 100).toFixed(1) + "%").join("、");
+      value.append(el("span", "",
+        copyText("map.modernProbNote", "模型估计，仅供参考") + " · "
+        + copyText("map.modernProbSample", "样本") + " " + prob.n
+        + copyText("map.modernProbSampleUnit", "县") + " · "
+        + copyText("map.modernProbUncovered", "模型未覆盖") + "："
+        + modernProbs.uncovered.join("、")));
+      meta.append(el("dt", "history-modern-link-label", copyText("map.modernProbLabel", "模型概率")), value);
     }
     if (word?.scope) row("所指", word.scope);
     if (word?.quote) row("原文", word.quote);
@@ -2490,6 +2584,8 @@
     if (source) meta.append(el("dt", "history-source-period-label", ""), el("dd", "history-source-period", source));
     // 承袭链只写文字，不画祖先几何（相邻阶段多边形重叠 16–100%，画出来会糊成一片）。
     appendLineageRow(meta, record);
+    // 「承袭关系」是另一套口径（跨时期延续），单独一行，不动上面的承袭链。
+    appendContinuityRow(meta, record);
     card.append(meta, el("p", "popup-note", record.coordinates
       ? "底图为现代地名。" : "名录保留原称与出处。"));
     return card;

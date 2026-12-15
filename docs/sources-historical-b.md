@@ -8,8 +8,7 @@
 
 | 来源键 | 名称 | 用法 | 链接 |
 | --- | --- | --- | --- |
-| `chgis-v6-points` | CHGIS V6 Time Series County Points（哈佛 Dataverse，doi:10.7910/DVN/Q9VOF5） | 取 1700 年县点，字段 `NAME_CH`（简体今名）、`NAME_FT`（繁体名）、`SYS_ID`、`PRES_LOC`（今址）。宋代 8 条、明清 25 条要素的坐标取自该数据集，`basis` 里写明所取县名与系统号。 | https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/Q9VOF5 |
-| `osm-relation-288600` | OpenStreetMap 关系 288600「北京市东城区」（数据 © OpenStreetMap contributors，ODbL 1.0） | CHGIS V6 县点未收顺天府大兴、宛平两县，`mingqing-jingshi`（京师）一处改取该关系的中心点，由 Nominatim 检索「北京市东城区」得到（39.9269012, 116.4100395），即明清北京内城所在。 | https://www.openstreetmap.org/relation/288600 |
+| `osm-relation-288600` | OpenStreetMap 关系 288600「北京市东城区」（数据 © OpenStreetMap contributors，ODbL 1.0） | 历史政区治所点位库的县点未收顺天府大兴、宛平两县，`mingqing-jingshi`（京师）一处改取该关系的中心点，由 Nominatim 检索「北京市东城区」得到（39.9269012, 116.4100395），即明清北京内城所在。 | https://www.openstreetmap.org/relation/288600 |
 
 坐标一律为 WGS84，点写作 `[纬度, 经度]`，面与线写作点数组。
 
@@ -52,7 +51,7 @@
 ## 四、核对方式
 
 - 引文逐字核对：抓取上表各页的维基文库原文，去掉标点、模板与内链后做子串匹配，宋代 21 条、明清 45 条引文全部命中。
-- 坐标核对：凡取 CHGIS 的要素，均回到 1700 年县点核对县名、系统号与经纬度，并核对同名异地的县（如兴宁、长乐、龙门、海丰、西宁）不误取。
+- 坐标核对：凡取历史政区治所点位库的要素，均回到 1700 年县点核对县名、系统号与经纬度，并核对同名异地的县（如兴宁、长乐、龙门、海丰、西宁）不误取。
 - 结构与数量：`python analysis/validate_historical_ext_b.py` 通过，结果为宋代要素 20 条（县级或更精确 8 条）、词例 62 条；明清要素 30 条（县级或更精确 24 条）、词例 168 条。
 
 ## 五、查检后未采用的来源方向

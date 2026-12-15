@@ -28,7 +28,7 @@ class LinkTests(unittest.TestCase):
     # ------------------------------------------------------------------ 范围
     def test_scope_is_every_literary_region(self):
         regions = [record["id"] for record in links.region_records(self.atlas)]
-        self.assertEqual(len(regions), 158)
+        self.assertEqual(len(regions), 173)
         self.assertEqual(list(self.records), regions)
         for record_id, item in self.records.items():
             self.assertEqual(item["kind"], "region")
@@ -62,7 +62,7 @@ class LinkTests(unittest.TestCase):
 
         song_wu = self.records["song-wu"]
         self.assertEqual((song_wu["level"], song_wu["modern"]), ("A", "吴语"))
-        self.assertAlmostEqual(song_wu["share"], 0.89, places=2)
+        self.assertAlmostEqual(song_wu["share"], 0.849, places=2)
 
         zhaowei = self.records["han-zhaowei"]
         self.assertEqual((zhaowei["level"], zhaowei["show"], zhaowei["today"], zhaowei["label"]),

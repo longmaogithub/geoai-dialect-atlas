@@ -1,0 +1,2562 @@
+{
+  "ming-nanzhi": [
+    {
+      "name": "应天府",
+      "level": "府",
+      "year": 1500,
+      "slice": "历史政区边界图层 Y1500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "ming-shandong": [
+    {
+      "name": "济南府",
+      "level": "府",
+      "year": 1500,
+      "slice": "历史政区边界图层 Y1500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "兖州府",
+      "level": "府",
+      "year": 1500,
+      "slice": "历史政区边界图层 Y1500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "东昌府",
+      "level": "府",
+      "year": 1500,
+      "slice": "历史政区边界图层 Y1500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "青州府",
+      "level": "府",
+      "year": 1500,
+      "slice": "历史政区边界图层 Y1500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "登州府",
+      "level": "府",
+      "year": 1500,
+      "slice": "历史政区边界图层 Y1500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "莱州府",
+      "level": "府",
+      "year": 1500,
+      "slice": "历史政区边界图层 Y1500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "ming-zhejiang": [
+    {
+      "name": "杭州府",
+      "level": "府",
+      "year": 1500,
+      "slice": "历史政区边界图层 Y1500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "mingqing-wu": [
+    {
+      "name": "苏州府",
+      "level": "府",
+      "year": 1500,
+      "slice": "历史政区边界图层 Y1500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "松江府",
+      "level": "府",
+      "year": 1500,
+      "slice": "历史政区边界图层 Y1500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "常州府",
+      "level": "府",
+      "year": 1500,
+      "slice": "历史政区边界图层 Y1500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "嘉兴府",
+      "level": "府",
+      "year": 1500,
+      "slice": "历史政区边界图层 Y1500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "湖州府",
+      "level": "府",
+      "year": 1500,
+      "slice": "历史政区边界图层 Y1500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-zhili": [
+    {
+      "name": "顺天府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-jiangsu": [
+    {
+      "name": "苏州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "松江府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "太仓州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-henan": [
+    {
+      "name": "开封府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "河南府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "归德府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "陈州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "许州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "南阳府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "汝宁府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "怀庆府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "卫辉府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "彰德府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "光州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "陕州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "汝州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-hunan": [
+    {
+      "name": "长沙府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "宝庆府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "岳州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "常德府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "辰州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "沅州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "衡州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "永州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "永顺府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "郴州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "澧州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "靖州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "桂阳州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-guangzhou": [
+    {
+      "name": "广州府",
+      "level": "府",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "整区改用 1911 县级底图聚合（县界据 1911 年图层，仅作拆分代理）（命中 14 个县级单元）"
+    },
+    {
+      "name": "花县",
+      "level": "县",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "自所属府减去（命中 1 个县级单元）"
+    },
+    {
+      "name": "龙门县",
+      "level": "县",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "自所属府减去（命中 1 个县级单元）"
+    },
+    {
+      "name": "清远县",
+      "level": "县",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "自所属府减去（命中 1 个县级单元）"
+    },
+    {
+      "name": "新安县",
+      "level": "县",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "自所属府减去（命中 1 个县级单元）"
+    }
+  ],
+  "qing-chaozhou": [
+    {
+      "name": "潮州府",
+      "level": "府",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "整区改用 1911 县级底图聚合（县界据 1911 年图层，仅作拆分代理）（命中 9 个县级单元）"
+    },
+    {
+      "name": "大埔县",
+      "level": "县",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "自所属府减去（命中 1 个县级单元）"
+    },
+    {
+      "name": "丰顺县",
+      "level": "县",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "自所属府减去（命中 1 个县级单元）"
+    },
+    {
+      "name": "海丰县",
+      "level": "县",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "自他府补入（命中 1 个县级单元）"
+    }
+  ],
+  "qing-shanxi": [
+    {
+      "name": "太原府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "汾州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "潞安府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "泽州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "平阳府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "蒲州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "大同府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "朔平府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "宁武府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "霍州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "代州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "平定州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "忻州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "沁州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 2 个县级单元）"
+    },
+    {
+      "name": "隰州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "保德州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "解州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "绛州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "辽州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-shaanxi": [
+    {
+      "name": "西安府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "同州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "凤翔府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "汉中府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "兴安府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "延安府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "榆林府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "乾州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "商州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "邠州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "鄜州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "绥德州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-anhui": [
+    {
+      "name": "安庆府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "庐州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "凤阳府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "颍州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "徽州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "宁国府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "池州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "太平府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "广德州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "滁州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "和州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "六安州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "泗州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-zhejiang": [
+    {
+      "name": "嘉兴府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "湖州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-jiangxi": [
+    {
+      "name": "南昌府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "饶州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "广信府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "南康府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "九江府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "建昌府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "抚州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "临江府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "瑞州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "袁州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "吉安府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "赣州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "南安府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "宁都州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-hubei": [
+    {
+      "name": "武昌府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "汉阳府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "黄州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "安陆府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "德安府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "荆州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "襄阳府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "郧阳府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "宜昌府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "施南府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "荆门州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-sichuan": [
+    {
+      "name": "成都府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-guangxi": [
+    {
+      "name": "桂林府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "柳州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "庆远府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "平乐府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-guizhou": [
+    {
+      "name": "贵阳府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "安顺府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "都匀府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "镇远府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "思南府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "思州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "铜仁府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "遵义府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "石阡府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "黎平府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "大定府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "兴义府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "平越州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "松桃厅",
+      "level": "厅",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-kehua": [
+    {
+      "name": "南雄州",
+      "level": "州",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "整区改用 1911 县级底图聚合（县界据 1911 年图层，仅作拆分代理）（命中 2 个县级单元）"
+    },
+    {
+      "name": "韶州府",
+      "level": "府",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "整区改用 1911 县级底图聚合（县界据 1911 年图层，仅作拆分代理）（命中 6 个县级单元）"
+    },
+    {
+      "name": "连州",
+      "level": "州",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "整区改用 1911 县级底图聚合（县界据 1911 年图层，仅作拆分代理）（命中 2 个县级单元）"
+    },
+    {
+      "name": "惠州府",
+      "level": "府",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "整区改用 1911 县级底图聚合（县界据 1911 年图层，仅作拆分代理）（命中 10 个县级单元）"
+    },
+    {
+      "name": "嘉应州",
+      "level": "州",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "整区改用 1911 县级底图聚合（县界据 1911 年图层，仅作拆分代理）（命中 5 个县级单元）"
+    },
+    {
+      "name": "海丰县",
+      "level": "县",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "自所属府减去（命中 1 个县级单元）"
+    },
+    {
+      "name": "花县",
+      "level": "县",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "自他府补入（命中 1 个县级单元）"
+    },
+    {
+      "name": "龙门县",
+      "level": "县",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "自他府补入（命中 1 个县级单元）"
+    },
+    {
+      "name": "清远县",
+      "level": "县",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "自他府补入（命中 1 个县级单元）"
+    },
+    {
+      "name": "大埔县",
+      "level": "县",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "自他府补入（命中 1 个县级单元）"
+    },
+    {
+      "name": "丰顺县",
+      "level": "县",
+      "year": 1911,
+      "slice": "历史政区边界图层 1911 县级切片",
+      "note": "自他府补入（命中 1 个县级单元）"
+    }
+  ],
+  "qing-ningshao": [
+    {
+      "name": "绍兴府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "宁波府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-hangzhou": [
+    {
+      "name": "杭州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-xinan": [
+    {
+      "name": "徽州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-fujian": [
+    {
+      "name": "福州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "建宁府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "泉州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "漳州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "延平府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "汀州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "兴化府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "邵武府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "福宁府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "永春州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "龙岩州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-tianjin": [
+    {
+      "name": "天津府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "qing-guangxi-yue": [
+    {
+      "name": "梧州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "浔州府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "南宁府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "太平府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "镇安府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "泗城府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "思恩府",
+      "level": "府",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "郁林州",
+      "level": "州",
+      "year": 1820,
+      "slice": "历史政区边界图层 Y1820 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "han-yuanxiangzhinan": [
+    {
+      "name": "武陵郡",
+      "level": "郡",
+      "year": -100,
+      "slice": "历史政区边界图层 Y-0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）；面层伸入黔东，现代县含贵州省 21 个、重庆市 1 个，未剔除（裁定 9）"
+    },
+    {
+      "name": "长沙国",
+      "level": "侯国",
+      "year": -100,
+      "slice": "历史政区边界图层 Y-0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "零陵郡",
+      "level": "郡",
+      "year": -100,
+      "slice": "历史政区边界图层 Y-0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）；面层伸入黔东，现代县含贵州省 21 个、重庆市 1 个，未剔除（裁定 9）"
+    },
+    {
+      "name": "牂柯郡",
+      "level": "郡",
+      "year": -100,
+      "slice": "历史政区边界图层 Y-0100 府州切片",
+      "note": "面层缺 牂柯郡，未计入：该年府州面层切片无此要素（仅点层），且牂柯郡是否属「沅湘之南」学界无定说，按裁定收窄为武陵郡、长沙国、零陵郡三郡"
+    }
+  ],
+  "han-dongnandanyangkuaiji": [
+    {
+      "name": "丹阳郡",
+      "level": "郡",
+      "year": -100,
+      "slice": "历史政区边界图层 Y-0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "会稽郡",
+      "level": "郡",
+      "year": -100,
+      "slice": "历史政区边界图层 Y-0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）；会稽郡面层含福建，未剔除（裁定 7）；与 donghan-yang-wu 同形（裁定 8：西汉会稽郡与东汉 100 年会稽郡是同一要素，两条落地区完全一致）"
+    }
+  ],
+  "han-xutusiqi": [
+    {
+      "name": "东海郡",
+      "level": "郡",
+      "year": -100,
+      "slice": "历史政区边界图层 Y-0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "临淮郡",
+      "level": "郡",
+      "year": -100,
+      "slice": "历史政区边界图层 Y-0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "泗水国",
+      "level": "侯国",
+      "year": -100,
+      "slice": "历史政区边界图层 Y-0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "楚国",
+      "level": "侯国",
+      "year": -100,
+      "slice": "历史政区边界图层 Y-0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "下邳县",
+      "level": "县",
+      "year": -100,
+      "slice": "历史政区边界图层 Y-0100 府州切片",
+      "note": "下邳县 由 临淮郡 覆盖（改名／重出）：郭注「今下邳也」把「邳圻」定点到下邳县，西汉下邳县属临淮郡且为郡治，该年府州面层切片无县级要素，不额外加几何"
+    }
+  ],
+  "donghan-jing-jiangxiang": [
+    {
+      "name": "武陵郡",
+      "level": "郡",
+      "year": 100,
+      "slice": "历史政区边界图层 Y0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "长沙郡",
+      "level": "郡",
+      "year": 100,
+      "slice": "历史政区边界图层 Y0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "零陵郡",
+      "level": "郡",
+      "year": 100,
+      "slice": "历史政区边界图层 Y0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "桂阳郡",
+      "level": "郡",
+      "year": 100,
+      "slice": "历史政区边界图层 Y0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）；桂阳郡面层含粤北，现代县含广东省 15 个，未剔除（裁定 9）"
+    }
+  ],
+  "donghan-yang-wu": [
+    {
+      "name": "丹阳郡",
+      "level": "郡",
+      "year": 100,
+      "slice": "历史政区边界图层 Y0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "会稽郡",
+      "level": "郡",
+      "year": 100,
+      "slice": "历史政区边界图层 Y0100 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）；会稽郡面层含福建，未剔除（裁定 7）；与 han-dongnandanyangkuaiji 同形（裁定 8：西汉会稽郡与东汉 100 年会稽郡是同一要素，两条落地区完全一致）"
+    },
+    {
+      "name": "吴郡",
+      "level": "郡",
+      "year": 100,
+      "slice": "历史政区边界图层 Y0100 府州切片",
+      "note": "面层缺 吴郡，未计入：吴郡在 100 年尚未分置（东汉永建三年 128 年分置），该年府州面层切片无此要素，按裁定删去"
+    },
+    {
+      "name": "吴县",
+      "level": "县",
+      "year": 100,
+      "slice": "历史政区边界图层 Y0100 府州切片",
+      "note": "面层缺 吴县，未计入：县级单元只有点层，且 100 年该地仍属会稽郡（会稽郡治所与吴县同点），按裁定随吴郡一并删去"
+    }
+  ],
+  "weijin-changsha-jun": [
+    {
+      "name": "长沙郡",
+      "level": "郡",
+      "year": 250,
+      "slice": "历史政区边界图层 Y0250 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "nanbei-jinling": [
+    {
+      "name": "丹阳尹",
+      "level": "尹",
+      "year": 500,
+      "slice": "历史政区边界图层 Y0500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "nanbei-jiangzhou": [
+    {
+      "name": "豫章郡",
+      "level": "郡",
+      "year": 500,
+      "slice": "历史政区边界图层 Y0500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "nanbei-lingling-jun": [
+    {
+      "name": "零陵郡",
+      "level": "郡",
+      "year": 500,
+      "slice": "历史政区边界图层 Y0500 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "suitang-jiangnan": [
+    {
+      "name": "润州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "常州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "苏州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "湖州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "杭州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "越州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "台州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "婺州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "衢州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "睦州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "歙州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "宣州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "括州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "温州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "池州",
+      "level": "州",
+      "year": 700,
+      "slice": "历史政区边界图层 Y0700 府州切片",
+      "note": "面层缺 池州，未计入（《旧唐书》卷四十：池州武德七年置、贞观元年废入宣州、永泰元年割宣州秋浦、青阳、至德三县复置，故 700 年无此州、其地属宣州）"
+    }
+  ],
+  "beisong-jiangnan": [
+    {
+      "name": "江宁府",
+      "level": "府",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "宣州",
+      "level": "州",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "歙州",
+      "level": "州",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按治所点落面（距面 0.0000°）匹配；《宋史》作「徽州」，该年切片登记名为「歙州」；《宋史》作徽州，旧名歙州；切片登记名为「歙州」（命中 1 个县级单元）"
+    },
+    {
+      "name": "江州",
+      "level": "州",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "池州",
+      "level": "州",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "饶州",
+      "level": "州",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "信州",
+      "level": "州",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "太平州",
+      "level": "州",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "南康军",
+      "level": "军",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "广德军",
+      "level": "军",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "洪州",
+      "level": "州",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "虔州",
+      "level": "州",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "吉州",
+      "level": "州",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "袁州",
+      "level": "州",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "抚州",
+      "level": "州",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "筠州",
+      "level": "州",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "兴国军",
+      "level": "军",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "南安军",
+      "level": "军",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "临江军",
+      "level": "军",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "建昌军",
+      "level": "军",
+      "year": 1050,
+      "slice": "历史政区边界图层 Y1050 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "nansong-guangdong": [
+    {
+      "name": "肇庆府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "德庆府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《宋史》南渡后作德庆府，旧名康州（命中 1 个县级单元）"
+    },
+    {
+      "name": "英德府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《宋史》南渡后作英德府，旧名英州（命中 1 个县级单元）"
+    },
+    {
+      "name": "广州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "韶州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "循州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "潮州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "连州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "封州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "新州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "南恩州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "梅州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "南雄州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《宋史》南渡后作「雄」，即南雄州；须与河北路雄州区分（命中 1 个县级单元）"
+    },
+    {
+      "name": "惠州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "nansong-jinghu": [
+    {
+      "name": "江陵府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "常德府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《宋史》南渡后作常德府，旧名鼎州（命中 1 个县级单元）"
+    },
+    {
+      "name": "德安府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "鄂州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "岳州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "归州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "峡州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "复州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "澧州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "辰州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "沅州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "靖州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "汉阳军",
+      "level": "军",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "荆门军",
+      "level": "军",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "潭州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "衡州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "道州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "永州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "邵州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "郴州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "武冈军",
+      "level": "军",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "桂阳军",
+      "level": "军",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；绍兴三年升桂阳监为军（命中 1 个县级单元）"
+    },
+    {
+      "name": "茶陵军",
+      "level": "军",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "茶陵军 由 衡州 覆盖（改名／重出），未额外加几何（落面核验点：现代县「茶陵县」质心）；绍兴九年升衡州茶陵县为军；该年切片三层均无此单元，须走现代县代理"
+    },
+    {
+      "name": "寿昌军",
+      "level": "军",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "面层缺 寿昌军，未计入；嘉定十五年升鄂州武昌县为军；该年切片三层均无此单元，须走现代县代理"
+    },
+    {
+      "name": "全州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "面层缺 全州，未计入"
+    }
+  ],
+  "song-jiangnan": [
+    {
+      "name": "建康府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；建炎三年改江宁府为建康府（命中 1 个县级单元）"
+    },
+    {
+      "name": "宁国府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《宋史》南渡后作宁国府，旧名宣州（命中 1 个县级单元）"
+    },
+    {
+      "name": "徽州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "池州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "饶州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "信州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "太平州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "南康军",
+      "level": "军",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "广德军",
+      "level": "军",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "song-min": [
+    {
+      "name": "福州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "建宁府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；南渡后升建州为府，切片登记建宁府（命中 1 个县级单元）"
+    },
+    {
+      "name": "泉州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "南剑州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "漳州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "汀州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "邵武军",
+      "level": "军",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "兴化军",
+      "level": "军",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "song-wu": [
+    {
+      "name": "临安府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《宋史》作临安府，旧名杭州（命中 1 个县级单元）"
+    },
+    {
+      "name": "平江府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "镇江府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《宋史》作镇江府，旧名润州（命中 1 个县级单元）"
+    },
+    {
+      "name": "嘉兴府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《宋史》作嘉兴府，旧名秀州（命中 1 个县级单元）"
+    },
+    {
+      "name": "湖州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按治所点落面（距面 0.0000°）匹配；《宋史》作「安吉州」，该年切片登记名为「湖州」；《宋史》作安吉州，旧名湖州；切片登记名为「湖州」（命中 1 个县级单元）"
+    },
+    {
+      "name": "常州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "严州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《宋史》作严州，旧名睦州（命中 1 个县级单元）"
+    },
+    {
+      "name": "江阴军",
+      "level": "军",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "绍兴府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《宋史》作绍兴府，旧名越州（命中 1 个县级单元）"
+    },
+    {
+      "name": "庆元府",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《宋史》作庆元府，旧名明州（命中 1 个县级单元）"
+    },
+    {
+      "name": "温州",
+      "level": "府",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按治所点落面（距面 0.0000°）匹配；《宋史》作「瑞安府」，该年切片登记名为「温州」；宋史卷八十八原文作「里安」，据瑞安府本温州改；切片登记名为「温州」（命中 1 个县级单元）"
+    },
+    {
+      "name": "婺州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "台州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "衢州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    },
+    {
+      "name": "处州",
+      "level": "州",
+      "year": 1200,
+      "slice": "历史政区边界图层 Y1200 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配（命中 1 个县级单元）"
+    }
+  ],
+  "yuan-yunnan-bairen": [
+    {
+      "name": "中庆路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《元史》卷六十一云南诸路行中书省首路，李京「中慶」（命中 1 个县级单元）"
+    },
+    {
+      "name": "威楚路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《元史》作「威楚开南等路」，李京作「楚威」（命中 1 个县级单元）"
+    },
+    {
+      "name": "大理路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；面层缺永昌府，其境已在大理路面层内（《元史》大理路军民总管府领府二：永昌府、腾冲府），未另加几何（命中 1 个县级单元）"
+    }
+  ],
+  "yuan-yunnan-moxie": [
+    {
+      "name": "丽江路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《元史》卷六十一丽江路军民宣抚司「昔麼蠻、些蠻居之」，领府一、州七（命中 1 个县级单元）"
+    }
+  ],
+  "yuan-yunnan-jinchi": [
+    {
+      "name": "平缅路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《元史》卷六十一金齿等处宣抚司六路之一（命中 1 个县级单元）"
+    },
+    {
+      "name": "麓川路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；金齿等处宣抚司六路之一（命中 1 个县级单元）"
+    },
+    {
+      "name": "柔远路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；金齿等处宣抚司六路之一（命中 1 个县级单元）"
+    },
+    {
+      "name": "茫施路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；金齿等处宣抚司六路之一（命中 1 个县级单元）"
+    },
+    {
+      "name": "镇康路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；金齿等处宣抚司六路之一（命中 1 个县级单元）"
+    },
+    {
+      "name": "镇西路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；金齿等处宣抚司六路之一（命中 1 个县级单元）"
+    }
+  ],
+  "yuan-minhai": [
+    {
+      "name": "福州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；福建道宣慰使司八路之一（命中 1 个县级单元）"
+    },
+    {
+      "name": "建宁路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；福建道宣慰使司八路之一（命中 1 个县级单元）"
+    },
+    {
+      "name": "泉州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；福建道宣慰使司八路之一（命中 1 个县级单元）"
+    },
+    {
+      "name": "兴化路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；福建道宣慰使司八路之一（命中 1 个县级单元）"
+    },
+    {
+      "name": "邵武路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；福建道宣慰使司八路之一（命中 1 个县级单元）"
+    },
+    {
+      "name": "南剑路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《元史》作延平路，切片登记为南剑路（命中 1 个县级单元）"
+    },
+    {
+      "name": "汀州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；福建道宣慰使司八路之一（命中 1 个县级单元）"
+    },
+    {
+      "name": "漳州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；福建道宣慰使司八路之一（命中 1 个县级单元）"
+    }
+  ],
+  "yuan-wuren": [
+    {
+      "name": "平江路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；虞集「吳人」，太湖流域核心（命中 1 个县级单元）"
+    },
+    {
+      "name": "嘉兴路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；太湖流域南缘（命中 1 个县级单元）"
+    },
+    {
+      "name": "湖州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；太湖流域西缘（命中 1 个县级单元）"
+    },
+    {
+      "name": "杭州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；钱塘江下游（命中 1 个县级单元）"
+    }
+  ],
+  "yuan-jiangzhe": [
+    {
+      "name": "杭州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（江南浙西道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "湖州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（江南浙西道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "嘉兴路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（江南浙西道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "平江路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（江南浙西道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "常州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（江南浙西道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "镇江路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（江南浙西道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "建德路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（江南浙西道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "庆元路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（浙东道宣慰司都元帅府）（命中 1 个县级单元）"
+    },
+    {
+      "name": "衢州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（浙东道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "婺州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（浙东道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "绍兴路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（浙东道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "温州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（浙东道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "台州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（浙东道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "处州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（浙东道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "宁国路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（江东建康道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "徽州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（江东建康道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "饶州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（江东建康道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "建康路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《元史》作集庆路，切片登记为建康路（命中 1 个县级单元）"
+    },
+    {
+      "name": "太平路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（江东建康道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "池州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（江东建康道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "信州路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（江东建康道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "广德路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；江浙行省（江东建康道）（命中 1 个县级单元）"
+    },
+    {
+      "name": "铅山州",
+      "level": "州",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《元史》直隶行省（命中 1 个县级单元）"
+    },
+    {
+      "name": "江阴路",
+      "level": "路",
+      "year": 1290,
+      "slice": "历史政区边界图层 Y1290 府州切片",
+      "note": "提案 historicalUnits，按 NAME_CH 匹配；《元史》作江阴州，切片登记为江阴路（命中 1 个县级单元）"
+    }
+  ]
+}

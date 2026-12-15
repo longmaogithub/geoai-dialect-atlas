@@ -118,7 +118,11 @@ def period_button(page, record_id):
 
 
 def pick_cases(data):
-    """每个时期挑一条能定位、有原称和来源链接的资料，用来核对气泡内容。"""
+    """每个大时期挑一条能定位、有原称和来源链接的资料，用来核对气泡内容。
+
+    返回 ``(时期 id, 记录 id, 原称, 来源名, 精度)``：精度随记录带出来，是因为气泡里
+    「精度」一行并非每条记录都写（见 map.js 的 isProxyRecord）。
+    """
     cases = []
     for era in data["eras"]:
         if not era.get("records"):
@@ -126,7 +130,8 @@ def pick_cases(data):
         record = next(item for item in era["records"]
                       if item.get("coordinates") and item.get("kind") in {"region", "site"}
                       and item.get("original") and item.get("sources"))
-        cases.append((era["id"], record["id"], record["original"], data["sources"][record["sources"][0]][0]))
+        cases.append((era["id"], record["id"], record["original"], data["sources"][record["sources"][0]][0],
+                      record["precision"]))
     return cases
 
 
@@ -220,12 +225,15 @@ def exercise(browser, base, width):
     assert Polygon([(lng, lat) for lat, lng in hit["coordinates"]]).contains(Point(click_lng, click_lat)), hit["id"]
     assert data["sources"][hit["sources"][0]][0] in opened.first.inner_text()
     assert not page.locator(".search-pin").count()
-    for _, key, original, source in CASES:
+    for _, key, original, source, precision in CASES:
         period_button(page, key).click()
         click_legend_item(page, key)
         card = page.locator(f'.history-card[data-history="{key}"]')
         card.wait_for()
-        assert all(term in card.inner_text() for term in [original, source, "原称", "精度", "释地", "现代地名"])
+        # 范围按当时政区示意的记录，气泡不写「精度」行、改写「范围」行（见 map.js 的 isProxyRecord）。
+        extent_term = "范围" if precision == "政区代理示意" else "精度"
+        assert all(term in card.inner_text()
+                   for term in [original, source, "原称", extent_term, "释地", "现代地名"])
         assert card.locator('a[href^="https://"]').count() > 0
         page.wait_for_timeout(320)
         rect = page.locator(".leaflet-popup").bounding_box()

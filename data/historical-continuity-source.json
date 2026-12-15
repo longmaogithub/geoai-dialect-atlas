@@ -1,0 +1,3046 @@
+{
+  "version": 1,
+  "note": "跨时期方言承袭关系的人工判定结果：等级、kind、note 与重叠百分比都是人工判定，生成器 analysis/build_historical_continuity.py 只重算重叠、校验并筛选上屏边，不改等级。口径与拍板规则见 docs/historical-continuity.md。",
+  "decisions": [
+    "上屏",
+    "不上屏：同名异实",
+    "不上屏：族称",
+    "不上屏：政区沿革",
+    "不上屏：仅几何"
+  ],
+  "pairs": [
+    {
+      "from": "han-wuyang",
+      "to": "donghan-yang-wu",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 87.06,
+      "overlapToPct": 20.78,
+      "evidence": [
+        "名称：核心词相同（「吴扬方言」→「吴音」）",
+        "文献：《汉书·地理志》吴地条与《说文》六次「吴人」",
+        "几何：后 20.78% / 前 87.06%（高，几何独立）"
+      ],
+      "note": "《方言》吴扬与《说文》吴人同指江东；东汉条含闽故重叠不对称",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-yang-wu",
+      "to": "weijin-jiangdong",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 37.67,
+      "overlapToPct": 70.29,
+      "evidence": [
+        "名称：核心词相同（「吴音」→「江东音」）",
+        "文献：郭璞《方言注》「今江東音」",
+        "几何：后 70.29% / 前 37.67%（高，几何独立）"
+      ],
+      "note": "郭璞注《方言》改称「今江东」，与《说文》吴人一脉",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-yang-wu",
+      "to": "weijin-gujin-yangzhou",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 53.23,
+      "overlapToPct": 54.62,
+      "evidence": [
+        "名称：核心词相同（「吴音」→「吴扬方言」）",
+        "文献：崔豹《古今注》引《方言》「吳揚之間」",
+        "几何：后 54.62% / 前 53.23%（高，几何独立）"
+      ],
+      "note": "《说文》吴人与《方言》「吴扬之间」同指扬州江南",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-gujin-yangzhou",
+      "to": "song-wu",
+      "kind": "分立",
+      "grade": "B",
+      "overlapFromPct": 31.09,
+      "overlapToPct": 69.05,
+      "evidence": [
+        "名称：核心词相同（「吴扬方言」→「吴音」）",
+        "文献：陆游《老学庵笔记》卷二「今吳人正謂之落蘇」",
+        "几何：后 69.05% / 前 31.09%（高，几何独立）"
+      ],
+      "note": "西晋扬州析出吴郡；核心词「吴」一致",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-jiangdong",
+      "to": "song-hang",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 1.83,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（「江东音」→「吴语」）",
+        "文献：《老学庵笔记》追述五代钱塘一带吴语",
+        "几何：后 100.0% / 前 1.83%（高，几何独立）"
+      ],
+      "note": "钱塘一带城邑旁证，是江东音线的局部样本",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "song-hang",
+      "to": "song-wu",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 99.87,
+      "overlapToPct": 2.23,
+      "evidence": [
+        "名称：不同（「吴语」→「吴音」）",
+        "文献：陆游《老学庵笔记》",
+        "几何：后 2.23% / 前 99.87%（高，几何独立）"
+      ],
+      "note": "陆游吴语旁证与「吴地」条同属一线，范围由点及面",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-jiangdong",
+      "to": "beisong-liangzhe",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 41.65,
+      "overlapToPct": 50.2,
+      "evidence": [
+        "名称：不同（「江东音」→「吴音」）",
+        "文献：沈括《补笔谈》「皆吳音也」",
+        "几何：后 50.2% / 前 41.65%（高，几何独立）"
+      ],
+      "note": "郭璞「江东音」与沈括「皆吴音」同指长江下游南岸",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-yang-wu",
+      "to": "beisong-liangzhe",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 43.66,
+      "overlapToPct": 98.2,
+      "evidence": [
+        "名称：同名「吴音」",
+        "文献：沈括《补笔谈》两浙路「皆吳音也」",
+        "几何：后 98.2% / 前 43.66%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "《说文》吴人到沈括两浙「皆吴音」，区域相承",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-liangzhe",
+      "to": "song-wu",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 98.2,
+      "overlapToPct": 99.53,
+      "evidence": [
+        "名称：同名「吴音」",
+        "文献：沈括《补笔谈》与陆游《老学庵笔记》",
+        "几何：后 99.53% / 前 98.2%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "同名「吴音」；沈括两浙与陆游吴地同指太湖流域；几何系政区沿革",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "song-wu",
+      "to": "yuan-jiangzhe",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 100.0,
+      "overlapToPct": 63.46,
+      "evidence": [
+        "名称：不同（「吴音」→ 元江浙行省方言名待考）",
+        "文献：元代文献无江浙行省方言记载；熊忠《古今韵会举要》凡例「吴音」原文本轮未核，不作依据",
+        "几何：后 63.46% / 前 100.0%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "两浙路并入江浙行省系政区沿革；吴音标签已移至元「吴」条",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "song-zhe",
+      "to": "yuan-jiangzhe",
+      "kind": "合并",
+      "grade": "C",
+      "overlapFromPct": 92.05,
+      "overlapToPct": 60.23,
+      "evidence": [
+        "名称：两端方言名均置空（南宋「浙人」是人群称、元江浙行省方言名待考）",
+        "文献：庄绰《鸡肋编》卷下「浙人呼爲『貼身』」；元代无江浙行省方言记载",
+        "几何：后 60.23% / 前 92.05%（高，几何独立）"
+      ],
+      "note": "两端方言名均置空；浙人范围并入江浙行省，仅余几何",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "song-zhe",
+      "to": "ming-zhejiang",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 5.71,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（南宋「浙人」人群称、方言名置空 →「杭音」）",
+        "文献：郎瑛《七修类稿》卷二十六「杭音」条",
+        "几何：后 100.0% / 前 5.71%（高，几何独立）"
+      ],
+      "note": "南宋「浙人」为人群称、方言名置空；明端杭音，仅余几何",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "yuan-jiangzhe",
+      "to": "ming-zhejiang",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 3.74,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（元江浙行省方言名待考 →「杭音」）",
+        "文献：郎瑛《七修类稿》卷二十六「杭音」条",
+        "几何：后 100.0% / 前 3.74%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "江浙行省缩为杭州府系政区沿革；元端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-zhejiang",
+      "to": "qing-zhejiang",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 0.19,
+      "overlapToPct": 0.15,
+      "evidence": [
+        "名称：不同（「杭音」→「吴音」）",
+        "文献：李渔《闲情偶寄》「吳有吳音，越有越語」",
+        "几何：后 0.15% / 前 0.19%（低，几何独立）"
+      ],
+      "note": "明杭州府与清嘉湖无交集；原越语标签另立宁绍",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "nanbei-jinling",
+      "to": "ming-nanzhi",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 97.61,
+      "overlapToPct": 73.01,
+      "evidence": [
+        "名称：不同（「金陵音」→「南都方言」）",
+        "文献：颜之推《音辞》「金陵」；顾起元《客座赘语》卷一「南都方言」",
+        "几何：后 73.01% / 前 97.61%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "金陵与南都同指南京城，颜之推、顾起元各记一音",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "song-jiangnan",
+      "to": "mingqing-wu",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 0.04,
+      "overlapToPct": 0.11,
+      "evidence": [
+        "名称：核心词相同（「吴音（江东）」→「吴人土音」）",
+        "文献：顾起元《客座赘语》卷一以「吳人」标方音差别",
+        "几何：后 0.11% / 前 0.04%（低，几何独立）"
+      ],
+      "note": "重划后江南东路不含苏松嘉湖，重叠仅 0.11%，仅余几何",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "donghan-yang-wu",
+      "to": "nanbei-jinling",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 2.48,
+      "overlapToPct": 99.93,
+      "evidence": [
+        "名称：不同（「吴音」→「金陵音」）",
+        "文献：颜之推《音辞》「金陵」",
+        "几何：后 99.93% / 前 2.48%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "东汉吴会到南朝丹阳尹系政区沿革，方言标签不同",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "weijin-gujin-yangzhou",
+      "to": "nanbei-jinling",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 2.54,
+      "overlapToPct": 99.6,
+      "evidence": [
+        "名称：不同（「吴扬方言」→「金陵音」）",
+        "文献：颜之推《音辞》「金陵」",
+        "几何：后 99.6% / 前 2.54%（高，几何独立）"
+      ],
+      "note": "西晋扬州到南朝丹阳尹系政区沿革，标签由吴扬转金陵",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "song-jiangnan",
+      "to": "ming-nanzhi",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 8.68,
+      "overlapToPct": 71.44,
+      "evidence": [
+        "名称：不同（「吴音（江东）」→「南都方言」）",
+        "文献：顾起元《客座赘语》卷一「南都方言」",
+        "几何：后 71.44% / 前 8.68%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "江南东路含建康府，与明应天府系政区沿革；标签不同",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-nanzhi",
+      "to": "qing-jiangsu",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 0.0,
+      "overlapToPct": 0.0,
+      "evidence": [
+        "名称：不同（「南都方言」→「吴音」）",
+        "文献：《清稗类钞》松江土音「大率均為吳音」",
+        "几何：后 0.0% / 前 0.0%（低，几何独立）"
+      ],
+      "note": "应天府与苏松太仓已无交集；南京话非吴音，标签不承",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "ming-nanzhi",
+      "to": "qing-anhui",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 2.46,
+      "overlapToPct": 0.17,
+      "evidence": [
+        "名称：不同（「南都方言」→「安徽土音」）",
+        "文献：《清稗类钞》安徽土音",
+        "几何：后 0.17% / 前 2.46%（低，几何独立）"
+      ],
+      "note": "应天府不在安徽省域内；南都方言与安徽土音不同源",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "han-sanfu",
+      "to": "donghan-sanfu",
+      "kind": "延续",
+      "grade": "A",
+      "overlapFromPct": 95.82,
+      "overlapToPct": 38.09,
+      "evidence": [
+        "名称：核心词相同（「关西方言（三辅）」→「关西方言」）",
+        "文献：《方言》卷十二「三輔謂之淤」；《说文》四次「關西」",
+        "几何：后 38.09% / 前 95.82%（高，几何独立）"
+      ],
+      "note": "同名「关西方言」；《方言》三辅与《说文》关西同指",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "han-qinjin",
+      "to": "weijin-guanzhong",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 38.88,
+      "overlapToPct": 43.65,
+      "evidence": [
+        "名称：核心词相同（「秦晋语」→「秦语」）",
+        "文献：《方言》卷一「此秦語也」；颜之推「關中」",
+        "几何：后 43.65% / 前 38.88%（中，几何独立）"
+      ],
+      "note": "《方言》「秦晋语」到「此秦语也」，核心词秦一致",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-sanfu",
+      "to": "weijin-guanzhong",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 47.48,
+      "overlapToPct": 67.33,
+      "evidence": [
+        "名称：核心词相同（「关西方言」→「秦语」）",
+        "文献：《说文》「關西」；颜之推《音辞》「關中」",
+        "几何：后 67.33% / 前 47.48%（高，几何独立）"
+      ],
+      "note": "《说文》关西到颜之推「关中」，核心词秦一致",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-guanxi",
+      "to": "weijin-guanzhong",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 15.32,
+      "overlapToPct": 62.69,
+      "evidence": [
+        "名称：核心词相同（「关西语」→「秦语」）",
+        "文献：郭璞《方言注》「今關西語」；《方言》卷一「此秦語也」",
+        "几何：后 62.69% / 前 15.32%（高，几何独立）"
+      ],
+      "note": "郭璞「今关西语」到「此秦语也」，范围收缩至关中",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-guanzhong",
+      "to": "weijin-qinlong",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 67.33,
+      "overlapToPct": 15.09,
+      "evidence": [
+        "名称：核心词相同（「秦语」→「秦陇方言」）",
+        "文献：陆法言《切韵序》「秦隴則去聲為入」",
+        "几何：后 15.09% / 前 67.33%（高，几何独立）"
+      ],
+      "note": "共用《切韵序》；关中扩为秦陇",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-guanxi",
+      "to": "weijin-qinlong",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 83.06,
+      "overlapToPct": 76.2,
+      "evidence": [
+        "名称：不同（「关西语」→「秦陇方言」）",
+        "文献：郭璞《方言注》；陆法言《切韵序》",
+        "几何：后 76.2% / 前 83.06%（高，几何独立）"
+      ],
+      "note": "郭璞关西语与《切韵序》秦陇同指渭水至陇右",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "nanbei-liang-qin",
+      "to": "weijin-qinlong",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 28.17,
+      "overlapToPct": 46.06,
+      "evidence": [
+        "名称：同名「秦陇方言」",
+        "文献：《魏书·地形志》；陆法言《切韵序》",
+        "几何：后 46.06% / 前 28.17%（中，几何独立）"
+      ],
+      "note": "同名「秦陇方言」；魏书凉秦与切韵秦陇范围略异",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-qinlong",
+      "to": "beisong-shanxi",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 83.54,
+      "overlapToPct": 58.17,
+      "evidence": [
+        "名称：核心词相同（「秦陇方言」→「秦音」）",
+        "文献：沈括《补笔谈》「此秦人音也」",
+        "几何：后 58.17% / 前 83.54%（高，几何独立）"
+      ],
+      "note": "《切韵序》秦陇到沈括「此秦人音也」",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-shanxi",
+      "to": "song-qin",
+      "kind": "延续",
+      "grade": "A",
+      "overlapFromPct": 18.29,
+      "overlapToPct": 97.91,
+      "evidence": [
+        "名称：同名「秦音」",
+        "文献：沈括《补笔谈》；陆游《老学庵笔记》卷六",
+        "几何：后 97.91% / 前 18.29%（高，几何独立）"
+      ],
+      "note": "同名「秦音」；沈括秦人到陆游「秦人讹青字」",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "song-qin",
+      "to": "yuan-shanxi",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 93.14,
+      "overlapToPct": 16.83,
+      "evidence": [
+        "名称：核心词相同（「秦音」→「秦陇方言」）",
+        "文献：虞集《中原音韵序》「秦、隴」",
+        "几何：后 16.83% / 前 93.14%（高，几何独立）"
+      ],
+      "note": "陆游秦音到虞集「秦、陇」，范围扩至行省",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "yuan-shanxi",
+      "to": "ming-shanxi2",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 99.74,
+      "overlapToPct": 50.61,
+      "evidence": [
+        "名称：不同（「秦陇方言」→ 明陕西布政使司方言名待考）",
+        "文献：虞集《中原音韵序》「秦、隴」；明代陕西方言材料本次未核到",
+        "几何：后 50.61% / 前 99.74%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "陕西行省到陕西布政使司系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-shanxi2",
+      "to": "qing-shaanxi",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 29.3,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（明陕西布政使司方言名待考 → 「秦音」）",
+        "文献：李渔《闲情偶寄》「秦音無東鐘」",
+        "几何：后 100.0% / 前 29.3%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "明端方言名待考，仅余政区沿革；李渔「秦音」为清端标签",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "han-qinjin",
+      "to": "weijin-luji-hedong-guannei",
+      "kind": "延续",
+      "grade": "C",
+      "overlapFromPct": 10.1,
+      "overlapToPct": 4.33,
+      "evidence": [
+        "名称：核心词相同（「秦晋语」→「秦晋方言」）",
+        "文献：陆机《毛诗义疏》",
+        "几何：后 4.33% / 前 10.1%（低，几何独立）"
+      ],
+      "note": "同名核心「秦晋」；但陆机条仅四点凸包，几何不可比",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "han-liangzhou",
+      "to": "donghan-liangzhou",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 47.63,
+      "overlapToPct": 40.99,
+      "evidence": [
+        "名称：不同（「秦陇方言」→「凉州方言」）",
+        "文献：《说文》卷三「涼州」",
+        "几何：后 40.99% / 前 47.63%（中，几何独立）"
+      ],
+      "note": "区域名同为「凉州」；西汉条取河西走廊，东汉条取十郡",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-liangzhou",
+      "to": "nanbei-liang-qin",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 79.72,
+      "overlapToPct": 98.52,
+      "evidence": [
+        "名称：不同（「凉州方言」→「秦陇方言」）",
+        "文献：《说文》卷三「涼州」；陆法言《切韵序》",
+        "几何：后 98.52% / 前 79.72%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "《说文》凉州到《切韵序》秦陇；几何系政区沿革",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-longyou",
+      "to": "nanbei-liang-qin",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 44.81,
+      "overlapToPct": 24.95,
+      "evidence": [
+        "名称：核心词相同（「陇右方言」→「秦陇方言」）",
+        "文献：《魏书·地形志》",
+        "几何：后 24.95% / 前 44.81%（中，几何独立）"
+      ],
+      "note": "陇右为秦陇西半，核心词陇一致",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "nanbei-liang-qin",
+      "to": "yuan-gansu",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 70.95,
+      "overlapToPct": 86.4,
+      "evidence": [
+        "名称：不同（「秦陇方言」→「河西方言」）",
+        "文献：元人习称「河西」",
+        "几何：后 86.4% / 前 70.95%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "秦陇西半即元人习称「河西」",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "yuan-gansu",
+      "to": "qing-gansu",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 99.02,
+      "overlapToPct": 65.21,
+      "evidence": [
+        "名称：不同（「河西方言」→ 清甘肃方言名待考）",
+        "文献：《清史稿》卷六四为地理志，无方言内容",
+        "几何：后 65.21% / 前 99.02%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "甘肃行省到甘肃省系政区沿革；清端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "han-zhaowei",
+      "to": "nanbei-ye",
+      "kind": "延续",
+      "grade": "A",
+      "overlapFromPct": 36.35,
+      "overlapToPct": 91.66,
+      "evidence": [
+        "名称：同名「赵魏方言」",
+        "文献：《方言》「趙魏之間」；邺（相州）即赵魏故地",
+        "几何：后 91.66% / 前 36.35%（高，几何独立）"
+      ],
+      "note": "同名「赵魏方言」；邺即赵魏故地，释地明说同区",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-hebei",
+      "to": "beisong-hebei",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 70.63,
+      "overlapToPct": 77.18,
+      "evidence": [
+        "名称：不同（「河北音」→「河朔音」）",
+        "文献：沈括《梦溪笔谈》「河朔人」",
+        "几何：后 77.18% / 前 70.63%（高，几何独立）"
+      ],
+      "note": "颜之推「河北」到沈括「河朔人」，同指黄河以北",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-yanzhao",
+      "to": "beisong-hebei",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 44.63,
+      "overlapToPct": 84.84,
+      "evidence": [
+        "名称：不同（「燕赵方言」→「河朔音」）",
+        "文献：陆法言《切韵序》「燕趙則多傷重濁」",
+        "几何：后 84.84% / 前 44.63%（高，几何独立）"
+      ],
+      "note": "《切韵序》燕赵到沈括河朔，范围收缩至河北路",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-hebei",
+      "to": "ming-beizhi",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 68.8,
+      "overlapToPct": 50.56,
+      "evidence": [
+        "名称：不同（「河朔音」→ 明北直隶方言名待考）",
+        "文献：沈括《梦溪笔谈》「河朔人」；明代北直隶方言材料本次未核到",
+        "几何：后 50.56% / 前 68.8%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "河北路到北直隶系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-beizhi",
+      "to": "qing-zhili",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 14.59,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（明北直隶方言名待考 → 「京语」）",
+        "文献：《清稗类钞》「京語」",
+        "几何：后 100.0% / 前 14.59%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "北直隶缩为顺天府系政区沿革；京语与明端标签不承",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "nanbei-bingzhou",
+      "to": "suitang-hebei",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 99.99,
+      "overlapToPct": 69.07,
+      "evidence": [
+        "名称：不同（「晋赵方言」→「河北方言」）",
+        "文献：《隋书·地理志》河东诸郡",
+        "几何：后 69.07% / 前 99.99%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "并州入河东诸郡系政区沿革；晋赵与河北标签不同",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "han-qingyou",
+      "to": "weijin-luji-youzhou",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 10.8,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：核心词相同（「燕齐方言」→「燕代方言」）",
+        "文献：《方言》「燕齊之間」「燕代朝鮮洌水之間」",
+        "几何：后 100.0% / 前 10.8%（高，几何独立）"
+      ],
+      "note": "核心词「燕」一致；幽州为青幽之间的东北一隅",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-bingyou",
+      "to": "weijin-luji-youzhou",
+      "kind": "分立",
+      "grade": "A",
+      "overlapFromPct": 2.65,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：同名「燕代方言」",
+        "文献：《说文》卷三「燕、代、東齊」；《方言》「燕代朝鮮洌水之間」",
+        "几何：后 100.0% / 前 2.65%（高，几何独立）"
+      ],
+      "note": "同名「燕代方言」；《说文》燕代与《方言》燕代同区",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-bingyou",
+      "to": "weijin-sanguozhi-youzhou",
+      "kind": "分立",
+      "grade": "B",
+      "overlapFromPct": 2.65,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：核心词相同（「燕代方言」→「北燕方言」）",
+        "文献：《三国志》裴注「北燕」",
+        "几何：后 100.0% / 前 2.65%（高，几何独立）"
+      ],
+      "note": "并州幽州析出幽州；核心词「燕」一致",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-luji-youzhou",
+      "to": "nanbei-youying",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 95.74,
+      "overlapToPct": 10.41,
+      "evidence": [
+        "名称：核心词相同（「燕代方言」→「北燕朝鲜方言」）",
+        "文献：《方言》「燕代朝鮮洌水之間」「北燕朝鮮之間」",
+        "几何：后 10.41% / 前 95.74%（高，几何独立）"
+      ],
+      "note": "两条同引《方言》燕代／北燕朝鲜区，范围由幽州扩至幽营",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-sanguozhi-youzhou",
+      "to": "nanbei-youying",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 95.74,
+      "overlapToPct": 10.41,
+      "evidence": [
+        "名称：核心词相同（「北燕方言」→「北燕朝鲜方言」）",
+        "文献：《方言》「北燕朝鮮之間」",
+        "几何：后 10.41% / 前 95.74%（高，几何独立）"
+      ],
+      "note": "核心词「北燕」一致，同引《方言》同一条分区",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "nanbei-bingzhou",
+      "to": "beisong-hedong",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 89.83,
+      "overlapToPct": 68.17,
+      "evidence": [
+        "名称：核心词相同（「晋赵方言」→「晋绛方言」）",
+        "文献：储泰松「晉絳以北」",
+        "几何：后 68.17% / 前 89.83%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "《方言》「晋赵之间」到「晋绛以北」，核心词晋一致",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-hedong",
+      "to": "ming-shanxi",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 85.28,
+      "overlapToPct": 77.58,
+      "evidence": [
+        "名称：不同（「晋绛方言」→ 明山西布政使司方言名待考）",
+        "文献：储泰松「晉絳以北」；明代山西方言材料本次未核到",
+        "几何：后 77.58% / 前 85.28%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "河东路到山西布政使司系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-shanxi",
+      "to": "qing-shanxi",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 100.0,
+      "overlapToPct": 86.94,
+      "evidence": [
+        "名称：不同（明山西布政使司方言名待考 → 「晋音」）",
+        "文献：李渔《闲情偶寄》「晉音無真文」",
+        "几何：后 86.94% / 前 100.0%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "山西布政使司到山西省系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "donghan-bingyou",
+      "to": "nanbei-bingzhou",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 13.43,
+      "overlapToPct": 92.97,
+      "evidence": [
+        "名称：不同（「燕代方言」→「晋赵方言」）",
+        "文献：《魏书·地形志》",
+        "几何：后 92.97% / 前 13.43%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "并州刺史部到魏书并州系政区沿革；燕代与晋赵不同区",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "nanbei-youying",
+      "to": "yuan-liaoyang",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 27.63,
+      "overlapToPct": 12.02,
+      "evidence": [
+        "名称：不同（「北燕朝鲜方言」→「辽东方言」）",
+        "文献：《元史·地理志》",
+        "几何：后 12.02% / 前 27.63%（中，政区沿革产物，不作独立证据）"
+      ],
+      "note": "幽营到辽阳行省系政区沿革；北燕朝鲜与辽东标签不同",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "yuan-liaoyang",
+      "to": "qing-dongbei",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 79.29,
+      "overlapToPct": 32.92,
+      "evidence": [
+        "名称：不同（「辽东方言」→ 清东三省方言名待考）",
+        "文献：《清史稿·地理志序》无方言内容",
+        "几何：后 32.92% / 前 79.29%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "辽阳行省到东三省系政区沿革；清端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "han-dongqi",
+      "to": "donghan-qingzhou",
+      "kind": "改名",
+      "grade": "A",
+      "overlapFromPct": 84.93,
+      "overlapToPct": 70.61,
+      "evidence": [
+        "名称：核心词相同（「东齐海岱方言」→「东齐方言」）",
+        "文献：《方言》「東齊海岱之間」；《说文》三次「東齊」",
+        "几何：后 70.61% / 前 84.93%（高，几何独立）"
+      ],
+      "note": "核心词「东齐」相同；《方言》东齐海岱与《说文》东齐同区",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "han-dongqi",
+      "to": "weijin-luji-qingzhou",
+      "kind": "延续",
+      "grade": "A",
+      "overlapFromPct": 27.22,
+      "overlapToPct": 81.04,
+      "evidence": [
+        "名称：核心词相同（「东齐海岱方言」→「海岱方言」）",
+        "文献：陆机《毛诗义疏》青州条",
+        "几何：后 81.04% / 前 27.22%（高，几何独立）"
+      ],
+      "note": "核心词「海岱」相同；郭璞注「岱，太山」指泰山一带",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-qingzhou",
+      "to": "weijin-gujin-qingzhou",
+      "kind": "延续",
+      "grade": "A",
+      "overlapFromPct": 22.66,
+      "overlapToPct": 81.15,
+      "evidence": [
+        "名称：同名「东齐方言」",
+        "文献：崔豹《古今注》引《方言》「東齊海岱之間」",
+        "几何：后 81.15% / 前 22.66%（高，几何独立）"
+      ],
+      "note": "同名「东齐方言」；《说文》东齐与《方言》东齐海岱同区",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-qingzhou",
+      "to": "weijin-shandong",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 88.46,
+      "overlapToPct": 69.69,
+      "evidence": [
+        "名称：核心词相同（「东齐方言」→「齐言」）",
+        "文献：颜之推《音辞》「齊言」",
+        "几何：后 69.69% / 前 88.46%（高，几何独立）"
+      ],
+      "note": "《说文》东齐到颜之推「齐言」，范围扩至山东",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-shandong",
+      "to": "suitang-qi",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 56.42,
+      "overlapToPct": 94.98,
+      "evidence": [
+        "名称：核心词相同（「齐言」→「齐鲁方言」）",
+        "文献：慧琳《一切经音义》「齊魯」",
+        "几何：后 94.98% / 前 56.42%（高，几何独立）"
+      ],
+      "note": "颜之推「齐言」到慧琳「齐鲁」，核心词齐一致",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "suitang-qi",
+      "to": "beisong-jingdong",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 98.15,
+      "overlapToPct": 33.57,
+      "evidence": [
+        "名称：核心词相同（「齐鲁方言」→「齐鲁音」）",
+        "文献：沈括《补笔谈》「此齊魯人音也」",
+        "几何：后 33.57% / 前 98.15%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "慧琳「齐鲁」到沈括「齐鲁人音」，核心词一致",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-jingdong",
+      "to": "ming-shandong",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 74.81,
+      "overlapToPct": 84.13,
+      "evidence": [
+        "名称：核心词相同（「齐鲁音」→「齐鲁方言」）",
+        "文献：沈括《补笔谈》「此齊魯人音也」；顾起元《客座赘语》卷一「齊人」",
+        "几何：后 84.13% / 前 74.81%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "核心词「齐鲁」相同；京东路到山东布政使司六府",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "ming-shandong",
+      "to": "qing-shandong",
+      "kind": "延续",
+      "grade": "C",
+      "overlapFromPct": 97.27,
+      "overlapToPct": 98.28,
+      "evidence": [
+        "名称：不同（「齐鲁方言」→ 清山东方言名待考）",
+        "文献：《清稗类钞》「北方話」条「山」指鲁或晋未能确定",
+        "几何：后 98.28% / 前 97.27%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "山东布政使司到山东省系政区沿革；清端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "mingqing-qi",
+      "to": "qing-shandong",
+      "kind": "延续",
+      "grade": "C",
+      "overlapFromPct": 98.49,
+      "overlapToPct": 58.82,
+      "evidence": [
+        "名称：不同（明末「齐人」与清山东两端方言名均待考）",
+        "文献：顾起元《客座赘语》卷一「齊人」",
+        "几何：后 58.82% / 前 98.49%（高，几何独立）"
+      ],
+      "note": "明末齐人到清山东省；两端方言名均待考，仅余几何",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "donghan-xu",
+      "to": "nanbei-qing-xu-yan",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 51.49,
+      "overlapToPct": 31.03,
+      "evidence": [
+        "名称：核心词相同（「东楚方言」→「青徐方言」）",
+        "文献：《释名》「青徐以舌頭言之」；《方言》「青徐之間」",
+        "几何：后 31.03% / 前 51.49%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "核心词「徐」相同；东楚徐州扩为青徐兖三州",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "nanbei-qing-xu-yan",
+      "to": "suitang-qi",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 35.96,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（「青徐方言」→「齐鲁方言」）",
+        "文献：《隋书·地理志》",
+        "几何：后 100.0% / 前 35.96%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "青徐兖到隋青州四郡系政区沿革；青徐与齐鲁标签不同",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "weijin-gujin-qingzhou",
+      "to": "nanbei-qing-xu-yan",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 94.43,
+      "overlapToPct": 12.57,
+      "evidence": [
+        "名称：不同（「东齐方言」→「青徐方言」）",
+        "文献：《宋书·州郡志》",
+        "几何：后 12.57% / 前 94.43%（高，几何独立）"
+      ],
+      "note": "晋青州到宋青徐兖系政区沿革；东齐与青徐标签不同",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "nanbei-qing-xu-yan",
+      "to": "beisong-jingdong",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 80.62,
+      "overlapToPct": 76.68,
+      "evidence": [
+        "名称：不同（「青徐方言」→「齐鲁音」）",
+        "文献：沈括《补笔谈》",
+        "几何：后 76.68% / 前 80.62%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "青徐兖到京畿京东路系政区沿革；青徐与齐鲁音标签不同",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "han-chen",
+      "to": "donghan-yuzhou",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 56.96,
+      "overlapToPct": 90.18,
+      "evidence": [
+        "名称：不同（「陈魏宋楚方言」→「豫方言」）",
+        "文献：《方言》卷八；许慎《说文》「汝南」「陳留」",
+        "几何：后 90.18% / 前 56.96%（高，几何独立）"
+      ],
+      "note": "《方言》陈魏宋楚即豫东皖北，与《说文》豫州同域",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "han-songlu",
+      "to": "weijin-gujin-yanzhou",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 28.27,
+      "overlapToPct": 83.98,
+      "evidence": [
+        "名称：核心词相同（「宋鲁语」→「宋卫方言」）",
+        "文献：崔豹《古今注》引《方言》「宋衞之間」",
+        "几何：后 83.98% / 前 28.27%（高，几何独立）"
+      ],
+      "note": "核心词「宋」相同；释地明说兖州即宋卫故地",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "han-songlu",
+      "to": "weijin-luji-yanzhou-qiaopei",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 18.08,
+      "overlapToPct": 99.96,
+      "evidence": [
+        "名称：核心词相同（「宋鲁语」→「陈宋方言」）",
+        "文献：陆机《毛诗义疏》引《方言》「陳宋之間」",
+        "几何：后 99.96% / 前 18.08%（高，几何独立）"
+      ],
+      "note": "核心词「宋」相同；谯沛全在宋鲁之间范围内",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-yanji",
+      "to": "weijin-gujin-yanzhou",
+      "kind": "分立",
+      "grade": "B",
+      "overlapFromPct": 14.38,
+      "overlapToPct": 95.97,
+      "evidence": [
+        "名称：不同（「兖冀方言」→「宋卫方言」）",
+        "文献：《释名》「兗冀」；崔豹《古今注》",
+        "几何：后 95.97% / 前 14.38%（高，几何独立）"
+      ],
+      "note": "东汉兖冀析出西晋兖州；释地明说兖州即宋卫故地",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "han-zhongxia",
+      "to": "suitang-zhongyuan",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 42.8,
+      "overlapToPct": 60.68,
+      "evidence": [
+        "名称：核心词相同（「中夏语」→「中州音」）",
+        "文献：《方言》卷十「中夏語也」；可洪「中州人」",
+        "几何：后 60.68% / 前 42.8%（高，几何独立）"
+      ],
+      "note": "核心词「中」相同；中夏汝颍淮泗即中原洛汴",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-yuzhou",
+      "to": "suitang-zhongyuan",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 65.17,
+      "overlapToPct": 59.38,
+      "evidence": [
+        "名称：不同（「豫方言」→「中州音」）",
+        "文献：澄观「秦洛」；可洪《随函录》「中州人」",
+        "几何：后 59.38% / 前 65.17%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "豫州到中原洛汴，释地同指黄河中游南岸",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "suitang-zhongyuan",
+      "to": "beisong-jingxi",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 61.9,
+      "overlapToPct": 35.8,
+      "evidence": [
+        "名称：同名「中州音」",
+        "文献：可洪「中州人」；陆游「中原惟洛陽語音最正」",
+        "几何：后 35.8% / 前 61.9%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "同名「中州音」；几何系政区沿革",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "suitang-zhongyuan",
+      "to": "nansong-zhongyuan",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 72.14,
+      "overlapToPct": 99.23,
+      "evidence": [
+        "名称：核心词相同（「中州音」→「中原方言」）",
+        "文献：陆游《老学庵笔记》",
+        "几何：后 99.23% / 前 72.14%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "核心词「中」相同；中州音与陆游「洛阳语音最正」同域",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "nansong-zhongyuan",
+      "to": "yuan-henan",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 100.0,
+      "overlapToPct": 18.63,
+      "evidence": [
+        "名称：核心词相同（「中原方言」→「中原音」）",
+        "文献：陆游《老学庵笔记》；《中原音韵》",
+        "几何：后 18.63% / 前 100.0%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "核心词「中原」相同；范围并入河南江北行省",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-jingxi",
+      "to": "nansong-jingxi",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 47.65,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（「中州音」→「秦楚方言」）",
+        "文献：祝穆《方舆胜览》房州「兼秦楚之俗」",
+        "几何：后 100.0% / 前 47.65%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "同路名但南宋仅存其半，标签由中州音改秦楚方言",
+      "display": false,
+      "decision": "不上屏：同名异实"
+    },
+    {
+      "from": "yuan-henan",
+      "to": "ming-henan",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 31.11,
+      "overlapToPct": 83.11,
+      "evidence": [
+        "名称：不同（「中原音」→ 明河南布政使司方言名待考）",
+        "文献：《中原音韵》；明代河南方言材料本次未核到",
+        "几何：后 83.11% / 前 31.11%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "河南江北行省到河南布政使司系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-henan",
+      "to": "qing-henan",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 96.94,
+      "overlapToPct": 93.95,
+      "evidence": [
+        "名称：不同（明河南布政使司方言名待考 → 「河南言语」）",
+        "文献：《清稗类钞》「河南言語減縮」条",
+        "几何：后 93.95% / 前 96.94%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "河南布政使司到河南省系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "nanbei-luoxia",
+      "to": "suitang-zhongyuan",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 34.24,
+      "overlapToPct": 13.79,
+      "evidence": [
+        "名称：不同（「洛下音」→「中州音」）",
+        "文献：颜之推《音辞》「洛下」",
+        "几何：后 13.79% / 前 34.24%（中，政区沿革产物，不作独立证据）"
+      ],
+      "note": "洛下为中州一隅，尺度悬殊致重叠低",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "suitang-nanyang",
+      "to": "nansong-jingxi",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 47.11,
+      "overlapToPct": 28.17,
+      "evidence": [
+        "名称：不同（「襄邓方言」→「秦楚方言」）",
+        "文献：储泰松「吳楚襄鄧」；祝穆《方舆胜览》",
+        "几何：后 28.17% / 前 47.11%（中，政区沿革产物，不作独立证据）"
+      ],
+      "note": "襄邓与京西南路部分重合，标签不同且重叠偏低",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "nansong-jingxi",
+      "to": "yuan-henan",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 100.0,
+      "overlapToPct": 21.11,
+      "evidence": [
+        "名称：不同（「秦楚方言」→「中原音」）",
+        "文献：《元史·地理志》",
+        "几何：后 21.11% / 前 100.0%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "京西南路并入河南江北行省系政区沿革；标签不同",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "han-liangyi",
+      "to": "donghan-yizhou-region",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 99.89,
+      "overlapToPct": 14.88,
+      "evidence": [
+        "名称：核心词相同（「梁益方言」→「巴蜀方言」）",
+        "文献：《方言》「梁益之間」；《说文》四条「益州」",
+        "几何：后 14.88% / 前 99.89%（高，几何独立）"
+      ],
+      "note": "《方言》梁益与《说文》益州同域，东汉条避政区名改称巴蜀",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-yizhou-region",
+      "to": "weijin-guopu-shu",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 14.37,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：核心词相同（「巴蜀方言」→「蜀语」）",
+        "文献：郭璞《尔雅注》「蜀人名之苦荼」；葛洪「蜀語」",
+        "几何：后 100.0% / 前 14.37%（高，几何独立）"
+      ],
+      "note": "核心词「蜀」相同；益州收缩为郭璞、葛洪所记蜀人语",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-guopu-shu",
+      "to": "nanbei-liang-yi",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 65.76,
+      "overlapToPct": 29.56,
+      "evidence": [
+        "名称：不同（「蜀语」→「梁益方言」）",
+        "文献：《宋书·州郡志》",
+        "几何：后 29.56% / 前 65.76%（高，几何独立）"
+      ],
+      "note": "蜀为梁益南半；释地同指益州境内",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "han-liangyi",
+      "to": "nanbei-liang-yi",
+      "kind": "延续",
+      "grade": "A",
+      "overlapFromPct": 86.69,
+      "overlapToPct": 40.41,
+      "evidence": [
+        "名称：同名「梁益方言」",
+        "文献：《方言》「梁益之間」；《宋书·州郡志》",
+        "几何：后 40.41% / 前 86.69%（高，几何独立）"
+      ],
+      "note": "同名「梁益方言」；汉中至四川盆地范围相承",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "nanbei-liang-yi",
+      "to": "weijin-liangyi",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 61.71,
+      "overlapToPct": 81.18,
+      "evidence": [
+        "名称：同名「梁益方言」",
+        "文献：陆法言《切韵序》",
+        "几何：后 81.18% / 前 61.71%（高，几何独立）"
+      ],
+      "note": "同名「梁益方言」；几何系政区沿革",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-liangyi",
+      "to": "beisong-lizhou",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 21.47,
+      "overlapToPct": 74.18,
+      "evidence": [
+        "名称：同名「梁益方言」",
+        "文献：《宋史·地理志》",
+        "几何：后 74.18% / 前 21.47%（高，几何独立）"
+      ],
+      "note": "同名「梁益方言」；范围收缩至利州路",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-liangyi",
+      "to": "beisong-chengdu",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 49.75,
+      "overlapToPct": 64.06,
+      "evidence": [
+        "名称：不同（「梁益方言」→「蜀音」）",
+        "文献：朱弁《曲洧旧闻》「蜀音」「巴音」",
+        "几何：后 64.06% / 前 49.75%（高，几何独立）"
+      ],
+      "note": "梁益东南半即成都潼川，朱弁记作「蜀音」",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-chengdu",
+      "to": "song-shu",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 58.06,
+      "overlapToPct": 57.74,
+      "evidence": [
+        "名称：核心词相同（「蜀音」→「蜀语」）",
+        "文献：陆游《老学庵笔记》「蜀語鮮翠」；洪迈「作蜀聲聲喏」",
+        "几何：后 57.74% / 前 58.06%（高，几何独立）"
+      ],
+      "note": "核心词「蜀」相同；朱弁蜀音与陆游蜀语同域",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-lizhou",
+      "to": "nansong-li-kui",
+      "kind": "合并",
+      "grade": "B",
+      "overlapFromPct": 76.02,
+      "overlapToPct": 25.41,
+      "evidence": [
+        "名称：不同（「梁益方言」→「巴音」）",
+        "文献：利州旧志「純帶巴音，雜以秦語」",
+        "几何：后 25.41% / 前 76.02%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "利州路与夔州路合称；旧志「自城以南纯带巴音」",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-kuizhou",
+      "to": "nansong-li-kui",
+      "kind": "合并",
+      "grade": "B",
+      "overlapFromPct": 59.1,
+      "overlapToPct": 60.0,
+      "evidence": [
+        "名称：不同（「夔峡方言」→「巴音」）",
+        "文献：沈括《梦溪笔谈》「夔、峽」；利州旧志「巴音」",
+        "几何：后 60.0% / 前 59.1%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "夔州路并入利夔；夔峡与巴音释地同域",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "song-shu",
+      "to": "yuan-sichuan",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 88.72,
+      "overlapToPct": 68.65,
+      "evidence": [
+        "名称：核心词相同（「蜀语」→「梁益方言」）",
+        "文献：虞集《中原音韵序》「梁、益」",
+        "几何：后 68.65% / 前 88.72%（高，几何独立）"
+      ],
+      "note": "陆游蜀语到虞集「梁、益」，核心地域相承",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "nansong-li-kui",
+      "to": "yuan-sichuan",
+      "kind": "合并",
+      "grade": "B",
+      "overlapFromPct": 64.28,
+      "overlapToPct": 55.16,
+      "evidence": [
+        "名称：不同（「巴音」→「梁益方言」）",
+        "文献：虞集《中原音韵序》",
+        "几何：后 55.16% / 前 64.28%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "利夔并入四川行省；巴音与梁益释地同域",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "yuan-sichuan",
+      "to": "ming-sichuan",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 92.38,
+      "overlapToPct": 52.61,
+      "evidence": [
+        "名称：不同（「梁益方言」→ 明四川布政使司方言名待考）",
+        "文献：虞集《中原音韵序》「梁、益」；明代四川方言材料本次未核到",
+        "几何：后 52.61% / 前 92.38%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "四川行省到四川布政使司系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-sichuan",
+      "to": "qing-sichuan",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 2.86,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（明四川布政使司方言名待考 → 「成都言语」）",
+        "文献：《清稗类钞》「成都方言」条",
+        "几何：后 100.0% / 前 2.86%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "四川布政使司缩为成都府系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "donghan-yang-huainan",
+      "to": "weijin-huainan",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 23.52,
+      "overlapToPct": 47.07,
+      "evidence": [
+        "名称：核心词相同（「江淮方言」→「淮南方言」）",
+        "文献：郭璞《方言注》「今淮南人亦呼壯」；汪启明「淮南方言區」",
+        "几何：后 47.07% / 前 23.52%（中，几何独立）"
+      ],
+      "note": "《说文》江淮到郭璞「今淮南人」，核心词淮一致",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-huainan",
+      "to": "beisong-huainan",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 69.72,
+      "overlapToPct": 45.0,
+      "evidence": [
+        "名称：核心词相同（「淮南方言」→「淮音」）",
+        "文献：刘一止《苕溪集》「巳覺淮音近吳語」",
+        "几何：后 45.0% / 前 69.72%（高，几何独立）"
+      ],
+      "note": "郭璞淮南到刘一止「淮音近吴语」，核心词淮一致",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-huainan",
+      "to": "nansong-huainan",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 80.32,
+      "overlapToPct": 96.51,
+      "evidence": [
+        "名称：同名「淮音」",
+        "文献：共用来源 songshi-88",
+        "几何：后 96.51% / 前 80.32%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "同名「淮音」且共用《宋史·地理志》88 卷；几何系政区沿革",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "nansong-huainan",
+      "to": "yuan-henan",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 100.0,
+      "overlapToPct": 34.16,
+      "evidence": [
+        "名称：不同（「淮音」→「中原音」）",
+        "文献：《元史·地理志》",
+        "几何：后 34.16% / 前 100.0%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "淮南路并入河南江北行省系政区沿革；淮音与中原音不同",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "beisong-huainan",
+      "to": "ming-nanzhi",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 0.87,
+      "overlapToPct": 16.2,
+      "evidence": [
+        "名称：不同（「淮音」→「南都方言」）",
+        "文献：顾起元《客座赘语》卷一",
+        "几何：后 16.2% / 前 0.87%（低，几何独立）"
+      ],
+      "note": "淮南路与明应天府仅一隅重合，标签不同",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "han-nanchu",
+      "to": "donghan-jing-jiangxiang",
+      "kind": "延续",
+      "grade": "A",
+      "overlapFromPct": 62.12,
+      "overlapToPct": 48.97,
+      "evidence": [
+        "名称：核心词相同（「南楚方言」→「南楚音」）",
+        "文献：《方言》「南楚江湘之間」；《说文》三次「南楚」",
+        "几何：后 48.97% / 前 62.12%（高，几何独立）"
+      ],
+      "note": "核心词「南楚」相同；《方言》南楚江湘与《说文》三次南楚同区",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "han-xiangtan",
+      "to": "donghan-jing-jiangxiang",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 91.81,
+      "overlapToPct": 44.58,
+      "evidence": [
+        "名称：核心词相同（「南楚方言（湘潭）」→「南楚音」）",
+        "文献：《方言》卷十；郭璞注「湘，水名，今在零陵」",
+        "几何：后 44.58% / 前 91.81%（高，几何独立）"
+      ],
+      "note": "核心词「南楚」相同；湘潭为南楚次方言，范围收归江湘",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-jing-jiangxiang",
+      "to": "nanbei-jiangling",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 53.52,
+      "overlapToPct": 67.01,
+      "evidence": [
+        "名称：不同（「南楚音」→「江陵音」）",
+        "文献：颜之推《音辞》「江陵陷沒，此音被於關中」",
+        "几何：后 67.01% / 前 53.52%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "《说文》南楚到颜之推「江陵」，同属荆州南境",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-jing-jianghan",
+      "to": "weijin-gujin-jing",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 61.99,
+      "overlapToPct": 42.76,
+      "evidence": [
+        "名称：核心词相同（「楚方言」→「荆楚方言」）",
+        "文献：崔豹《古今注》「荊人」；汪启明「荊楚方言區」",
+        "几何：后 42.76% / 前 61.99%（高，几何独立）"
+      ],
+      "note": "核心词「楚」相同；江汉与崔豹「荆」同域",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "weijin-gujin-jing",
+      "to": "nanbei-jiangling",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 57.08,
+      "overlapToPct": 54.35,
+      "evidence": [
+        "名称：不同（「荆楚方言」→「江陵音」）",
+        "文献：颜之推《音辞》",
+        "几何：后 54.35% / 前 57.08%（高，几何独立）"
+      ],
+      "note": "西晋荆州到南朝荆州江陵，释地同指荆州治所",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "donghan-jing-jianghan",
+      "to": "nanbei-yingzhou",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 38.53,
+      "overlapToPct": 59.38,
+      "evidence": [
+        "名称：核心词相同（「楚方言」→「楚郢方言」）",
+        "文献：颜之推《音辞》「郢州」；《方言》「楚郢」",
+        "几何：后 59.38% / 前 38.53%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "核心词「楚」相同；江汉与郢州江淮同域",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "nanbei-jiangling",
+      "to": "beisong-jinghu",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 81.37,
+      "overlapToPct": 73.02,
+      "evidence": [
+        "名称：不同（「江陵音」→「湖湘方言」）",
+        "文献：沈括《梦溪笔谈》卷三「湖、湘」",
+        "几何：后 73.02% / 前 81.37%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "荆州到荆湖路；沈括记湖湘句尾语助「些」",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-jinghu",
+      "to": "nansong-jinghu",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 95.68,
+      "overlapToPct": 92.7,
+      "evidence": [
+        "名称：同名「湖湘方言」",
+        "文献：共用来源 songshi-88",
+        "几何：后 92.7% / 前 95.68%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "同名「湖湘方言」且共用《宋史·地理志》88 卷；几何系政区沿革",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "nansong-jinghu",
+      "to": "yuan-huguang",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 79.07,
+      "overlapToPct": 37.54,
+      "evidence": [
+        "名称：不同（「湖湘方言」→「楚方言」）",
+        "文献：虞集《中原音韵序》「吳、楚」",
+        "几何：后 37.54% / 前 79.07%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "荆湖路并入湖广行省；周去非湖湘到虞集「吴、楚」",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "yuan-huguang",
+      "to": "ming-huguang",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 39.44,
+      "overlapToPct": 61.39,
+      "evidence": [
+        "名称：不同（「楚方言」→ 明湖广布政使司方言名待考）",
+        "文献：虞集《中原音韵序》「吳、楚」；明代湖广方言材料本次未核到",
+        "几何：后 61.39% / 前 39.44%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "湖广行省到湖广布政使司系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-huguang",
+      "to": "qing-hunan",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 51.88,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（明湖广布政使司方言名待考 → 「楚音（湖南）」）",
+        "文献：李渔《闲情偶寄》以「楚」为四方声音各别之地",
+        "几何：后 100.0% / 前 51.88%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "湖广析出湖南系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-huguang",
+      "to": "qing-hubei",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 46.33,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（明湖广布政使司方言名待考 → 「楚音（湖北）」）",
+        "文献：李渔《闲情偶寄》以「楚」为四方声音各别之地",
+        "几何：后 100.0% / 前 46.33%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "湖广析出湖北系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "nanbei-yingzhou",
+      "to": "weijin-wuchu",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 97.94,
+      "overlapToPct": 23.37,
+      "evidence": [
+        "名称：不同（「楚郢方言」→「吴楚方言」）",
+        "文献：陆法言《切韵序》「吳、楚」",
+        "几何：后 23.37% / 前 97.94%（高，几何独立）"
+      ],
+      "note": "郢州为吴楚北缘，重叠低且标签不同",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "nanbei-yingzhou",
+      "to": "beisong-jinghu",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 58.57,
+      "overlapToPct": 22.4,
+      "evidence": [
+        "名称：不同（「楚郢方言」→「湖湘方言」）",
+        "文献：沈括《梦溪笔谈》卷三",
+        "几何：后 22.4% / 前 58.57%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "郢州与荆湖路部分重合，标签不同且重叠偏低",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "donghan-yang-huainan",
+      "to": "nanbei-jiangzhou",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 15.44,
+      "overlapToPct": 99.5,
+      "evidence": [
+        "名称：不同（「江淮方言」→「傒语」）",
+        "文献：《南史·胡谐之传》「傒語」「傒音」",
+        "几何：后 99.5% / 前 15.44%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "豫章郡无语料仅政区代理；南朝标「傒语」为族称，非汉语方言",
+      "display": false,
+      "decision": "不上屏：族称"
+    },
+    {
+      "from": "nanbei-jiangzhou",
+      "to": "suitang-yuzhang",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 100.0,
+      "overlapToPct": 17.33,
+      "evidence": [
+        "名称：不同（「傒语」→「江西音」）",
+        "文献：可洪《随函录》「江西音」",
+        "几何：后 17.33% / 前 100.0%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "傒语（豫章郡）与可洪「江西音」同指江西，释地明同域",
+      "display": false,
+      "decision": "不上屏：族称"
+    },
+    {
+      "from": "suitang-yuzhang",
+      "to": "beisong-jiangnan",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 83.91,
+      "overlapToPct": 81.04,
+      "evidence": [
+        "名称：不同（「江西音」→「吴音（江南）」）",
+        "文献：《宋史·地理志》江南路",
+        "几何：后 81.04% / 前 83.91%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "豫章入江南路；宋人视江南路为吴音区，标签转移",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-jiangnan",
+      "to": "yuan-jiangxi",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 62.33,
+      "overlapToPct": 46.68,
+      "evidence": [
+        "名称：不同（「吴音（江南）」→「江右方言」）",
+        "文献：《元史·地理志》",
+        "几何：后 46.68% / 前 62.33%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "江南路析出江西行省；江右为江西别称",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "yuan-jiangxi",
+      "to": "ming-jiangxi",
+      "kind": "延续",
+      "grade": "C",
+      "overlapFromPct": 46.66,
+      "overlapToPct": 81.04,
+      "evidence": [
+        "名称：不同（「江右方言」→ 明江西布政使司方言名待考）",
+        "文献：王士性《广志绎》「江右」；明代江西方言材料本次未核到",
+        "几何：后 81.04% / 前 46.66%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "江西行省到江西布政使司系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-jiangxi",
+      "to": "qing-jiangxi",
+      "kind": "延续",
+      "grade": "C",
+      "overlapFromPct": 98.24,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（明江西布政使司方言名待考 → 「江右乡音」）",
+        "文献：李渔《闲情偶寄》「正音」条「惟八閩、江右二省」",
+        "几何：后 100.0% / 前 98.24%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "江西布政使司到江西省系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "donghan-yang-wu",
+      "to": "nanbei-jinan",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 39.74,
+      "overlapToPct": 95.47,
+      "evidence": [
+        "名称：不同（「吴音」→ 南北朝晋安建安方言名置空待考）",
+        "文献：《说文》「越人」与「吳人」对举",
+        "几何：后 95.47% / 前 39.74%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "会稽以南析出晋安建安；南朝端方言名置空待考",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "nanbei-jinan",
+      "to": "beisong-fujian",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 99.47,
+      "overlapToPct": 99.11,
+      "evidence": [
+        "名称：不同（南北朝晋安建安方言名置空待考 →「闽音」）",
+        "文献：《青箱杂记》「閩人語頗獠」；《萍洲可谈》",
+        "几何：后 99.11% / 前 99.47%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "晋安建安二郡即福建路境，系政区沿革；南朝端方言名置空",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "beisong-fujian",
+      "to": "song-min",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 100.0,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：同名「闽音」",
+        "文献：陆游《老学庵笔记》「冬住蓋閩音」；周去非「盡閩音」",
+        "几何：后 100.0% / 前 100.0%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "同名「闽音」；北宋福建路与南宋福建路同政区，几何系政区沿革",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-fujian",
+      "to": "mingqing-min",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 70.51,
+      "overlapToPct": 99.99,
+      "evidence": [
+        "名称：不同（「闽音」→ 明末闽地方言名待考）",
+        "文献：徐光启《农政全书》记番藷移植至闽广，非方言材料",
+        "几何：后 99.99% / 前 70.51%（高，几何独立）"
+      ],
+      "note": "闽音到明末闽地；明端方言名待考，仅余几何",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "song-min",
+      "to": "mingqing-min",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 70.51,
+      "overlapToPct": 99.99,
+      "evidence": [
+        "名称：不同（「闽音」→ 明末闽地方言名待考）",
+        "文献：陆游《老学庵笔记》「冬住蓋閩音」；徐光启《农政全书》非方言材料",
+        "几何：后 99.99% / 前 70.51%（高，几何独立）"
+      ],
+      "note": "陆游闽音到明末闽地；明端方言名待考，仅余几何",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "donghan-jiaozhou",
+      "to": "nanbei-nanyuezhi-luling",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 19.05,
+      "overlapToPct": 99.94,
+      "evidence": [
+        "名称：不同（「南越方言」→ 南朝「鹿角」条方言名置空待考）",
+        "文献：沈怀远《南越志》「南越謂之鹿角」",
+        "几何：后 99.94% / 前 19.05%（高，几何独立）"
+      ],
+      "note": "南越端方言名置空待考（地域泛称）；仅余几何",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "donghan-jiaozhou",
+      "to": "suitang-lingnan",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 90.89,
+      "overlapToPct": 85.32,
+      "evidence": [
+        "名称：不同（「南越方言」→「岭南方言」）",
+        "文献：《隋书·地理志》",
+        "几何：后 85.32% / 前 90.89%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "交州入岭南；南越与岭南同指两广",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "suitang-lingnan",
+      "to": "beisong-guangnan",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 99.73,
+      "overlapToPct": 70.21,
+      "evidence": [
+        "名称：同名「岭南方言」",
+        "文献：《宋史·地理志》",
+        "几何：后 70.21% / 前 99.73%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "同名「岭南方言」；几何系政区沿革",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-guangnan",
+      "to": "nansong-guangdong",
+      "kind": "分立",
+      "grade": "B",
+      "overlapFromPct": 31.71,
+      "overlapToPct": 98.67,
+      "evidence": [
+        "名称：不同（「岭南方言」→「广中方言」）",
+        "文献：朱熹《朱子语类》「廣中人」；共用来源 songshi-90",
+        "几何：后 98.67% / 前 31.71%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "广南路析出广南东路；朱熹记「广中人」",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "beisong-guangnan",
+      "to": "song-guangxi",
+      "kind": "分立",
+      "grade": "B",
+      "overlapFromPct": 32.05,
+      "overlapToPct": 97.5,
+      "evidence": [
+        "名称：不同（「岭南方言」→「蔞语」）",
+        "文献：周去非《岭外代答》「廣西之蔞語」",
+        "几何：后 97.5% / 前 32.05%（高，几何独立）"
+      ],
+      "note": "广南路析出广南西路；周去非记广西「蔞语」",
+      "display": false,
+      "decision": "不上屏：族称"
+    },
+    {
+      "from": "song-guangxi",
+      "to": "ming-guangxi",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 90.39,
+      "overlapToPct": 68.44,
+      "evidence": [
+        "名称：不同（「蔞语」→ 明广西布政使司方言名待考）",
+        "文献：周去非《岭外代答》「廣西之蔞語」；王士性《广志绎》「廣右」",
+        "几何：后 68.44% / 前 90.39%（高，几何独立）"
+      ],
+      "note": "广西到广西布政使司；王士性记「广右」；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：族称"
+    },
+    {
+      "from": "ming-guangxi",
+      "to": "qing-guangxi",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 46.04,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（明广西布政使司方言名待考 → 「桂林正音」）",
+        "文献：《清稗类钞》「桂林正音」条",
+        "几何：后 100.0% / 前 46.04%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "广西布政使司缩为桂林等四府系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "nansong-guangdong",
+      "to": "ming-guangdong",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 98.46,
+      "overlapToPct": 67.3,
+      "evidence": [
+        "名称：不同（「广中方言」→ 明广东布政使司方言名待考）",
+        "文献：朱熹《朱子语类》「廣中人」；明代广东方言材料本次未核到",
+        "几何：后 67.3% / 前 98.46%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "广南东路到广东布政使司系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-guangdong",
+      "to": "qing-guangzhou",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 8.69,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（明广东布政使司方言名待考 → 「广州语」）",
+        "文献：屈大均《广东新语》「廣州語多與吳趨相近」",
+        "几何：后 100.0% / 前 8.69%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "广东布政使司析出广州府系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-guangdong",
+      "to": "qing-chaozhou",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 5.38,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（明广东布政使司方言名待考 → 「潮语（福语）」）",
+        "文献：《清稗类钞》「潮語」条；《广东新语》海丰近潮",
+        "几何：后 100.0% / 前 5.38%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "广东布政使司析出潮州府系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-guangdong",
+      "to": "qing-qiongzhou",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 15.29,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（明广东布政使司方言名待考 → 「琼语」）",
+        "文献：屈大均《广东新语》「瓊語有數種」",
+        "几何：后 100.0% / 前 15.29%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "广东析出琼州府；琼语主体为黎语蛋家话，非汉语方言",
+      "display": false,
+      "decision": "不上屏：族称"
+    },
+    {
+      "from": "ming-guangdong",
+      "to": "mingqing-yue",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 3.15,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（明广东布政使司方言名待考 → 「广州语（东莞）」）",
+        "文献：屈大均《广东新语》卷十一记东莞音变",
+        "几何：后 100.0% / 前 3.15%（高，几何独立）"
+      ],
+      "note": "广东布政使司析出广州与东莞；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "song-guangxi",
+      "to": "yuan-huguang",
+      "kind": "合并",
+      "grade": "C",
+      "overlapFromPct": 99.99,
+      "overlapToPct": 26.41,
+      "evidence": [
+        "名称：不同（「蔞语」→「楚方言」）",
+        "文献：《元史·地理志》",
+        "几何：后 26.41% / 前 99.99%（高，几何独立）"
+      ],
+      "note": "广西一部并入湖广行省；蔞语与楚方言非同一区",
+      "display": false,
+      "decision": "不上屏：族称"
+    },
+    {
+      "from": "donghan-yizhou-region",
+      "to": "nanbei-ningzhou",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 48.45,
+      "overlapToPct": 99.91,
+      "evidence": [
+        "名称：不同（「巴蜀方言」→「南中方言」）",
+        "文献：《华阳国志·南中志》「南人謂之屯下」",
+        "几何：后 99.91% / 前 48.45%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "益州南部析出宁州；巴蜀与南中方言不同源",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "nanbei-ningzhou",
+      "to": "suitang-qianzhong",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 13.41,
+      "overlapToPct": 36.14,
+      "evidence": [
+        "名称：不同（「南中方言」→「蛮语」）",
+        "文献：《隋书·地理志》",
+        "几何：后 36.14% / 前 13.41%（中，政区沿革产物，不作独立证据）"
+      ],
+      "note": "南中与黔中部分重合；蛮语为族称，标签不同",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "nanbei-ningzhou",
+      "to": "ming-yungui",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 87.44,
+      "overlapToPct": 97.99,
+      "evidence": [
+        "名称：不同（「南中方言」→ 明云贵布政使司方言名待考）",
+        "文献：王士性《广志绎》「滇、貴」「黔中」",
+        "几何：后 97.99% / 前 87.44%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "宁州到云贵布政使司系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "yuan-yunnan-bairen",
+      "to": "ming-yungui",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 100.0,
+      "overlapToPct": 15.35,
+      "evidence": [
+        "名称：不同（「白人语」→ 明云贵布政使司方言名待考）",
+        "文献：《元史·地理志》",
+        "几何：后 15.35% / 前 100.0%（高，几何独立）"
+      ],
+      "note": "白人语为族称非汉语方言；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：族称"
+    },
+    {
+      "from": "yuan-yunnan-luoluo",
+      "to": "ming-yungui",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 63.76,
+      "overlapToPct": 4.08,
+      "evidence": [
+        "名称：不同（「罗罗语」→ 明云贵布政使司方言名待考）",
+        "文献：《元史·地理志》",
+        "几何：后 4.08% / 前 63.76%（高，几何独立）"
+      ],
+      "note": "罗罗语为族称非汉语方言；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：族称"
+    },
+    {
+      "from": "yuan-yunnan-moxie",
+      "to": "ming-yungui",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 99.17,
+      "overlapToPct": 8.74,
+      "evidence": [
+        "名称：不同（元末些蛮方言名置空待考 → 明云贵布政使司方言名待考）",
+        "文献：《元史·地理志》",
+        "几何：后 8.74% / 前 99.17%（高，几何独立）"
+      ],
+      "note": "末些蛮只记族称、方言名置空；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：族称"
+    },
+    {
+      "from": "ming-yungui",
+      "to": "qing-yunnan",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 71.51,
+      "overlapToPct": 92.09,
+      "evidence": [
+        "名称：不同（明云贵与清云南两端方言名均待考）",
+        "文献：《滇南同音字汇》书名未能核对作者与成书年代",
+        "几何：后 92.09% / 前 71.51%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "云贵布政使司析出云南系政区沿革；两端方言名均待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-yungui",
+      "to": "qing-guizhou",
+      "kind": "分立",
+      "grade": "C",
+      "overlapFromPct": 27.08,
+      "overlapToPct": 78.95,
+      "evidence": [
+        "名称：不同（明云贵布政使司方言名待考 → 「黔音」）",
+        "文献：李渔《闲情偶寄》宾白第四「晉、楚、燕、秦以至黔、蜀」",
+        "几何：后 78.95% / 前 27.08%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "云贵布政使司析出贵州系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "suitang-qianzhong",
+      "to": "qing-guizhou",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 36.2,
+      "overlapToPct": 43.9,
+      "evidence": [
+        "名称：不同（「蛮语」→「黔音」）",
+        "文献：李渔《闲情偶寄》宾白第四「黔」",
+        "几何：后 43.9% / 前 36.2%（中，政区沿革产物，不作独立证据）"
+      ],
+      "note": "黔中到贵州省系政区沿革；蛮语为族称",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "song-bei",
+      "to": "yuan-zhongshu",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 88.88,
+      "overlapToPct": 67.71,
+      "evidence": [
+        "名称：不同（南宋「北人」人群称、方言名置空 →「中州音」）",
+        "文献：虞集《中原音韵序》「中州」",
+        "几何：后 67.71% / 前 88.88%（高，几何独立）"
+      ],
+      "note": "南宋「北人」是人群称、方言名置空；元中州音，仅余几何",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "yuan-zhongshu",
+      "to": "ming-beizhi",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 28.66,
+      "overlapToPct": 99.94,
+      "evidence": [
+        "名称：不同（「中州音」→ 明北直隶方言名待考）",
+        "文献：虞集《中原音韵序》「中州」；明代北直隶方言材料本次未核到",
+        "几何：后 99.94% / 前 28.66%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "中书省腹里析出北直隶系政区沿革；明端方言名待考",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "weijin-beitu",
+      "to": "beisong-hebei",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 19.92,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（「北语」→「河朔音」）",
+        "文献：沈括《梦溪笔谈》「河朔人」",
+        "几何：后 100.0% / 前 19.92%（高，几何独立）"
+      ],
+      "note": "北土与河北路部分重合；北语为泛称，标签不同",
+      "display": false,
+      "decision": "不上屏：仅几何"
+    },
+    {
+      "from": "beisong-hedong",
+      "to": "yuan-zhongshu",
+      "kind": "改名",
+      "grade": "C",
+      "overlapFromPct": 85.52,
+      "overlapToPct": 19.73,
+      "evidence": [
+        "名称：不同（「晋绛方言」→「中州音」）",
+        "文献：《元史·地理志》",
+        "几何：后 19.73% / 前 85.52%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "河东路并入中书省腹里系政区沿革；晋绛与中州标签不同",
+      "display": false,
+      "decision": "不上屏：政区沿革"
+    },
+    {
+      "from": "ming-zhejiang",
+      "to": "qing-hangzhou",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 100.0,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（「杭音」→「武林乡音」）",
+        "文献：郎瑛《七修类稿》卷二十六「杭音」条；李渔《闲情偶寄》「正音」条「新安、武林二郡」",
+        "几何：后 100.0% / 前 100.0%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "郎瑛「杭音」与李渔「武林」同指杭州府；几何系政区沿革",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "song-min",
+      "to": "qing-fujian",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 98.99,
+      "overlapToPct": 99.43,
+      "evidence": [
+        "名称：核心词相同（「闽音」→「八闽乡音」）",
+        "文献：陆游《老学庵笔记》「冬住蓋閩音」；李渔《闲情偶寄》「正音」条「惟八閩、江右二省」",
+        "几何：后 99.43% / 前 98.99%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "核心词「闽」相同；陆游闽音到李渔「八闽」；几何系政区沿革",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "mingqing-wu",
+      "to": "qing-zhejiang",
+      "kind": "分立",
+      "grade": "B",
+      "overlapFromPct": 29.49,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：核心词相同（「吴人土音」→「吴音」）",
+        "文献：顾起元《客座赘语》卷一「吳人」；《清稗类钞》「松江土音」条以嘉善、平湖为吴音区南缘",
+        "几何：后 100.0% / 前 29.49%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "明末吴人五府析出嘉湖二府；核心词「吴」相同",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "mingqing-wu",
+      "to": "qing-jiangsu",
+      "kind": "分立",
+      "grade": "B",
+      "overlapFromPct": 47.98,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：核心词相同（「吴人土音」→「吴音」）",
+        "文献：顾起元《客座赘语》卷一「吳人」；《清稗类钞》「松江土音」条「大率均為吳音而微別耳」",
+        "几何：后 100.0% / 前 47.98%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "明末吴人五府析出苏松太仓；核心词「吴」相同",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "han-dongnandanyangkuaiji",
+      "to": "donghan-yang-wu",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 100.0,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：不同（「丹阳会稽方言」→「吴音」）",
+        "文献：《方言》卷九「東南丹陽會稽之間」；《说文》以「吳」标方音五条",
+        "几何：后 100.0% / 前 100.0%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "《方言》丹阳会稽为吴地次区；两条同形，按 R2 封顶 B",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "song-wu",
+      "to": "yuan-wuren",
+      "kind": "延续",
+      "grade": "B",
+      "overlapFromPct": 23.87,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：同名「吴音」",
+        "文献：陆游《老学庵笔记》「今吳人正謂之落蘇」；虞集《中原音韵序》「吳人」四例音变",
+        "几何：后 100.0% / 前 23.87%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "同名「吴音」；元四路为南宋两浙路府州沿革，按 R2 封顶 B",
+      "display": true,
+      "decision": "上屏"
+    },
+    {
+      "from": "song-min",
+      "to": "yuan-minhai",
+      "kind": "改名",
+      "grade": "B",
+      "overlapFromPct": 100.0,
+      "overlapToPct": 100.0,
+      "evidence": [
+        "名称：核心词相同（「闽音」→「闽海之音」）",
+        "文献：陆游《老学庵笔记》「蓋閩音」；周德清《中原音韵》「閩、海之音」",
+        "几何：后 100.0% / 前 100.0%（高，政区沿革产物，不作独立证据）"
+      ],
+      "note": "核心词「闽」相同；宋福建路与元福建道同政区，按 R2 封顶 B",
+      "display": true,
+      "decision": "上屏"
+    }
+  ],
+  "chains": [
+    {
+      "ids": [
+        "han-liangyi",
+        "donghan-yizhou-region",
+        "weijin-guopu-shu",
+        "nanbei-liang-yi",
+        "weijin-liangyi",
+        "beisong-lizhou",
+        "nansong-li-kui",
+        "yuan-sichuan",
+        "ming-sichuan",
+        "qing-sichuan"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "han-sanfu",
+        "donghan-sanfu",
+        "weijin-guanzhong",
+        "weijin-qinlong",
+        "beisong-shanxi",
+        "song-qin",
+        "yuan-shanxi",
+        "ming-shanxi2",
+        "qing-shaanxi"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "han-nanchu",
+        "donghan-jing-jiangxiang",
+        "nanbei-jiangling",
+        "beisong-jinghu",
+        "nansong-jinghu",
+        "yuan-huguang",
+        "ming-huguang",
+        "qing-hunan"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "han-wuyang",
+        "donghan-yang-wu",
+        "weijin-jiangdong",
+        "beisong-liangzhe",
+        "song-wu",
+        "yuan-wuren"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "han-dongqi",
+        "donghan-qingzhou",
+        "weijin-shandong",
+        "suitang-qi",
+        "beisong-jingdong",
+        "ming-shandong",
+        "qing-shandong"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "donghan-jiaozhou",
+        "suitang-lingnan",
+        "beisong-guangnan",
+        "nansong-guangdong",
+        "ming-guangdong",
+        "qing-chaozhou"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "nanbei-jiangzhou",
+        "suitang-yuzhang",
+        "beisong-jiangnan",
+        "yuan-jiangxi",
+        "ming-jiangxi",
+        "qing-jiangxi"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "han-chen",
+        "donghan-yuzhou",
+        "suitang-zhongyuan",
+        "nansong-zhongyuan",
+        "yuan-henan"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "nanbei-jinan",
+        "beisong-fujian",
+        "song-min",
+        "qing-fujian"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "beisong-guangnan",
+        "song-guangxi",
+        "ming-guangxi",
+        "qing-guangxi"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "donghan-yang-huainan",
+        "weijin-huainan",
+        "beisong-huainan",
+        "nansong-huainan"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "han-liangzhou",
+        "donghan-liangzhou",
+        "nanbei-liang-qin",
+        "yuan-gansu"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "nanbei-bingzhou",
+        "beisong-hedong",
+        "ming-shanxi",
+        "qing-shanxi"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "weijin-liangyi",
+        "beisong-chengdu",
+        "song-shu",
+        "yuan-sichuan"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "donghan-bingyou",
+        "weijin-luji-youzhou",
+        "nanbei-youying"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "donghan-bingyou",
+        "weijin-sanguozhi-youzhou",
+        "nanbei-youying"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "donghan-jing-jianghan",
+        "weijin-gujin-jing",
+        "nanbei-jiangling"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "donghan-yang-wu",
+        "weijin-gujin-yangzhou",
+        "song-wu"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "han-zhongxia",
+        "suitang-zhongyuan",
+        "beisong-jingxi"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "weijin-hebei",
+        "beisong-hebei",
+        "ming-beizhi"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "weijin-jiangdong",
+        "song-hang",
+        "song-wu"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "weijin-longyou",
+        "nanbei-liang-qin",
+        "weijin-qinlong"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "donghan-qingzhou",
+        "weijin-gujin-qingzhou"
+      ],
+      "grade": "A"
+    },
+    {
+      "ids": [
+        "han-dongqi",
+        "weijin-luji-qingzhou"
+      ],
+      "grade": "A"
+    },
+    {
+      "ids": [
+        "han-liangyi",
+        "nanbei-liang-yi"
+      ],
+      "grade": "A"
+    },
+    {
+      "ids": [
+        "han-zhaowei",
+        "nanbei-ye"
+      ],
+      "grade": "A"
+    },
+    {
+      "ids": [
+        "beisong-fujian",
+        "mingqing-min"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "beisong-kuizhou",
+        "nansong-li-kui"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "donghan-jiaozhou",
+        "nanbei-nanyuezhi-luling"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "donghan-jing-jianghan",
+        "nanbei-yingzhou"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "donghan-xu",
+        "nanbei-qing-xu-yan"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "donghan-yang-wu",
+        "beisong-liangzhe"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "donghan-yanji",
+        "weijin-gujin-yanzhou"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "han-qingyou",
+        "weijin-luji-youzhou"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "han-qinjin",
+        "weijin-guanzhong"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "han-songlu",
+        "weijin-luji-yanzhou-qiaopei"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "han-songlu",
+        "weijin-gujin-yanzhou"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "han-xiangtan",
+        "donghan-jing-jiangxiang"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "ming-guangdong",
+        "qing-qiongzhou"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "ming-guangdong",
+        "qing-guangzhou"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "ming-guangdong",
+        "mingqing-yue"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "ming-huguang",
+        "qing-hubei"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "ming-yungui",
+        "qing-guizhou"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "ming-yungui",
+        "qing-yunnan"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "mingqing-qi",
+        "qing-shandong"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "nanbei-jinling",
+        "ming-nanzhi"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "song-bei",
+        "yuan-zhongshu"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "song-jiangnan",
+        "mingqing-wu",
+        "qing-zhejiang"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "song-zhe",
+        "yuan-jiangzhe"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "song-zhe",
+        "ming-zhejiang",
+        "qing-hangzhou"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "weijin-guanxi",
+        "weijin-guanzhong"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "weijin-guanxi",
+        "weijin-qinlong"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "weijin-yanzhao",
+        "beisong-hebei"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "mingqing-wu",
+        "qing-jiangsu"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "han-dongnandanyangkuaiji",
+        "donghan-yang-wu"
+      ],
+      "grade": "B"
+    },
+    {
+      "ids": [
+        "song-min",
+        "yuan-minhai"
+      ],
+      "grade": "B"
+    }
+  ]
+}

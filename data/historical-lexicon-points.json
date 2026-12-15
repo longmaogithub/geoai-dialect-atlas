@@ -16,24 +16,24 @@
    "时期按 historyId 的 periodId 归属；hideYear 非空或材料大时期与记录年代对不上时 periodUncertain=true"
   ],
   "counts": {
-   "total": 366,
+   "total": 363,
    "site": 186,
-   "region": 177,
+   "region": 174,
    "contact": 3,
    "unlocated": 0,
-   "unlocatedWords": 14
+   "unlocatedWords": 17
   },
   "coordinateKinds": {
-   "region": 180,
+   "region": 177,
    "site": 186
   },
   "coordinateMethods": {
-   "label-point": 177,
+   "label-point": 174,
    "site-coordinates": 186,
    "path-midpoint": 3
   },
   "periods": {
-   "xihan": 70,
+   "xihan": 67,
    "donghan": 0,
    "weijin": 19,
    "nanbeichao": 42,
@@ -45,8 +45,8 @@
    "qing": 112,
    "modern": 0
   },
-  "uncertainCoordinates": 180,
-  "uncertainPeriods": 84
+  "uncertainCoordinates": 177,
+  "uncertainPeriods": 81
  },
  "points": [
   {
@@ -400,8 +400,8 @@
    "placeUpstream": "錢塘、杭人",
    "precision": "地域示意",
    "coordinates": [
-    30.2176,
-    120.2356
+    30.2143,
+    120.2387
    ],
    "coordinateKind": "region",
    "coordinateMethod": "label-point",
@@ -433,13 +433,13 @@
    "id": "hist-laoxuean-song-luosu",
    "historyId": "song-wu",
    "recordKind": "region",
-   "recordName": "吴地",
+   "recordName": "两浙路（吴地）",
    "placeName": "吴地",
    "placeUpstream": "吳人",
-   "precision": "区域示意",
+   "precision": "政区代理示意",
    "coordinates": [
-    30.9586,
-    120.3852
+    28.9812,
+    119.9222
    ],
    "coordinateKind": "region",
    "coordinateMethod": "label-point",
@@ -1217,44 +1217,6 @@
    "quote": "釗、薄，勉也。秦晉曰釗，或曰薄。故其鄙語曰薄努，猶勉努也。南楚之外曰薄努，自關而東周鄭之間曰勔釗，齊魯曰勗茲。",
    "anchor": null,
    "scope": "南楚之外",
-   "note": null,
-   "sourceId": "fangyan-1",
-   "source": "扬雄《方言》",
-   "locator": "卷一",
-   "page": null,
-   "edition": "维基文库 · 修订 2333305（2023-11-17）",
-   "sourceUrl": "https://zh.wikisource.org/wiki/方言/卷一",
-   "passageEra": "汉代",
-   "passageDate": "西汉末前后"
-  },
-  {
-   "id": "hist-fy1-han-mianzhao",
-   "historyId": "han-guandong",
-   "recordKind": "region",
-   "recordName": "自关而东",
-   "placeName": "自关而东",
-   "placeUpstream": "自關而東",
-   "precision": "跨地域示意",
-   "coordinates": [
-    35.4689,
-    115.7705
-   ],
-   "coordinateKind": "region",
-   "coordinateMethod": "label-point",
-   "coordinateUncertain": true,
-   "periodId": "xihan",
-   "periodName": "西汉",
-   "periodYears": "前202年至8年",
-   "eraName": "汉代",
-   "appearYear": -15,
-   "hideYear": 584,
-   "periodUncertain": true,
-   "form": "勔釗",
-   "ipa": null,
-   "concept": "努力",
-   "quote": "釗、薄，勉也。秦晉曰釗，或曰薄。故其鄙語曰薄努，猶勉努也。南楚之外曰薄努，自關而東周鄭之間曰勔釗，齊魯曰勗茲。",
-   "anchor": null,
-   "scope": "自關而東周鄭之間",
    "note": null,
    "sourceId": "fangyan-1",
    "source": "扬雄《方言》",
@@ -2623,82 +2585,6 @@
    "quote": "舟，自關而西謂之船，自關而東或謂之舟，或謂之航。",
    "anchor": null,
    "scope": "自關而西",
-   "note": null,
-   "sourceId": "fangyan-9",
-   "source": "扬雄《方言》",
-   "locator": "卷九",
-   "page": null,
-   "edition": "维基文库 · 修订 6312219（2026-06-05）",
-   "sourceUrl": "https://zh.wikisource.org/wiki/方言/卷九",
-   "passageEra": "汉代",
-   "passageDate": "西汉末前后"
-  },
-  {
-   "id": "hist-fy9-han-zhou",
-   "historyId": "han-guandong",
-   "recordKind": "region",
-   "recordName": "自关而东",
-   "placeName": "自关而东",
-   "placeUpstream": "自關而東",
-   "precision": "跨地域示意",
-   "coordinates": [
-    35.4689,
-    115.7705
-   ],
-   "coordinateKind": "region",
-   "coordinateMethod": "label-point",
-   "coordinateUncertain": true,
-   "periodId": "xihan",
-   "periodName": "西汉",
-   "periodYears": "前202年至8年",
-   "eraName": "汉代",
-   "appearYear": -15,
-   "hideYear": 584,
-   "periodUncertain": true,
-   "form": "舟",
-   "ipa": null,
-   "concept": "船",
-   "quote": "舟，自關而西謂之船，自關而東或謂之舟，或謂之航。",
-   "anchor": null,
-   "scope": "自關而東",
-   "note": null,
-   "sourceId": "fangyan-9",
-   "source": "扬雄《方言》",
-   "locator": "卷九",
-   "page": null,
-   "edition": "维基文库 · 修订 6312219（2026-06-05）",
-   "sourceUrl": "https://zh.wikisource.org/wiki/方言/卷九",
-   "passageEra": "汉代",
-   "passageDate": "西汉末前后"
-  },
-  {
-   "id": "hist-fy9-han-hang",
-   "historyId": "han-guandong",
-   "recordKind": "region",
-   "recordName": "自关而东",
-   "placeName": "自关而东",
-   "placeUpstream": "自關而東",
-   "precision": "跨地域示意",
-   "coordinates": [
-    35.4689,
-    115.7705
-   ],
-   "coordinateKind": "region",
-   "coordinateMethod": "label-point",
-   "coordinateUncertain": true,
-   "periodId": "xihan",
-   "periodName": "西汉",
-   "periodYears": "前202年至8年",
-   "eraName": "汉代",
-   "appearYear": -15,
-   "hideYear": 584,
-   "periodUncertain": true,
-   "form": "航",
-   "ipa": null,
-   "concept": "船",
-   "quote": "舟，自關而西謂之船，自關而東或謂之舟，或謂之航。",
-   "anchor": null,
-   "scope": "自關而東",
    "note": null,
    "sourceId": "fangyan-9",
    "source": "扬雄《方言》",
@@ -5449,13 +5335,13 @@
    "id": "hist-laoxuean-song-min-gao",
    "historyId": "song-min",
    "recordKind": "region",
-   "recordName": "闽",
+   "recordName": "福建路（闽）",
    "placeName": "闽",
    "placeUpstream": "閩人、閩音",
-   "precision": "跨地域示意",
+   "precision": "政区代理示意",
    "coordinates": [
-    26.2812,
-    117.9754
+    26.3646,
+    118.1527
    ],
    "coordinateKind": "region",
    "coordinateMethod": "label-point",
@@ -5487,13 +5373,13 @@
    "id": "hist-laoxuean-song-min-lao",
    "historyId": "song-min",
    "recordKind": "region",
-   "recordName": "闽",
+   "recordName": "福建路（闽）",
    "placeName": "闽",
    "placeUpstream": "閩人、閩音",
-   "precision": "跨地域示意",
+   "precision": "政区代理示意",
    "coordinates": [
-    26.2812,
-    117.9754
+    26.3646,
+    118.1527
    ],
    "coordinateKind": "region",
    "coordinateMethod": "label-point",
@@ -5639,13 +5525,13 @@
    "id": "hist-laoxuean-song-wu-yu",
    "historyId": "song-wu",
    "recordKind": "region",
-   "recordName": "吴地",
+   "recordName": "两浙路（吴地）",
    "placeName": "吴地",
    "placeUpstream": "吳人",
-   "precision": "区域示意",
+   "precision": "政区代理示意",
    "coordinates": [
-    30.9586,
-    120.3852
+    28.9812,
+    119.9222
    ],
    "coordinateKind": "region",
    "coordinateMethod": "label-point",
@@ -5943,13 +5829,13 @@
    "id": "hist-laoxuean-song-wu-xiebao",
    "historyId": "song-wu",
    "recordKind": "region",
-   "recordName": "吴地",
+   "recordName": "两浙路（吴地）",
    "placeName": "吴地",
    "placeUpstream": "吳人",
-   "precision": "区域示意",
+   "precision": "政区代理示意",
    "coordinates": [
-    30.9586,
-    120.3852
+    28.9812,
+    119.9222
    ],
    "coordinateKind": "region",
    "coordinateMethod": "label-point",
@@ -6095,13 +5981,13 @@
    "id": "hist-laoxuean-song-min-dongzhu",
    "historyId": "song-min",
    "recordKind": "region",
-   "recordName": "闽",
+   "recordName": "福建路（闽）",
    "placeName": "闽",
    "placeUpstream": "閩人、閩音",
-   "precision": "跨地域示意",
+   "precision": "政区代理示意",
    "coordinates": [
-    26.2812,
-    117.9754
+    26.3646,
+    118.1527
    ],
    "coordinateKind": "region",
    "coordinateMethod": "label-point",
@@ -7273,13 +7159,13 @@
    "id": "hist-jilei-song-jiangnan-hengmen",
    "historyId": "song-jiangnan",
    "recordKind": "region",
-   "recordName": "江南",
+   "recordName": "江南东路（江南）",
    "placeName": "江南",
    "placeUpstream": "江南",
-   "precision": "跨地域示意",
+   "precision": "政区代理示意",
    "coordinates": [
-    30.8672,
-    118.7607
+    29.0226,
+    117.2398
    ],
    "coordinateKind": "region",
    "coordinateMethod": "label-point",
@@ -11187,13 +11073,13 @@
    "id": "hist-kezuo-mingqing-wu-ba",
    "historyId": "mingqing-wu",
    "recordKind": "region",
-   "recordName": "吴人",
+   "recordName": "吴人（苏松嘉湖常）",
    "placeName": "吴人",
    "placeUpstream": "吳人",
-   "precision": "跨地域示意",
+   "precision": "政区代理示意",
    "coordinates": [
-    30.9267,
-    120.6696
+    31.1194,
+    121.0513
    ],
    "coordinateKind": "region",
    "coordinateMethod": "label-point",
@@ -11339,13 +11225,13 @@
    "id": "hist-kezuo-mingqing-wu-mei",
    "historyId": "mingqing-wu",
    "recordKind": "region",
-   "recordName": "吴人",
+   "recordName": "吴人（苏松嘉湖常）",
    "placeName": "吴人",
    "placeUpstream": "吳人",
-   "precision": "跨地域示意",
+   "precision": "政区代理示意",
    "coordinates": [
-    30.9267,
-    120.6696
+    31.1194,
+    121.0513
    ],
    "coordinateKind": "region",
    "coordinateMethod": "label-point",

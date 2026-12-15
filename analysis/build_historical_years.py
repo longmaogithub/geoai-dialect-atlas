@@ -80,7 +80,6 @@ LINEAGE: list[tuple[str, str]] = [
     ("han-liangyi", "weijin-liangyi"),      # 梁益之间 → 梁益
     ("han-qilu", "weijin-shandong"),        # 齐鲁之间 → 山东
     ("han-zhaowei", "weijin-yanzhao"),      # 赵魏之间 → 燕赵
-    ("han-guandong", "weijin-beitu"),       # 自关而东 → 北土
     ("han-wuyang", "weijin-jiangdong"),     # 吴扬之间 → 江东
     ("han-huai", "weijin-huainan"),         # 江淮南楚 → 淮南
     ("han-jingyang", "weijin-wuchu"),       # 荆扬之间 → 吴楚

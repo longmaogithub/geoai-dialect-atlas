@@ -20,6 +20,8 @@
   7. 数量目标：每期要素 >= 12、其中可定位到县级或更精确的城址/聚落 >= 5、
      文献词例 >= 15。
 """
+import contextlib
+import io
 import json
 import os
 import re
@@ -28,6 +30,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "analysis"))
 import build_lexicon  # noqa: E402  与导入脚本共用同一条「词形见于引文」规则
+from validate_historical_ext import parse_atlas_ids  # noqa: E402  共用 atlas-data.js 的解析口径
 
 EXT = os.path.join(ROOT, "data", "historical-ext-song-mingqing.json")
 ATLAS = os.path.join(ROOT, "data", "atlas-data.js")
@@ -88,11 +91,24 @@ def check_coords(coords, where):
 
 
 def existing_ids():
-    """从既有数据里取出历史要素 id 与词例 id。"""
+    """从既有数据里取出历史要素 id 与词例 id。
+
+    data/atlas-data.js 现在是 `window.ATLAS_DATA = {…}` 的 JSON 文本（键带引号），
+    旧的 `id: "…"` 正则匹配不到任何东西，会让「与 atlas-data.js 冲突」的检查
+    静默失效。这里直接复用 validate_historical_ext.parse_atlas_ids 的 JSON 解析
+    口径：记录 id 取 eras[].records[].id，不再按前缀过滤。
+    """
     rec_ids = set()
     if os.path.exists(ATLAS):
         txt = open(ATLAS, encoding="utf-8").read()
-        rec_ids = set(re.findall(r"id:\s*\"((?:han|weijin|song|mingqing)-[a-z0-9\-]+)\"", txt))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rec_ids, _src_ids = parse_atlas_ids(txt)
+        if buf.getvalue():
+            # parse_atlas_ids 回退到旧格式正则时会打印提示，原样转出以免被吞掉
+            print(buf.getvalue().rstrip())
+        else:
+            print("data/atlas-data.js: 已解析记录 id %d 个" % len(rec_ids))
     word_ids = set()
     if os.path.exists(LEX):
         lex = json.load(open(LEX, encoding="utf-8"))

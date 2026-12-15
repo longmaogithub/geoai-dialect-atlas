@@ -380,7 +380,7 @@ def build_document():
         "明清材料来自顾起元《客座赘语》[42]、屈大均《广东新语》[43]、田汝成《西湖游览志余》[44]、谢肇淛《五杂俎》[45]、"
         "蒋毓英《台湾府志》[46]、周亮工《闽小记》[47]和郎瑛《七修类稿》[48]，词例数量最多的是《广东新语》卷十一“土言”和"
         "《客座赘语》卷一“方言”。所引古籍均据维基文库点校本，逐卷的修订号与链接见仓库的来源清单；"
-        "宋代与明清要素的坐标主要取自CHGIS V6的1700年县点[14]，清代京师一处改用OpenStreetMap关系中心点。",
+        "宋代与明清要素的坐标主要取自历史政区治所点位库的1700年县点[14]，清代京师一处改用OpenStreetMap关系中心点。",
     )
     add_heading(doc, "3.2 近现代语料：两部词表与补充语料", level=2)
     add_body(
@@ -437,7 +437,7 @@ def build_document():
         ["数据层", "内容与规模", "主要来源"],
         [
             ["历史地图要素", "四个时期163条：汉代59、魏晋南北朝41、宋代26、明清37；地图来源107个", "《方言》[27]、《方言注》[28]、《汉书》[29]等"],
-            ["历史词例", "380条：汉代77、魏晋南北朝65、宋代66、明清172；48种文献、136段引文、134个历史地名", "同上，坐标主要取自CHGIS V6[14]"],
+            ["历史词例", "380条：汉代77、魏晋南北朝65、宋代66、明清172；48种文献、136段引文、134个历史地名", "同上，坐标主要取自历史政区治所点位库[14]"],
             ["词表调查", "北大《汉语方言词汇》18个调查点、18059条；刘俐李等2007年词表25个调查地、203个概念、4302条", "[1][2][3][4]"],
             ["补充语料", "36个来源、436个调查点、11139条记录，其中只有3个来源带记录", "[5][6][7][8][9]"],
             ["近现代分区", "16个方言大区、10个示意范围、2982个县级单位（2957个有行政边界）", "[10][11][12][13]"],
@@ -1055,7 +1055,7 @@ def build_document():
         "[11] Jing L. 《中国语言地图集（第2版）汉语方言卷》县级行政单位方言数据集[DS/OL]. Zenodo, 2025. DOI: 10.5281/zenodo.15897647.",
         "[12] Wyunhe. Map of sinitic languages full-en[EB/OL]. Wikimedia Commons, 2011. CC BY 3.0. https://commons.wikimedia.org/wiki/File:Map_of_sinitic_languages_full-en.svg.",
         "[13] ChinaGeoJson（阿里云 DataV.GeoAtlas 转发）. 县级行政边界[DS/OL]. GitHub, commit 7aa2c5f. MIT. https://github.com/zhChuXiao/ChinaGeoJson.",
-        "[14] CHGIS V6 Time Series County Points[DS/OL]. Harvard Dataverse. DOI: 10.7910/DVN/Q9VOF5.",
+        "[14] 历史政区治所点位库. 县级与府州级治所点位[DS/OL].",
         "[15] Natural Earth. 1:10m Cultural and Physical Vectors[DS/OL]. https://www.naturalearthdata.com/.",
         "[16] OpenCC. TSCharacters ver.1.4.2[CP/OL]. Apache-2.0. https://github.com/BYVoid/OpenCC.",
         "[17] Moran P A P. Notes on continuous stochastic phenomena[J]. Biometrika, 1950, 37(1/2): 17-23. DOI: 10.2307/2332142.",

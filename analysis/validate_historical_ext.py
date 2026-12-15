@@ -61,12 +61,48 @@ def warn(msg):
     warnings.append(msg)
 
 
+def parse_atlas_ids(text):
+    """从 data/atlas-data.js 的文本里取出已有的记录 id 与来源 id。
+
+    现在的 atlas-data.js 是 `window.ATLAS_DATA = {…}` 的 JSON 文本（键带引号），
+    旧的两条正则（`id: "…"` 与四空格缩进的 `key: [`）已经匹配不到任何东西，
+    会让「与 atlas-data.js 冲突」的检查静默失效。这里先剥掉前缀注释、
+    `window.ATLAS_DATA = ` 与结尾分号后按 JSON 解析；解析失败才回退到旧正则。
+    """
+    m = re.search(r"window\.ATLAS_DATA\s*=\s*", text)
+    if m:
+        payload = text[m.end():].strip()
+        if payload.endswith(";"):
+            payload = payload[:-1].strip()
+        try:
+            data = json.loads(payload)
+        except ValueError:
+            data = None
+        if isinstance(data, dict):
+            rec_ids = set()
+            for era in data.get("eras") or []:
+                if not isinstance(era, dict):
+                    continue
+                for r in era.get("records") or []:
+                    if isinstance(r, dict) and r.get("id"):
+                        rec_ids.add(r["id"])
+            sources = data.get("sources")
+            src_ids = set(sources) if isinstance(sources, dict) else set()
+            return rec_ids, src_ids
+    print("提示: data/atlas-data.js 不是 window.ATLAS_DATA 的 JSON 文本，"
+          "回退到旧格式正则解析（结果可能为空）")
+    rec_ids = set(re.findall(r'\bid:\s*"([^"]+)"', text))
+    src_ids = set(re.findall(r"^\s{4}([A-Za-z0-9_]+):\s*\[", text, re.M))
+    return rec_ids, src_ids
+
+
 def load_existing():
     rec_ids, src_ids = set(), set()
     if os.path.exists(ATLAS):
         text = open(ATLAS, encoding="utf-8").read()
-        rec_ids = set(re.findall(r'\bid:\s*"([^"]+)"', text))
-        src_ids = set(re.findall(r"^\s{4}([A-Za-z0-9_]+):\s*\[", text, re.M))
+        rec_ids, src_ids = parse_atlas_ids(text)
+        print("data/atlas-data.js: 已解析记录 id %d 个、来源 id %d 个"
+              % (len(rec_ids), len(src_ids)))
     lex_places, lex_sources, word_ids = set(), set(), set()
     if os.path.exists(LEXICON):
         lex = json.load(open(LEXICON, encoding="utf-8"))

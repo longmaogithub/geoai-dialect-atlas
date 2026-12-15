@@ -1,0 +1,2342 @@
+{
+  "meta": {
+    "script": "analysis/geoai_boundary_prediction.py",
+    "seed": 20261215,
+    "blocks": 8,
+    "terrain_threshold_km": 25.0,
+    "output_only": [
+      "output/boundary-prediction.json",
+      "output/boundary-prediction-*.png"
+    ],
+    "note": "只做实验：不写 data/，不改 map.js 与任何现有文件。"
+  },
+  "dataset": {
+    "counties": 2654,
+    "edges": 7525,
+    "boundary_edges": 992,
+    "hard_edges": 211,
+    "soft_edges": 781,
+    "non_boundary_edges": 6533,
+    "single_dialect_counties": 2406,
+    "multi_dialect_counties": 248,
+    "dialect_groups": 16,
+    "edge_point_is_centroid_fallback": 7,
+    "comparison_with_analysis_results_json": {
+      "analysis_results_boundary_edges": 998,
+      "analysis_results_hard_km": 6608.0,
+      "note": "output/analysis-results.json 记录的边界数字与本次按当前 data/ 重新算出来的不完全一致（见 boundary_edges 与本表 boundary_edges），说明 data/ 在该结果生成之后有变动；本实验一律以当前 data/ 为准，与旧结果的对照只作方向性参考。"
+    }
+  },
+  "label_schemes": {
+    "A_硬边界_vs_非边界": {
+      "definition": "正类=硬边界；负类=非方言边界；软边界剔除",
+      "edges": 6744,
+      "positives": 211,
+      "negatives": 6533,
+      "positive_rate": 0.0313
+    },
+    "B_硬边界_vs_其余全部": {
+      "definition": "正类=硬边界；负类=软边界+非方言边界",
+      "edges": 7525,
+      "positives": 211,
+      "negatives": 7314,
+      "positive_rate": 0.028
+    },
+    "C_方言边界_vs_非边界": {
+      "definition": "正类=硬边界+软边界；负类=非方言边界",
+      "edges": 7525,
+      "positives": 992,
+      "negatives": 6533,
+      "positive_rate": 0.1318
+    }
+  },
+  "label_rationale": "主方案 A 只在「两端都是单一方言县」的边上学习：正类是两端大区不同的边，负类是两端方言组成完全相同的边。软边界（至少一端是多方言县）被整条剔除，因为这类边是否为边界在定义上就模糊——它同时是方言交界，又只是「一端县内并存两种大区」的记账结果；放进正类会把定义本身当成信号，放进负类又与事实矛盾。方案 B、C 作为稳健性对照。",
+  "feature_groups": {
+    "地形": {
+      "log_river_km": "到最近河流距离 log(1+km)",
+      "river_within25": "25 km 内有河流",
+      "log_range_km": "到最近山脉距离 log(1+km)",
+      "range_within25": "25 km 内有山脉"
+    },
+    "几何": {
+      "log_edge_km": "共享边界长度 log(1+km)",
+      "log_area_min": "两端县面积较小者 log(km²)",
+      "log_area_mean": "两端县面积均值 log(km²)",
+      "area_log_ratio": "两端县面积比 log(大/小)",
+      "log_perim_mean": "两端县周长均值 log(km)",
+      "compactness_mean": "两端县紧凑度均值",
+      "deg_mean": "两端县邻接数均值"
+    },
+    "历史政区": {
+      "hist_same_ratio": "同属同一历史政区的朝代占比",
+      "hist_never_same": "任何朝代都不同属一政区",
+      "hist_same_qing": "清代同属一政区",
+      "hist_same_donghan": "东汉同属一政区"
+    },
+    "现代政区": {
+      "diff_province": "跨省",
+      "diff_city": "跨地级市"
+    }
+  },
+  "feature_sets": {
+    "仅地形": [
+      "log_river_km",
+      "river_within25",
+      "log_range_km",
+      "range_within25"
+    ],
+    "仅几何": [
+      "log_edge_km",
+      "log_area_min",
+      "log_area_mean",
+      "area_log_ratio",
+      "log_perim_mean",
+      "compactness_mean",
+      "deg_mean"
+    ],
+    "仅历史政区": [
+      "hist_same_ratio",
+      "hist_never_same",
+      "hist_same_qing",
+      "hist_same_donghan"
+    ],
+    "仅现代政区": [
+      "diff_province",
+      "diff_city"
+    ],
+    "地形+几何+历史政区": [
+      "log_river_km",
+      "river_within25",
+      "log_range_km",
+      "range_within25",
+      "log_edge_km",
+      "log_area_min",
+      "log_area_mean",
+      "area_log_ratio",
+      "log_perim_mean",
+      "compactness_mean",
+      "deg_mean",
+      "hist_same_ratio",
+      "hist_never_same",
+      "hist_same_qing",
+      "hist_same_donghan"
+    ],
+    "全部特征": [
+      "log_river_km",
+      "river_within25",
+      "log_range_km",
+      "range_within25",
+      "log_edge_km",
+      "log_area_min",
+      "log_area_mean",
+      "area_log_ratio",
+      "log_perim_mean",
+      "compactness_mean",
+      "deg_mean",
+      "hist_same_ratio",
+      "hist_never_same",
+      "hist_same_qing",
+      "hist_same_donghan",
+      "diff_province",
+      "diff_city"
+    ]
+  },
+  "historical": {
+    "regions_total": 96,
+    "counties_covered": 2544,
+    "era_coverage": {
+      "beisong": {
+        "regions": 14,
+        "edge_coverage": 0.725,
+        "same_region_rate_among_covered": 0.8968
+      },
+      "donghan": {
+        "regions": 14,
+        "edge_coverage": 0.8865,
+        "same_region_rate_among_covered": 0.9092
+      },
+      "ming": {
+        "regions": 13,
+        "edge_coverage": 0.7911,
+        "same_region_rate_among_covered": 0.9172
+      },
+      "nanbei": {
+        "regions": 13,
+        "edge_coverage": 0.5168,
+        "same_region_rate_among_covered": 0.9398
+      },
+      "nansong": {
+        "regions": 6,
+        "edge_coverage": 0.2173,
+        "same_region_rate_among_covered": 0.9468
+      },
+      "qing": {
+        "regions": 20,
+        "edge_coverage": 0.8686,
+        "same_region_rate_among_covered": 0.9151
+      },
+      "suitang": {
+        "regions": 7,
+        "edge_coverage": 0.2415,
+        "same_region_rate_among_covered": 0.9747
+      },
+      "yuan": {
+        "regions": 9,
+        "edge_coverage": 0.7985,
+        "same_region_rate_among_covered": 0.9396
+      }
+    },
+    "note": "「同属一个历史政区」按朝代分别判断；hist_same_ratio 是「两端都被覆盖的朝代里，两县同属一政区的比例」。"
+  },
+  "lexical": {
+    "source_points": 30,
+    "support_km": 150.0,
+    "coverage_by_threshold": {
+      "50km": {
+        "edges_both_covered": 526,
+        "edge_coverage": 0.0699,
+        "edges_same_nearest_point": 512,
+        "edges_with_informative_distance": 14,
+        "informative_share": 0.0019
+      },
+      "100km": {
+        "edges_both_covered": 1586,
+        "edge_coverage": 0.2108,
+        "edges_same_nearest_point": 1478,
+        "edges_with_informative_distance": 108,
+        "informative_share": 0.0144
+      },
+      "150km": {
+        "edges_both_covered": 2816,
+        "edge_coverage": 0.3742,
+        "edges_same_nearest_point": 2597,
+        "edges_with_informative_distance": 218,
+        "informative_share": 0.029
+      },
+      "200km": {
+        "edges_both_covered": 4077,
+        "edge_coverage": 0.5418,
+        "edges_same_nearest_point": 3729,
+        "edges_with_informative_distance": 346,
+        "informative_share": 0.046
+      },
+      "250km": {
+        "edges_both_covered": 5186,
+        "edge_coverage": 0.6892,
+        "edges_same_nearest_point": 4679,
+        "edges_with_informative_distance": 505,
+        "informative_share": 0.0671
+      }
+    },
+    "informative_edges": 218,
+    "informative_share": 0.029,
+    "decision": "覆盖率过低且绝大多数被覆盖的边两端落在同一个调查点上（距离恒为 0），词汇距离不进入模型，只做下面这个子集检验。",
+    "subset_test": {
+      "hard_edges": 14,
+      "non_boundary_edges": 147,
+      "mean_lexical_distance_hard": 0.3519,
+      "mean_lexical_distance_non_boundary": 0.4625,
+      "roc_auc_lexical_distance_predicts_hard": 0.3374,
+      "note": "子集极小且非随机（只覆盖调查点密集地区），仅作描述，不作推断"
+    }
+  },
+  "baselines": {
+    "全部预测多数类（非边界）": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.0313,
+      "balanced_accuracy": 0.5,
+      "precision_at_k": {
+        "top20": 0.0313,
+        "top50": 0.0313,
+        "top100": 0.0313,
+        "top200": 0.0313
+      },
+      "note": "把每条边都判成负类：平衡准确率恒为 0.5，PR-AUC 退化为正类比例"
+    },
+    "随机打分": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.0313,
+      "balanced_accuracy": 0.5,
+      "note": "与多数类基线同值，用作 AUC 参照"
+    }
+  },
+  "univariate_roc_auc": {
+    "area_log_ratio": {
+      "label": "两端县面积比 log(大/小)",
+      "roc_auc": 0.4623,
+      "roc_auc_direction_inverted": 0.5377,
+      "missing": 0
+    },
+    "compactness_mean": {
+      "label": "两端县紧凑度均值",
+      "roc_auc": 0.5701,
+      "roc_auc_direction_inverted": 0.5701,
+      "missing": 0
+    },
+    "deg_mean": {
+      "label": "两端县邻接数均值",
+      "roc_auc": 0.6009,
+      "roc_auc_direction_inverted": 0.6009,
+      "missing": 0
+    },
+    "diff_city": {
+      "label": "跨地级市",
+      "roc_auc": 0.6083,
+      "roc_auc_direction_inverted": 0.6083,
+      "missing": 0
+    },
+    "diff_province": {
+      "label": "跨省",
+      "roc_auc": 0.5564,
+      "roc_auc_direction_inverted": 0.5564,
+      "missing": 0
+    },
+    "hist_never_same": {
+      "label": "任何朝代都不同属一政区",
+      "roc_auc": 0.5159,
+      "roc_auc_direction_inverted": 0.5159,
+      "missing": 0
+    },
+    "hist_same_donghan": {
+      "label": "东汉同属一政区",
+      "roc_auc": 0.4333,
+      "roc_auc_direction_inverted": 0.5667,
+      "missing": 847
+    },
+    "hist_same_qing": {
+      "label": "清代同属一政区",
+      "roc_auc": 0.4722,
+      "roc_auc_direction_inverted": 0.5278,
+      "missing": 853
+    },
+    "hist_same_ratio": {
+      "label": "同属同一历史政区的朝代占比",
+      "roc_auc": 0.3836,
+      "roc_auc_direction_inverted": 0.6164,
+      "missing": 312
+    },
+    "log_area_mean": {
+      "label": "两端县面积均值 log(km²)",
+      "roc_auc": 0.4622,
+      "roc_auc_direction_inverted": 0.5378,
+      "missing": 0
+    },
+    "log_area_min": {
+      "label": "两端县面积较小者 log(km²)",
+      "roc_auc": 0.4846,
+      "roc_auc_direction_inverted": 0.5154,
+      "missing": 0
+    },
+    "log_edge_km": {
+      "label": "共享边界长度 log(1+km)",
+      "roc_auc": 0.4198,
+      "roc_auc_direction_inverted": 0.5802,
+      "missing": 0
+    },
+    "log_perim_mean": {
+      "label": "两端县周长均值 log(km)",
+      "roc_auc": 0.4426,
+      "roc_auc_direction_inverted": 0.5574,
+      "missing": 0
+    },
+    "log_range_km": {
+      "label": "到最近山脉距离 log(1+km)",
+      "roc_auc": 0.3769,
+      "roc_auc_direction_inverted": 0.6231,
+      "missing": 0
+    },
+    "log_river_km": {
+      "label": "到最近河流距离 log(1+km)",
+      "roc_auc": 0.4878,
+      "roc_auc_direction_inverted": 0.5122,
+      "missing": 0
+    },
+    "range_within25": {
+      "label": "25 km 内有山脉",
+      "roc_auc": 0.565,
+      "roc_auc_direction_inverted": 0.565,
+      "missing": 0
+    },
+    "river_within25": {
+      "label": "25 km 内有河流",
+      "roc_auc": 0.5244,
+      "roc_auc_direction_inverted": 0.5244,
+      "missing": 0
+    }
+  },
+  "contingency_hard_rate": {
+    "range_within_25km": [
+      {
+        "bucket": "25 km 内有山脉",
+        "edges": 1772,
+        "hard_edges": 82,
+        "hard_rate": 0.0463
+      },
+      {
+        "bucket": "25 km 外",
+        "edges": 4972,
+        "hard_edges": 129,
+        "hard_rate": 0.0259
+      }
+    ],
+    "river_within_25km": [
+      {
+        "bucket": "25 km 内有河流",
+        "edges": 2622,
+        "hard_edges": 92,
+        "hard_rate": 0.0351
+      },
+      {
+        "bucket": "25 km 外",
+        "edges": 4122,
+        "hard_edges": 119,
+        "hard_rate": 0.0289
+      }
+    ],
+    "hist_same_ratio": [
+      {
+        "bucket": "任何朝代都不同属一政区",
+        "edges": 48,
+        "hard_edges": 8,
+        "hard_rate": 0.1667
+      },
+      {
+        "bucket": "同属比例 0–0.6",
+        "edges": 403,
+        "hard_edges": 34,
+        "hard_rate": 0.0844
+      },
+      {
+        "bucket": "同属比例 ≥0.6",
+        "edges": 5981,
+        "hard_edges": 169,
+        "hard_rate": 0.0283
+      }
+    ],
+    "cross_province": [
+      {
+        "bucket": "跨省",
+        "edges": 733,
+        "hard_edges": 46,
+        "hard_rate": 0.0628
+      },
+      {
+        "bucket": "同省",
+        "edges": 6011,
+        "hard_edges": 165,
+        "hard_rate": 0.0274
+      }
+    ]
+  },
+  "scheme_A": {
+    "logreg_仅地形": {
+      "features": [
+        "log_river_km",
+        "river_within25",
+        "log_range_km",
+        "range_within25"
+      ],
+      "n_features": 4,
+      "spatial_block_cv": {
+        "roc_auc": 0.565,
+        "pr_auc": 0.0372,
+        "balanced_accuracy_at_0.5": 0.5871,
+        "balanced_accuracy_train_tuned": 0.5664,
+        "recall_train_tuned": 0.5355,
+        "precision_train_tuned": 0.0412,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5262,
+        "roc_auc_sd": 0.1992,
+        "pr_auc_mean": 0.0844,
+        "pr_auc_sd": 0.0618,
+        "balanced_accuracy_train_tuned_mean": 0.5443,
+        "balanced_accuracy_train_tuned_sd": 0.1457
+      },
+      "spatial_block_cv_purged": {
+        "roc_auc": 0.5502,
+        "pr_auc": 0.0361,
+        "balanced_accuracy_at_0.5": 0.583,
+        "balanced_accuracy_train_tuned": 0.5657,
+        "recall_train_tuned": 0.4976,
+        "precision_train_tuned": 0.0421,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_purged_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5172,
+        "roc_auc_sd": 0.1906,
+        "pr_auc_mean": 0.0812,
+        "pr_auc_sd": 0.0593,
+        "balanced_accuracy_train_tuned_mean": 0.5462,
+        "balanced_accuracy_train_tuned_sd": 0.1429
+      },
+      "precision_at_k_oof": {
+        "top20": 0.0,
+        "top50": 0.02,
+        "top100": 0.01,
+        "top200": 0.02
+      },
+      "fold_thresholds": {
+        "0": 0.4838,
+        "1": 0.4601,
+        "2": 0.5211,
+        "3": 0.4779,
+        "4": 0.4826,
+        "5": 0.4922,
+        "6": 0.4754,
+        "7": 0.4625
+      }
+    },
+    "rf_仅地形": {
+      "features": [
+        "log_river_km",
+        "river_within25",
+        "log_range_km",
+        "range_within25"
+      ],
+      "n_features": 4,
+      "spatial_block_cv": {
+        "roc_auc": 0.5151,
+        "pr_auc": 0.0329,
+        "balanced_accuracy_at_0.5": 0.5004,
+        "balanced_accuracy_train_tuned": 0.4985,
+        "recall_train_tuned": 0.0284,
+        "precision_train_tuned": 0.0283,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.515,
+        "roc_auc_sd": 0.0751,
+        "pr_auc_mean": 0.0555,
+        "pr_auc_sd": 0.0185,
+        "balanced_accuracy_train_tuned_mean": 0.5011,
+        "balanced_accuracy_train_tuned_sd": 0.0062
+      },
+      "spatial_block_cv_purged": {
+        "roc_auc": 0.465,
+        "pr_auc": 0.0293,
+        "balanced_accuracy_at_0.5": 0.4958,
+        "balanced_accuracy_train_tuned": 0.4954,
+        "recall_train_tuned": 0.0237,
+        "precision_train_tuned": 0.0227,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_purged_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.4668,
+        "roc_auc_sd": 0.0476,
+        "pr_auc_mean": 0.045,
+        "pr_auc_sd": 0.0181,
+        "balanced_accuracy_train_tuned_mean": 0.4963,
+        "balanced_accuracy_train_tuned_sd": 0.0027
+      },
+      "precision_at_k_oof": {
+        "top20": 0.1,
+        "top50": 0.04,
+        "top100": 0.02,
+        "top200": 0.03
+      },
+      "fold_thresholds": {
+        "0": 0.2603,
+        "1": 0.2025,
+        "2": 0.1716,
+        "3": 0.2025,
+        "4": 0.23,
+        "5": 0.2569,
+        "6": 0.2275,
+        "7": 0.1578
+      }
+    },
+    "logreg_仅几何": {
+      "features": [
+        "log_edge_km",
+        "log_area_min",
+        "log_area_mean",
+        "area_log_ratio",
+        "log_perim_mean",
+        "compactness_mean",
+        "deg_mean"
+      ],
+      "n_features": 7,
+      "spatial_block_cv": {
+        "roc_auc": 0.585,
+        "pr_auc": 0.0448,
+        "balanced_accuracy_at_0.5": 0.5606,
+        "balanced_accuracy_train_tuned": 0.5548,
+        "recall_train_tuned": 0.6351,
+        "precision_train_tuned": 0.0376,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5718,
+        "roc_auc_sd": 0.0744,
+        "pr_auc_mean": 0.0614,
+        "pr_auc_sd": 0.028,
+        "balanced_accuracy_train_tuned_mean": 0.5225,
+        "balanced_accuracy_train_tuned_sd": 0.0733
+      },
+      "spatial_block_cv_purged": {
+        "roc_auc": 0.5705,
+        "pr_auc": 0.0427,
+        "balanced_accuracy_at_0.5": 0.5519,
+        "balanced_accuracy_train_tuned": 0.5472,
+        "recall_train_tuned": 0.6161,
+        "precision_train_tuned": 0.0367,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_purged_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5626,
+        "roc_auc_sd": 0.062,
+        "pr_auc_mean": 0.0583,
+        "pr_auc_sd": 0.025,
+        "balanced_accuracy_train_tuned_mean": 0.5185,
+        "balanced_accuracy_train_tuned_sd": 0.0658
+      },
+      "precision_at_k_oof": {
+        "top20": 0.05,
+        "top50": 0.02,
+        "top100": 0.07,
+        "top200": 0.065
+      },
+      "fold_thresholds": {
+        "0": 0.481,
+        "1": 0.4596,
+        "2": 0.4705,
+        "3": 0.4655,
+        "4": 0.4629,
+        "5": 0.4667,
+        "6": 0.4674,
+        "7": 0.4639
+      }
+    },
+    "rf_仅几何": {
+      "features": [
+        "log_edge_km",
+        "log_area_min",
+        "log_area_mean",
+        "area_log_ratio",
+        "log_perim_mean",
+        "compactness_mean",
+        "deg_mean"
+      ],
+      "n_features": 7,
+      "spatial_block_cv": {
+        "roc_auc": 0.5473,
+        "pr_auc": 0.0365,
+        "balanced_accuracy_at_0.5": 0.5,
+        "balanced_accuracy_train_tuned": 0.5109,
+        "recall_train_tuned": 0.1043,
+        "precision_train_tuned": 0.0392,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5211,
+        "roc_auc_sd": 0.1006,
+        "pr_auc_mean": 0.0543,
+        "pr_auc_sd": 0.0223,
+        "balanced_accuracy_train_tuned_mean": 0.5,
+        "balanced_accuracy_train_tuned_sd": 0.0
+      },
+      "spatial_block_cv_purged": {
+        "roc_auc": 0.5095,
+        "pr_auc": 0.0319,
+        "balanced_accuracy_at_0.5": 0.5,
+        "balanced_accuracy_train_tuned": 0.5089,
+        "recall_train_tuned": 0.109,
+        "precision_train_tuned": 0.0372,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_purged_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5079,
+        "roc_auc_sd": 0.0611,
+        "pr_auc_mean": 0.0488,
+        "pr_auc_sd": 0.0203,
+        "balanced_accuracy_train_tuned_mean": 0.5,
+        "balanced_accuracy_train_tuned_sd": 0.0
+      },
+      "precision_at_k_oof": {
+        "top20": 0.05,
+        "top50": 0.06,
+        "top100": 0.05,
+        "top200": 0.05
+      },
+      "fold_thresholds": {
+        "0": 0.1104,
+        "1": 0.0788,
+        "2": 0.0775,
+        "3": 0.0725,
+        "4": 0.091,
+        "5": 0.1,
+        "6": 0.095,
+        "7": 0.0725
+      }
+    },
+    "logreg_仅历史政区": {
+      "features": [
+        "hist_same_ratio",
+        "hist_never_same",
+        "hist_same_qing",
+        "hist_same_donghan"
+      ],
+      "n_features": 4,
+      "spatial_block_cv": {
+        "roc_auc": 0.5463,
+        "pr_auc": 0.0717,
+        "balanced_accuracy_at_0.5": 0.6186,
+        "balanced_accuracy_train_tuned": 0.6177,
+        "recall_train_tuned": 0.3744,
+        "precision_train_tuned": 0.08,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.625,
+        "roc_auc_sd": 0.0909,
+        "pr_auc_mean": 0.0954,
+        "pr_auc_sd": 0.0431,
+        "balanced_accuracy_train_tuned_mean": 0.6181,
+        "balanced_accuracy_train_tuned_sd": 0.0928
+      },
+      "spatial_block_cv_purged": {
+        "roc_auc": 0.5455,
+        "pr_auc": 0.0714,
+        "balanced_accuracy_at_0.5": 0.6166,
+        "balanced_accuracy_train_tuned": 0.6193,
+        "recall_train_tuned": 0.3697,
+        "precision_train_tuned": 0.0835,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_purged_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.6252,
+        "roc_auc_sd": 0.0909,
+        "pr_auc_mean": 0.0955,
+        "pr_auc_sd": 0.0428,
+        "balanced_accuracy_train_tuned_mean": 0.6167,
+        "balanced_accuracy_train_tuned_sd": 0.0925
+      },
+      "precision_at_k_oof": {
+        "top20": 0.15,
+        "top50": 0.16,
+        "top100": 0.08,
+        "top200": 0.12
+      },
+      "fold_thresholds": {
+        "0": 0.5183,
+        "1": 0.4718,
+        "2": 0.5517,
+        "3": 0.5046,
+        "4": 0.5115,
+        "5": 0.5586,
+        "6": 0.4896,
+        "7": 0.4569
+      }
+    },
+    "rf_仅历史政区": {
+      "features": [
+        "hist_same_ratio",
+        "hist_never_same",
+        "hist_same_qing",
+        "hist_same_donghan"
+      ],
+      "n_features": 4,
+      "spatial_block_cv": {
+        "roc_auc": 0.353,
+        "pr_auc": 0.0299,
+        "balanced_accuracy_at_0.5": 0.5159,
+        "balanced_accuracy_train_tuned": 0.5133,
+        "recall_train_tuned": 0.0995,
+        "precision_train_tuned": 0.0422,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.3994,
+        "roc_auc_sd": 0.1358,
+        "pr_auc_mean": 0.0463,
+        "pr_auc_sd": 0.0236,
+        "balanced_accuracy_train_tuned_mean": 0.5055,
+        "balanced_accuracy_train_tuned_sd": 0.0417
+      },
+      "spatial_block_cv_purged": {
+        "roc_auc": 0.3382,
+        "pr_auc": 0.0276,
+        "balanced_accuracy_at_0.5": 0.5071,
+        "balanced_accuracy_train_tuned": 0.5057,
+        "recall_train_tuned": 0.0853,
+        "precision_train_tuned": 0.0359,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_purged_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.384,
+        "roc_auc_sd": 0.1278,
+        "pr_auc_mean": 0.0437,
+        "pr_auc_sd": 0.0242,
+        "balanced_accuracy_train_tuned_mean": 0.4959,
+        "balanced_accuracy_train_tuned_sd": 0.0462
+      },
+      "precision_at_k_oof": {
+        "top20": 0.0,
+        "top50": 0.06,
+        "top100": 0.03,
+        "top200": 0.045
+      },
+      "fold_thresholds": {
+        "0": 0.4497,
+        "1": 0.5432,
+        "2": 0.5071,
+        "3": 0.4855,
+        "4": 0.4989,
+        "5": 0.4961,
+        "6": 0.4781,
+        "7": 0.4722
+      }
+    },
+    "logreg_仅现代政区": {
+      "features": [
+        "diff_province",
+        "diff_city"
+      ],
+      "n_features": 2,
+      "spatial_block_cv": {
+        "roc_auc": 0.5834,
+        "pr_auc": 0.0454,
+        "balanced_accuracy_at_0.5": 0.6083,
+        "balanced_accuracy_train_tuned": 0.6083,
+        "recall_train_tuned": 0.6019,
+        "precision_train_tuned": 0.048,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.6493,
+        "roc_auc_sd": 0.0992,
+        "pr_auc_mean": 0.0699,
+        "pr_auc_sd": 0.0214,
+        "balanced_accuracy_train_tuned_mean": 0.625,
+        "balanced_accuracy_train_tuned_sd": 0.0685
+      },
+      "spatial_block_cv_purged": {
+        "roc_auc": 0.5927,
+        "pr_auc": 0.0491,
+        "balanced_accuracy_at_0.5": 0.6083,
+        "balanced_accuracy_train_tuned": 0.6083,
+        "recall_train_tuned": 0.6019,
+        "precision_train_tuned": 0.048,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_purged_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.6493,
+        "roc_auc_sd": 0.0992,
+        "pr_auc_mean": 0.0699,
+        "pr_auc_sd": 0.0214,
+        "balanced_accuracy_train_tuned_mean": 0.625,
+        "balanced_accuracy_train_tuned_sd": 0.0685
+      },
+      "precision_at_k_oof": {
+        "top20": 0.0,
+        "top50": 0.08,
+        "top100": 0.06,
+        "top200": 0.055
+      },
+      "fold_thresholds": {
+        "0": 0.5576,
+        "1": 0.591,
+        "2": 0.5946,
+        "3": 0.4151,
+        "4": 0.5838,
+        "5": 0.5882,
+        "6": 0.5825,
+        "7": 0.52
+      }
+    },
+    "rf_仅现代政区": {
+      "features": [
+        "diff_province",
+        "diff_city"
+      ],
+      "n_features": 2,
+      "spatial_block_cv": {
+        "roc_auc": 0.5834,
+        "pr_auc": 0.0454,
+        "balanced_accuracy_at_0.5": 0.6083,
+        "balanced_accuracy_train_tuned": 0.6083,
+        "recall_train_tuned": 0.6019,
+        "precision_train_tuned": 0.048,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.6493,
+        "roc_auc_sd": 0.0992,
+        "pr_auc_mean": 0.0699,
+        "pr_auc_sd": 0.0214,
+        "balanced_accuracy_train_tuned_mean": 0.625,
+        "balanced_accuracy_train_tuned_sd": 0.0685
+      },
+      "spatial_block_cv_purged": {
+        "roc_auc": 0.5927,
+        "pr_auc": 0.0491,
+        "balanced_accuracy_at_0.5": 0.6083,
+        "balanced_accuracy_train_tuned": 0.5795,
+        "recall_train_tuned": 0.4834,
+        "precision_train_tuned": 0.0459,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_purged_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.6493,
+        "roc_auc_sd": 0.0992,
+        "pr_auc_mean": 0.0699,
+        "pr_auc_sd": 0.0214,
+        "balanced_accuracy_train_tuned_mean": 0.625,
+        "balanced_accuracy_train_tuned_sd": 0.0685
+      },
+      "precision_at_k_oof": {
+        "top20": 0.0,
+        "top50": 0.08,
+        "top100": 0.06,
+        "top200": 0.055
+      },
+      "fold_thresholds": {
+        "0": 0.5541,
+        "1": 0.5898,
+        "2": 0.593,
+        "3": 0.4155,
+        "4": 0.5813,
+        "5": 0.586,
+        "6": 0.5814,
+        "7": 0.5175
+      }
+    },
+    "logreg_地形+几何+历史政区": {
+      "features": [
+        "log_river_km",
+        "river_within25",
+        "log_range_km",
+        "range_within25",
+        "log_edge_km",
+        "log_area_min",
+        "log_area_mean",
+        "area_log_ratio",
+        "log_perim_mean",
+        "compactness_mean",
+        "deg_mean",
+        "hist_same_ratio",
+        "hist_never_same",
+        "hist_same_qing",
+        "hist_same_donghan"
+      ],
+      "n_features": 15,
+      "spatial_block_cv": {
+        "roc_auc": 0.6115,
+        "pr_auc": 0.062,
+        "balanced_accuracy_at_0.5": 0.5919,
+        "balanced_accuracy_train_tuned": 0.5785,
+        "recall_train_tuned": 0.5261,
+        "precision_train_tuned": 0.044,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5863,
+        "roc_auc_sd": 0.0929,
+        "pr_auc_mean": 0.0745,
+        "pr_auc_sd": 0.0402,
+        "balanced_accuracy_train_tuned_mean": 0.5434,
+        "balanced_accuracy_train_tuned_sd": 0.0839
+      },
+      "spatial_block_cv_purged": {
+        "roc_auc": 0.5994,
+        "pr_auc": 0.058,
+        "balanced_accuracy_at_0.5": 0.5882,
+        "balanced_accuracy_train_tuned": 0.5799,
+        "recall_train_tuned": 0.5024,
+        "precision_train_tuned": 0.0452,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_purged_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5688,
+        "roc_auc_sd": 0.0888,
+        "pr_auc_mean": 0.0718,
+        "pr_auc_sd": 0.0401,
+        "balanced_accuracy_train_tuned_mean": 0.5396,
+        "balanced_accuracy_train_tuned_sd": 0.0784
+      },
+      "precision_at_k_oof": {
+        "top20": 0.2,
+        "top50": 0.14,
+        "top100": 0.13,
+        "top200": 0.115
+      },
+      "fold_thresholds": {
+        "0": 0.4809,
+        "1": 0.4401,
+        "2": 0.4869,
+        "3": 0.4348,
+        "4": 0.4929,
+        "5": 0.4789,
+        "6": 0.4364,
+        "7": 0.4793
+      }
+    },
+    "rf_地形+几何+历史政区": {
+      "features": [
+        "log_river_km",
+        "river_within25",
+        "log_range_km",
+        "range_within25",
+        "log_edge_km",
+        "log_area_min",
+        "log_area_mean",
+        "area_log_ratio",
+        "log_perim_mean",
+        "compactness_mean",
+        "deg_mean",
+        "hist_same_ratio",
+        "hist_never_same",
+        "hist_same_qing",
+        "hist_same_donghan"
+      ],
+      "n_features": 15,
+      "spatial_block_cv": {
+        "roc_auc": 0.5972,
+        "pr_auc": 0.0795,
+        "balanced_accuracy_at_0.5": 0.5,
+        "balanced_accuracy_train_tuned": 0.558,
+        "recall_train_tuned": 0.1943,
+        "precision_train_tuned": 0.0741,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.6052,
+        "roc_auc_sd": 0.1013,
+        "pr_auc_mean": 0.0941,
+        "pr_auc_sd": 0.0498,
+        "balanced_accuracy_train_tuned_mean": 0.5,
+        "balanced_accuracy_train_tuned_sd": 0.0
+      },
+      "spatial_block_cv_purged": {
+        "roc_auc": 0.562,
+        "pr_auc": 0.0447,
+        "balanced_accuracy_at_0.5": 0.5,
+        "balanced_accuracy_train_tuned": 0.5314,
+        "recall_train_tuned": 0.1611,
+        "precision_train_tuned": 0.0503,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_purged_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5723,
+        "roc_auc_sd": 0.0561,
+        "pr_auc_mean": 0.0643,
+        "pr_auc_sd": 0.0328,
+        "balanced_accuracy_train_tuned_mean": 0.5,
+        "balanced_accuracy_train_tuned_sd": 0.0
+      },
+      "precision_at_k_oof": {
+        "top20": 0.4,
+        "top50": 0.16,
+        "top100": 0.15,
+        "top200": 0.12
+      },
+      "fold_thresholds": {
+        "0": 0.1476,
+        "1": 0.085,
+        "2": 0.075,
+        "3": 0.0775,
+        "4": 0.108,
+        "5": 0.1082,
+        "6": 0.0876,
+        "7": 0.0875
+      }
+    },
+    "logreg_全部特征": {
+      "features": [
+        "log_river_km",
+        "river_within25",
+        "log_range_km",
+        "range_within25",
+        "log_edge_km",
+        "log_area_min",
+        "log_area_mean",
+        "area_log_ratio",
+        "log_perim_mean",
+        "compactness_mean",
+        "deg_mean",
+        "hist_same_ratio",
+        "hist_never_same",
+        "hist_same_qing",
+        "hist_same_donghan",
+        "diff_province",
+        "diff_city"
+      ],
+      "n_features": 17,
+      "spatial_block_cv": {
+        "roc_auc": 0.617,
+        "pr_auc": 0.058,
+        "balanced_accuracy_at_0.5": 0.5821,
+        "balanced_accuracy_train_tuned": 0.5865,
+        "recall_train_tuned": 0.5308,
+        "precision_train_tuned": 0.0457,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5875,
+        "roc_auc_sd": 0.0823,
+        "pr_auc_mean": 0.0729,
+        "pr_auc_sd": 0.0406,
+        "balanced_accuracy_train_tuned_mean": 0.5434,
+        "balanced_accuracy_train_tuned_sd": 0.0711
+      },
+      "spatial_block_cv_purged": {
+        "roc_auc": 0.6022,
+        "pr_auc": 0.0553,
+        "balanced_accuracy_at_0.5": 0.5719,
+        "balanced_accuracy_train_tuned": 0.5786,
+        "recall_train_tuned": 0.4834,
+        "precision_train_tuned": 0.0457,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_purged_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5718,
+        "roc_auc_sd": 0.0812,
+        "pr_auc_mean": 0.0721,
+        "pr_auc_sd": 0.0411,
+        "balanced_accuracy_train_tuned_mean": 0.5299,
+        "balanced_accuracy_train_tuned_sd": 0.0788
+      },
+      "precision_at_k_oof": {
+        "top20": 0.15,
+        "top50": 0.08,
+        "top100": 0.1,
+        "top200": 0.1
+      },
+      "fold_thresholds": {
+        "0": 0.4128,
+        "1": 0.4567,
+        "2": 0.5246,
+        "3": 0.5087,
+        "4": 0.5027,
+        "5": 0.4177,
+        "6": 0.4675,
+        "7": 0.4862
+      }
+    },
+    "rf_全部特征": {
+      "features": [
+        "log_river_km",
+        "river_within25",
+        "log_range_km",
+        "range_within25",
+        "log_edge_km",
+        "log_area_min",
+        "log_area_mean",
+        "area_log_ratio",
+        "log_perim_mean",
+        "compactness_mean",
+        "deg_mean",
+        "hist_same_ratio",
+        "hist_never_same",
+        "hist_same_qing",
+        "hist_same_donghan",
+        "diff_province",
+        "diff_city"
+      ],
+      "n_features": 17,
+      "spatial_block_cv": {
+        "roc_auc": 0.6087,
+        "pr_auc": 0.0739,
+        "balanced_accuracy_at_0.5": 0.5,
+        "balanced_accuracy_train_tuned": 0.5653,
+        "recall_train_tuned": 0.218,
+        "precision_train_tuned": 0.0746,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.6094,
+        "roc_auc_sd": 0.1012,
+        "pr_auc_mean": 0.0946,
+        "pr_auc_sd": 0.0502,
+        "balanced_accuracy_train_tuned_mean": 0.5,
+        "balanced_accuracy_train_tuned_sd": 0.0
+      },
+      "spatial_block_cv_purged": {
+        "roc_auc": 0.5678,
+        "pr_auc": 0.0454,
+        "balanced_accuracy_at_0.5": 0.5,
+        "balanced_accuracy_train_tuned": 0.5321,
+        "recall_train_tuned": 0.1517,
+        "precision_train_tuned": 0.053,
+        "n": 6744,
+        "positives": 211
+      },
+      "spatial_block_cv_purged_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5761,
+        "roc_auc_sd": 0.066,
+        "pr_auc_mean": 0.0675,
+        "pr_auc_sd": 0.0338,
+        "balanced_accuracy_train_tuned_mean": 0.5,
+        "balanced_accuracy_train_tuned_sd": 0.0
+      },
+      "precision_at_k_oof": {
+        "top20": 0.35,
+        "top50": 0.18,
+        "top100": 0.11,
+        "top200": 0.12
+      },
+      "fold_thresholds": {
+        "0": 0.143,
+        "1": 0.0813,
+        "2": 0.0675,
+        "3": 0.075,
+        "4": 0.097,
+        "5": 0.1079,
+        "6": 0.09,
+        "7": 0.0803
+      }
+    }
+  },
+  "other_schemes": {
+    "B_硬边界_vs_其余全部|logreg_仅地形": {
+      "spatial_block_cv": {
+        "roc_auc": 0.5657,
+        "pr_auc": 0.0329,
+        "balanced_accuracy_at_0.5": 0.5888,
+        "balanced_accuracy_train_tuned": 0.5626,
+        "recall_train_tuned": 0.5071,
+        "precision_train_tuned": 0.0369,
+        "n": 7525,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5189,
+        "roc_auc_sd": 0.1981,
+        "pr_auc_mean": 0.0727,
+        "pr_auc_sd": 0.0565,
+        "balanced_accuracy_train_tuned_mean": 0.5371,
+        "balanced_accuracy_train_tuned_sd": 0.1516
+      }
+    },
+    "B_硬边界_vs_其余全部|rf_仅地形": {
+      "spatial_block_cv": {
+        "roc_auc": 0.5111,
+        "pr_auc": 0.0304,
+        "balanced_accuracy_at_0.5": 0.5004,
+        "balanced_accuracy_train_tuned": 0.4969,
+        "recall_train_tuned": 0.0237,
+        "precision_train_tuned": 0.0223,
+        "n": 7525,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5074,
+        "roc_auc_sd": 0.0671,
+        "pr_auc_mean": 0.05,
+        "pr_auc_sd": 0.0193,
+        "balanced_accuracy_train_tuned_mean": 0.5007,
+        "balanced_accuracy_train_tuned_sd": 0.0075
+      }
+    },
+    "B_硬边界_vs_其余全部|logreg_地形+几何+历史政区": {
+      "spatial_block_cv": {
+        "roc_auc": 0.5966,
+        "pr_auc": 0.0501,
+        "balanced_accuracy_at_0.5": 0.5832,
+        "balanced_accuracy_train_tuned": 0.5652,
+        "recall_train_tuned": 0.5355,
+        "precision_train_tuned": 0.0367,
+        "n": 7525,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.5322,
+        "roc_auc_sd": 0.1684,
+        "pr_auc_mean": 0.0652,
+        "pr_auc_sd": 0.0398,
+        "balanced_accuracy_train_tuned_mean": 0.5186,
+        "balanced_accuracy_train_tuned_sd": 0.1007
+      }
+    },
+    "B_硬边界_vs_其余全部|rf_地形+几何+历史政区": {
+      "spatial_block_cv": {
+        "roc_auc": 0.6126,
+        "pr_auc": 0.0638,
+        "balanced_accuracy_at_0.5": 0.5,
+        "balanced_accuracy_train_tuned": 0.567,
+        "recall_train_tuned": 0.2227,
+        "precision_train_tuned": 0.0675,
+        "n": 7525,
+        "positives": 211
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 5,
+        "roc_auc_mean": 0.6068,
+        "roc_auc_sd": 0.1046,
+        "pr_auc_mean": 0.0851,
+        "pr_auc_sd": 0.0522,
+        "balanced_accuracy_train_tuned_mean": 0.5,
+        "balanced_accuracy_train_tuned_sd": 0.0
+      }
+    },
+    "C_方言边界_vs_非边界|logreg_仅地形": {
+      "spatial_block_cv": {
+        "roc_auc": 0.5012,
+        "pr_auc": 0.1312,
+        "balanced_accuracy_at_0.5": 0.4937,
+        "balanced_accuracy_train_tuned": 0.4825,
+        "recall_train_tuned": 0.6119,
+        "precision_train_tuned": 0.1256,
+        "n": 7525,
+        "positives": 992
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 6,
+        "roc_auc_mean": 0.5258,
+        "roc_auc_sd": 0.0981,
+        "pr_auc_mean": 0.1766,
+        "pr_auc_sd": 0.1634,
+        "balanced_accuracy_train_tuned_mean": 0.5035,
+        "balanced_accuracy_train_tuned_sd": 0.0865
+      }
+    },
+    "C_方言边界_vs_非边界|rf_仅地形": {
+      "spatial_block_cv": {
+        "roc_auc": 0.484,
+        "pr_auc": 0.1265,
+        "balanced_accuracy_at_0.5": 0.5007,
+        "balanced_accuracy_train_tuned": 0.5036,
+        "recall_train_tuned": 0.124,
+        "precision_train_tuned": 0.1388,
+        "n": 7525,
+        "positives": 992
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 6,
+        "roc_auc_mean": 0.5571,
+        "roc_auc_sd": 0.0518,
+        "pr_auc_mean": 0.1669,
+        "pr_auc_sd": 0.144,
+        "balanced_accuracy_train_tuned_mean": 0.5217,
+        "balanced_accuracy_train_tuned_sd": 0.0257
+      }
+    },
+    "C_方言边界_vs_非边界|logreg_地形+几何+历史政区": {
+      "spatial_block_cv": {
+        "roc_auc": 0.5908,
+        "pr_auc": 0.2004,
+        "balanced_accuracy_at_0.5": 0.5507,
+        "balanced_accuracy_train_tuned": 0.5442,
+        "recall_train_tuned": 0.4597,
+        "precision_train_tuned": 0.1583,
+        "n": 7525,
+        "positives": 992
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 6,
+        "roc_auc_mean": 0.5774,
+        "roc_auc_sd": 0.0738,
+        "pr_auc_mean": 0.206,
+        "pr_auc_sd": 0.1555,
+        "balanced_accuracy_train_tuned_mean": 0.549,
+        "balanced_accuracy_train_tuned_sd": 0.0398
+      }
+    },
+    "C_方言边界_vs_非边界|rf_地形+几何+历史政区": {
+      "spatial_block_cv": {
+        "roc_auc": 0.5684,
+        "pr_auc": 0.1674,
+        "balanced_accuracy_at_0.5": 0.5086,
+        "balanced_accuracy_train_tuned": 0.5401,
+        "recall_train_tuned": 0.2641,
+        "precision_train_tuned": 0.179,
+        "n": 7525,
+        "positives": 992
+      },
+      "spatial_block_cv_per_fold": {
+        "folds": 6,
+        "roc_auc_mean": 0.6088,
+        "roc_auc_sd": 0.0442,
+        "pr_auc_mean": 0.2063,
+        "pr_auc_sd": 0.1473,
+        "balanced_accuracy_train_tuned_mean": 0.5091,
+        "balanced_accuracy_train_tuned_sd": 0.0141
+      }
+    }
+  },
+  "block_sensitivity": {
+    "blocks_4": {
+      "blocks": 4,
+      "blocks_with_positives": 2,
+      "logreg": {
+        "roc_auc": 0.4216,
+        "pr_auc": 0.0393,
+        "balanced_accuracy_at_0.5": 0.4971,
+        "balanced_accuracy_train_tuned": 0.4769,
+        "recall_train_tuned": 0.3081,
+        "precision_train_tuned": 0.0273,
+        "n": 6744,
+        "positives": 211
+      },
+      "rf": {
+        "roc_auc": 0.4359,
+        "pr_auc": 0.026,
+        "balanced_accuracy_at_0.5": 0.5,
+        "balanced_accuracy_train_tuned": 0.4944,
+        "recall_train_tuned": 0.0,
+        "precision_train_tuned": 0.0,
+        "n": 6744,
+        "positives": 211
+      }
+    },
+    "blocks_8": {
+      "blocks": 8,
+      "blocks_with_positives": 5,
+      "logreg": {
+        "roc_auc": 0.6115,
+        "pr_auc": 0.062,
+        "balanced_accuracy_at_0.5": 0.5919,
+        "balanced_accuracy_train_tuned": 0.5785,
+        "recall_train_tuned": 0.5261,
+        "precision_train_tuned": 0.044,
+        "n": 6744,
+        "positives": 211
+      },
+      "rf": {
+        "roc_auc": 0.5972,
+        "pr_auc": 0.0795,
+        "balanced_accuracy_at_0.5": 0.5,
+        "balanced_accuracy_train_tuned": 0.558,
+        "recall_train_tuned": 0.1943,
+        "precision_train_tuned": 0.0741,
+        "n": 6744,
+        "positives": 211
+      }
+    },
+    "blocks_16": {
+      "blocks": 16,
+      "blocks_with_positives": 10,
+      "logreg": {
+        "roc_auc": 0.6071,
+        "pr_auc": 0.0575,
+        "balanced_accuracy_at_0.5": 0.5868,
+        "balanced_accuracy_train_tuned": 0.5785,
+        "recall_train_tuned": 0.5118,
+        "precision_train_tuned": 0.0445,
+        "n": 6744,
+        "positives": 211
+      },
+      "rf": {
+        "roc_auc": 0.5771,
+        "pr_auc": 0.0484,
+        "balanced_accuracy_at_0.5": 0.5,
+        "balanced_accuracy_train_tuned": 0.546,
+        "recall_train_tuned": 0.1706,
+        "precision_train_tuned": 0.0656,
+        "n": 6744,
+        "positives": 211
+      }
+    }
+  },
+  "block_note": "硬边界在空间上高度聚集：8 个空间块里只有一部分块含正类，因此折间方差大（见各模型的 spatial_block_cv_per_fold）。block_sensitivity 给出 4 / 8 / 16 块的结果，块越少训练与测试离得越远。",
+  "interpretability": {
+    "feature_set": "地形+几何+历史政区",
+    "permutation_importance_logreg": {
+      "folds_used": 5,
+      "metric": "roc_auc 下降量（测试折内置换，跨折平均）",
+      "importance": {
+        "log_river_km": -0.0053,
+        "river_within25": 0.0071,
+        "log_range_km": 0.0409,
+        "range_within25": -0.0043,
+        "log_edge_km": 0.0025,
+        "log_area_min": 0.0287,
+        "log_area_mean": -0.0302,
+        "area_log_ratio": 0.0127,
+        "log_perim_mean": 0.0177,
+        "compactness_mean": -0.0007,
+        "deg_mean": 0.0492,
+        "hist_same_ratio": 0.1139,
+        "hist_never_same": -0.032,
+        "hist_same_qing": -0.0092,
+        "hist_same_donghan": -0.0008
+      }
+    },
+    "permutation_importance_rf": {
+      "folds_used": 5,
+      "metric": "roc_auc 下降量（测试折内置换，跨折平均）",
+      "importance": {
+        "log_river_km": 0.018,
+        "river_within25": 0.0006,
+        "log_range_km": 0.0493,
+        "range_within25": -0.0004,
+        "log_edge_km": 0.0145,
+        "log_area_min": 0.0075,
+        "log_area_mean": -0.0147,
+        "area_log_ratio": 0.0099,
+        "log_perim_mean": -0.0061,
+        "compactness_mean": 0.0091,
+        "deg_mean": 0.0272,
+        "hist_same_ratio": 0.0357,
+        "hist_never_same": -0.0009,
+        "hist_same_qing": 0.0002,
+        "hist_same_donghan": -0.0002
+      }
+    },
+    "logreg_standardized_coefficients": {
+      "standardized_coefficient": {
+        "log_river_km": 0.0162,
+        "river_within25": 0.0807,
+        "log_range_km": -0.5989,
+        "range_within25": -0.2619,
+        "log_edge_km": -0.1091,
+        "log_area_min": -0.0073,
+        "log_area_mean": -0.1123,
+        "area_log_ratio": -0.2125,
+        "log_perim_mean": -0.1375,
+        "compactness_mean": 0.0937,
+        "deg_mean": 0.3318,
+        "hist_same_ratio": -0.5756,
+        "hist_never_same": -0.0459,
+        "hist_same_qing": 0.3676,
+        "hist_same_donghan": -0.0702
+      },
+      "note": "特征已标准化；class_weight=balanced，正系数表示更可能是硬边界"
+    },
+    "rf_impurity_importance": {
+      "impurity_importance": {
+        "log_river_km": 0.105,
+        "river_within25": 0.0109,
+        "log_range_km": 0.1375,
+        "range_within25": 0.0144,
+        "log_edge_km": 0.0939,
+        "log_area_min": 0.094,
+        "log_area_mean": 0.1084,
+        "area_log_ratio": 0.0895,
+        "log_perim_mean": 0.1049,
+        "compactness_mean": 0.0914,
+        "deg_mean": 0.0631,
+        "hist_same_ratio": 0.0614,
+        "hist_never_same": 0.0035,
+        "hist_same_qing": 0.0058,
+        "hist_same_donghan": 0.0161
+      },
+      "note": "全量拟合的基尼重要性，有偏（偏好高基数特征），只作参考"
+    }
+  },
+  "terrain_named": {
+    "hard_nearest_range": [
+      {
+        "name": "太行山",
+        "km": 1636.5,
+        "edges": 62
+      },
+      {
+        "name": "大别山",
+        "km": 1518.9,
+        "edges": 60
+      },
+      {
+        "name": "武夷山脉",
+        "km": 1103.8,
+        "edges": 31
+      },
+      {
+        "name": "南岭",
+        "km": 904.1,
+        "edges": 22
+      },
+      {
+        "name": "吕梁山",
+        "km": 643.7,
+        "edges": 21
+      },
+      {
+        "name": "秦岭",
+        "km": 455.5,
+        "edges": 8
+      },
+      {
+        "name": "阴山",
+        "km": 255.8,
+        "edges": 7
+      }
+    ],
+    "hard_nearest_river": [
+      {
+        "name": "长江",
+        "km": 1382.2,
+        "edges": 53
+      },
+      {
+        "name": "黄河",
+        "km": 743.0,
+        "edges": 27
+      },
+      {
+        "name": "桑干河",
+        "km": 642.4,
+        "edges": 18
+      },
+      {
+        "name": "沅江",
+        "km": 512.1,
+        "edges": 12
+      },
+      {
+        "name": "Zhang",
+        "km": 465.0,
+        "edges": 24
+      },
+      {
+        "name": "Min",
+        "km": 331.4,
+        "edges": 8
+      },
+      {
+        "name": "Dali",
+        "km": 275.2,
+        "edges": 3
+      },
+      {
+        "name": "Huan",
+        "km": 247.3,
+        "edges": 5
+      }
+    ],
+    "soft_nearest_range": [
+      {
+        "name": "南岭",
+        "km": 15792.8,
+        "edges": 370
+      },
+      {
+        "name": "武夷山脉",
+        "km": 5826.8,
+        "edges": 148
+      },
+      {
+        "name": "大别山",
+        "km": 4425.5,
+        "edges": 130
+      },
+      {
+        "name": "大娄山",
+        "km": 2367.9,
+        "edges": 46
+      },
+      {
+        "name": "安南山脉",
+        "km": 1498.1,
+        "edges": 30
+      },
+      {
+        "name": "秦岭",
+        "km": 1002.1,
+        "edges": 21
+      },
+      {
+        "name": "太行山",
+        "km": 561.3,
+        "edges": 28
+      },
+      {
+        "name": "吕梁山",
+        "km": 309.2,
+        "edges": 8
+      }
+    ],
+    "soft_nearest_river": [
+      {
+        "name": "湘江",
+        "km": 3132.8,
+        "edges": 85
+      },
+      {
+        "name": "长江",
+        "km": 3062.5,
+        "edges": 88
+      },
+      {
+        "name": "北江",
+        "km": 2715.9,
+        "edges": 66
+      },
+      {
+        "name": "郁江",
+        "km": 2412.4,
+        "edges": 56
+      },
+      {
+        "name": "红水河",
+        "km": 2101.7,
+        "edges": 37
+      },
+      {
+        "name": "富春江",
+        "km": 1966.4,
+        "edges": 54
+      },
+      {
+        "name": "赣江",
+        "km": 1816.5,
+        "edges": 46
+      },
+      {
+        "name": "沅江",
+        "km": 1729.0,
+        "edges": 42
+      }
+    ]
+  },
+  "terrain_comparison_with_existing": {
+    "range": {
+      "mine_top": [
+        "太行山",
+        "大别山",
+        "武夷山脉",
+        "南岭",
+        "吕梁山",
+        "秦岭"
+      ],
+      "existing_top": [
+        "太行山",
+        "大别山",
+        "武夷山脉",
+        "南岭",
+        "秦岭",
+        "吕梁山"
+      ],
+      "overlap": [
+        "南岭",
+        "吕梁山",
+        "大别山",
+        "太行山",
+        "武夷山脉",
+        "秦岭"
+      ],
+      "jaccard": 1.0
+    },
+    "river": {
+      "mine_top": [
+        "长江",
+        "黄河",
+        "桑干河",
+        "沅江",
+        "Zhang",
+        "Min"
+      ],
+      "existing_top": [
+        "长江",
+        "黄河",
+        "桑干河",
+        "Zhang",
+        "沅江",
+        "Min"
+      ],
+      "overlap": [
+        "Min",
+        "Zhang",
+        "桑干河",
+        "沅江",
+        "长江",
+        "黄河"
+      ],
+      "jaccard": 1.0
+    },
+    "existing_caveats": [
+      "Natural Earth 1:10m 河流中心线在长江下游（镇江以东）缺失，河流结论只覆盖有数据的河段。",
+      "地理区域面只收录主要山脉，罗霄山、雪峰山、幕阜山、武陵山等未收录，相关边界会被判为「远离山脉」。",
+      "裁剪框是矩形，包含国界外的河流与山脉，边界县的距离可能受此影响。"
+    ]
+  },
+  "terrain_note": "本实验用共享边界段上的代表点算地形距离；analysis-results.json 的 terrain 一节用的是两县质心连线中点。两套数字方向一致但不完全相同，对照时以「哪些山脉/河流最常成为硬边界」的排序为准。",
+  "shortlist_model": {
+    "key": "rf_地形+几何+历史政区",
+    "features": [
+      "log_river_km",
+      "river_within25",
+      "log_range_km",
+      "range_within25",
+      "log_edge_km",
+      "log_area_min",
+      "log_area_mean",
+      "area_log_ratio",
+      "log_perim_mean",
+      "compactness_mean",
+      "deg_mean",
+      "hist_same_ratio",
+      "hist_never_same",
+      "hist_same_qing",
+      "hist_same_donghan"
+    ],
+    "oof_metrics": {
+      "roc_auc": 0.5972,
+      "pr_auc": 0.0795,
+      "balanced_accuracy_at_0.5": 0.5,
+      "balanced_accuracy_train_tuned": 0.558,
+      "recall_train_tuned": 0.1943,
+      "precision_train_tuned": 0.0741,
+      "n": 6744,
+      "positives": 211
+    },
+    "precision_at_k_oof": {
+      "top20": 0.4,
+      "top50": 0.16,
+      "top100": 0.15,
+      "top200": 0.12
+    },
+    "share_of_shortlist_touching_an_existing_hard_boundary": 0.45,
+    "note": "清单按折外（out-of-fold）概率排序，避免全量拟合的自评乐观；full_fit_probability 仅供对照。注意折外概率来自 8 个不同的模型，跨折之间只能大致比较。share_of_shortlist_touching_an_existing_hard_boundary 说明候选有多少是「贴着已知硬边界的邻居」，这决定了清单是在发现新边界区，还是只在已知边界带内部打转。"
+  },
+  "shortlist_high_probability_not_boundary": [
+    {
+      "rank": 1,
+      "unit_a": "d:河北省:石家庄市:平山县",
+      "name_a": "平山县",
+      "unit_b": "d:山西省:忻州市:五台县",
+      "name_b": "五台县",
+      "province_a": "河北省",
+      "province_b": "山西省",
+      "dialect_a": "晋语",
+      "dialect_b": "晋语",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": true,
+      "oof_probability": 0.335,
+      "full_fit_probability": 0.1325,
+      "edge_km": 40.6,
+      "lat": 38.655,
+      "lon": 113.703,
+      "nearest_river": "桑干河",
+      "river_km": 97.4,
+      "nearest_range": "太行山",
+      "range_km": 0.0,
+      "hist_same_ratio": 0.2,
+      "cross_province": true,
+      "block": 5
+    },
+    {
+      "rank": 2,
+      "unit_a": "d:河北省:石家庄市:鹿泉区",
+      "name_a": "鹿泉区",
+      "unit_b": "d:河北省:石家庄市:灵寿县",
+      "name_b": "灵寿县",
+      "province_a": "河北省",
+      "province_b": "河北省",
+      "dialect_a": "晋语",
+      "dialect_b": "晋语",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": true,
+      "oof_probability": 0.3325,
+      "full_fit_probability": 0.195,
+      "edge_km": 13.3,
+      "lat": 38.271,
+      "lon": 114.333,
+      "nearest_river": "桑干河",
+      "river_km": 153.2,
+      "nearest_range": "太行山",
+      "range_km": 0.0,
+      "hist_same_ratio": 1.0,
+      "cross_province": false,
+      "block": 2
+    },
+    {
+      "rank": 3,
+      "unit_a": "d:安徽省:铜陵市:枞阳县",
+      "name_a": "枞阳县",
+      "unit_b": "d:安徽省:安庆市:宜秀区",
+      "name_b": "宜秀区",
+      "province_a": "安徽省",
+      "province_b": "安徽省",
+      "dialect_a": "官话",
+      "dialect_b": "官话",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": true,
+      "oof_probability": 0.3225,
+      "full_fit_probability": 0.0925,
+      "edge_km": 13.3,
+      "lat": 30.706,
+      "lon": 117.164,
+      "nearest_river": "长江",
+      "river_km": 6.5,
+      "nearest_range": "大别山",
+      "range_km": 30.8,
+      "hist_same_ratio": 0.8,
+      "cross_province": false,
+      "block": 7
+    },
+    {
+      "rank": 4,
+      "unit_a": "d:河北省:石家庄市:鹿泉区",
+      "name_a": "鹿泉区",
+      "unit_b": "d:河北省:石家庄市:元氏县",
+      "name_b": "元氏县",
+      "province_a": "河北省",
+      "province_b": "河北省",
+      "dialect_a": "晋语",
+      "dialect_b": "晋语",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": true,
+      "oof_probability": 0.3175,
+      "full_fit_probability": 0.1575,
+      "edge_km": 26.3,
+      "lat": 37.889,
+      "lon": 114.337,
+      "nearest_river": "Zhang",
+      "river_km": 137.0,
+      "nearest_range": "太行山",
+      "range_km": 0.0,
+      "hist_same_ratio": 1.0,
+      "cross_province": false,
+      "block": 5
+    },
+    {
+      "rank": 5,
+      "unit_a": "d:湖北省:鄂州市:鄂城区",
+      "name_a": "鄂城区",
+      "unit_b": "d:湖北省:黄冈市:浠水县",
+      "name_b": "浠水县",
+      "province_a": "湖北省",
+      "province_b": "湖北省",
+      "dialect_a": "官话",
+      "dialect_b": "官话",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": true,
+      "oof_probability": 0.3075,
+      "full_fit_probability": 0.1525,
+      "edge_km": 18.8,
+      "lat": 30.369,
+      "lon": 115.066,
+      "nearest_river": "长江",
+      "river_km": 0.9,
+      "nearest_range": "大别山",
+      "range_km": 30.0,
+      "hist_same_ratio": 0.571,
+      "cross_province": false,
+      "block": 7
+    },
+    {
+      "rank": 6,
+      "unit_a": "d:河北省:石家庄市:平山县",
+      "name_a": "平山县",
+      "unit_b": "d:山西省:阳泉市:盂县",
+      "name_b": "盂县",
+      "province_a": "河北省",
+      "province_b": "山西省",
+      "dialect_a": "晋语",
+      "dialect_b": "晋语",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": true,
+      "oof_probability": 0.3025,
+      "full_fit_probability": 0.095,
+      "edge_km": 61.1,
+      "lat": 38.231,
+      "lon": 113.637,
+      "nearest_river": "汾河",
+      "river_km": 102.4,
+      "nearest_range": "太行山",
+      "range_km": 0.0,
+      "hist_same_ratio": 0.2,
+      "cross_province": true,
+      "block": 5
+    },
+    {
+      "rank": 7,
+      "unit_a": "d:广西壮族自治区:桂林市:永福县",
+      "name_a": "永福县",
+      "unit_b": "d:广西壮族自治区:桂林市:荔浦市",
+      "name_b": "荔浦市",
+      "province_a": "广西壮族自治区",
+      "province_b": "广西壮族自治区",
+      "dialect_a": "多方言县",
+      "dialect_b": "多方言县",
+      "multi_dialect_endpoint": true,
+      "endpoint_touches_hard_boundary": false,
+      "oof_probability": 0.29,
+      "full_fit_probability": 0.0875,
+      "edge_km": 20.7,
+      "lat": 24.733,
+      "lon": 110.147,
+      "nearest_river": "Rong",
+      "river_km": 73.3,
+      "nearest_range": "南岭",
+      "range_km": 0.0,
+      "hist_same_ratio": 1.0,
+      "cross_province": false,
+      "block": 0
+    },
+    {
+      "rank": 8,
+      "unit_a": "d:河北省:邯郸市:武安市",
+      "name_a": "武安市",
+      "unit_b": "d:山西省:晋中市:左权县",
+      "name_b": "左权县",
+      "province_a": "河北省",
+      "province_b": "山西省",
+      "dialect_a": "晋语",
+      "dialect_b": "晋语",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": false,
+      "oof_probability": 0.2875,
+      "full_fit_probability": 0.0625,
+      "edge_km": 20.1,
+      "lat": 36.918,
+      "lon": 113.772,
+      "nearest_river": "Zhang",
+      "river_km": 50.0,
+      "nearest_range": "太行山",
+      "range_km": 0.0,
+      "hist_same_ratio": 0.167,
+      "cross_province": true,
+      "block": 5
+    },
+    {
+      "rank": 9,
+      "unit_a": "d:河北省:石家庄市:赞皇县",
+      "name_a": "赞皇县",
+      "unit_b": "d:河北省:石家庄市:元氏县",
+      "name_b": "元氏县",
+      "province_a": "河北省",
+      "province_b": "河北省",
+      "dialect_a": "晋语",
+      "dialect_b": "晋语",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": true,
+      "oof_probability": 0.2875,
+      "full_fit_probability": 0.18,
+      "edge_km": 38.3,
+      "lat": 37.74,
+      "lon": 114.367,
+      "nearest_river": "Zhang",
+      "river_km": 124.7,
+      "nearest_range": "太行山",
+      "range_km": 0.0,
+      "hist_same_ratio": 1.0,
+      "cross_province": false,
+      "block": 5
+    },
+    {
+      "rank": 10,
+      "unit_a": "d:山东省:德州市:齐河县",
+      "name_a": "齐河县",
+      "unit_b": "d:山东省:聊城市:茌平区",
+      "name_b": "茌平区",
+      "province_a": "山东省",
+      "province_b": "山东省",
+      "dialect_a": "官话",
+      "dialect_b": "官话",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": false,
+      "oof_probability": 0.2825,
+      "full_fit_probability": 0.05,
+      "edge_km": 13.7,
+      "lat": 36.648,
+      "lon": 116.409,
+      "nearest_river": "黄河",
+      "river_km": 20.8,
+      "nearest_range": "太行山",
+      "range_km": 178.1,
+      "hist_same_ratio": 0.5,
+      "cross_province": false,
+      "block": 2
+    },
+    {
+      "rank": 11,
+      "unit_a": "d:河北省:邢台市:任泽区",
+      "name_a": "任泽区",
+      "unit_b": "d:河北省:邢台市:内丘县",
+      "name_b": "内丘县",
+      "province_a": "河北省",
+      "province_b": "河北省",
+      "dialect_a": "官话",
+      "dialect_b": "官话",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": true,
+      "oof_probability": 0.28,
+      "full_fit_probability": 0.065,
+      "edge_km": 4.8,
+      "lat": 37.224,
+      "lon": 114.587,
+      "nearest_river": "Zhang",
+      "river_km": 86.8,
+      "nearest_range": "太行山",
+      "range_km": 15.7,
+      "hist_same_ratio": 1.0,
+      "cross_province": false,
+      "block": 5
+    },
+    {
+      "rank": 12,
+      "unit_a": "d:河北省:廊坊市:固安县",
+      "name_a": "固安县",
+      "unit_b": "d:河北省:廊坊市:霸州市",
+      "name_b": "霸州市",
+      "province_a": "河北省",
+      "province_b": "河北省",
+      "dialect_a": "官话",
+      "dialect_b": "官话",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": false,
+      "oof_probability": 0.275,
+      "full_fit_probability": 0.03,
+      "edge_km": 16.3,
+      "lat": 39.179,
+      "lon": 116.29,
+      "nearest_river": "永定河",
+      "river_km": 23.9,
+      "nearest_range": "太行山",
+      "range_km": 145.9,
+      "hist_same_ratio": 0.833,
+      "cross_province": false,
+      "block": 2
+    },
+    {
+      "rank": 13,
+      "unit_a": "d:江苏省:徐州市:沛县",
+      "name_a": "沛县",
+      "unit_b": "d:山东省:济宁市:鱼台县",
+      "name_b": "鱼台县",
+      "province_a": "江苏省",
+      "province_b": "山东省",
+      "dialect_a": "官话",
+      "dialect_b": "官话",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": false,
+      "oof_probability": 0.2675,
+      "full_fit_probability": 0.0325,
+      "edge_km": 26.7,
+      "lat": 34.941,
+      "lon": 116.781,
+      "nearest_river": "黄河",
+      "river_km": 115.8,
+      "nearest_range": "太行山",
+      "range_km": 243.7,
+      "hist_same_ratio": 0.333,
+      "cross_province": true,
+      "block": 2
+    },
+    {
+      "rank": 14,
+      "unit_a": "d:陕西省:宝鸡市:太白县",
+      "name_a": "太白县",
+      "unit_b": "d:陕西省:汉中市:佛坪县",
+      "name_b": "佛坪县",
+      "province_a": "陕西省",
+      "province_b": "陕西省",
+      "dialect_a": "官话",
+      "dialect_b": "官话",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": false,
+      "oof_probability": 0.2675,
+      "full_fit_probability": 0.08,
+      "edge_km": 4.9,
+      "lat": 33.701,
+      "lon": 107.669,
+      "nearest_river": "汉江",
+      "river_km": 46.1,
+      "nearest_range": "秦岭",
+      "range_km": 0.0,
+      "hist_same_ratio": 0.6,
+      "cross_province": false,
+      "block": 1
+    },
+    {
+      "rank": 15,
+      "unit_a": "d:安徽省:六安市:霍山县",
+      "name_a": "霍山县",
+      "unit_b": "d:湖北省:黄冈市:英山县",
+      "name_b": "英山县",
+      "province_a": "安徽省",
+      "province_b": "湖北省",
+      "dialect_a": "官话",
+      "dialect_b": "官话",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": true,
+      "oof_probability": 0.2575,
+      "full_fit_probability": 0.21,
+      "edge_km": 23.6,
+      "lat": 31.046,
+      "lon": 115.936,
+      "nearest_river": "长江",
+      "river_km": 105.9,
+      "nearest_range": "大别山",
+      "range_km": 0.0,
+      "hist_same_ratio": 0.5,
+      "cross_province": true,
+      "block": 7
+    },
+    {
+      "rank": 16,
+      "unit_a": "d:江西省:吉安市:永新县",
+      "name_a": "永新县",
+      "unit_b": "d:湖南省:株洲市:茶陵县",
+      "name_b": "茶陵县",
+      "province_a": "江西省",
+      "province_b": "湖南省",
+      "dialect_a": "多方言县",
+      "dialect_b": "多方言县",
+      "multi_dialect_endpoint": true,
+      "endpoint_touches_hard_boundary": false,
+      "oof_probability": 0.255,
+      "full_fit_probability": 0.0675,
+      "edge_km": 22.4,
+      "lat": 26.864,
+      "lon": 113.888,
+      "nearest_river": "赣江",
+      "river_km": 83.9,
+      "nearest_range": "南岭",
+      "range_km": 150.5,
+      "hist_same_ratio": 0.0,
+      "cross_province": true,
+      "block": 0
+    },
+    {
+      "rank": 17,
+      "unit_a": "d:山东省:德州市:夏津县",
+      "name_a": "夏津县",
+      "unit_b": "d:山东省:聊城市:高唐县",
+      "name_b": "高唐县",
+      "province_a": "山东省",
+      "province_b": "山东省",
+      "dialect_a": "官话",
+      "dialect_b": "官话",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": false,
+      "oof_probability": 0.2525,
+      "full_fit_probability": 0.02,
+      "edge_km": 27.3,
+      "lat": 36.947,
+      "lon": 116.167,
+      "nearest_river": "Zhang",
+      "river_km": 44.2,
+      "nearest_range": "太行山",
+      "range_km": 156.2,
+      "hist_same_ratio": 0.667,
+      "cross_province": false,
+      "block": 2
+    },
+    {
+      "rank": 18,
+      "unit_a": "d:江苏省:徐州市:丰县",
+      "name_a": "丰县",
+      "unit_b": "d:山东省:济宁市:鱼台县",
+      "name_b": "鱼台县",
+      "province_a": "江苏省",
+      "province_b": "山东省",
+      "dialect_a": "官话",
+      "dialect_b": "官话",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": false,
+      "oof_probability": 0.25,
+      "full_fit_probability": 0.03,
+      "edge_km": 29.3,
+      "lat": 34.92,
+      "lon": 116.597,
+      "nearest_river": "黄河",
+      "river_km": 108.4,
+      "nearest_range": "太行山",
+      "range_km": 229.4,
+      "hist_same_ratio": 0.333,
+      "cross_province": true,
+      "block": 2
+    },
+    {
+      "rank": 19,
+      "unit_a": "d:河北省:沧州市:南皮县",
+      "name_a": "南皮县",
+      "unit_b": "d:山东省:德州市:宁津县",
+      "name_b": "宁津县",
+      "province_a": "河北省",
+      "province_b": "山东省",
+      "dialect_a": "官话",
+      "dialect_b": "官话",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": false,
+      "oof_probability": 0.2475,
+      "full_fit_probability": 0.0425,
+      "edge_km": 8.0,
+      "lat": 37.844,
+      "lon": 116.884,
+      "nearest_river": "黄河",
+      "river_km": 77.5,
+      "nearest_range": "太行山",
+      "range_km": 218.1,
+      "hist_same_ratio": 0.4,
+      "cross_province": true,
+      "block": 2
+    },
+    {
+      "rank": 20,
+      "unit_a": "d:河北省:沧州市:南皮县",
+      "name_a": "南皮县",
+      "unit_b": "d:河北省:沧州市:泊头市",
+      "name_b": "泊头市",
+      "province_a": "河北省",
+      "province_b": "河北省",
+      "dialect_a": "官话",
+      "dialect_b": "官话",
+      "multi_dialect_endpoint": false,
+      "endpoint_touches_hard_boundary": false,
+      "oof_probability": 0.2475,
+      "full_fit_probability": 0.0375,
+      "edge_km": 38.2,
+      "lat": 38.106,
+      "lon": 116.641,
+      "nearest_river": "黄河",
+      "river_km": 107.6,
+      "nearest_range": "太行山",
+      "range_km": 196.2,
+      "hist_same_ratio": 1.0,
+      "cross_province": false,
+      "block": 2
+    }
+  ],
+  "figures": [
+    "C:\\WINDOWSTEMP\\geoai-work\\main-clone\\output\\boundary-prediction-curves.png",
+    "C:\\WINDOWSTEMP\\geoai-work\\main-clone\\output\\boundary-prediction-importance.png",
+    "C:\\WINDOWSTEMP\\geoai-work\\main-clone\\output\\boundary-prediction-map.png",
+    "C:\\WINDOWSTEMP\\geoai-work\\main-clone\\output\\boundary-prediction-features.png"
+  ]
+}
