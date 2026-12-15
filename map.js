@@ -51,6 +51,11 @@
         count: "{count} 条",
         toggle: "勾选或取消整组：{group}（{count} 条）"
       },
+      // 文献词例调查点：坐标来源与待考说明。区域代表点只是面内的一点，不是词例的实际位置。
+      lexiconCoordinateSite: "坐标取自城址",
+      lexiconCoordinateRegion: "区域代表点",
+      lexiconCoordinateUncertain: "坐标为区域代表点，只示意大致方位，不是词例的实际位置",
+      lexiconPeriodUncertain: "年代待考",
       // 本年代没有自己的资料时，地图中央的占位说明与卡片摘要。
       emptyPeriodTitle: "本年代暂无资料",
       emptyPeriodHint: "可以在图例里展开「以往各年代」，查看此前各年代留下的证据。",
@@ -71,6 +76,7 @@
       { id: "history-contact", label: "接触带", hint: "人群或语言接触的地带" },
       { id: "history-migration", label: "迁徙方向", hint: "人群迁徙的起讫方向" },
       { id: "history-unlocated", label: "位置待考", hint: "位置待考，只保留原称与出处" },
+      { id: "history-lexicon-points", label: "文献词例调查点", hint: "文献词例的出处位置" },
       { id: "search-results", label: "检索结果", hint: "当前检索命中的地点和区域" }
     ]
   };
@@ -755,13 +761,16 @@
       maxBounds: [[-30, 10], [80, 180]],
       maxBoundsViscosity: 0.6
     });
-    ["regions", "counties", "context", "precision", "points", "labels", "pin"].forEach((name, index) => {
+    // 「lexicon」排在「points」之后：文献词例调查点压在城址圆点上面，但仍低于标签与检索定位标记。
+    ["regions", "counties", "context", "precision", "points", "lexicon", "labels", "pin"].forEach((name, index) => {
       map.createPane(`${name}Pane`).style.zIndex = String(410 + index * 10);
     });
     layers.regions = L.layerGroup().addTo(map);
     layers.context = L.layerGroup().addTo(map);
     layers.precision = L.layerGroup().addTo(map);
     layers.points = L.layerGroup().addTo(map);
+    // 文献词例调查点单独一组、单独一个面板：只在历史年代上图，不碰近现代调查点的既有逻辑。
+    layers.lexicon = L.layerGroup();
     // 历史城址的聚合圆：和城址圆点同在 pointsPane，但单独一组，
     // 增量对账时不必碰 context 组里的接触带和迁徙线。
     layers.historyClusters = L.layerGroup().addTo(map);
@@ -3101,6 +3110,240 @@
     return ids.slice().sort((a, b) => rank(a) - rank(b));
   }
 
+  /* ---------- 文献词例调查点（历史年代专用图层） ---------- */
+  // data/historical-lexicon-points.json 由 analysis/build_historical_lexicon_points.py 生成：
+  // 每条可上图的文献词例一个点，坐标来源分两种——城址坐标（coordinateKind=site）与
+  // 区域代表点（coordinateKind=region，文献区域取地图上那块面的代表点、接触带取折线中点）。
+  // 位置待考的词例不生成点。本层只在历史年代上图，近现代调查点的既有逻辑一个字都不动。
+  const LEXICON_POINTS_URL = "data/historical-lexicon-points.json";
+  const LEXICON_FEATURE_ID = "history-lexicon-points";
+  let lexiconPoints = [];
+  // 年代 id → 该年代的词例点。
+  const lexiconByPeriod = new Map();
+  let lexiconVisible = true;
+  let lexiconPopup = null;
+
+  function validLexiconPoint(point) {
+    return Boolean(point) && typeof point.id === "string" && Array.isArray(point.coordinates) &&
+      point.coordinates.length === 2 && Number.isFinite(point.coordinates[0]) &&
+      Number.isFinite(point.coordinates[1]);
+  }
+
+  function indexLexiconPoints(payload) {
+    lexiconPoints = [];
+    lexiconByPeriod.clear();
+    const list = payload && Array.isArray(payload.points) ? payload.points : [];
+    list.forEach(point => {
+      if (!validLexiconPoint(point)) return;
+      lexiconPoints.push(point);
+      if (!lexiconByPeriod.has(point.periodId)) lexiconByPeriod.set(point.periodId, []);
+      lexiconByPeriod.get(point.periodId).push(point);
+    });
+  }
+
+  function loadLexiconPoints() {
+    return fetch(LEXICON_POINTS_URL, { cache: "no-cache" })
+      .then(response => {
+        if (!response.ok) throw new Error("lexicon-points HTTP " + response.status);
+        return response.json();
+      })
+      .then(payload => { indexLexiconPoints(payload); return lexiconPoints; })
+      .catch(error => {
+        console.warn("[atlas] 文献词例调查点载入失败，这一层不显示", error);
+        return lexiconPoints;
+      });
+  }
+
+  function lexiconPointsOfPeriod(period) {
+    if (!period || typeof period.id !== "string") return [];
+    return lexiconByPeriod.get(period.id) || [];
+  }
+
+  // 同一处往往挂着好几条词例（一段引文里并列的几个词形、一个城址下的多条记录），
+  // 坐标完全重合时后一个把前一个盖住。这里按坐标并成一个标记，气泡里用下拉框逐条看。
+  function groupLexiconPoints(points) {
+    const groups = new Map();
+    points.forEach(point => {
+      const key = `${point.coordinates[0].toFixed(5)}|${point.coordinates[1].toFixed(5)}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(point);
+    });
+    return [...groups.values()];
+  }
+
+  function lexiconCoordinateText(point) {
+    const region = point.coordinateKind === "region";
+    const label = region
+      ? copyText("map.lexiconCoordinateRegion", COPY_FALLBACK.map.lexiconCoordinateRegion)
+      : copyText("map.lexiconCoordinateSite", COPY_FALLBACK.map.lexiconCoordinateSite);
+    const note = region
+      ? copyText("map.lexiconCoordinateUncertain", COPY_FALLBACK.map.lexiconCoordinateUncertain)
+      : "";
+    return { label, note };
+  }
+
+  function lexiconPeriodText(point) {
+    const name = point.periodName || "";
+    const years = point.periodYears ? `（${point.periodYears}）` : "";
+    const text = name + years;
+    return point.periodUncertain
+      ? `${text} · ${copyText("map.lexiconPeriodUncertain", COPY_FALLBACK.map.lexiconPeriodUncertain)}`
+      : text;
+  }
+
+  function lexiconContent(point) {
+    const card = el("article", "point-popup lexicon-card");
+    card.dataset.kind = "historical";
+    card.dataset.lexicon = point.id;
+    card.dataset.coordinateKind = point.coordinateKind === "region" ? "region" : "site";
+    card.append(el("p", "popup-kind", [point.periodName, HISTORY_KIND[point.recordKind] || "", point.passageDate]
+      .filter(Boolean).join("，")));
+    card.append(el("h4", "", point.placeName || point.recordName || ""));
+    if (point.concept || point.form) {
+      card.append(el("strong", "", [point.concept, point.form].filter(Boolean).join("，")));
+    }
+    const meta = el("dl", "popup-meta");
+    const row = (key, value) => meta.append(el("dt", "", key), el("dd", "", value));
+    if (point.placeUpstream) row("原称", point.placeUpstream);
+    if (point.precision) row("精度", point.precision);
+    if (point.scope) row("所指", point.scope);
+    if (point.quote) row("原文", point.quote);
+    if (point.note) row("注", point.note);
+    const citation = el("dd");
+    const link = sourceLink(point.sourceUrl);
+    if (link) {
+      link.textContent = (point.source || "") + (point.locator || "");
+      citation.append(link);
+    } else {
+      citation.textContent = (point.source || "") + (point.locator || "");
+    }
+    meta.append(el("dt", "", "词例"), citation);
+    row("年代", lexiconPeriodText(point));
+    const coordinate = lexiconCoordinateText(point);
+    row("坐标", `${coordinate.label}：${formatCoord(point.coordinates[0], point.coordinates[1])}`);
+    card.append(meta, el("p", "popup-note", coordinate.note || "底图为现代地名。"));
+    return card;
+  }
+
+  function openLexiconPopup(group, marker, index) {
+    if (!map) return;
+    if (lexiconPopup && map.hasLayer(lexiconPopup)) lexiconPopup.remove();
+    const card = lexiconContent(group[Math.max(0, Math.min(index, group.length - 1))]);
+    if (group.length > 1) {
+      const selector = el("select", "result-choices");
+      selector.setAttribute("aria-label", `同处 ${group.length} 条词例，选择词形和出处`);
+      group.forEach((point, position) => {
+        const label = [point.form || point.concept, point.concept, point.source].filter(Boolean).join("，");
+        selector.add(new Option(label, String(position), false, position === index));
+      });
+      selector.onchange = () => openLexiconPopup(group, marker, Number(selector.value));
+      card.prepend(selector);
+    }
+    const inset = topInset();
+    const below = bottomInset();
+    const width = Math.min(306, viewport.clientWidth - 72);
+    lexiconPopup = L.popup({
+      minWidth: width, maxWidth: width, maxHeight: Math.max(115, viewport.clientHeight - inset - below - 24),
+      autoPanPaddingTopLeft: [12, inset], autoPanPaddingBottomRight: [12, below], offset: [0, -9]
+    }).setLatLng(marker.getLatLng()).setContent(card).openOn(map);
+    notifySelection("lexicon", group[Math.max(0, Math.min(index, group.length - 1))].id);
+  }
+
+  function createLexiconMarker(group) {
+    const [first] = group;
+    const region = first.coordinateKind === "region";
+    const marker = L.circleMarker(first.coordinates, {
+      pane: "lexiconPane",
+      radius: Math.min(9, 5 + Math.log2(group.length)),
+      className: "lexicon-dot",
+      color: "#1e635c",
+      weight: 2,
+      opacity: 1,
+      fillColor: "#fffaf0",
+      fillOpacity: 0.92,
+      // 区域代表点用虚线描边：一眼看得出它只是面内的一点，不是词例的实际位置。
+      dashArray: region ? "4 3" : null
+    });
+    const tip = group.length > 1
+      ? `${first.placeName || first.recordName}：${group.length} 条词例`
+      : `${first.placeName || first.recordName}：${first.form || first.concept || ""}`;
+    marker.bindTooltip(tip, { direction: "top", className: "lexicon-label", pane: "labelsPane", offset: [0, -6] });
+    marker.on("click", () => openLexiconPopup(group, marker, 0));
+    marker.on("add", () => {
+      const node = marker.getElement();
+      if (!node) return;
+      node.dataset.lexicon = first.id;
+      node.dataset.lexiconCount = String(group.length);
+      node.setAttribute("aria-label", `${first.placeName || first.recordName}，文献词例调查点，${first.periodName || ""}`);
+      if (node.hasAttribute("tabindex")) return;
+      node.setAttribute("tabindex", "0");
+      node.setAttribute("role", "button");
+      node.addEventListener("keydown", event => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        openLexiconPopup(group, marker, 0);
+      });
+    });
+    return marker;
+  }
+
+  // 本年代的词例点按坐标并成标记挂进图层组；近现代、检索视图和没有点的年代一律不上图。
+  function syncLexiconLayer() {
+    if (!map || !layers.lexicon) return;
+    layers.lexicon.clearLayers();
+    const period = periods[currentPeriod];
+    const points = searchView || isModernEra() ? [] : lexiconPointsOfPeriod(period);
+    const visible = points.length > 0 && lexiconVisible && !hiddenFeatures.has(LEXICON_FEATURE_ID);
+    if (!visible) {
+      layers.lexicon.remove();
+      return;
+    }
+    groupLexiconPoints(points).forEach(group => layers.lexicon.addLayer(createLexiconMarker(group)));
+    layers.lexicon.addTo(map);
+  }
+
+  function addLexiconFeature(period) {
+    const points = lexiconPointsOfPeriod(period);
+    if (!points.length) return null;
+    return addFeature({
+      id: LEXICON_FEATURE_ID,
+      kind: LEXICON_FEATURE_ID,
+      group: "era",
+      list: "legendPoints",
+      label: `${copyLayer(LEXICON_FEATURE_ID).label} ${points.length} 个`,
+      // 圆点色块沿用检索结果点的样式：站内已有的青绿圆点，不新增样式表。
+      swatchClass: "result-point-swatch",
+      layers: [],
+      // 换年代时图例整体重绘：勾选状态跟着 lexiconVisible 走，读者取消过就一直保持取消。
+      visible: lexiconVisible,
+      onVisibility: visible => {
+        lexiconVisible = visible;
+        syncLexiconLayer();
+      },
+      onFocus: () => {
+        if (!map) return;
+        if (hiddenFeatures.has(LEXICON_FEATURE_ID)) setFeatureVisible(LEXICON_FEATURE_ID, true);
+        const bounds = L.latLngBounds(points.map(point => point.coordinates));
+        if (!bounds.isValid()) return;
+        map.fitBounds(bounds, {
+          paddingTopLeft: [36, topInset() + 18], paddingBottomRight: [36, bottomInset() + 18], maxZoom: 9, animate: false
+        });
+      }
+    });
+  }
+
+  // 词例点晚到：只补当前年代这一层的图例条目与图层，不重置读者已经勾好的其它图层。
+  function applyLexiconPoints() {
+    if (!map || searchView) return;
+    const period = periods[currentPeriod];
+    if (!isModernEra()) {
+      addLexiconFeature(period);
+      renderPanel();
+      applyFeatureVisibility();
+    }
+    syncLexiconLayer();
+  }
+
   function addHistoryFeature(id, inherited, sourceIndex) {
     const item = recordIndex.get(id);
     if (!item) return;
@@ -3174,11 +3417,15 @@
       if (atlas && map) renderDialectRanges();
       addSurveyFeature();
       addCountyFeature();
+    } else {
+      // 历史年代：文献词例调查点单独一层，本年代没有词例点时这一层不登记也不上图。
+      addLexiconFeature(period);
     }
     renderPanel();
     renderEmptyPeriodNote();
     applyFeatureVisibility();
     applyHistoryVisibility();
+    syncLexiconLayer();
   }
 
   function addSurveyFeature() {
@@ -3929,6 +4176,8 @@
       layers.historyClusters.remove();
       layers.points.remove();
       layers.precision.remove();
+      // 检索视图只画检索结果：文献词例调查点跟着其它历史图层一起摘下。
+      layers.lexicon.remove();
     }
     searchView = {...distribution, era, select, layers: new Map()};
     features.clear();
@@ -4207,6 +4456,10 @@
     // 所以边界到了之后再把历史区域原地换成平滑坐标。
     loadRegionShapes().then(() => {
       refreshHistoryGeometry();
+    });
+    // 文献词例调查点同样是异步取回：到了之后只补当前年代这一层，不动读者已经勾好的图层。
+    loadLexiconPoints().then(() => {
+      applyLexiconPoints();
     });
   }
 

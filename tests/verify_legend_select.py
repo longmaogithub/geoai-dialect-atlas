@@ -766,14 +766,18 @@ def test_desktop(browser, base, state, marks, report):
                  f"选中 {named['selected']}")
 
     # 切换年代后图例重绘，按钮必须重新可用；历史要素全部收进多级菜单。
+    # 「文献词例调查点」是历史年代新加的独立图层，按设计挂在调查点列表里、不进多级菜单。
     page.locator(".timeline button").nth(PERIOD_INDEX["qing"]).click()
     page.wait_for_timeout(300)
     era_before = panel_state(page)
     era_tools = tools_state(page)
+    era_lists = {row["list"] for row in selectable(era_before)}
+    lexicon_rows = [row for row in selectable(era_before) if row["id"] == "history-lexicon-points"]
     report.check(
-        "桌面：切换到清后历史要素都在多级菜单里",
-        {"legendTree"} == {row["list"] for row in selectable(era_before)},
-        "、".join(sorted({row["list"] for row in selectable(era_before)})),
+        "桌面：切换到清后历史要素都在多级菜单里，文献词例调查点单独一层",
+        era_lists == {"legendTree", "legendPoints"}
+        and len(lexicon_rows) == 1 and lexicon_rows[0]["list"] == "legendPoints",
+        "、".join(sorted(era_lists)) + f"；词例层 {len(lexicon_rows)} 条",
     )
     report.check("桌面：切换年代后按钮仍可用",
                  bool(era_tools) and not era_tools["allDisabled"] and not era_tools["invertDisabled"]

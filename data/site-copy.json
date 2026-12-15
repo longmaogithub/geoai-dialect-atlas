@@ -41,6 +41,10 @@
     "sourcePeriodPlain": "来自：{period}",
     "lineageLabel": "承袭",
     "lineageTag": "承袭",
+    "lexiconCoordinateSite": "坐标取自城址",
+    "lexiconCoordinateRegion": "区域代表点",
+    "lexiconCoordinateUncertain": "坐标为区域代表点，只示意大致方位，不是词例的实际位置",
+    "lexiconPeriodUncertain": "年代待考",
     "countyOnlyNote": "儋州话、乡话、军话、长流土话、疍家话、迈话等没有整片的范围，只存在县级行政区分布，请在搜索栏中查询",
     "countyLoadFailed": "县级边界载入失败，先按示意范围显示；点「县级行政区分布」可以重试",
     "unlocatedHint": "位置待考，只保留原称与出处",
@@ -105,6 +109,11 @@
       "id": "history-unlocated",
       "label": "位置待考",
       "hint": "位置待考，只保留原称与出处"
+    },
+    {
+      "id": "history-lexicon-points",
+      "label": "文献词例调查点",
+      "hint": "文献词例的出处位置"
     },
     {
       "id": "search-results",
