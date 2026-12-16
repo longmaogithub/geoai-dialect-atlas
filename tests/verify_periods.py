@@ -331,6 +331,9 @@ def check_legend_focus(page, period):
     card.wait_for(timeout=5000)
     assert card.count() == 1
     # 气泡里写明这条记录来自哪个年代。
+    if card.locator("details.history-details").count():
+        assert period["name"] in card.locator(".popup-kind").inner_text()
+        card.locator("summary").click()
     assert f"来自：{period['name']}" in card.inner_text(), card.inner_text()[:120]
     page.evaluate("() => window.atlasMap.map.closePopup()")
     page.wait_for_selector(".leaflet-popup .history-card", state="detached")

@@ -6,8 +6,9 @@
 
 ## 能做什么
 
-- 切换离散时间轴上的 11 个年代（西汉、东汉、魏晋、南北朝、隋唐五代、北宋、南宋、元、明、清、近现代），看文献记载的方言区域、城址、接触带和迁徙方向怎样变化。每个年代默认只画本年代自己的证据；此前各年代留下的证据收在图例的「以往各年代」里，默认不画，勾选后以灰色叠加。
-- 查一个词：输入一个概念或说法（茄子、落苏、番薯、外公），看它在哪些地方这样说、在古代怎样称呼。每条记录都写明出处，可以回到原文核对。
+- **历代对比**　选中巴蜀或吴地，再切换年代。同一地区的名称、颜色和参照虚线保持一致，填色随当时的记载变化。
+- **看原图**　按原来的名称和范围查看各时期的记录。展开「以往各年代」，还能叠加早期记载。
+- **查一个词**　在地图下方搜索，或展开「比较历代说法」。选一个词，点年代看地点，点「原文」看出处。
 - 一直放大到县、乡镇甚至村一级，看资料点的定位精度。地图上的圈越大，表示这个地点定位越粗。
 - 核对近现代方言分区：全国尺度看十个方言大区的大致范围，放大后按县显示归属。
 
@@ -24,10 +25,11 @@
 
 | 内容 | 数量 |
 | --- | --- |
-| 历史要素（四个时期） | 416 条：汉代 120、魏晋南北朝 135、宋代 81、明清 80 |
+| 历史要素（四个时期） | 共 429 条，汉代 123、魏晋南北朝 138、宋代 81、明清 87 |
+| 历代对比 | 173 条区域记录，分为 30 个主题，其中 16 个可画出跨期共同范围 |
 | 历史词例 | 380 条：汉代 77、魏晋南北朝 65、宋代 66、明清 172 |
 | 历史文献 | 48 种来源、136 段引文、280 个历史地名 |
-| 地图来源 | 262 个 |
+| 地图来源 | 269 个 |
 | 北大《汉语方言词汇》 | 18 个调查点、18,059 条记录 |
 | 刘俐李等《现代汉语方言核心词·特征词集》 | 25 个调查地、203 个概念、4,302 条记录 |
 | 近现代补充语料 | 58 个来源、458 个调查点、12,207 条记录，按 `atlasGroup` 覆盖 15 个方言大区 |
@@ -49,6 +51,7 @@ python -m http.server 8000
 
 - 历史四期：逐条来源与回查方式见 [docs/sources-historical-a.md](docs/sources-historical-a.md) 和 [docs/sources-historical-b.md](docs/sources-historical-b.md)，分期与口径见 [docs/adr/0005-historical-geography.md](docs/adr/0005-historical-geography.md) 与 [docs/adr/0008-historical-lexicon.md](docs/adr/0008-historical-lexicon.md)。
 - 历史方言区的名字与出处：见 [docs/historical-dialect-names.md](docs/historical-dialect-names.md)。
+- [历代对比怎样划定范围](docs/adr/0012-historical-comparison.md)说明地域归类、词例核对和逐期移除测试。
 - 近现代补充语料：58 个来源的作者、年份、定位与许可见 [docs/sources-modern.md](docs/sources-modern.md)。
 - 词表调查点覆盖：见 [docs/survey-coverage.md](docs/survey-coverage.md)。
 - 近现代分区：数量与质量标记见 [docs/language-atlas-import-report.md](docs/language-atlas-import-report.md)。
@@ -89,6 +92,7 @@ python analysis/build_place_admin.py --check
 python analysis/build_survey_corpus_ext.py --check
 python analysis/build_historical_years.py --check
 python analysis/build_historical_periods.py --check
+python analysis/build_historical_comparison.py --check --audit
 python analysis/build_historical_modern_links.py --check
 python analysis/merge_historical_ext.py --check
 python analysis/validate_historical_merged.py
@@ -104,6 +108,7 @@ python -m playwright install chromium
 python tests/verify_map.py
 python tests/verify_amap.py
 python tests/verify_history.py
+python tests/verify_comparison.py
 python tests/verify_surveys.py
 python tests/verify_distribution.py
 python tests/verify_extras.py

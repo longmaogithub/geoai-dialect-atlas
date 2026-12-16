@@ -1,0 +1,258 @@
+{
+  "tracks": [
+    {
+      "id": "bashu", "name": "巴蜀", "color": "#197c73",
+      "roles": {
+        "area": ["han-liangyi","donghan-yizhou-region","beisong-kuizhou","song-shu"],
+        "people": ["weijin-guopu-shu"],
+        "broad": ["weijin-liangyi"],
+        "context": ["nanbei-liang-yi","beisong-chengdu","beisong-lizhou","nansong-li-kui","yuan-sichuan","ming-sichuan"],
+        "local": ["qing-sichuan"]
+      }
+    },
+    {
+      "id": "wu", "name": "吴地", "color": "#4167ab",
+      "roles": {
+        "area": ["han-wuyang","han-dongnandanyangkuaiji","donghan-yang-wu","weijin-jiangdong","song-wu","yuan-wuren","mingqing-wu","qing-jiangsu","qing-zhejiang"],
+        "reading": ["suitang-jiangnan","beisong-liangzhe"],
+        "local": ["song-hang","ming-zhejiang","qing-hangzhou","qing-ningshao"],
+        "people": ["song-zhe"],
+        "broad": ["weijin-gujin-yangzhou"]
+      }
+    },
+    {
+      "id": "jiangnan", "name": "江南", "color": "#8465aa",
+      "roles": {
+        "broad": ["weijin-jiangnan","song-jiangnan","mingqing-jiangnan"],
+        "local": ["nanbei-jinling","ming-nanzhi"],
+        "context": ["beisong-jiangnan","yuan-jiangzhe"]
+      }
+    },
+    {
+      "id": "wuchu", "name": "吴楚", "color": "#967761",
+      "roles": {
+        "broad": ["weijin-wuchu","han-jingyang"]
+      }
+    },
+    {
+      "id": "jiangyou", "name": "江右", "color": "#98639d",
+      "roles": {
+        "area": ["nanbei-jiangzhou"],
+        "context": ["suitang-yuzhang","yuan-jiangxi","ming-jiangxi"],
+        "broad": ["qing-jiangxi"]
+      }
+    },
+    {
+      "id": "jianghuai", "name": "江淮", "color": "#ab7b24",
+      "roles": {
+        "area": ["han-huai","donghan-yang-huainan","weijin-huainan"],
+        "context": ["beisong-huainan","nansong-huainan"],
+        "broad": ["qing-anhui"]
+      }
+    },
+    {
+      "id": "huizhou", "name": "徽州", "color": "#8a594a",
+      "roles": {
+        "local": ["qing-xinan"]
+      }
+    },
+    {
+      "id": "jianghan", "name": "江汉", "color": "#a45f44",
+      "roles": {
+        "area": ["donghan-jing-jianghan","weijin-gujin-jing","nanbei-yingzhou"],
+        "local": ["nanbei-jiangling"],
+        "context": ["yuan-huguang","ming-huguang","suitang-nanyang"],
+        "broad": ["qing-hubei"]
+      }
+    },
+    {
+      "id": "huxiang", "name": "湖湘", "color": "#755397",
+      "roles": {
+        "area": ["han-nanchu","donghan-jing-jiangxiang","beisong-jinghu","nansong-jinghu"],
+        "local": ["han-xiangtan","han-yuanxiangzhinan","weijin-changsha-jun","nanbei-lingling-jun"],
+        "broad": ["qing-hunan"]
+      }
+    },
+    {
+      "id": "min", "name": "闽地", "color": "#168686",
+      "roles": {
+        "area": ["beisong-fujian","song-min","mingqing-minren","qing-fujian"],
+        "broad": ["yuan-minhai"],
+        "context": ["nanbei-jinan","mingqing-min"]
+      }
+    },
+    {
+      "id": "lingnan", "name": "岭南", "color": "#b9583f",
+      "roles": {
+        "area": ["nansong-guangdong","mingqing-yue","qing-guangzhou","qing-guangxi-yue"],
+        "context": ["donghan-jiaozhou","suitang-lingnan","beisong-guangnan","ming-guangdong"],
+        "broad": ["nanbei-nanyuezhi-luling"]
+      }
+    },
+    {
+      "id": "gui", "name": "桂地", "color": "#a68a36",
+      "roles": {
+        "area": ["song-guangxi","qing-guangxi"],
+        "context": ["ming-guangxi"]
+      }
+    },
+    {
+      "id": "ke", "name": "客话记载", "color": "#458563",
+      "roles": {
+        "area": ["qing-kehua"]
+      }
+    },
+    {
+      "id": "chao", "name": "潮州", "color": "#6070b1",
+      "roles": {
+        "area": ["qing-chaozhou"]
+      }
+    },
+    {
+      "id": "qiong", "name": "琼州", "color": "#ad6481",
+      "roles": {
+        "area": ["qing-qiongzhou"]
+      }
+    },
+    {
+      "id": "yungui", "name": "滇黔", "color": "#5e8460",
+      "roles": {
+        "local": ["nanbei-ningzhou"],
+        "context": ["suitang-qianzhong","ming-yungui","qing-yunnan"],
+        "area": ["qing-guizhou"]
+      }
+    },
+    {
+      "id": "communities", "name": "滇黔族称", "color": "#867262",
+      "roles": {
+        "people": ["yuan-yunnan-bairen","yuan-yunnan-luoluo","yuan-yunnan-moxie","yuan-yunnan-jinchi"]
+      }
+    },
+    {
+      "id": "guan", "name": "关中", "color": "#b25943",
+      "roles": {
+        "area": ["han-sanfu","donghan-sanfu","weijin-guanxi","weijin-guanzhong","beisong-shanxi","song-qin","qing-shaanxi"],
+        "broad": ["weijin-qinlong"],
+        "context": ["yuan-shanxi","ming-shanxi2"]
+      }
+    },
+    {
+      "id": "qinjin", "name": "秦晋", "color": "#9264a0",
+      "roles": {
+        "broad": ["han-qinjin","weijin-luji-hedong-guannei"]
+      }
+    },
+    {
+      "id": "jin", "name": "河东", "color": "#4e78a0",
+      "roles": {
+        "area": ["qing-shanxi"],
+        "context": ["nanbei-bingzhou","beisong-hedong","ming-shanxi"]
+      }
+    },
+    {
+      "id": "long", "name": "陇右河西", "color": "#557e54",
+      "roles": {
+        "area": ["han-liangzhou","donghan-liangzhou","weijin-longyou"],
+        "context": ["nanbei-liang-qin","yuan-gansu","qing-gansu"],
+        "broad": ["song-xibei"]
+      }
+    },
+    {
+      "id": "plain", "name": "中原", "color": "#267a86",
+      "roles": {
+        "area": ["han-zhongxia","donghan-yuzhou","qing-henan"],
+        "local": ["donghan-hanzheng","nanbei-luoxia","nansong-zhongyuan"],
+        "context": ["suitang-zhongyuan","beisong-jingxi","nansong-jingxi","yuan-henan","ming-henan"],
+        "broad": ["han-chen","donghan-guanzhong","yuan-zhongshu"]
+      }
+    },
+    {
+      "id": "songlu", "name": "宋鲁", "color": "#a35563",
+      "roles": {
+        "area": ["han-songlu","weijin-luji-yanzhou-qiaopei","weijin-gujin-yanzhou"]
+      }
+    },
+    {
+      "id": "qilu", "name": "齐鲁", "color": "#88682d",
+      "roles": {
+        "area": ["han-dongqi","han-qilu","donghan-qingzhou","weijin-gujin-qingzhou","weijin-luji-qingzhou","weijin-shandong","beisong-jingdong"],
+        "people": ["mingqing-qi","ming-shandong"],
+        "context": ["suitang-qi","qing-shandong"]
+      }
+    },
+    {
+      "id": "xuhuai", "name": "徐淮", "color": "#a44f79",
+      "roles": {
+        "area": ["han-xutusiqi","donghan-xu"],
+        "context": ["nanbei-qing-xu-yan"]
+      }
+    },
+    {
+      "id": "hebei", "name": "河北", "color": "#487f5c",
+      "roles": {
+        "area": ["han-zhaowei","donghan-yanji","weijin-hebei","beisong-hebei"],
+        "local": ["nanbei-ye","qing-tianjin"],
+        "reading": ["suitang-hebei"],
+        "broad": ["weijin-yanzhao"]
+      }
+    },
+    {
+      "id": "yan", "name": "燕地", "color": "#75589b",
+      "roles": {
+        "area": ["donghan-bingyou","weijin-luji-youzhou"],
+        "local": ["weijin-sanguozhi-youzhou","qing-zhili"],
+        "broad": ["han-qingyou"],
+        "context": ["nanbei-youying","ming-beizhi"]
+      }
+    },
+    {
+      "id": "liao", "name": "辽东与关外", "color": "#548188",
+      "roles": {
+        "context": ["yuan-liaoyang","qing-dongbei"]
+      }
+    },
+    {
+      "id": "north", "name": "北方泛称", "color": "#8e7968",
+      "roles": {
+        "broad": ["weijin-beitu","song-bei"]
+      }
+    },
+    {
+      "id": "south", "name": "南方泛称", "color": "#7e7b65",
+      "roles": {
+        "broad": ["song-nan"]
+      }
+    }
+  ],
+  "summaries": {
+    "han-liangyi": "梁益一带把瞪眼叫“矔”",
+    "donghan-yizhou-region": "益州人把瞪眼叫“矔”",
+    "weijin-guopu-shu": "蜀人称茶为“苦荼”",
+    "nanbei-liang-yi": "梁州和益州的辖区",
+    "weijin-liangyi": "《切韵序》谈梁益的声调",
+    "weijin-wuchu": "《切韵序》把吴、楚放在一起谈",
+    "suitang-jiangnan": "慧琳记吴地人把乳汁叫“湩”",
+    "song-hang": "五代杭州人把茄子叫“落苏”",
+    "beisong-liangzhe": "沈括谈吴音里“打”的读法",
+    "beisong-jiangnan": "江南东路和江南西路的辖区",
+    "beisong-chengdu": "成都府路和潼川府路的辖区",
+    "beisong-kuizhou": "夔峡人说话时在句末加“些”",
+    "beisong-lizhou": "利州路的辖区",
+    "song-wu": "陆游记吴地人把茄子叫“落苏”",
+    "song-shu": "陆游记下了蜀语里的“泥窗”",
+    "song-jiangnan": "泛指长江以南",
+    "yuan-jiangzhe": "江浙行省的辖区",
+    "yuan-sichuan": "四川行省的辖区",
+    "ming-sichuan": "四川布政使司的辖区",
+    "weijin-jiangdong": "江东人把“快”叫作“愃”",
+    "suitang-yuzhang": "豫章一带的风俗和地名"
+  },
+  "observations": [
+    {"record":"han-liangyi","concept":"瞪眼","form":"矔","source":"fangyan-6","scope":"梁益之间"},
+    {"record":"donghan-yizhou-region","concept":"瞪眼","form":"矔","source":"shuowen-4","scope":"益州"},
+    {"record":"weijin-guopu-shu","concept":"茶","form":"苦荼","source":"qmss-10","scope":"蜀人，郭璞注经《齐民要术》转引"},
+    {"record":"suitang-jiangnan","concept":"乳汁","form":"湩","source":"suitang-huilin-yinyi-79","scope":"慧琳所记吴音，兼述江南用法"},
+    {"record":"beisong-liangzhe","concept":"打的反切","form":"丁梗反","source":"mengxi-bubitan","scope":"沈括论陆德明音注"},
+    {"record":"beisong-kuizhou","concept":"句末语助","form":"些","source":"mengxi-3","scope":"夔峡，按仓库该条释文"}
+  ]
+}
