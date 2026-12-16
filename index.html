@@ -6,7 +6,7 @@
     <meta name="description" content="中国方言地图：查一个词在各地怎么说，从什么时候开始这么说" />
     <title>中国方言地图</title>
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=compare2" />
+    <link rel="stylesheet" href="styles.css?v=compare3" />
   </head>
   <body>
     <main>
@@ -41,11 +41,8 @@
                 <i class="layer-panel-caret" aria-hidden="true"></i>
               </button>
               <div class="layer-panel-body" id="layerPanelBody">
-                <section id="historyCompare" hidden aria-label="历史地图读法">
-                  <div class="history-modes" role="group" aria-label="历史地图读法">
-                    <button type="button" data-view="compare" aria-pressed="true">历代对比</button>
-                    <button type="button" data-view="original" aria-pressed="false">看原图</button>
-                  </div>
+                <section id="historyCompare" hidden aria-label="历史地图">
+                  <p class="compare-hint">当前显示原图：按文献记载的方言区绘制</p>
                   <div class="history-picker">
                     <select id="historyTrack" aria-label="选择地区"></select>
                     <button id="locateTrack" type="button">定位</button>
@@ -193,8 +190,8 @@
     <script src="data/historical-labels.js"></script>
     <script src="lexicon-search.js?v=public1"></script>
     <script src="amap-base.js?v=public1"></script>
-    <script src="historical-comparison.js?v=compare2"></script>
-    <script src="map.js?v=compare2"></script>
+    <script src="historical-comparison.js?v=compare3"></script>
+    <script src="map.js?v=perf1"></script>
     <script src="app.js?v=public1"></script>
     <script src="deeplink.js?v=public1"></script>
   </body>

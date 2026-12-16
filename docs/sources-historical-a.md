@@ -11,7 +11,7 @@
 | `fangyan-3` | 扬雄《方言》卷三（附郭璞注） | https://zh.wikisource.org/wiki/方言/卷三 |
 | `fangyan-4` | 扬雄《方言》卷四（附郭璞注） | https://zh.wikisource.org/wiki/方言/卷四 |
 | `fangyan-5` | 扬雄《方言》卷五（附郭璞注） | https://zh.wikisource.org/wiki/方言/卷五 |
-| `fangyan-6` | 扬雄《方言》卷六（附郭璞注） | https://zh.wikisource.org/wiki/方言/卷六 |
+| `fangyan-6` | 扬雄《方言》卷六 | https://zh.wikisource.org/wiki/方言/卷六 |
 | `fangyan-7` | 扬雄《方言》卷七（附郭璞注） | https://zh.wikisource.org/wiki/方言/卷七 |
 | `fangyan-8` | 扬雄《方言》卷八（附郭璞注） | https://zh.wikisource.org/wiki/方言/卷八 |
 | `fangyan-9` | 扬雄《方言》卷九（附郭璞注） | https://zh.wikisource.org/wiki/方言/卷九 |
