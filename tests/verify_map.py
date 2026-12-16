@@ -971,6 +971,9 @@ def test_modern_links(context, base, state, marks, report):
         wait_corpus(page)
         wait_idle(page)
         items = expected.history_items()
+        # 原条名称与现代归属只在文献原图中同时标注。跨期对照的标签另有独立验收。
+        page.evaluate("atlasMap.setPeriod('xihan')")
+        page.locator('#historyCompare [data-view="original"]').click(timeout=5000)
         drawn = {rid: record for rid, record in items.items() if record.get("coordinates")}
         periods = expected.historical_periods()
 

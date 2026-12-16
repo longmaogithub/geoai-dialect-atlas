@@ -223,6 +223,8 @@ def exercise(browser, base, width):
                if record["id"] == opened.first.get_attribute("data-history"))
     assert hit["kind"] in {"region", "contact"}, hit["id"]
     assert Polygon([(lng, lat) for lat, lng in hit["coordinates"]]).contains(Point(click_lng, click_lat)), hit["id"]
+    if opened.locator("details.history-details").count():
+        opened.locator("summary").click()
     assert data["sources"][hit["sources"][0]][0] in opened.first.inner_text()
     assert not page.locator(".search-pin").count()
     for _, key, original, source, precision in CASES:
@@ -230,6 +232,8 @@ def exercise(browser, base, width):
         click_legend_item(page, key)
         card = page.locator(f'.history-card[data-history="{key}"]')
         card.wait_for()
+        if card.locator("details.history-details").count():
+            card.locator("summary").click()
         # 范围按当时政区示意的记录，气泡不写「精度」行、改写「范围」行（见 map.js 的 isProxyRecord）。
         extent_term = "范围" if precision == "政区代理示意" else "精度"
         assert all(term in card.inner_text()

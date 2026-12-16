@@ -6,7 +6,7 @@
     <meta name="description" content="中国方言地图：查一个词在各地怎么说，从什么时候开始这么说" />
     <title>中国方言地图</title>
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=public1" />
+    <link rel="stylesheet" href="styles.css?v=compare1" />
   </head>
   <body>
     <main>
@@ -31,7 +31,7 @@
                   <button type="button" id="zoomOut" data-copy-aria="map.zoomOutLabel" aria-label="缩小地图">−</button>
                   <button type="button" id="resetMap" class="text-button" data-copy="map.resetLabel">复位</button>
                 </span>
-                <p class="zoom-hint" id="zoomHint" data-copy="map.zoomHint" role="status" aria-live="polite">可输入 1 到 100000 之间的倍数，1 倍为全国视图</p>
+                <p class="zoom-hint" id="zoomHint" data-copy="map.zoomHint" role="status" aria-live="polite">1 倍看全国</p>
               </form>
             </div>
 
@@ -41,7 +41,20 @@
                 <i class="layer-panel-caret" aria-hidden="true"></i>
               </button>
               <div class="layer-panel-body" id="layerPanelBody">
-                <p class="layer-panel-hint" data-copy="map.layersHint">勾选决定地图上是否显示，点名称可以定位到对应内容</p>
+                <section id="historyCompare" hidden aria-label="历史地图读法">
+                  <div class="history-modes" role="group" aria-label="历史地图读法">
+                    <button type="button" data-view="compare" aria-pressed="true">历代对比</button>
+                    <button type="button" data-view="original" aria-pressed="false">看原图</button>
+                    <button type="button" data-view="words" aria-pressed="false">查说法</button>
+                  </div>
+                  <div class="history-picker">
+                    <select id="historyTrack" aria-label="选择地区"></select>
+                    <select id="historyConcept" aria-label="选择词语或读音" hidden></select>
+                    <button id="locateTrack" type="button">定位</button>
+                  </div>
+                  <div id="historyReadout" aria-live="polite"></div>
+                </section>
+                <p class="layer-panel-hint" data-copy="map.layersHint">勾选显示，点名称定位</p>
                 <ul class="layer-list" id="legendCounty"></ul>
                 <ul class="layer-list" id="legendPoints"></ul>
                 <div class="dialect-legend" id="legend"></div>
@@ -171,7 +184,8 @@
     <script src="data/historical-continuity.js"></script>
     <script src="lexicon-search.js?v=public1"></script>
     <script src="amap-base.js?v=public1"></script>
-    <script src="map.js?v=public1"></script>
+    <script src="historical-comparison.js?v=compare1"></script>
+    <script src="map.js?v=compare1"></script>
     <script src="app.js?v=public1"></script>
     <script src="deeplink.js?v=public1"></script>
   </body>

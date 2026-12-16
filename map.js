@@ -13,15 +13,15 @@
     site: { title: "中国方言地图", tagline: "" },
     map: {
       zoomLabel: "放大", zoomUnit: "倍", zoomApply: "定位",
-      zoomHint: "可输入 1 到 100000 之间的倍数，1 倍为全国视图",
+      zoomHint: "1 倍看全国",
       zoomInvalid: "请输入 1 到 100000 之间的数字",
       zoomInLabel: "放大地图", zoomOutLabel: "缩小地图", resetLabel: "复位", allLabel: "全部",
-      layersTitle: "图层与图例", layersHint: "勾选决定地图上是否显示，点名称可以定位到对应内容",
+      layersTitle: "图层与图例", layersHint: "勾选显示，点名称定位",
       collapseLabel: "收起", expandLabel: "展开",
       selectAllLabel: "全选", invertSelectionLabel: "反选",
-      countyOnlyNote: "儋州话、乡话、军话、长流土话、疍家话、迈话等没有整片的范围，只存在县级行政区分布，请在搜索栏中查询",
+      countyOnlyNote: "放大到县，查看儋州话、乡话等分布",
       unlocatedHint: "位置待考，只保留原称与出处",
-      unlocatedNote: "另有 {count} 条位置待考，见搜索列表",
+      unlocatedNote: "{count} 条地点待考，可搜索查看",
       modernLinkLabel: "今多属",
       modernLinkContinuity: "（承袭）",
       countyLoadFailed: "县级边界载入失败，先按示意范围显示；点「县级行政区分布」可以重试",
@@ -33,12 +33,12 @@
         street: "显示资料点名称和定位精度圈"
       },
       reloadBase: "刷新底图", connectAmap: "连接高德",
-      precisionRing: "圈的大小表示这个地点的定位精度",
+      precisionRing: "圈越小，位置越准",
       rangeProxyNote: "范围按当时政区示意",
       // 方言片：着色开关、三级图例的说明与片级证据。
       branchColorLabel: "按方言片着色",
-      branchColorHint: "放大到县级尺度后，按方言片着色才生效",
-      branchTreeNote: "只有官话八区与晋语细分到方言片；其余大区只列到大区与方言区。",
+      branchColorHint: "放大到县后可用",
+      branchTreeNote: "官话八区和晋语可细看方言片",
       branchEvidence: "{grade} {clean}个县全域属于此片 此片{rate}属于所属方言大类范围",
       branchNoCleanCounty: "没有全域属于此片的县，地图上不着色",
       branchGradeHigh: "证据充足",
@@ -54,13 +54,13 @@
       // 文献词例调查点：坐标来源与待考说明。区域代表点只是面内的一点，不是词例的实际位置。
       lexiconCoordinateSite: "坐标取自城址",
       lexiconCoordinateRegion: "区域代表点",
-      lexiconCoordinateUncertain: "坐标为区域代表点，只示意大致方位，不是词例的实际位置",
+      lexiconCoordinateUncertain: "圆点标出大致位置",
       lexiconPeriodUncertain: "年代待考",
       // 本年代没有自己的资料时，地图中央的占位说明与卡片摘要。
       emptyPeriodTitle: "本年代暂无资料",
-      emptyPeriodHint: "可以在图例里展开「以往各年代」，查看此前各年代留下的证据。",
-      emptyPeriodSummary: "本年代暂无资料。可以在图例里展开「以往各年代」，查看此前各年代留下的证据。",
-      modernPeriodSummary: "近现代没有历史文献要素，地图显示调查点、方言区与县级行政区分布；历史要素默认不画，可以在图例里展开「以往各年代」。",
+      emptyPeriodHint: "展开“以往各年代”查看早期记载。",
+      emptyPeriodSummary: "本年代暂无资料。展开“以往各年代”查看早期记载。",
+      modernPeriodSummary: "近现代显示调查点和方言区。放大可看各县分布。",
       // 气泡里的来源年代说明与承袭链。
       sourcePeriodNote: "来自：{period}（{detail}）",
       sourcePeriodPlain: "来自：{period}",
@@ -645,6 +645,7 @@
   let declutterTimer = 0;
   const problems = { engine: false, offline: !navigator.onLine, tiles: "", data: false };
   const layers = {};
+  let comparison = null;
   let dialectIndex = null;
   let dialectRangeLayers = new Map();
   let dialectScale = "range";
@@ -2309,6 +2310,7 @@
     fillFlat(legendBase, buckets.legendBase);
     renderDialectTree(buckets.legend);
     renderHistoryTree(buckets.legendTree);
+    comparison?.syncLegend();
     if (isModernEra() && atlas) {
       const countyOnly = atlas.meta.legend.filter(item => !item.hasRange);
       if (countyOnly.length) {
@@ -2511,11 +2513,12 @@
       button.addEventListener("click", () => focusHistory(edge.other));
       line.append(button);
       line.append(el("strong", "history-lineage-current", continuityGradeText(edge.grade)));
-      if (edge.note) line.append(el("span", "", edge.note));
+      if (edge.note && !comparison?.active) line.append(el("span", "", edge.note));
       value.append(line);
     });
     if (!value.childElementCount) return;
-    meta.append(el("dt", "history-lineage-label", copyText("map.continuityLabel", "承袭关系")), value);
+    const heading = comparison?.active ? "原图关联" : copyText("map.continuityLabel", "承袭关系");
+    meta.append(el("dt", "history-lineage-label", heading), value);
   }
 
   function historyContent(record, word) {
@@ -2525,9 +2528,13 @@
     card.dataset.kind = "historical";
     card.dataset.history = record.id;
     card.dataset.geometry = record.kind;
-    card.append(el("p", "popup-kind", [word?.era || era.name, record.date, HISTORY_KIND[record.kind]].join("，")));
+    // 检索结果已有完整引文和来源。保留检索卡片，地图点选才用短标题。
+    const brief = (!word || word.record) && comparison?.summary(record);
+    const title = brief ? [recordPeriodName(record.id), brief.name].join(" · ")
+      : [word?.era || era.name, record.date, HISTORY_KIND[record.kind]].join("，");
+    card.append(el("p", "popup-kind", title));
     // 标题优先写方言区名；范围按当时政区示意的记录另起一行写明。
-    card.append(el("h4", "", recordDisplayName(record)));
+    card.append(el("h4", "", brief ? brief.text : recordDisplayName(record)));
     if (word) card.append(el("strong", "", [word.concept, word.form].filter(Boolean).join("，")));
     const meta = el("dl", "popup-meta");
     const row = (key, value) => meta.append(el("dt", "", key), el("dd", "", value));
@@ -2586,8 +2593,16 @@
     appendLineageRow(meta, record);
     // 「承袭关系」是另一套口径（跨时期延续），单独一行，不动上面的承袭链。
     appendContinuityRow(meta, record);
-    card.append(meta, el("p", "popup-note", record.coordinates
-      ? "底图为现代地名。" : "名录保留原称与出处。"));
+    const note = el("p", "popup-note", record.coordinates ? "底图为现代地名。" : "地点待考");
+    if (brief) {
+      if (word?.date) card.append(el("p", "history-date", word.date));
+      const details = el("details", "history-details");
+      details.append(el("summary", "", "地名和出处"), meta, note);
+      details.addEventListener("toggle", () => {
+        if (historyPopup?.isOpen() && card.isConnected) historyPopup.update();
+      });
+      card.append(details);
+    } else card.append(meta, note);
     return card;
   }
 
@@ -2793,7 +2808,7 @@
   let dialectRangeLabels = [];
 
   function syncLabelSets() {
-    regionLabels = dialectRangeLabels.concat(historyRegionLabels);
+    regionLabels = (comparison?.labels || []).concat(dialectRangeLabels, historyRegionLabels);
     contextLabels = historyContextLabels.slice();
   }
 
@@ -2836,6 +2851,7 @@
     });
     if (!changed) return;
     // 标签避让用的锚点同样按新边界重算。
+    comparison?.invalidate();
     mountHistory();
     applyHistoryVisibility();
     scheduleDeclutter();
@@ -2887,6 +2903,7 @@
   // 「以往各年代」的旧证据默认不勾，所以默认只剩本年代自己的证据；近现代同理，不再一刀切。
   function applyHistoryVisibility() {
     if (!map || !historyMounted) return;
+    const compare = comparison?.render(periods[currentPeriod], features, Boolean(searchView));
     historyEntries.forEach(entry => {
       const featureId = `history:${entry.id}`;
       const item = features.get(featureId);
@@ -2896,12 +2913,15 @@
       const wasTipShown = entry.tipShown;
       entry.shown = shown;
       // 「以往各年代」的旧证据只是叠加层：图形画出来，常驻标签照样收着。
-      entry.tipShown = shown && !inherited;
+      entry.tipShown = shown && !inherited && !(compare && entry.record.kind === "region");
       entry.layers.forEach(({ layer }) => {
         const node = layer.getElement && layer.getElement();
         if (node) {
           node.style.display = shown ? "" : "none";
           node.classList.toggle("is-inherited", inherited);
+          if (entry.record.kind === "region") {
+            comparison?.style(node, entry.id, shown && !inherited);
+          }
         }
         // 旧证据默认不写常驻标签：把 tooltip 也收起来，declutterLabels 量不到宽度自然跳过。
         const tooltip = layer.getTooltip && layer.getTooltip();
@@ -2923,6 +2943,7 @@
       }
     });
     // 显示集合变了（换年代、勾选图例），聚合与屏幕错开都要跟着重算。
+    syncLabelSets();
     updateHistorySiteClusters();
   }
 
@@ -4276,6 +4297,7 @@
       layers.lexicon.remove();
     }
     searchView = {...distribution, era, select, layers: new Map()};
+    comparison?.render(null, features, true);
     features.clear();
     hiddenFeatures.clear();
     selectedFeatureId = "";
@@ -4537,6 +4559,16 @@
     buildTimeline();
     bindControls();
     initMap();
+    if (map && window.HistoricalComparison) {
+      comparison = window.HistoricalComparison({
+        map, parent: layers.regions, shell, el, periods, recordIndex,
+        focusHistory, inspectHistory, recordDisplayName, regionLabelPoint, cacheRegionProjection,
+        refresh() {
+          applyHistoryVisibility();
+          scheduleDeclutter();
+        }
+      });
+    }
     syncInsets();
     setPeriod(currentPeriod);
     applyLevel();

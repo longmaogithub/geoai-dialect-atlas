@@ -536,10 +536,9 @@ def dedupe_units(units: list[CountyUnit]) -> tuple[list[CountyUnit], dict]:
     return kept, {"dropped": len(drop), "trimmed": trimmed}
 
 
-def load_county_model(params: dict) -> CountyModel:
-    """读县级几何 + 今日方言归属，投影到全国统一等积平面，建邻接图。"""
+def load_board(attribution: dict | None = None) -> CountyModel:
+    """公共地理底板。跨期对读不读取现代方言归属，也不需要邻接图。"""
     proj = LocalProjection(*CHINA_CENTER)
-    attribution = load_modern_attribution()
     payload = json.loads(COUNTY_GEOJSON.read_text(encoding="utf-8"))
     units: list[CountyUnit] = []
     unmatched = 0
@@ -549,9 +548,10 @@ def load_county_model(params: dict) -> CountyModel:
         geom_km = project(geom_deg, proj)
         if geom_km is None or geom_km.is_empty:
             continue
-        info = attribution.get(props.get("unitId") or "")
+        info = attribution.get(props.get("unitId") or "") if attribution is not None else None
         if info is None:
-            unmatched += 1
+            if attribution is not None:
+                unmatched += 1
             areas: frozenset = frozenset()
             groups: frozenset = frozenset()
             precision = ""
@@ -578,6 +578,15 @@ def load_county_model(params: dict) -> CountyModel:
 
     geoms = [unit.geom_km for unit in units]
     tree = STRtree(geoms)
+    return CountyModel(units=units, tree=tree, adjacency={}, proj=proj,
+                       unmatched_attribution=unmatched, raw_unit_count=raw_count, dedup=dedup)
+
+
+def load_county_model(params: dict) -> CountyModel:
+    """读县级几何 + 今日方言归属，投影到全国统一等积平面，建邻接图。"""
+    model = load_board(load_modern_attribution())
+    units, tree = model.units, model.tree
+    geoms = [unit.geom_km for unit in units]
     pairs = tree.query(geoms, predicate="dwithin", distance=params["adjacencyToleranceKm"])
     adjacency: dict[int, set[int]] = {unit.index: set() for unit in units}
     for left, right in zip(pairs[0], pairs[1]):
@@ -590,16 +599,9 @@ def load_county_model(params: dict) -> CountyModel:
     if not board.is_valid:
         board = board.buffer(0)
     shapely.prepare(board)
-    return CountyModel(
-        units=units,
-        tree=tree,
-        adjacency=adjacency,
-        proj=proj,
-        unmatched_attribution=unmatched,
-        board_km=board,
-        raw_unit_count=raw_count,
-        dedup=dedup,
-    )
+    model.adjacency = adjacency
+    model.board_km = board
+    return model
 
 
 # ---------- 显式现代县清单 ----------

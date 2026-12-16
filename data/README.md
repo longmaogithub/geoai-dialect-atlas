@@ -2,7 +2,9 @@
 
 | 文件 | 生成方式 | 内容 |
 | --- | --- | --- |
-| `atlas-data.js` | 手工维护 + `python analysis/merge_historical_ext.py` | 地图叠加层：五个大时期、方言区域、接触带、迁徙线、证据点；历史四期共 416 条要素、262 个来源 |
+| `atlas-data.js` | 手工维护 + `python analysis/merge_historical_ext.py` | 地图叠加层，包括区域、接触带、迁徙线和证据点。历史四期共 429 条要素、269 个来源 |
+| `historical-tracks.json` | 按原条与来源人工编目 | 30 个主题的固定色、原条编号、材料用途、短标题与补充词例 |
+| `historical-comparison.json` | `python analysis/build_historical_comparison.py` | 共同范围、当期交集、时期和词例索引。见[历代对比](../docs/adr/0012-historical-comparison.md) |
 | `historical-periods.js` | `python analysis/build_historical_periods.py` | 离散时间轴的 11 期分期表：每期 `own`（本期新增）与 `visible`（截至本期期末仍显示，累积）、所属大时期 `eraId`/`eraName`、`gap`（空档期）、`summary`；`records` 给出每条记录的出现年、退场年与所属期。说明见 [docs/historical-periods.md](../docs/historical-periods.md) |
 | `historical-years.js` | `python analysis/build_historical_years.py` | 年代旁挂表：每条历史记录的出现年、到达年与同源替换关系（`lineage`），分期脚本据此切分 11 期 |
 | `historical-ext-han-weijin.json`、`historical-ext-song-mingqing.json`、`historical-ext-mingqing.json` | 按文献逐条整理 | 历史扩充数据，结构见 [工单附录](../docs/work-order-2026-12.md)；由 `analysis/merge_historical_ext.py` 幂等合并进 `atlas-data.js` 与 `historical-lexicon.json` |
@@ -100,6 +102,8 @@ python analysis/build_pinyin.py --check        # 核对拼音索引是否与源�
 python analysis/build_place_admin.py --check   # 核对调查地行政区划旁挂表是否与源数据一致
 python analysis/build_historical_periods.py          # 按出现年重新切分 11 期，写出 data/historical-periods.js
 python analysis/build_historical_periods.py --check  # 只核对已提交分期表是否与 atlas-data.js、historical-years.js 一致
+python analysis/build_historical_comparison.py       # 用分期表、原图记录、词例与县级几何生成跨期参照
+python analysis/build_historical_comparison.py --check --audit  # 核对产物并报告逐期移除的结果
 python analysis/build_survey_corpus_ext.py          # 按 data/upstream/mcpdict/ 重建扩充语料里 MCPDict 字表部分（幂等）
 python analysis/build_survey_corpus_ext.py --check  # 只核对已提交产物与固定副本是否逐字节一致，不联网
 python analysis/build_survey_corpus_ext.py --review # 打印拿不准、不自动归类的释义清单（不写回）
