@@ -123,8 +123,8 @@
     },
     {
       "id": "history-lexicon-points",
-      "label": "文献词例调查点",
-      "hint": "文献词例的出处位置"
+      "label": "文献地点",
+      "hint": "文献提到的地点"
     },
     {
       "id": "search-results",

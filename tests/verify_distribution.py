@@ -66,6 +66,8 @@ def exercise(browser, base, width):
 
     page.fill("#wordSearch", "太阳")
     sun = counts(query="太阳")
+    legend = page.locator("#layerPanel")
+    assert "太阳" not in legend.text_content() and "太陽" not in legend.text_content()
     assert cards.count() == min(expected.PAGE_SIZE, sun["total"])
     click("#showDistribution")
     changsha = sun["groups"]["survey:Changsha"]
@@ -143,6 +145,10 @@ def exercise(browser, base, width):
     assert unmapped["form"] in card.inner_text()
     click(f'#searchResults [data-record-id="{unmapped["id"]}"] button')
     assert expected.history_items()[unmapped["historyId"]]["original"] in page.locator("#historyList").inner_text()
+    assert unmapped["form"] not in legend.text_content()
+    assert not legend.locator("#historyList").count()
+    page.locator("#historyList .detail-close").click()
+    assert not page.locator("#historyList").is_visible()
     assert not page.locator(".leaflet-popup,.search-pin").count()
     page.fill("#wordSearch", "伯都")
     counts(query="伯都")

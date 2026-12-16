@@ -919,19 +919,16 @@ def test_legacy(context, base, state, marks, report):
 
 # ---------------------------------------------------------------- 「今多属」
 
-def map_label_text(record, link=None):
-    """map.js drawHistory 的常驻标签文字（tooltip 的 textContent）。
+SHORT_LABELS = json.loads((REPO / "data" / "historical-labels.js").read_text(
+    encoding="utf-8").split("window.ATLAS_HISTORY_LABELS = ", 1)[1].strip().removesuffix(";"))
 
-    显示名走 recordDisplayName：命名表给了方言区名（dialectName）就用它，否则退回政区名；
-    A/B 档最后另起「 · 今多属…」。两段按 map.js 的顺序拼接，中间不加别的分隔符。
-    """
+
+def map_label_text(record):
+    """常驻标签只显示方言区名或地名。现代归属在图例和气泡中查看。"""
     record = record or {}
     dialect = record.get("dialectName")
     dialect_name = dialect.strip() if isinstance(dialect, str) else ""
-    text = dialect_name or record.get("name") or ""
-    if link and link.get("show"):
-        text += " · " + link["label"]
-    return text
+    return SHORT_LABELS.get(record.get("id")) or dialect_name or record.get("name") or ""
 
 
 def history_labels(page):
@@ -964,7 +961,7 @@ def legend_notes(page):
 
 
 def test_modern_links(context, base, state, marks, report):
-    """「今多属」只给 A/B 档：地图标签、气泡和图例各加一处，C 档一个字都不加。"""
+    """「今多属」只显示在 A/B 档的气泡和图例中。"""
     page, log = open_page(context, base, state, marks)
     try:
         wait_points(page)
@@ -1003,7 +1000,7 @@ def test_modern_links(context, base, state, marks, report):
             if period["name"] == "近现代" and "今多属" in body:
                 bad.append("近现代出现「今多属」")
             if period["name"] != expected.MODERN_ERA:
-                # 多了「今多属」这一行，标签变高变宽：避让之后不能互相压住。
+                # 核对标签避让后没有互相压住。
                 rects = page.evaluate(
                     """() => [...document.querySelectorAll('.leaflet-tooltip.region-label')]
                           .filter(node => node.offsetParent !== null && node.style.visibility !== 'hidden')
@@ -1022,22 +1019,20 @@ def test_modern_links(context, base, state, marks, report):
             "；".join(bad[:4]) or f"11 个年代共 {notes_total} 条括注，与数据一致",
         )
 
-        # 地图标签：只有 A/B 档在地名后面多一行「 · 今多属…」。
+        # 所有档位的地图标签都只显示名称。
         labels = history_labels(page)
         bad = []
         for rid, record in drawn.items():
-            link = LINK_RECORDS.get(rid)
-            want = map_label_text(record, link)
+            want = map_label_text(record)
             if labels.get(rid) != want:
                 bad.append(f"{rid} 标签 {labels.get(rid)!r} ≠ {want!r}")
         report.check(
-            "今多属：地图标签只在 A/B 档记录上多「今多属」",
+            "原图上每条历史记录只显示名称",
             not bad and len(labels) == len(drawn),
-            "；".join(bad[:4]) or f"{len(labels)} 条标签，其中 "
-            f"{sum(1 for link in LINK_RECORDS.values() if link.get('show'))} 条带「今多属」",
+            "；".join(bad[:4]) or f"{len(labels)} 条标签均与原图名称一致",
         )
 
-        # 汉代一期：吴扬之间是 A 档，标签、气泡两处都要有。
+        # 汉代吴扬之间为 A 档，地图只留名称，气泡中仍可查看归属。
         page.evaluate("() => { atlasMap.setPeriod('xihan'); }")
         page.evaluate("() => { atlasMap.map.fitBounds([[29.9, 118.2], [32.2, 121.8]], { animate: false }); }")
         wait_idle(page)
@@ -1061,10 +1056,10 @@ def test_modern_links(context, base, state, marks, report):
                 return null;
             }"""
         )
-        want_wuyang = map_label_text(items.get("han-wuyang"), LINK_RECORDS.get("han-wuyang"))
+        want_wuyang = map_label_text(items.get("han-wuyang"))
         report.check(
             f"今多属：汉代「吴扬之间」地图标签为「{want_wuyang}」且没被挤掉",
-            tip is not None and tip["text"] == want_wuyang and want_wuyang.endswith(" · 今多属吴语")
+            tip is not None and tip["text"] == want_wuyang and "今多属" not in want_wuyang
             and tip["shown"] and not tip["hidden"],
             str(tip),
         )
@@ -1108,7 +1103,7 @@ def test_modern_links(context, base, state, marks, report):
             "今多属：C 档「南人」的气泡、标签和图例都不含「今多属」",
             "今多属" not in text
             and card.locator(".history-modern-link").count() == 0
-            and labels.get("song-nan") == map_label_text(items.get("song-nan"), None)
+            and labels.get("song-nan") == map_label_text(items.get("song-nan"))
             and notes.get("song-nan", "") == "",
             f"标签={labels.get('song-nan')!r} 图例括注={notes.get('song-nan', '')!r}",
         )

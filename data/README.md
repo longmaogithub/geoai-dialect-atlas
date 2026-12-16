@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | `atlas-data.js` | 手工维护 + `python analysis/merge_historical_ext.py` | 地图叠加层，包括区域、接触带、迁徙线和证据点。历史四期共 429 条要素、269 个来源 |
 | `historical-tracks.json` | 按原条与来源人工编目 | 30 个主题的固定色、原条编号、材料用途、短标题与补充词例 |
+| `historical-labels.js` | 按原条 ID 人工编目 | 地图和图例中的地名简写，完整标题保留在详情中 |
 | `historical-comparison.json` | `python analysis/build_historical_comparison.py` | 共同范围、当期交集、时期和词例索引。见[历代对比](../docs/adr/0012-historical-comparison.md) |
 | `historical-periods.js` | `python analysis/build_historical_periods.py` | 离散时间轴的 11 期分期表：每期 `own`（本期新增）与 `visible`（截至本期期末仍显示，累积）、所属大时期 `eraId`/`eraName`、`gap`（空档期）、`summary`；`records` 给出每条记录的出现年、退场年与所属期。说明见 [docs/historical-periods.md](../docs/historical-periods.md) |
 | `historical-years.js` | `python analysis/build_historical_years.py` | 年代旁挂表：每条历史记录的出现年、到达年与同源替换关系（`lineage`），分期脚本据此切分 11 期 |

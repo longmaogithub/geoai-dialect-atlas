@@ -23,6 +23,15 @@ def exercise(browser, base, width, broken=False):
     def camera():
         return page.evaluate("() => [atlasMap.map.getZoom(), atlasMap.map.getCenter()]")
 
+    def clean_legend():
+        legend = page.locator("#layerPanel")
+        assert not legend.locator("#historyConcept, .compare-record, .history-card").count()
+        # 包括收起的城址、待考条目和以往年代。
+        text = legend.text_content()
+        for sample in ("茄子", "落苏", "落蘇", "矮瓜", "瞪眼", "苦荼", "乳汁", "筭筒瓜",
+                       "蜀人谓", "沈括", "比较各地怎么说", "查说法"):
+            assert sample not in text, sample
+
     period("donghan")
     toggle = page.locator("#layerPanelToggle")
     if toggle.get_attribute("aria-expanded") == "false":
@@ -42,13 +51,16 @@ def exercise(browser, base, width, broken=False):
         raw = reference()
         before = camera()
         assert raw and page.locator("path.comparison-overlap").count() == 1
-        assert "瞪眼" in readout.inner_text()
+        clean_legend()
+        titles = page.locator(".comparison-title")
+        assert titles.all_text_contents() == ["巴蜀"]
         period("weijin")
         assert track.input_value() == "bashu" and reference() == raw and before == camera()
-        assert "苦荼" in readout.inner_text() and "地理单元" not in panel.inner_text()
+        clean_legend()
+        assert titles.all_text_contents() == ["巴蜀"]
         assert not page.locator(".comparison-overlap").count()
         assert page.locator('[data-history="weijin-guopu-shu"].history-area').get_attribute("data-scope") == "people"
-        readout.get_by_text("蜀人称茶为", exact=False).click()
+        titles.first.click()
         popup = page.locator(".history-card")
         assert "苦荼" in popup.inner_text() and "模型概率" not in popup.inner_text()
         popup.locator("summary").click()
@@ -62,24 +74,34 @@ def exercise(browser, base, width, broken=False):
         page.locator("#locateTrack").click()
         raw = reference()
         before = camera()
-        assert "落苏" in readout.inner_text() and "湩" in readout.inner_text()
+        clean_legend()
+        assert titles.all_text_contents() == ["吴地"]
         assert page.locator('.history-area[data-history="weijin-wuchu"]').get_attribute("data-scope") == "muted"
         period("beisong")
         assert reference() == raw and before == camera()
-        assert "沈括" in readout.inner_text() and not page.locator(".comparison-overlap").count()
-        readout.locator(".compare-jump").click()
-        assert page.locator("#historyConcept").input_value() == "茄子"
-        assert "北宋暂无记载" in readout.inner_text()
-        assert readout.locator('.compare-word a[href^="https://"]').count() >= 2
-        readout.locator(".compare-word button").first.click()
+        clean_legend()
+        assert not page.locator(".comparison-overlap").count()
+        assert titles.all_text_contents() == ["吴地"]
+        page.locator("#historyWords summary").click()
+        concept = page.locator("#historyConcept")
+        assert concept.input_value() == ""
+        concept.select_option("茄子")
+        words = page.locator("#historyWordList")
+        assert words.locator('.compare-word a[href^="https://"]').count() >= 2
+        assert titles.all_text_contents() == ["吴地"]
+        words.locator("button").first.click()
         assert page.evaluate("atlasMap.periodId") == "suitang"
         assert "北宋笔记追述五代" in popup.inner_text()
-        page.locator("#historyConcept").select_option("瞪眼")
-        period("donghan")
-        assert "矔" in page.locator(".comparison-title").first.inner_text()
-        page.locator("#historyConcept").select_option("亭長")
-        period("xihan")
+        clean_legend()
+        concept.select_option("瞪眼")
+        words.locator("button").filter(has_text="东汉").first.click()
+        assert titles.all_text_contents() == ["矔"]
+        concept.select_option("亭長")
+        words.locator("button").filter(has_text="西汉").first.click()
         assert page.locator(".comparison-mark").count() >= 1
+        page.evaluate("() => { atlasMap.map.closePopup(); }")
+        # 城址会定位至街区，回到全国视野再检查原图区块。
+        page.evaluate("() => { atlasMap.map.setView([33, 111], 5, {animate:false}); }")
         page.locator('[data-view="original"]').click()
         assert not page.locator(".comparison-mark, .comparison-title, .history-area[data-scope]").count()
         assert page.locator(".history-area:visible").count()
@@ -101,6 +123,8 @@ def exercise(browser, base, width, broken=False):
         assert page.locator(".map-place-name").first.evaluate("n => getComputedStyle(n).pointerEvents") == "none"
         page.locator("#basemapStatus button").click()
         page.locator(".map-place-name").first.wait_for(state="detached")
+        period("qing")
+        clean_legend()
         period("modern")
         assert panel.is_hidden() and not page.locator(".comparison-shape, .comparison-title").count()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

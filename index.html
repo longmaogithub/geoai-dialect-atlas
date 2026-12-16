@@ -6,7 +6,7 @@
     <meta name="description" content="中国方言地图：查一个词在各地怎么说，从什么时候开始这么说" />
     <title>中国方言地图</title>
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=compare1" />
+    <link rel="stylesheet" href="styles.css?v=compare2" />
   </head>
   <body>
     <main>
@@ -45,11 +45,9 @@
                   <div class="history-modes" role="group" aria-label="历史地图读法">
                     <button type="button" data-view="compare" aria-pressed="true">历代对比</button>
                     <button type="button" data-view="original" aria-pressed="false">看原图</button>
-                    <button type="button" data-view="words" aria-pressed="false">查说法</button>
                   </div>
                   <div class="history-picker">
                     <select id="historyTrack" aria-label="选择地区"></select>
-                    <select id="historyConcept" aria-label="选择词语或读音" hidden></select>
                     <button id="locateTrack" type="button">定位</button>
                   </div>
                   <div id="historyReadout" aria-live="polite"></div>
@@ -62,11 +60,11 @@
                 <p class="layer-note" id="legendNote"></p>
                 <p class="layer-note" id="unlocatedNote" hidden></p>
                 <p class="layer-note" id="countyNote" hidden></p>
-                <div class="layer-detail" id="historyList"></div>
                 <ul class="layer-list" id="legendBase"></ul>
               </div>
             </aside>
 
+            <aside class="layer-detail" id="historyList" aria-label="文献详情" hidden></aside>
             <div class="basemap-status" id="basemapStatus" role="status" aria-live="polite" hidden></div>
             <button type="button" class="exit-search" id="exitSearch" data-copy="map.exitSearchLabel" title="按 Esc 也可以退出">退出检索</button>
             <span id="zoomState" class="sr-only" aria-live="polite"></span>
@@ -91,6 +89,16 @@
           <h2 id="lexiconHeading" data-copy="search.title">查一个词</h2>
           <p data-copy="search.intro">输入一个概念或说法，可以查它在哪些地方这样说，也可以查它在古代怎样称呼。每条记录都写明出处。</p>
         </div>
+
+        <details id="historyWords" hidden>
+          <summary>比较历代说法</summary>
+          <div class="history-picker">
+            <select id="historyConcept" aria-label="选择词语或读音">
+              <option value="">选择词语或读音</option>
+            </select>
+          </div>
+          <div id="historyWordList" aria-live="polite"></div>
+        </details>
 
         <div class="lexicon-workspace" id="lexiconWorkspace">
           <aside class="search-controls">
@@ -182,10 +190,11 @@
     <script src="data/historical-years.js"></script>
     <script src="data/historical-periods.js"></script>
     <script src="data/historical-continuity.js"></script>
+    <script src="data/historical-labels.js"></script>
     <script src="lexicon-search.js?v=public1"></script>
     <script src="amap-base.js?v=public1"></script>
-    <script src="historical-comparison.js?v=compare1"></script>
-    <script src="map.js?v=compare1"></script>
+    <script src="historical-comparison.js?v=compare2"></script>
+    <script src="map.js?v=compare2"></script>
     <script src="app.js?v=public1"></script>
     <script src="deeplink.js?v=public1"></script>
   </body>

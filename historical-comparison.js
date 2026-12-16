@@ -11,6 +11,8 @@
     const panel = byId("historyCompare");
     if (!panel) return null;
     const track = byId("historyTrack");
+    const wordPanel = byId("historyWords");
+    const wordList = byId("historyWordList");
     const concept = byId("historyConcept");
     const locate = byId("locateTrack");
     const readout = byId("historyReadout");
@@ -64,7 +66,6 @@
         return { name, count: new Set(words.map(w => w.period)).size };
       }).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "zh-CN"));
       list.forEach(({name}) => concept.add(new Option(name, name)));
-      if (byConcept.has("茄子")) concept.value = "茄子";
       model = data;
     }
 
@@ -92,7 +93,10 @@
       change();
     }));
     track.addEventListener("change", change);
-    concept.addEventListener("change", change);
+    concept.addEventListener("change", () => {
+      if (view === "words") view = "compare";
+      change();
+    });
     locate.addEventListener("click", () => {
       const outline = model.shapes[model.tracks[track.value]?.reference];
       const bounds = L.latLngBounds([]);
@@ -103,11 +107,10 @@
       if (bounds.isValid()) map.fitBounds(bounds, {padding: [54, 54], maxZoom: 7, animate: false});
     });
 
-    function label(point, name, sub, color, rid, word) {
+    function label(point, name, color, rid, word) {
       if (!point) return;
       const box = el("span", "comparison-title", name);
       box.style.setProperty("--topic-color", color);
-      if (sub) box.append(el("small", "", sub));
       const layer = L.circleMarker(point, {
         pane: "regionsPane", radius: 0, stroke: false, fill: false, interactive: false
       });
@@ -181,7 +184,7 @@
         if (ids.some(rid => row(rid).role === "local")) hasLocal = true;
         const point = reference?.point || (id && anchor(record(id)));
         if (role === "broad" && !pin && !reference) continue;
-        label(point, topic.name, id ? caption(id) : "暂无记载", topic.color, id);
+        label(point, topic.name, topic.color, id);
       }
       if (hasReference) note("历代记载重合的地方", "outline");
       if (hasOverlap) note("当时也有方言记载的部分", "shaded");
@@ -190,16 +193,6 @@
       const current = groups.get(pin) || [];
       if (!current.length) {
         note(hasCurrent ? "图例已隐藏相关记录" : period.name + "暂无记载");
-      }
-      for (const id of current) {
-        readout.append(control(caption(id), () => focusHistory(id), "compare-record"));
-      }
-      for (const match of model.matches.filter(m => m.track === pin)) {
-        readout.append(control("比较各地怎么说“" + match.concept + "”", () => {
-          concept.value = match.concept;
-          view = "words";
-          change();
-        }, "compare-record compare-jump"));
       }
     }
 
@@ -210,11 +203,11 @@
       selectedWords = new Set(current.map(w => w.record));
       if (!current.length) note(period.name + "暂无记载");
       const seen = new Set();
-      for (const word of words) {
+      for (const word of current) {
         const id = word.record;
         const r = record(id);
         const row = model.records[id];
-        if (word.period === period.id && !seen.has(id) && onMap.has(id) && r.coordinates) {
+        if (!seen.has(id) && onMap.has(id) && r.coordinates) {
           const forms = [...new Set(current.filter(w => w.record === id).map(w => w.form))];
           const color = row ? model.tracks[row.track].color : "#a14625";
           const point = r.kind === "site" ? r.coordinates : anchor(r);
@@ -225,12 +218,25 @@
             mark.on("click", e => inspectHistory(r, e.latlng, word));
             overlay.addLayer(mark);
           }
-          label(point, forms.join("、"), r.name, color, id, word);
+          label(point, forms.join("、"), color, id, word);
           seen.add(id);
         }
-        const entry = el("div", "compare-word" + (word.period === period.id ? " is-current" : ""));
+      }
+    }
+
+    function listWords(period) {
+      wordList.replaceChildren();
+      for (const word of byConcept.get(concept.value) || []) {
+        const id = word.record;
+        const r = record(id);
+        const entry = el("div", "compare-word" + (word.period === period?.id ? " is-current" : ""));
         const text = names.get(word.period) + " · " + word.form + (r.coordinates ? "" : "（地点待考）");
-        entry.append(control(text, () => focusHistory(id, word), "compare-record"));
+        entry.append(control(text, () => {
+          view = "words";
+          change();
+          focusHistory(id, word);
+          shell.scrollIntoView({block: "start"});
+        }, "compare-record"));
         const [book, url] = model.sources[word.source];
         const link = el("a", "", "原文 ↗");
         link.title = book;
@@ -239,7 +245,7 @@
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         entry.append(link, el("span", "", word.scope || r.name));
-        readout.append(entry);
+        wordList.append(entry);
       }
     }
 
@@ -256,6 +262,7 @@
 
     function render(period, features, searching) {
       const historical = !!period && period.id !== "modern" && !searching;
+      wordPanel.hidden = !model || searching;
       panel.hidden = !historical || (!model && !failed);
       active = Boolean(historical && model && view !== "original");
       shell.dataset.historyView = active ? view : "original";
@@ -269,11 +276,11 @@
       overlay.clearLayers();
       selectedWords.clear();
       readout.replaceChildren();
+      listWords(period);
       if (!historical) return false;
       buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
       track.hidden = view !== "compare";
       locate.hidden = track.hidden || !track.value;
-      concept.hidden = view !== "words";
       if (view === "compare") drawTracks(period, visible);
       if (view === "words") drawWords(period, visible);
       return active;

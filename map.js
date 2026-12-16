@@ -83,7 +83,7 @@
       { id: "history-contact", label: "接触带", hint: "人群或语言接触的地带" },
       { id: "history-migration", label: "迁徙方向", hint: "人群迁徙的起讫方向" },
       { id: "history-unlocated", label: "位置待考", hint: "位置待考，只保留原称与出处" },
-      { id: "history-lexicon-points", label: "文献词例调查点", hint: "文献词例的出处位置" },
+      { id: "history-lexicon-points", label: "文献地点", hint: "文献提到的地点" },
       { id: "search-results", label: "检索结果", hint: "当前检索命中的地点和区域" }
     ]
   };
@@ -132,6 +132,10 @@
   function recordDisplayName(record) {
     if (!record) return "";
     return recordDialectName(record) || record.name || "";
+  }
+
+  function mapRecordName(record) {
+    return window.ATLAS_HISTORY_LABELS?.[record.id] || recordDisplayName(record);
   }
 
   // 气泡「范围」一行后面括注的说法：范围是按当时政区示意的。
@@ -2653,14 +2657,22 @@
     historyList.replaceChildren();
     const content = historyContent(record, word);
     if (!map || !record.coordinates) {
-      historyList.append(content);
+      const close = el("button", "detail-close", "×");
+      close.type = "button";
+      close.setAttribute("aria-label", "关闭文献详情");
+      close.addEventListener("click", () => {
+        historyList.hidden = true;
+        historyList.replaceChildren();
+      });
+      historyList.append(close, content);
       historyList.hidden = false;
+      historyList.scrollTop = 0;
       notifySelection("history", record.id);
       return;
     }
     historyList.hidden = true;
     const site = record.kind === "site";
-    const inset = topInset();
+    const inset = topInset(true);
     const below = bottomInset();
     if (!location) {
       // 仅显式选择资料时定位。切换时期绝不调整视野。
@@ -2759,14 +2771,8 @@
     }
     const tooltip = site ? "history-site-label" : region ? "region-label" : "map-note";
     const base = site ? [0, -17] : [0, -6];
-    // 「今多属」另起一行写在地名下面：长标注不会把地图上的区域名撑宽。
-    const link = modernLink(record.id);
-    const display = recordDisplayName(record);
-    let tip = display;
-    if (link) {
-      tip = el("span", "map-label-name", display);
-      tip.append(el("span", "map-label-modern", " · " + link.label));
-    }
+    // 常驻标签只写名称，现代归属留在图例和详情中。
+    const tip = el("span", "", mapRecordName(record));
     layer.bindTooltip(tip, { permanent: true, direction: "center", className: tooltip, pane: "labelsPane", offset: base });
     // 区域标签锚点：绑定时就写进 tooltip，避让用的锚点（mountHistory）取的是同一个点。
     const anchor = region ? regionLabelLatLng(record) : null;
@@ -2914,7 +2920,7 @@
       if (node) {
         node.dataset.history = entry.record.id;
         // aria-label 带上来源年代：旧证据叠加上来时读屏也能听出它是哪个年代留下的。
-        const parts = [recordDisplayName(entry.record), HISTORY_KIND[entry.record.kind], entry.record.date];
+        const parts = [mapRecordName(entry.record), HISTORY_KIND[entry.record.kind], entry.record.date];
         const source = recordPeriodName(entry.record.id);
         if (source) parts.push("来自" + source);
         node.setAttribute("aria-label", parts.join("，"));
@@ -3522,7 +3528,7 @@
       inherited: Boolean(inherited),
       sourceIndex: index,
       // 图例条目的类型前缀与副标题同源（map.legendGroups.*）；气泡和读屏里的类型名仍用 HISTORY_KIND。
-      label: `${groupLabel(record.kind)} ${recordDisplayName(record)}`,
+      label: `${groupLabel(record.kind)} ${mapRecordName(record)}`,
       // 图例里给 A/B 档加括注，C 档（show=false）什么都不加。
       labelNote: link ? `（${link.label}）` : "",
       // 旧证据在图例里直接标明来自哪个年代。
@@ -3919,10 +3925,13 @@
   }
 
   // 左上角的控件不应被气泡压住：打开前把安全边距设到这些控件的下沿。
-  function topInset() {
+  function topInset(includeLegend = false) {
     if (!viewport) return 26;
     const top = viewport.getBoundingClientRect().top;
-    const bottom = [".hud-left"]
+    // 手机上图例横跨地图，打开地名详情时给它留出空间。
+    const controls = [".hud-left"];
+    if (includeLegend && window.matchMedia("(max-width: 720px)").matches) controls.push(".layer-panel");
+    const bottom = controls
       .map(selector => viewport.querySelector(selector))
       .filter(node => node?.getClientRects().length)
       .reduce((max, node) => Math.max(max, node.getBoundingClientRect().bottom - top), 0);
@@ -4225,7 +4234,7 @@
   function addResult(group) {
     const {region, records, key} = group;
     const first = records[0];
-    const name = region ? first.era + " " + region.name : first.placeName;
+    const name = region ? first.era + " " + mapRecordName(region) : first.placeName;
     const forms = [...new Set(records.map(resultForm))];
     const sample = forms.slice(0, 2).join("、") + (forms.length > 2 ? "…" : "");
     const title = `${name}，${sample}（${records.length} 条）`;
@@ -4263,7 +4272,7 @@
       kind: "search-results",
       group: "base",
       list: "legendBase",
-      label: title,
+      label: `${name}（${records.length} 条）`,
       swatchClass: region ? "result-region-swatch" : "result-point-swatch",
       layers: [{ layer, parent: layers.results }],
       onFocus: () => {
@@ -4360,7 +4369,7 @@
         kind: "history-unlocated",
         group: "base",
         list: "legendBase",
-        label: `待考 ${record.placeNameUpstream} ${resultForm(record)}`,
+        label: `待考 ${mapRecordName(recordIndex.get(record.historyId)?.record || record) || record.placeNameUpstream}`,
         hint: copyText("map.unlocatedHint", ""),
         disabled: true,
         layers: [],
