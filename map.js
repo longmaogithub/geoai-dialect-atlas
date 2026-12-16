@@ -733,17 +733,18 @@
   function refreshStatus() {
     const state = problems.engine ? "engine" : problems.offline ? "offline" : problems.tiles ? problems.tiles : problems.data ? "data" : "";
     shell.classList.toggle("basemap-failed", ["engine", "offline", "error", "timeout"].includes(state));
+    if (map) scheduleDeclutter();
     basemapStatus.hidden = !state;
     basemapStatus.replaceChildren();
     if (!state) return;
-    const copy = {
-      engine: ["地图引擎没有载入", "vendor/leaflet/leaflet.js 读取失败，地图无法显示。请检查文件是否完整。"],
-      offline: ["当前处于离线状态", "网络恢复后会自动重试底图；现在仍可查看调查点和历史资料。"],
-      error: ["底图加载失败", `高德地图未载入，请检查网络后重试。调查点和历史资料仍可查看。`],
-      timeout: ["底图加载超时", `高德地图在 12 秒内没有返回视野。调查点和历史资料仍可查看。`],
-      data: ["资料点没有载入", "data/lexicon-records.json 读取失败，词表资料点暂时不可用。"]
+    const message = {
+      engine: "地图引擎没有载入，仍可查词",
+      offline: "当前离线，联网后自动重试",
+      error: "底图加载失败",
+      timeout: "底图加载超时",
+      data: "资料点没有载入"
     }[state];
-    basemapStatus.append(el("strong", "", copy[0]), el("span", "", copy[1]));
+    basemapStatus.append(el("strong", "", message));
     if (state === "engine" || state === "data") return;
     const retry = el("button", "", "重试");
     retry.type = "button";
@@ -833,7 +834,7 @@
       const mode = pointLayerMode();
       syncPointMounts(mode.rings);
       // 聚合状态下不会新挂调查点，也就没有新标签要避让；展开状态下才重排一次。
-      if (!mode.clustered) scheduleDeclutter();
+      if (!mode.clustered || shell.classList.contains("basemap-failed")) scheduleDeclutter();
     });
     map.on("move", schedulePointMountSync);
     map.setView([35, 105], 4, { animate: false });
@@ -1672,6 +1673,47 @@
       });
     }
     if (!nation) declutterPointLabels(placed);
+    syncPlaceNames(placed, nation);
+  }
+
+  // 高德不可用时，沿用调查点的现代地名作定位参照。只写地名，不借用其方言归属。
+  const placeNames = new Map();
+  function citySites() {
+    // 同名地点在不同调查中坐标可能略有出入。优先保留市级记录，每个名字只写一次。
+    const cities = new Map();
+    for (const p of points) {
+      if (p.name.length > 3 || !["市级", "市县级概位"].includes(p.precision)) continue;
+      const previous = cities.get(p.name);
+      if (!previous || (previous.precision !== "市级" && p.precision === "市级")) cities.set(p.name, p);
+    }
+    return cities.values();
+  }
+
+  function syncPlaceNames(placed, nation) {
+    const show = nation && !searchView && !isModernEra() && shell.classList.contains("basemap-failed");
+    const keep = new Set();
+    if (show) {
+      const {x: width, y: height} = map.getSize();
+      for (const point of citySites()) {
+        const ll = [point.lat, point.lon];
+        const {x, y} = map.latLngToContainerPoint(ll);
+        const right = x + 14 * point.name.length + 15;
+        if (x < 4 || right > width || y < 12 || y > height - 12) continue;
+        if (placed.some(box => x - 8 < box.right && right > box.left &&
+            y - 12 < box.bottom && y + 12 > box.top)) continue;
+        placed.push({left: x - 14, right: right + 12, top: y - 14, bottom: y + 14});
+        keep.add(point);
+        if (placeNames.has(point)) continue;
+        const icon = L.divIcon({className: "map-place-name", html: el("span", "", point.name),
+          iconAnchor: [3, 10], iconSize: [right - x, 20]});
+        placeNames.set(point, L.marker(ll, {icon, interactive: false, keyboard: false, pane: "markerPane"}).addTo(map));
+      }
+    }
+    for (const [point, marker] of placeNames) {
+      if (keep.has(point)) continue;
+      marker.remove();
+      placeNames.delete(point);
+    }
   }
 
   function declutterPointLabels(placed) {
@@ -3847,6 +3889,7 @@
     const openId = !searchView && focusedPoint ? focusedPoint.id : "";
     if (!searchView) clearFocus();
     points = buildPoints(payload);
+    if (shell.classList.contains("basemap-failed")) scheduleDeclutter();
     pointsPayload = payload;
     points.forEach(point => { point.marker = createMarker(point); });
     pointsVersion += 1;

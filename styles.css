@@ -52,7 +52,11 @@ button { font: inherit; }
 #geoBase { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 #geoBase, #geoBase * { pointer-events: none !important; }
 .atlas-map { position: absolute; inset: 0; isolation: isolate; background: transparent; font-family: inherit; }
-.map-shell.basemap-failed .atlas-map { background: repeating-linear-gradient(45deg, #e8e3d7 0 14px, #ded6c6 14px 28px); }
+.map-shell.basemap-failed .atlas-map { background: #f6f5ef; }
+.map-place-name { pointer-events: none; font: 13px/20px system-ui, sans-serif; white-space: nowrap;
+  color: #53635e; text-shadow: 0 0 3px #fff, 0 0 4px #fff; }
+.map-place-name::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+  background: #64746e; margin-right: 4px; vertical-align: middle; }
 
 /* 左上角：站名与倍数输入 */
 .hud { position: absolute; z-index: 30; }
@@ -321,8 +325,8 @@ button { font: inherit; }
   z-index: 40;
   left: 14px;
   bottom: calc(var(--bar-h) + 30px);
-  max-width: min(380px, calc(100% - 28px));
-  padding: 12px 14px;
+  max-width: calc(100% - 28px);
+  padding: 6px 10px;
   color: #fff;
   background: rgba(21, 39, 37, 0.94);
   border-left: 4px solid var(--coral);
@@ -331,9 +335,9 @@ button { font: inherit; }
   font-size: 12px;
   line-height: 1.6;
 }
-.basemap-status strong { display: block; margin-bottom: 4px; color: #f4c9b5; font-size: 13px; }
+.basemap-status strong { color: #fff; font-size: 13px; }
 .basemap-status button {
-  margin: 8px 6px 0 0;
+  margin-left: 10px;
   padding: 6px 10px;
   color: #fff;
   background: transparent;
@@ -999,7 +1003,7 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .timeline button { padding: 6px 2px; text-align: center; }
   .timeline button strong { font-size: 12px; }
   .timeline button span { display: none; }
-  .basemap-status { left: 10px; right: 10px; max-width: none; bottom: calc(var(--bar-h) + 62px); }
+  .basemap-status { left: 10px; bottom: calc(var(--bar-h) + 44px); }
   .atlas-map .leaflet-bottom.leaflet-left { left: 6px; }
   .lexicon-section { padding: 40px 14px 56px; }
   .lexicon-workspace { grid-template-columns: 1fr; }

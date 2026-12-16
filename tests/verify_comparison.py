@@ -92,6 +92,15 @@ def exercise(browser, base, width, broken=False):
         period("nanbeichao")
         assert "暂无记载" in readout.inner_text()
         assert not page.locator(".comparison-overlap").count()
+        page.evaluate("() => { atlasMap.map.setView([33, 111], 5, {animate:false}); }")
+        page.locator("#geoBase").dispatch_event("mockerror")
+        page.locator(".map-place-name").first.wait_for()
+        cities = page.locator(".map-place-name").all_text_contents()
+        assert len(cities) == len(set(cities)), cities
+        assert "底图加载失败" in page.locator("#basemapStatus").inner_text()
+        assert page.locator(".map-place-name").first.evaluate("n => getComputedStyle(n).pointerEvents") == "none"
+        page.locator("#basemapStatus button").click()
+        page.locator(".map-place-name").first.wait_for(state="detached")
         period("modern")
         assert panel.is_hidden() and not page.locator(".comparison-shape, .comparison-title").count()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
