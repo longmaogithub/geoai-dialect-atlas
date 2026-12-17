@@ -40,23 +40,30 @@
       "expected": 47,
       "actual": 47,
       "note": "其中 6 条（nanbei-nanyuezhi-luling、yuan-yunnan-bairen、yuan-yunnan-moxie、yuan-yunnan-jinchi、yuan-minhai、yuan-wuren）已有 v2／redraw 批的 recordMeta，本轮以 redraw 子对象追加、未覆盖原条目，故 counts.byBatch 本批为 41。"
+    },
+    {
+      "batch": "primary-source-review-2026-12",
+      "file": "output-review/evolution/primary-sources-bashu-wu.json（仓库外）",
+      "expected": 2,
+      "actual": 2,
+      "note": "本轮只补 recordMeta 缺失的两条（donghan-yizhou-region、song-hang），记录本体与几何不动。"
     }
   ],
   "crs": "WGS84 / EPSG:4326，Leaflet [纬度, 经度]",
   "coordinateBasisNote": "四批都采用「方案 A」：历史政区治所点位库只写在 recordMeta.coordinateBasis，不写进 records[].sources；原始点位数据一律不入库，本文件只保留 sysId 与出处说明，派生坐标已移除，坐标仅在本地保留。",
   "counts": {
-    "total": 242,
+    "total": 244,
     "byKind": {
       "contact": 11,
       "site": 29,
       "unlocated": 99,
-      "region": 102,
+      "region": 104,
       "migration": 1
     },
     "byEra": {
-      "han": 67,
+      "han": 68,
       "weijin": 81,
-      "song": 41,
+      "song": 42,
       "mingqing": 53
     },
     "byPrecision": {
@@ -64,10 +71,11 @@
       "县级": 12,
       "范围待考": 99,
       "城址级": 17,
-      "政区代理示意": 69,
+      "政区代理示意": 70,
       "起讫城市示意": 2,
       "区域示意": 10,
-      "城域接触示意": 1
+      "城域接触示意": 1,
+      "地域示意": 1
     },
     "byBatch": {
       "v2": 36,
@@ -75,14 +83,15 @@
       "donghan": 45,
       "suitang": 40,
       "mingqing-redraw": 43,
-      "han-weijin-song-yuan-redraw": 41
+      "han-weijin-song-yuan-redraw": 41,
+      "primary-source-review-2026-12": 2
     },
-    "withCoordinates": 143,
-    "withPlaceId": 170,
+    "withCoordinates": 145,
+    "withPlaceId": 171,
     "withDirection": 12,
     "lexiconPlaces": 144,
-    "distinctDateStrings": 61,
-    "sourcesTotal": 164
+    "distinctDateStrings": 62,
+    "sourcesTotal": 166
   },
   "recordMeta": {
     "han-shiji-xiaren": {
@@ -3416,7 +3425,9 @@
       ],
       "manualConfirm": [
         "广汉郡（211108）、梓潼郡（211232）按《晋书·地理志》属梁州，德阳郡（211160）晋志益州、梁州两处均未列，本轮按「益州统郡八」从点集中剔除，列为 recordMeta.excludedCandidates；若认为「蜀」应含此三郡，请人工定夺。",
-        "宁州口径：《晋书·地理志》太康三年（282）废宁州入益州、太安二年（303）惠帝复置宁州，本条 date 窗口 301—320 跨此分界；本轮按晋志「益州统郡八」取点，未含云南、兴古、建宁、永昌四郡，若要按 282—303 的合并口径重画，请人工定夺。"
+        "宁州口径：《晋书·地理志》太康三年（282）废宁州入益州、太安二年（303）惠帝复置宁州，本条 date 窗口 301—320 跨此分界；本轮按晋志「益州统郡八」取点，未含云南、兴古、建宁、永昌四郡，若要按 282—303 的合并口径重画，请人工定夺。",
+        "本轮核对：《齐民要术》卷十「茶」条是转引（郭璞《尔雅注》→ 贾思勰），强度不高于郭璞原注，且原文只说「蜀人」；陆羽《茶经》一之源另引郭璞语而无「蜀人名之苦荼」一句，转引文本不止一种；郭璞《尔雅注》单行本原文未核到。",
+        "dialectNameBasis 所据《抱朴子·道意》「蜀語」本轮未核到出处，已在记录本体标为待核。"
       ],
       "excludedCandidates": [
         {
@@ -9574,7 +9585,7 @@
       "period": "隋唐五代",
       "candidateEra": "suitang",
       "quote": "霑漬疾賜反浸潤也又漚也孫愐󷄩及浙西󷄩並作前智反西川玉篇作疾賜應和尚󷸢音作在賜反郭迻音作才賜反鄜州篇作似利反並是也唯萇筠󷄩又作紫賜反𬼘𭃄非也亦是随時俗呼耳又似賜反者吴音也吴人呼寺為字又以上聲字𭃄去聲漬乍𠰥雙聲如字利之類焉",
-      "quoteLocator": "《新集藏经音义随函录》（CBETA K35n1257）「霑渍」条；所音经名与册次待核",
+      "quoteLocator": "《新集藏经音义随函录》第二十五冊·賢聖集音義第七之五·轉函·新華嚴經音義兩卷·下卷「霑漬」条（CBETA 0525a02–0525a06）；该卷署「漢中沙門可洪撰　依河府方山延祚藏」",
       "quoteUrl": "https://tripitaka.cbeta.org/K35n1257",
       "attributionChain": "可洪自注；他逐一列举七家反切后作判断，不是转引",
       "verification": "已核对",
@@ -9654,9 +9665,9 @@
       "repoPrecisionSuggestion": "范围待考",
       "reportCautions": [
         "本次只取得 CBETA K35n1257 第13–30卷文本；CBETA 原文中的「󷄩」「󷄩」「󷄩」等为私用区组字字符（多对应「等」「音」等字），本文件 quote 保留原文原样（未做可读化替换），导入前须据纸本核定",
-        "册次定位未能完全确定，quoteLocator 的册次须复核"
+        "册次定位未能完全确定，quoteLocator 的册次须复核（本轮已解除：册次与所音经名已核到，见 manualConfirm）"
       ],
-      "locatorPending": true,
+      "locatorPending": false,
       "quoteExtracted": true,
       "coordinatesSource": "无：按裁决不画几何；锚点只留在 recordMeta.anchors",
       "anchors": [],
@@ -9670,7 +9681,11 @@
         "候选 kind 为 region，本轮按裁决改 unlocated。",
         "候选 locatorPending=true（可洪《随函录》册次待核），导入前须复核 quoteLocator 的册次。",
         "候选 reportCautions：本次只取得 CBETA K35n1257 第13–30卷文本；CBETA 原文中的「󷄩」「󷄩」「󷄩」等为私用区组字字符（多对应「等」「音」等字），本文件 quote 保留原文原样（未做可读化替换），导入前须据纸本核定",
-        "候选 reportCautions：册次定位未能完全确定，quoteLocator 的册次须复核"
+        "候选 reportCautions：册次定位未能完全确定，quoteLocator 的册次须复核",
+        "本轮已解除 locatorPending：定位为第二十五冊·賢聖集音義第七之五·轉函·新華嚴經音義兩卷·下卷「霑漬」条，CBETA 0525a02–0525a06（核验通道为 CBETA XML P5 的 K35n1257.xml；登记的 tripitaka.cbeta.org/K35n1257 本轮 404，按仓库既有裁定不改 url）。",
+        "该卷署「漢中沙門可洪撰　依河府方山延祚藏」，可洪为汉中人、在河府方山延祚寺撰书，对吴人用法的记述属外籍人记录。",
+        "书内纪年只核到第三十冊「施冊入藏䟽文一道」末署「天福五年九月十五日施冊沙門可洪䟽」（CBETA 0727c04）；公元换算未核，记录 date 里的「约 940–945」仍为仓库推定。",
+        "quote 中「應和尚」下一字为 CBETA 组合用字：仓库作 U+F7E22，primary-sources-bashu-wu.json 的 verbatim 作 U+F7122（该 JSON 的 uncertainty 记 󷄢 = CB32290、PUA U+F7E22，两处不一致）。本轮未改 quote，记为待核。"
       ]
     },
     "suitang-kehong-jinjiang": {
@@ -12515,7 +12530,8 @@
         "几何与 precision 不动，只改文字字段与 sources。",
         "sources 采用 text.json 的最终数组；未删除任何已登记来源。"
       ],
-      "manualConfirm": []
+      "manualConfirm": [],
+      "attributionChain": "扬雄《方言》本文 → 维基文库录文。本条所引《方言》卷六「梁益之間瞋目曰矔」，另见《说文解字》卷四目部「矔：目多精也。从目雚聲。益州謂瞋目曰矔。」：两处是否独立来源本轮待考，不作「独立」或「转引」结论。正面材料：《说文》「矔」条全文未出现「方言」「扬雄」「子云」等字样，未标所本；《说文》卷十五叙文提到扬雄仅作「黃門侍郎揚雄，采以作《訓纂篇》」，未提及《方言》；两处释义不同（《方言》作「矔、眮，轉目也」，《说文》作「矔：目多精也」）；地域标签不同（《方言》作「梁益之間」，《说文》作「益州」，《方言》十三卷中「益州」出现 0 次）。反面材料：两处共享「瞋目曰矔」这一具体短语；《说文》卷四肉部「䑋：益州鄙言人盛，諱其𦘺謂之䑋」与《方言》卷二「秦晉或曰䑋，梁益之間凡人言盛及其所愛曰偉其肥𦟠謂之䑋」形成近同对应。"
     },
     "han-wuyang": {
       "batch": "han-weijin-song-yuan-redraw",
@@ -12994,6 +13010,49 @@
         "sources 采用 text.json 的最终数组；未删除任何已登记来源。"
       ],
       "manualConfirm": []
+    },
+    "donghan-yizhou-region": {
+      "batch": "primary-source-review-2026-12",
+      "batchFile": "output-review/evolution/primary-sources-bashu-wu.json（仓库外）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "output-review/evolution/report-primary-sources.txt（仓库外）",
+      "quote": "矔：目多精也。从目雚聲。益州謂瞋目曰矔。／䑋：益州鄙言人盛，諱其𦘺謂之䑋。从肉襄聲。",
+      "attributionChain": "许慎《说文解字》本文 → 维基文库录文（大徐本系统，页面未标版本）。本条所引《说文解字》卷四目部「矔」，另见扬雄《方言》卷六「矔、眮，轉目也。梁益之間瞋目曰矔」：两处是否独立来源本轮待考，不作「独立」或「转引」结论。正面材料：《说文》「矔」条全文未出现「方言」「扬雄」「子云」等字样，未标所本；《说文》卷十五叙文提到扬雄仅作「黃門侍郎揚雄，采以作《訓纂篇》」，未提及《方言》；两处释义不同（《方言》作「矔、眮，轉目也」，《说文》作「矔：目多精也」）；地域标签不同（《方言》作「梁益之間」，《说文》作「益州」，《方言》十三卷中「益州」出现 0 次）。反面材料：两处共享「瞋目曰矔」这一具体短语；《说文》卷四肉部「䑋：益州鄙言人盛，諱其𦘺謂之䑋」与《方言》卷二「秦晉或曰䑋，梁益之間凡人言盛及其所愛曰偉其肥𦟠謂之䑋」形成近同对应。",
+      "quoteLocator": "《说文解字》卷四·目部「矔」条；同卷·肉部「䑋」条",
+      "quoteUrl": "https://zh.wikisource.org/wiki/說文解字/04",
+      "verification": "本轮已核对（逐字原文见 primary-sources-bashu-wu.json BS-02、BS-03）",
+      "confidence": "中",
+      "coordinatesSource": "本轮未改几何（沿用仓库既有）",
+      "finalizationNote": [
+        "本轮只改文字字段：basis 两条《说文》引文按逐字原文改正（「从目瞿声」→「从目雚聲」，「讳其肥」→「諱其𦘺」），并按《说文》十五卷全查结果改写「两条均以益州为地域标签」。",
+        "dialectNameBasis 由「四条以益州标方音」改为 3 条方音（矔、䑋、坥）＋1 条残缺（䒢「益州云」）＋5 条政区／地理条目。",
+        "来源键 houhanshu-113（《后汉书》卷一一三）本轮未核，未动。"
+      ],
+      "manualConfirm": [
+        "「梁益之間」在《说文》十五卷中的出现情况本轮未核，basis 中不作结论。",
+        "《说文》「矔」条在维基文库该页无反切；香港中文大学汉语多功能字库页作「古玩切」，大徐本原书本轮未核。"
+      ]
+    },
+    "song-hang": {
+      "batch": "primary-source-review-2026-12",
+      "batchFile": "output-review/evolution/primary-sources-bashu-wu.json（仓库外）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "output-review/evolution/report-primary-sources.txt（仓库外）",
+      "quote": "錢鏐之㨿錢塘也子跛鏐鍾愛之諺謂跛為瘸杭人為諱之乃稱茄為落蘇",
+      "attributionChain": "王辟之《澠水燕談錄》→ 四库全书本卷十 → 维基文库录文；另参维基文库卷九（录作「乃秒」）",
+      "quoteLocator": "王辟之《渑水燕谈录》四库全书本卷十「錢鏐之㨿錢塘也」条（维基文库卷九录作「乃秒」）",
+      "quoteUrl": "https://zh.wikisource.org/wiki/澠水燕談録_(四庫全書本)/卷10",
+      "verification": "本轮已核对（逐字原文见 primary-sources-bashu-wu.json WU-02、WU-03、WU-04）",
+      "confidence": "中",
+      "coordinatesSource": "本轮未改几何（沿用仓库既有）",
+      "finalizationNote": [
+        "本轮只改 dialectNameBasis：原句「唐人称淮水以南为『吴语』，钱塘流域属之」出处未核到，已标为待核。",
+        "正文用字与所引版本一致：仓库 URL 指向四庫全書本卷10，正文作「乃稱」，与该本相符；维基文库卷九作「乃秒」，已登记在 data/historical-lexicon.json 的 parallels 中，本轮无需改字。"
+      ],
+      "manualConfirm": [
+        "三条来源（wang、wangSiku、lu）均为北宋／南宋文献的追述或自述，无一条为五代当时的记录。",
+        "陆游《老學庵筆記》卷二同时转引《酉陽雜俎》卷十九（该条无地域标签），此转引链未在仓库登记。"
+      ]
     }
   },
   "lexiconPlacesMeta": {

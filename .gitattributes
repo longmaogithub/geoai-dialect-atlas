@@ -1,2 +1,6 @@
 # 固定版本的上游副本按字节校验 SHA-256，行尾转换会改变校验结果。
 data/upstream/** -text
+# 跨期检验记录输入的字节摘要。Windows 和 Linux 工作区保持同一换行符。
+data/feature-evidence.json text eol=lf
+data/dialect-*.json text eol=lf
+data/sound-comparison.json text eol=lf

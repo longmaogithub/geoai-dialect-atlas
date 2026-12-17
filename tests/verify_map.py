@@ -968,9 +968,8 @@ def test_modern_links(context, base, state, marks, report):
         wait_corpus(page)
         wait_idle(page)
         items = expected.history_items()
-        # 原条名称与现代归属只在文献原图中同时标注。跨期对照的标签另有独立验收。
+        # 主图只有原图一种读法：区域自己在地图上只留追踪名，原条名称进图例和点击详情。
         page.evaluate("atlasMap.setPeriod('xihan')")
-        page.locator('#historyCompare [data-view="original"]').click(timeout=5000)
         drawn = {rid: record for rid, record in items.items() if record.get("coordinates")}
         periods = expected.historical_periods()
 
@@ -1019,17 +1018,33 @@ def test_modern_links(context, base, state, marks, report):
             "；".join(bad[:4]) or f"11 个年代共 {notes_total} 条括注，与数据一致",
         )
 
-        # 所有档位的地图标签都只显示名称。
+        # 所有档位的地图标签都只显示名称；区域自己的旧称收进图例和点击详情，地图上只写追踪名。
         labels = history_labels(page)
         bad = []
         for rid, record in drawn.items():
             want = map_label_text(record)
             if labels.get(rid) != want:
                 bad.append(f"{rid} 标签 {labels.get(rid)!r} ≠ {want!r}")
+        region_tips = page.evaluate(
+            """() => {
+                const out = {};
+                Object.values(window.atlasMap.map._layers).forEach(layer => {
+                    const node = layer.getElement && layer.getElement();
+                    if (!node || !node.dataset || !node.dataset.history) return;
+                    if (!node.classList.contains('history-area')) return;
+                    const tip = layer.getTooltip && layer.getTooltip();
+                    const box = tip && (tip.getElement ? tip.getElement() : tip._container);
+                    out[node.dataset.history] = Boolean(box && box.style.display !== 'none');
+                });
+                return out;
+            }"""
+        )
         report.check(
-            "原图上每条历史记录只显示名称",
-            not bad and len(labels) == len(drawn),
-            "；".join(bad[:4]) or f"{len(labels)} 条标签均与原图名称一致",
+            "历史要素的常驻标签只写名称，区域旧称不在地图上",
+            not bad and len(labels) == len(drawn)
+            and all("今多属" not in text for text in labels.values())
+            and region_tips and not any(region_tips.values()),
+            "；".join(bad[:4]) or f"{len(labels)} 条标签只写名称，{len(region_tips)} 个区域的旧称已收起",
         )
 
         # 汉代吴扬之间为 A 档，地图只留名称，气泡中仍可查看归属。
@@ -1057,11 +1072,13 @@ def test_modern_links(context, base, state, marks, report):
             }"""
         )
         want_wuyang = map_label_text(items.get("han-wuyang"))
+        track_labels = page.locator(".leaflet-tooltip.comparison-label:visible").all_text_contents()
         report.check(
-            f"今多属：汉代「吴扬之间」地图标签为「{want_wuyang}」且没被挤掉",
+            f"今多属：汉代「吴扬之间」地图上只写追踪名，旧称「{want_wuyang}」收进详情",
             tip is not None and tip["text"] == want_wuyang and "今多属" not in want_wuyang
-            and tip["shown"] and not tip["hidden"],
-            str(tip),
+            and not tip["shown"]
+            and track_labels and all("今多属" not in text for text in track_labels),
+            str(tip) + "｜地图标签：" + "、".join(track_labels),
         )
         page.screenshot(path=str(OUT / "modern-link-han-wuyang.png"))
 
@@ -1496,6 +1513,35 @@ def test_mobile(browser, base, state, marks, report):
     context.close()
 
 
+def test_county_pan(context, base, state, marks, report):
+    """同级平移时 Leaflet 保持像素原点，移入画布的县仍须投影、绘制。"""
+    page, log = open_page(context, base, state, marks)
+    try:
+        wait_points(page)
+        page.evaluate("""() => {
+            atlasMap.setPeriod("modern");
+            atlasMap.map.setView([31, 112], 9, {animate:false});
+        }""")
+        page.wait_for_function("() => Object.values(atlasMap.map._layers).some(l => l._atlasGeoBounds)")
+        counts = []
+        for dx in (0, 1100, 1100, -1100, -1100):
+            if dx:
+                page.evaluate("x => {atlasMap.map.panBy([x, 0], {animate:false})}", dx)
+            wait_idle(page)
+            counts.append(page.evaluate("""() => {
+                const map = atlasMap.map;
+                const visible = Object.values(map._layers).filter(l =>
+                    l._atlasGeoBounds && map.getBounds().intersects(l._atlasGeoBounds));
+                return [visible.length, visible.filter(l =>
+                    l._atlasCulled || !l._rings?.length || !l._pxBounds?.intersects(l._renderer._bounds)).length];
+            }"""))
+        report.check("县界随同级平移更新，往返后没有漏画",
+                     all(n and not missing for n, missing in counts) and counts[0] == counts[-1]
+                     and not log["pageerrors"] and not log["errors"], str(counts))
+    finally:
+        page.close()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--headed", action="store_true")
@@ -1513,6 +1559,7 @@ def main():
             context = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
             try:
                 test_desktop(context, base, state, marks, report)
+                test_county_pan(context, base, state, marks, report)
                 test_modern_links(context, base, state, marks, report)
                 test_merged_points(context, base, state, marks, report)
                 test_engine_missing(context, base, state, marks, report)

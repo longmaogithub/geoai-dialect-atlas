@@ -1,4 +1,5 @@
-/* 历史地图的三种读法。文献要素、检索和近现代图层仍由 map.js 管理。 */
+/* 历史地图：主图只画原图这一套实线边框和填色，同一地区跨年代沿用追踪名和配色。
+   词例留在地图下方的查词区，地图上不写词例。文献要素、检索和近现代图层仍由 map.js 管理。 */
 (() => {
   "use strict";
   const byId = id => document.getElementById(id);
@@ -6,7 +7,7 @@
 
   window.HistoricalComparison = function ({
     map, parent, shell, el, periods, recordIndex, focusHistory, inspectHistory,
-    recordDisplayName, regionLabelPoint, refresh, cacheRegionProjection
+    recordDisplayName, regionLabelPoint, recordGeometry, refresh
   }) {
     const panel = byId("historyCompare");
     if (!panel) return null;
@@ -16,16 +17,27 @@
     const concept = byId("historyConcept");
     const locate = byId("locateTrack");
     const readout = byId("historyReadout");
-    const buttons = panel.querySelectorAll("[data-view]");
     const overlay = L.layerGroup().addTo(parent);
     const labels = [];
     const names = new Map(periods.map(p => [p.id, p.name]));
     const index = new Map(periods.map((p, i) => [p.id, i]));
     const byConcept = new Map();
     const record = id => recordIndex.get(id)?.record;
-    const anchor = r => regionLabelPoint(r) || L.latLngBounds(r.coordinates).getCenter();
-    let model, view = "compare", active = false, last = "", failed = false;
-    let selectedWords = new Set();
+    let model, last = "", failed = false, active = false, drawn = [];
+
+    // 多部件坐标压平成一串 [纬度, 经度]，供 latLngBounds 使用。
+    function flatten(coordinates) {
+      if (!Array.isArray(coordinates) || !coordinates.length) return [];
+      return typeof coordinates[0][0] === "number" ? coordinates : coordinates.flatMap(flatten);
+    }
+
+    // 追踪名写在区域自己的锚点上：优先用平滑边界带的 labelPoint，取不到再退回几何中心。
+    function anchor(r) {
+      const point = regionLabelPoint(r);
+      if (point) return point;
+      const flat = flatten(recordGeometry(r));
+      return flat.length ? L.latLngBounds(flat).getCenter() : null;
+    }
 
     function control(text, onClick, className = "") {
       const button = el("button", className, text);
@@ -34,24 +46,13 @@
       return button;
     }
 
-    function valid(shape) {
-      return Array.isArray(shape?.point) && shape.point.length === 2 &&
-        shape.point.every(Number.isFinite) && Array.isArray(shape.coordinates) &&
-        shape.coordinates.length && shape.coordinates.every(part =>
-          Array.isArray(part) && part.length && part.every(ring => Array.isArray(ring) &&
-            ring.length > 3 && ring.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite))));
-    }
-
     function load(data) {
       // 旁挂表与图谱分开发布或浏览器缓存过期时，整套退回原图，避免出现半张新图。
-      if (data.version !== 1 || !data.shapes.every(valid) ||
+      if (data.version !== 1 ||
           [...recordIndex.values()].some(({record: r}) => r.kind === "region" && !data.records[r.id]) ||
           Object.entries(data.records).some(([id, r]) => record(id)?.kind !== "region" ||
             !data.tracks[r.track] || !data.roles[r.role]) ||
-          Object.values(data.tracks).some(t => t.reference != null && !data.shapes[t.reference]) ||
-          data.zones.some(z => !data.shapes[z.overlap] || !Number.isFinite(z.support) ||
-            !z.records.length || z.records.some(id => data.records[id]?.role !== "area")) ||
-          !Array.isArray(data.matches) || data.words.some(w => !record(w.record) ||
+          data.words.some(w => !record(w.record) ||
             !data.sources[w.source]?.[1]?.startsWith("https://") || !names.has(w.period))) {
         throw new Error("跨期数据与图谱不匹配");
       }
@@ -78,7 +79,8 @@
       .catch(error => {
         console.warn("[atlas] 跨期对照不可用", error);
         failed = true;
-        panel.replaceChildren(el("p", "compare-hint", "对比数据加载失败，已切回原图。"));
+        track.hidden = true;
+        readout.replaceChildren(el("p", "compare-hint", "跨期数据加载失败，只显示原图。"));
       })
       .then(refresh);
 
@@ -88,26 +90,20 @@
       refresh();
     }
 
-    buttons.forEach(button => button.addEventListener("click", () => {
-      view = button.dataset.view;
-      change();
-    }));
     track.addEventListener("change", change);
-    concept.addEventListener("change", () => {
-      if (view === "words") view = "compare";
-      change();
-    });
+    concept.addEventListener("change", change);
     locate.addEventListener("click", () => {
-      const outline = model.shapes[model.tracks[track.value]?.reference];
+      const key = track.value;
+      if (!key) return;
+      const own = drawn.filter(id => model.records[id]?.track === key);
+      // 本年代没有画出这一地区时，退回它在各年代的全部范围，视野不会因为换年代而跳。
+      const ids = own.length ? own : Object.keys(model.records).filter(id => model.records[id].track === key);
       const bounds = L.latLngBounds([]);
-      if (outline) bounds.extend(L.polygon(outline.coordinates).getBounds());
-      else for (const [id, row] of Object.entries(model.records)) {
-        if (row.track === track.value) bounds.extend(L.polygon(record(id).coordinates).getBounds());
-      }
+      ids.forEach(id => bounds.extend(L.latLngBounds(flatten(recordGeometry(record(id))))));
       if (bounds.isValid()) map.fitBounds(bounds, {padding: [54, 54], maxZoom: 7, animate: false});
     });
 
-    function label(point, name, color, rid, word) {
+    function label(point, name, color, rid) {
       if (!point) return;
       const box = el("span", "comparison-title", name);
       box.style.setProperty("--topic-color", color);
@@ -116,29 +112,13 @@
       });
       layer.bindTooltip(box, {permanent: true, direction: "center", className: "region-label comparison-label",
         pane: "labelsPane", interactive: Boolean(rid)});
-      if (rid) layer.getTooltip().on("click", () => inspectHistory(record(rid), L.latLng(point), word));
+      if (rid) layer.getTooltip().on("click", () => inspectHistory(record(rid), L.latLng(point)));
       overlay.addLayer(layer);
       labels.push({layer, latlng: L.latLng(point), base: [0, 0]});
     }
 
-    function drawShape(shape, color, kind, support, rid) {
-      if (!shape) return;
-      const overlap = kind === "overlap";
-      const layer = L.polygon(shape.coordinates, {
-        pane: "regionsPane", className: "comparison-shape comparison-" + kind,
-        color, weight: overlap ? 1 : 1.6, opacity: overlap ? 0.65 : 0.84,
-        fillOpacity: overlap ? 0.15 + 0.32 * support : 0,
-        dashArray: overlap ? null : "5 4", interactive: overlap, bubblingMouseEvents: false
-      });
-      cacheRegionProjection(layer);
-      if (overlap) layer.on("click", e => inspectHistory(record(rid), e.latlng));
-      overlay.addLayer(layer);
-    }
-
-    function note(text, kind = "") {
-      const line = el("p", "compare-hint", text);
-      if (kind) line.prepend(el("i", "compare-key " + kind));
-      readout.append(line);
+    function note(text) {
+      readout.append(el("p", "compare-hint", text));
     }
 
     function caption(id) {
@@ -149,9 +129,9 @@
       return ["area", "local", "people"].includes(row.role) ? alias : alias + " · " + model.roles[row.role];
     }
 
+    // 每个地区只写一个追踪名：同一地区换到哪个年代都叫同一个名字，颜色也沿用同一套。
     function drawTracks(period, visible) {
       const groups = new Map();
-      let hasReference = false, hasOverlap = false, hasLocal = false;
       for (const id of visible) {
         const row = model.records[id];
         if (!row || (track.value && track.value !== row.track)) continue;
@@ -161,69 +141,19 @@
       const pin = track.value;
       if (pin) readout.style.setProperty("--topic-color", model.tracks[pin].color);
       else readout.style.removeProperty("--topic-color");
-      const hasCurrent = pin && period.own.some(id => model.records[id]?.track === pin);
+      const hasCurrent = Boolean(pin) && period.own.some(id => model.records[id]?.track === pin);
       if (pin && !hasCurrent) groups.set(pin, []);
       for (const [key, ids] of groups) {
-        const topic = model.tracks[key];
-        const reference = model.shapes[topic.reference];
-        const row = id => model.records[id];
-        ids.sort((a,b) => order.indexOf(row(a).role) - order.indexOf(row(b).role));
+        ids.sort((a, b) => order.indexOf(model.records[a].role) - order.indexOf(model.records[b].role));
         const id = ids[0];
-        const role = id && row(id).role;
-        if (role === "context" && !pin && !reference) continue;
-        if (reference) {
-          hasReference = true;
-          drawShape(reference, topic.color, "reference");
-          for (const zone of model.zones) {
-            const item = zone.records.find(rid => ids.includes(rid));
-            if (!item) continue;
-            hasOverlap = true;
-            drawShape(model.shapes[zone.overlap], topic.color, "overlap", zone.support, item);
-          }
-        }
-        if (ids.some(rid => row(rid).role === "local")) hasLocal = true;
-        const point = reference?.point || (id && anchor(record(id)));
-        if (role === "broad" && !pin && !reference) continue;
-        label(point, topic.name, topic.color, id);
+        if (!id) continue;
+        const topic = model.tracks[key];
+        label(anchor(record(id)), topic.name, topic.color, id);
       }
-      if (hasReference) note("历代记载重合的地方", "outline");
-      if (hasOverlap) note("当时也有方言记载的部分", "shaded");
-      if (hasLocal && pin) note("当时提到的具体地点", "local");
-      if (!pin) return;
-      const current = groups.get(pin) || [];
-      if (!current.length) {
-        note(hasCurrent ? "图例已隐藏相关记录" : period.name + "暂无记载");
-      }
+      if (pin && !groups.get(pin)?.length) note(hasCurrent ? "图例已隐藏相关记录" : period.name + "暂无记载");
     }
 
-    function drawWords(period, visible) {
-      const words = byConcept.get(concept.value) || [];
-      const current = words.filter(w => w.period === period.id);
-      const onMap = new Set(visible);
-      selectedWords = new Set(current.map(w => w.record));
-      if (!current.length) note(period.name + "暂无记载");
-      const seen = new Set();
-      for (const word of current) {
-        const id = word.record;
-        const r = record(id);
-        const row = model.records[id];
-        if (!seen.has(id) && onMap.has(id) && r.coordinates) {
-          const forms = [...new Set(current.filter(w => w.record === id).map(w => w.form))];
-          const color = row ? model.tracks[row.track].color : "#a14625";
-          const point = r.kind === "site" ? r.coordinates : anchor(r);
-          if (r.kind === "site" || r.kind === "contact") {
-            const options = {pane: "pointsPane", className: "comparison-mark", color, bubblingMouseEvents: false};
-            const mark = r.kind === "site" ? L.circleMarker(point, {...options, radius: 12}) :
-              L.polyline(r.coordinates, {...options, weight: 5});
-            mark.on("click", e => inspectHistory(r, e.latlng, word));
-            overlay.addLayer(mark);
-          }
-          label(point, forms.join("、"), color, id, word);
-          seen.add(id);
-        }
-      }
-    }
-
+    // 词例只列在地图下方：写明年代、说法和出处，点开才看具体资料。
     function listWords(period) {
       wordList.replaceChildren();
       for (const word of byConcept.get(concept.value) || []) {
@@ -232,8 +162,6 @@
         const entry = el("div", "compare-word" + (word.period === period?.id ? " is-current" : ""));
         const text = names.get(word.period) + " · " + word.form + (r.coordinates ? "" : "（地点待考）");
         entry.append(control(text, () => {
-          view = "words";
-          change();
           focusHistory(id, word);
           shell.scrollIntoView({block: "start"});
         }, "compare-record"));
@@ -251,12 +179,11 @@
 
     function syncLegend() {
       if (!model) return;
-      for (const button of shell.querySelectorAll(".history-region:not(.is-earlier) .history-key")) {
+      for (const button of shell.querySelectorAll(".history-region .history-key")) {
         const row = model.records[button.dataset.history];
-        if (!row) continue;
         const swatch = button.querySelector(".legend-swatch");
-        swatch.style.setProperty("--topic-color", row.role === "context" ? "#736e64" : model.tracks[row.track].color);
-        swatch.dataset.role = row.role;
+        if (!row || !swatch) continue;
+        swatch.style.background = model.tracks[row.track].color;
       }
     }
 
@@ -264,28 +191,25 @@
       const historical = !!period && period.id !== "modern" && !searching;
       wordPanel.hidden = !model || searching;
       panel.hidden = !historical || (!model && !failed);
-      active = Boolean(historical && model && view !== "original");
-      shell.dataset.historyView = active ? view : "original";
+      active = Boolean(historical && model);
       if (!model) return false;
       const visible = historical ? period.own.filter(id => features.get("history:" + id)?.visible) : [];
-      const key = JSON.stringify([historical && period.id, view, track.value, concept.value, visible]);
+      const key = JSON.stringify([historical && period.id, track.value, concept.value, visible]);
       if (key === last) return active;
       last = key;
       syncLegend();
       labels.length = 0;
       overlay.clearLayers();
-      selectedWords.clear();
       readout.replaceChildren();
       listWords(period);
+      drawn = visible;
       if (!historical) return false;
-      buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
-      track.hidden = view !== "compare";
-      locate.hidden = track.hidden || !track.value;
-      if (view === "compare") drawTracks(period, visible);
-      if (view === "words") drawWords(period, visible);
+      locate.hidden = !track.value;
+      drawTracks(period, visible);
       return active;
     }
 
+    // 区域只有一套画法：实线边框 + 填色，颜色取追踪色。锁定某一地区时，其余地区让位。
     function style(node, id, enabled) {
       const row = model?.records[id];
       if (!active || !enabled || !row) {
@@ -295,9 +219,7 @@
         }
         return;
       }
-      const dim = view === "words" ? !selectedWords.has(id) : track.value && row.track !== track.value;
-      const highlight = view === "words" && ["area", "local"].includes(row.role);
-      node.dataset.scope = dim ? "muted" : highlight ? "feature" : row.role;
+      node.dataset.scope = track.value && row.track !== track.value ? "muted" : "region";
       node.style.setProperty("--topic-color", model.tracks[row.track].color);
     }
 

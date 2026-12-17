@@ -6,7 +6,7 @@
     <meta name="description" content="中国方言地图：查一个词在各地怎么说，从什么时候开始这么说" />
     <title>中国方言地图</title>
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=compare2" />
+    <link rel="stylesheet" href="styles.css?v=model2" />
   </head>
   <body>
     <main>
@@ -41,11 +41,8 @@
                 <i class="layer-panel-caret" aria-hidden="true"></i>
               </button>
               <div class="layer-panel-body" id="layerPanelBody">
-                <section id="historyCompare" hidden aria-label="历史地图读法">
-                  <div class="history-modes" role="group" aria-label="历史地图读法">
-                    <button type="button" data-view="compare" aria-pressed="true">历代对比</button>
-                    <button type="button" data-view="original" aria-pressed="false">看原图</button>
-                  </div>
+                <section id="historyCompare" hidden aria-label="历史地图">
+                  <p class="compare-hint">当前显示原图：按文献记载的方言区绘制</p>
                   <div class="history-picker">
                     <select id="historyTrack" aria-label="选择地区"></select>
                     <button id="locateTrack" type="button">定位</button>
@@ -55,6 +52,15 @@
                 <p class="layer-panel-hint" data-copy="map.layersHint">勾选显示，点名称定位</p>
                 <ul class="layer-list" id="legendCounty"></ul>
                 <ul class="layer-list" id="legendPoints"></ul>
+                <div id="modelTools" hidden>
+                  <div id="modelLayer">
+                    <label class="layer-item" data-layer-id="model-dots">
+                      <input type="checkbox" class="layer-check" id="modelToggle" checked>
+                      <i class="model-dot" aria-hidden="true"></i>语料点
+                    </label>
+                  </div>
+                  <button id="goCompare" type="button">两期比较 ↓</button>
+                </div>
                 <div class="dialect-legend" id="legend"></div>
                 <div class="layer-tree" id="legendTree" hidden></div>
                 <p class="layer-note" id="legendNote"></p>
@@ -83,7 +89,62 @@
         </div>
       </section>
 
-      <!-- 地图正下方就是搜索 -->
+      <section class="model-section" id="modelResults" aria-labelledby="modelHeading" hidden>
+        <div class="model-heading">
+          <h2 id="modelHeading">方言变迁</h2>
+          <p id="modelConclusion" aria-live="polite"></p>
+        </div>
+        <section class="model-compare" id="modelCompare" aria-label="两期比较">
+          <div class="model-compare-pickers">
+            <label for="modelCompareA">比较</label>
+            <select id="modelCompareA" aria-label="第一期"></select>
+            <label for="modelCompareB">与</label>
+            <select id="modelCompareB" aria-label="第二期"></select>
+          </div>
+          <div class="model-compare-grid" id="modelCompareGrid" aria-live="polite"></div>
+          <section id="soundPanel" aria-label="同地字音对照" hidden>
+            <div class="model-compare-pickers">
+              <label for="soundPlace">字音对照</label>
+              <select id="soundPlace"></select>
+              <select id="soundGroup" aria-label="比较哪一组读音"></select>
+            </div>
+            <div id="soundDetails"></div>
+          </section>
+        </section>
+        <section class="model-theme" id="modelTheme" aria-label="地区追踪" hidden>
+          <div id="modelThemeBody"></div>
+        </section>
+        <details class="model-feature" id="modelArchive">
+          <summary id="modelArchiveTitle">本期资料</summary>
+          <div class="model-cards">
+            <section class="model-card" aria-labelledby="modelPointsTitle">
+              <h3 id="modelPointsTitle">语料点</h3>
+              <div class="model-list" id="modelPointsList"></div>
+            </section>
+            <section class="model-card" aria-labelledby="modelBlanksTitle">
+              <h3 id="modelBlanksTitle">待核实的地点</h3>
+              <div class="model-list" id="modelBlanksList"></div>
+            </section>
+            <section class="model-card" aria-labelledby="modelUnplacedTitle">
+              <h3 id="modelUnplacedTitle">范围不明的记载</h3>
+              <div class="model-list" id="modelUnplacedList"></div>
+            </section>
+            <section class="model-card" aria-labelledby="modelCommentariesTitle">
+              <h3 id="modelCommentariesTitle">古人评音</h3>
+              <div class="model-list" id="modelCommentariesList"></div>
+            </section>
+          </div>
+        </details>
+        <details class="model-feature" id="modelFeature">
+          <summary>查历代读音和说法</summary>
+          <div class="model-compare-pickers">
+            <label for="modelFeatureKey">比较内容</label>
+            <select id="modelFeatureKey"></select>
+          </div>
+          <div id="modelFeatureBody"></div>
+        </details>
+      </section>
+
       <section class="lexicon-section" id="lexicon" aria-labelledby="lexiconHeading">
         <div class="lexicon-heading">
           <h2 id="lexiconHeading" data-copy="search.title">查一个词</h2>
@@ -193,9 +254,24 @@
     <script src="data/historical-labels.js"></script>
     <script src="lexicon-search.js?v=public1"></script>
     <script src="amap-base.js?v=public1"></script>
-    <script src="historical-comparison.js?v=compare2"></script>
-    <script src="map.js?v=compare2"></script>
+    <script src="historical-comparison.js?v=compare3"></script>
+    <script src="map.js?v=perf2"></script>
     <script src="app.js?v=public1"></script>
     <script src="deeplink.js?v=public1"></script>
+    <script>
+      // 新模型结果等页面加载完、浏览器空闲下来再加载：启动阶段不抢网络与主线程。
+      (function () {
+        var add = function () {
+          var s = document.createElement("script");
+          s.src = "dialect-model.js?v=model2";
+          document.body.appendChild(s);
+        };
+        var idle = window.requestIdleCallback
+          ? function (cb) { window.requestIdleCallback(cb, { timeout: 1500 }); }
+          : function (cb) { window.setTimeout(cb, 300); };
+        if (document.readyState === "complete") idle(add);
+        else window.addEventListener("load", function () { idle(add); }, { once: true });
+      })();
+    </script>
   </body>
 </html>

@@ -1145,8 +1145,19 @@
     });
   }
 
+  // 样式没变就不重画。countyLayer.setStyle 会对 2957 个要素逐个走一遍 Canvas 的
+  // _updateStyle，再请求整幅画布重画；载入完成后的那一次「补一遍样式」纯属白画。
+  let countyStyleSignature = "";
+
+  function countyStyleKey() {
+    return `${selectedDialectNodeId}|${selectedDialectUnitId}|${branchColoring}|${dialectScale}`;
+  }
+
   function updateCountyStyles() {
     if (!countyLayer) return;
+    const key = countyStyleKey();
+    if (key === countyStyleSignature) return;
+    countyStyleSignature = key;
     countyStyleContext = { node: currentDialectNode() };
     try {
       countyLayer.setStyle(countyStyle);
@@ -1413,7 +1424,10 @@
         return response.json();
       })
       .then(payload => {
-        const renderer = crispCanvas("countiesPane", 0.35);
+        // 样式函数按 dialectIndex 取色取归属：建图层之前先把它准备好，
+        // 这样建图时算出来的样式就是最终样式，载入后不必再整幅重画一遍。
+        ensureDialectIndex();
+        const renderer = crispCanvas("countiesPane", COUNTY_CANVAS_PADDING);
         cullOutsideView(renderer);
         countyLayer = L.geoJSON(payload, {
           pane: "countiesPane",
@@ -1421,7 +1435,7 @@
           className: "county-shape",
           style: countyStyle,
           onEachFeature(feature, layer) {
-            // 地理范围不随缩放变化，量一次就够；视野外的县靠它直接跳过。
+            // 地理范围不随缩放变化，量一次就够；画布外的县靠它直接跳过。
             layer._atlasGeoBounds = layer.getBounds();
             cacheCountyProjection(layer);
             const unit = dialectIndex.units.get(feature.properties.unitId);
@@ -1437,6 +1451,9 @@
             layer.on("mouseout", () => layer.setStyle(countyStyle(feature)));
           }
         });
+        // 建图层时已经逐个要素算过一遍样式，记下此刻的签名：
+        // 载入完成后那一次 updateCountyStyles 只有在选中态／开关真的变了才会重画。
+        countyStyleSignature = countyStyleKey();
         // 边界画出来之后才收起示意范围：applyLevel 按当前级别重新决定显示哪一层。
         // 挂不挂到地图上交给 setCountyVisible：此刻若已退回全国视图，图层保持摘除。
         applyLevel();
@@ -1464,6 +1481,62 @@
   // 所以之后每一步缩放只需要乘 2^(z − z0)，不必再让 22 万个顶点各过一次 gcj()。
   const COUNTY_BASE_ZOOM = 0;
 
+  // 低级别用粗一档的像素容差画县级边界的开关。实测开着（2.5）时 zoom 7–8 的边界被拉直，
+  // 视口里最多丢 8 个环（哈尔滨 zoom 7 有一处 1220 像素的缺口）；性能上它没有带来任何可测
+  // 收益：关掉后挂成都那一步从 150ms 回到 50ms，挂太湖那一步两种都是 150ms，摘图层与长任务
+  // 的收益全部保留。所以这里固定为 0，不生成 _atlasDrawParts；代码留着，随时可以再开。
+  const COUNTY_LOW_ZOOM_SMOOTH = 0;
+  const COUNTY_FULL_DETAIL_ZOOM = 10;
+
+  // 县级图层按「画布范围」筛要素：画布比视野大一圈（padding），凡是画布上画得出来的县
+  // 都在这个范围里，范围之外的县既不投影也不裁剪、更不会画。跨 zoom 7 那一步的大头
+  // 正是把全国 2957 个县全部投影、裁剪一遍，而画布上实际只看得见其中一小部分。
+  // 平移会移动 mapPane，但像素原点可以不变。视野和顶点投影分别缓存。
+  // 同一步缩放里 zoomend 与 viewreset 会各问一次，画布外的县也会被反复问到，
+  // 有了戳记，每个要素一个视野里只需要算一次相交。
+  const COUNTY_CANVAS_PADDING = 0.35;
+
+  function countyViewState() {
+    if (!map) return null;
+    const size = map.getSize();
+    const origin = map.getPixelOrigin();
+    const zoom = map.getZoom();
+    const pane = L.DomUtil.getPosition(map.getPane("mapPane"));
+    const state = map._atlasCountyViewState ||
+      (map._atlasCountyViewState = { stamp: 0, projection: 0, bounds: null });
+    const reproject = state.zoom !== zoom || state.x !== origin.x || state.y !== origin.y;
+    if (reproject || state.panX !== pane.x || state.panY !== pane.y ||
+        state.w !== size.x || state.h !== size.y) {
+      // 与渲染器的 _update 同一套算法：画布左上角是容器左上角外扩 padding 之后的图层点。
+      const min = map.containerPointToLayerPoint(size.multiplyBy(-COUNTY_CANVAS_PADDING)).round();
+      const max = min.add(size.multiplyBy(1 + 2 * COUNTY_CANVAS_PADDING)).round();
+      // 描边宽度与取整会让贴着画布边的县差出几个像素，多留一点余量。
+      state.bounds = L.latLngBounds(map.layerPointToLatLng(min), map.layerPointToLatLng(max)).pad(0.03);
+      state.zoom = zoom;
+      state.x = origin.x;
+      state.y = origin.y;
+      state.panX = pane.x;
+      state.panY = pane.y;
+      if (reproject) state.projection += 1;
+      state.w = size.x;
+      state.h = size.y;
+      state.stamp += 1;
+    }
+    return state;
+  }
+
+  function countyInView(layer) {
+    const geo = layer && layer._atlasGeoBounds;
+    if (!geo) return true;
+    const state = countyViewState();
+    if (!state) return true;
+    if (layer._atlasViewStamp !== state.stamp) {
+      layer._atlasViewStamp = state.stamp;
+      layer._atlasInView = geo.intersects(state.bounds);
+    }
+    return layer._atlasInView;
+  }
+
   // 按参考级别把一个要素的全部环投影成扁平浮点数组，每个环一个 Float64Array。
   function projectCountyRings(layer, zoom) {
     const map = layer._map;
@@ -1488,22 +1561,29 @@
 
   // 覆盖 Leaflet 的 _project()：产出与原实现完全一致的 _rings / _rawPxBounds / _pxBounds，
   // 后续的 _updateBounds / _clipPoints / _simplifyPoints / _updatePath 照旧按像素坐标工作。
+  // 画布外的县连投影、裁剪、命中测试都不做：它们不会被画，_rings / _parts 留着旧值也无妨，
+  // 等进入画布时再按当前级别重算。第一次跨 zoom 7 时基准环同样只给画布里的县建。
   function cacheCountyProjection(layer) {
     const fallback = layer._project;
+    const fallbackUpdate = layer._update;
+    const fallbackUpdatePath = layer._updatePath;
+    const fallbackContains = layer._containsPoint;
     layer._project = function () {
       const map = this._map;
       if (!map) return fallback.call(this);
-      const zoom = map.getZoom();
-      const origin = map.getPixelOrigin();
-      // 同一步缩放里 zoomend 与 viewreset 会各投影一次，级别与原点完全相同：第二次直接复用。
-      const key = `${zoom}|${origin.x}|${origin.y}`;
-      if (this._atlasProjectKey === key) return;
-      this._atlasProjectKey = key;
+      const state = countyViewState();
+      if (!state) return fallback.call(this);
+      // 同一步缩放里 zoomend 与 viewreset 会各投影一次，视野完全相同：第二次直接复用。
+      if (!countyInView(this)) { this._atlasCulled = true; return; }
+      this._atlasCulled = false;
+      if (this._atlasProjectStamp === state.projection && this._atlasProjectSource === this._latlngs) return;
       if (!this._atlasProjectBase || this._atlasProjectSource !== this._latlngs) {
         this._atlasProjectBase = projectCountyRings(this, COUNTY_BASE_ZOOM);
         this._atlasProjectSource = this._latlngs;
       }
       const base = this._atlasProjectBase;
+      const zoom = state.zoom;
+      const origin = map.getPixelOrigin();
       const scale = Math.pow(2, zoom - COUNTY_BASE_ZOOM);
       const rings = new Array(base.length);
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -1523,19 +1603,79 @@
         rings[r] = ring;
       }
       this._rings = rings;
+      this._atlasProjectStamp = state.projection;
       if (this._bounds.isValid() && base.length && minX <= maxX && minY <= maxY) {
         this._rawPxBounds = new L.Bounds(L.point(minX, minY), L.point(maxX, maxY));
         this._updateBounds();
       }
     };
+    // 画布外的县不裁剪、不简化：_parts 留着旧值也不会被画。
+    // 同一个视野里 _reset 与 _updatePaths 会各调一次 _update，裁剪范围与简化结果完全相同，
+    // 记下戳记和当时的画布范围，第二次直接复用。画布范围变了（渲染器重新算过 _bounds）
+    // 就必须重算，不能只看戳记。
+    layer._update = function () {
+      const state = countyViewState();
+      if (!state) return fallbackUpdate.call(this);
+      if (!countyInView(this)) { this._atlasCulled = true; return this; }
+      // 同级平移只触发 _update，刚进入视野的县可能还没有本级别的投影。
+      if (this._atlasProjectStamp !== state.projection || this._atlasProjectSource !== this._latlngs) {
+        this._project();
+      }
+      this._atlasCulled = false;
+      const bounds = this._renderer && this._renderer._bounds;
+      const last = this._atlasUpdateBounds;
+      if (this._atlasUpdateStamp === state.stamp && this._atlasUpdateSource === this._latlngs && last && bounds &&
+          last.min.x === bounds.min.x && last.min.y === bounds.min.y &&
+          last.max.x === bounds.max.x && last.max.y === bounds.max.y) {
+        return this;
+      }
+      this._atlasUpdateStamp = state.stamp;
+      this._atlasUpdateSource = this._latlngs;
+      this._atlasUpdateBounds = bounds;
+      // 先清掉上一轮留下的粗版，免得 _update 内部那次 _updatePath 拿旧几何去画。
+      this._atlasDrawParts = null;
+      const result = fallbackUpdate.call(this);
+      // 低级别再按粗一档的容差简化一遍，只用来画；_parts 本身保持 1 像素容差，留给命中测试。
+      const px = this._pxBounds;
+      if (state.zoom < COUNTY_FULL_DETAIL_ZOOM && px && L.LineUtil && L.LineUtil.simplify) {
+        const dim = Math.max(px.max.x - px.min.x, px.max.y - px.min.y);
+        const tolerance = Math.min(COUNTY_LOW_ZOOM_SMOOTH, dim / 10);
+        const parts = this._parts;
+        if (tolerance > 1 && parts && parts.length) {
+          const coarse = new Array(parts.length);
+          for (let i = 0; i < parts.length; i++) coarse[i] = L.LineUtil.simplify(parts[i], tolerance);
+          this._atlasDrawParts = coarse;
+        }
+      }
+      return result;
+    };
+    // 画的时候换成粗一档的 _parts，画完立刻换回去：命中测试、悬停用的还是原来那份几何。
+    layer._updatePath = function () {
+      const coarse = this._atlasDrawParts;
+      if (!coarse) return fallbackUpdatePath.call(this);
+      const exact = this._parts;
+      this._parts = coarse;
+      try {
+        return fallbackUpdatePath.call(this);
+      } finally {
+        this._parts = exact;
+      }
+    };
+    // 画布外的县不参与命中测试：_pxBounds / _parts 是旧级别的值，拿来判命中会点错县。
+    layer._containsPoint = function () {
+      if (!countyInView(this)) return false;
+      return fallbackContains.apply(this, arguments);
+    };
   }
 
   // Leaflet 的 Canvas 渲染器只在 retina 时取 2 倍，高分屏（1.5 倍、3 倍）会发虚。
-  // 这里按实际设备像素比取整后重写 _update，县级边界在高分屏上保持锐利。
+  // 这里按实际设备像素比取整后重写 _update，县级边界在高分屏上保持锐利；
+  // 同时尺寸没变就不重设 canvas 宽高：每一步缩放／平移都重设一次，等于每一步都把
+  // 整块位图重新分配并清空一遍，而内容反正由 _redraw 的 _clear 负责清。
   function crispCanvas(pane, padding) {
     const renderer = L.canvas({ pane, padding });
     const ratio = Math.max(1, Math.min(3, Math.round(window.devicePixelRatio || 1)));
-    if (ratio === 1 || !renderer._update || !L.Renderer) return renderer;
+    if (!renderer._update || !L.Renderer) return renderer;
     try {
       renderer._update = function () {
         if (this._map._animatingZoom && this._bounds) return;
@@ -1543,9 +1683,13 @@
         const bounds = this._bounds;
         const container = this._container;
         const size = bounds.getSize();
+        const width = ratio * size.x;
+        const height = ratio * size.y;
         L.DomUtil.setPosition(container, bounds.min);
-        container.width = ratio * size.x;
-        container.height = ratio * size.y;
+        if (container.width !== width || container.height !== height) {
+          container.width = width;
+          container.height = height;
+        }
         container.style.width = size.x + "px";
         container.style.height = size.y + "px";
         this._ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1560,15 +1704,46 @@
   }
 
   // Leaflet 的 Canvas 每次重画都把全部图层重新投影一遍；县级边界有近三千个，
-  // 视野外的那些纯属白算。地理范围不随缩放变化，按视野筛掉它们既省时又不会漏画：
-  // 画布比视野大一圈（padding），凡是画布里能看到的县都在筛选范围之内。
+  // 画布外的那些纯属白算。地理范围不随缩放变化，按画布范围筛掉它们既省时又不会漏画。
   function cullOutsideView(renderer) {
     if (!renderer || typeof renderer._draw !== "function") return renderer;
     const fallback = renderer._draw;
+    const extendRedrawBounds = renderer._extendRedrawBounds;
+    const redraw = renderer._redraw;
+    const initPath = renderer._initPath;
+    const removePath = renderer._removePath;
+    const updateStyle = renderer._updateStyle;
+    const bringToFront = renderer._bringToFront;
+    const bringToBack = renderer._bringToBack;
+    // 画面版本号：图层增删、样式变化、叠放次序调整都算「画面变了」。
+    let drawVersion = 0;
+    renderer._initPath = function (layer) { drawVersion += 1; return initPath.call(this, layer); };
+    renderer._removePath = function (layer) { drawVersion += 1; return removePath.call(this, layer); };
+    renderer._updateStyle = function (layer) { drawVersion += 1; return updateStyle.call(this, layer); };
+    if (bringToFront) renderer._bringToFront = function (layer) { drawVersion += 1; return bringToFront.call(this, layer); };
+    if (bringToBack) renderer._bringToBack = function (layer) { drawVersion += 1; return bringToBack.call(this, layer); };
+    // 画布外的县 _pxBounds 是旧级别的值（甚至还没算过），不能拿它算重画范围。
+    renderer._extendRedrawBounds = function (layer) {
+      if (layer && layer._atlasGeoBounds && !countyInView(layer)) return;
+      return extendRedrawBounds.call(this, layer);
+    };
+    // 挂载一次会连着排两遍重画：每个要素 _addPath 时各请求一次（合并成一遍），紧接着的
+    // viewreset 又整幅重画一遍。两遍画出来的东西完全一样，而每遍都要让 GPU 把整块画布
+    // 重新光栅化一次（实测一百多毫秒）。视野、图层集合、样式都没变、也没有局部重画范围
+    // 时，这一遍直接跳过。
+    renderer._redraw = function () {
+      const state = countyViewState();
+      const key = (state ? state.stamp : 0) + "|" + drawVersion;
+      if (!this._redrawBounds && this._atlasDrawnKey === key) {
+        this._redrawRequest = null;
+        return;
+      }
+      this._atlasDrawnKey = key;
+      return redraw.call(this);
+    };
     renderer._draw = function () {
       const map = this._map;
       if (!map || typeof map.getBounds !== "function") return fallback.call(this);
-      const view = map.getBounds().pad(0.5);
       const bounds = this._redrawBounds;
       const ctx = this._ctx;
       ctx.save();
@@ -1581,8 +1756,7 @@
       this._drawing = true;
       for (let node = this._drawFirst; node; node = node.next) {
         const layer = node.layer;
-        const geo = layer._atlasGeoBounds;
-        if (geo && !geo.intersects(view)) continue;
+        if (!countyInView(layer)) continue;
         if (!bounds || (layer._pxBounds && layer._pxBounds.intersects(bounds))) layer._updatePath();
       }
       this._drawing = false;
@@ -2002,7 +2176,8 @@
   }
 
   function panelLists() {
-    return [legendCounty, legendPoints, legendDialects, legendTree, legendBase].filter(Boolean);
+    return [legendCounty, legendPoints, legendDialects, legendTree, legendBase,
+      shell.classList.contains("show-results") ? null : document.getElementById("modelLayer")].filter(Boolean);
   }
 
   // 面板里此刻真正能勾的图层。禁用项（位置待考这类没有图形可画的条目）点了也没有反应，
@@ -2951,7 +3126,8 @@
   // 「以往各年代」的旧证据默认不勾，所以默认只剩本年代自己的证据；近现代同理，不再一刀切。
   function applyHistoryVisibility() {
     if (!map || !historyMounted) return;
-    const compare = comparison?.render(periods[currentPeriod], features, Boolean(searchView));
+    // 跨期索引可用时，地图上只写追踪名，区域自己的旧称收进图例和点击详情。
+    const tracked = comparison?.render(periods[currentPeriod], features, Boolean(searchView));
     historyEntries.forEach(entry => {
       const featureId = `history:${entry.id}`;
       const item = features.get(featureId);
@@ -2961,7 +3137,7 @@
       const wasTipShown = entry.tipShown;
       entry.shown = shown;
       // 「以往各年代」的旧证据只是叠加层：图形画出来，常驻标签照样收着。
-      entry.tipShown = shown && !inherited && !(compare && entry.record.kind === "region");
+      entry.tipShown = shown && !inherited && !(tracked && entry.record.kind === "region");
       entry.layers.forEach(({ layer }) => {
         const node = layer.getElement && layer.getElement();
         if (node) {
@@ -4614,7 +4790,7 @@
     if (map && window.HistoricalComparison) {
       comparison = window.HistoricalComparison({
         map, parent: layers.regions, shell, el, periods, recordIndex,
-        focusHistory, inspectHistory, recordDisplayName, regionLabelPoint, cacheRegionProjection,
+        focusHistory, inspectHistory, recordDisplayName, regionLabelPoint, recordGeometry,
         refresh() {
           applyHistoryVisibility();
           scheduleDeclutter();
