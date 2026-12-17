@@ -1,5 +1,7 @@
 # 方言演变模型：先地方、再特征、后分区
 
+下文的地点、候选区和跨期配对统计只涵盖古籍。地图下的两期比较还列出[清代与近现代字音对照](sound-comparison.md)，可按地点、字组查看两期音标和原行。
+
 本文是 [0013](adr/0013-feature-evolution.md) 的取舍、来源与复算说明。模型分三步建，再加一步检验：
 
 | 步骤 | 脚本 | 产物 | 做什么 |
@@ -121,7 +123,9 @@ PYTHONIOENCODING=utf-8 python analysis/check_dialect_areas.py
 PYTHONIOENCODING=utf-8 python -m unittest discover -s tests -p "test_*.py"
 ```
 
-`--check` 只核对已提交产物与重建结果是否一致，不写文件；不一致时脚本直接报错退出。前三个脚本各有 `--check`；第四步没有 `--check`，它用 `--section`（`baseline` / `mask` / `altgeo` / `thin` / `counterfactual` / `bashuwu`）分节跑、`--assemble` 只合成产物，遮书一节还可用 `--mask-chunk i/n` 分块，分节结果写在仓库外的临时目录（`--fragment-dir`，默认仓库同级的 `checks-tmp`）。第四步的 `--old-audit` 指向旧算法审计输出，文件不存在时巴蜀吴地一节把旧算法审计记为未做。
+前三个脚本可加 `--check` 核对已提交的产物。第四步默认重跑旧算法审计，结果只用于巴蜀和吴地的前后对照。传入 `--old-audit` 可改用已有的 UTF-8 审计报告。使用 `--section` 单独执行 baseline、mask、altgeo、thin、counterfactual 或 bashuwu，使用 `--mask-chunk i/n` 分块遮书，使用 `--assemble` 合成已完成的结果。临时目录由 `--fragment-dir` 指定，默认为仓库同级的 `checks-tmp`。
+
+复算后运行 `python analysis/build_dialect_ui.py`，生成页面所用的古籍数据。用 `python analysis/build_dialect_ui.py --check` 和 `python analysis/build_sound_comparison.py --check --audit` 分别核对两套资料。用 `python tests/verify_model.py` 检查两种屏幕宽度下的地图操作、字音表原行与资料加载失败时的显示。
 
 全套单测当前 237 项通过（`tests/test_feature_evidence.py`、`tests/test_dialect_areas.py`、`tests/test_dialect_evolution.py`、`tests/test_dialect_checks.py` 等）。
 

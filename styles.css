@@ -1245,3 +1245,101 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .dialect-branch-check { width: 16px; height: 16px; }
   .dialect-branch-label, .dialect-node-name, .branch-name { font-size: 12.5px; }
 }
+
+/* ---------- 方言变迁与两期对照 ---------- */
+#modelTools { display: flex; align-items: center; justify-content: space-between; margin-block: 6px; }
+#modelLayer .layer-item { grid-template-columns: 18px 18px auto; font-size: 14px; cursor: pointer; }
+#goCompare { margin-left: auto; padding: 4px 0; border: 0; background: none; font: inherit; color: var(--green); cursor: pointer; }
+#goCompare:hover { text-decoration: underline; }
+.model-section { padding: 48px 6vw 56px; background: #f6f2e8; border-top: 1px solid var(--line); }
+.model-heading { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 6vw; align-items: end; margin-bottom: 20px; }
+.model-heading h2 { margin: 0; font-family: SimSun, serif; font-size: clamp(26px, 3vw, 38px); line-height: 1.2; }
+.model-heading > p { margin: 0; color: var(--muted); line-height: 1.8; }
+.model-section summary { font-weight: 600; cursor: pointer; }
+.model-section details[open] > summary { margin-bottom: 14px; }
+.model-section a { color: var(--green); text-underline-offset: 3px; }
+#soundPanel { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+#soundDetails { display: grid; gap: 8px; min-width: 0; }
+#soundDetails .model-line { margin: 0; }
+.sound-scroll { max-height: 290px; overflow-y: auto; }
+.sound-table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 15px; text-align: left; }
+.sound-table thead th { position: sticky; top: 0; background: #e3eeea; }
+.sound-table td, .sound-table th { border-bottom: 1px solid var(--line); padding: 6px 10px; }
+.sound-table td:last-child { color: var(--muted); }
+.sound-table .sound-difference td:last-child { color: #924321; font-weight: 600; }
+.model-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.model-card, .model-theme, .model-compare, .model-feature {
+  min-width: 0; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+}
+.model-section, .model-cards, .model-list, .model-col, .model-heading > * { min-width: 0; }
+.model-theme, .model-compare, .model-feature { margin-top: 18px; }
+.model-card h3, .model-theme h3, .model-compare h3, .model-feature h3 { margin: 0 0 6px; font-size: 16px; }
+.model-list { max-height: 320px; overflow: auto; font-size: 13px; line-height: 1.65; }
+.model-empty { margin: 0; color: var(--muted); }
+.model-row {
+  display: flex; flex-wrap: wrap; gap: 2px 8px; width: 100%; padding: 6px 0; text-align: left;
+  font: inherit; color: var(--ink); background: none; border: 0; border-top: 1px solid var(--line); cursor: pointer;
+}
+.model-row:first-child { border-top: 0; }
+.model-row:hover strong { text-decoration: underline; }
+.model-row span { color: var(--muted); }
+.model-group { padding: 6px 0; border-top: 1px solid var(--line); }
+.model-group:first-child { border-top: 0; }
+.model-group-names { margin: 0 0 3px; overflow-wrap: anywhere; }
+.model-group-reason { margin: 0; color: var(--muted); font-size: 12px; }
+.model-commentary { padding: 6px 0; border-top: 1px solid var(--line); }
+.model-commentary:first-child { border-top: 0; }
+.model-commentary-head { margin: 0 0 2px; overflow-wrap: anywhere; }
+.model-commentary-text { margin: 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.model-commentary-text a, .model-excerpt a { color: var(--green); text-decoration: underline; }
+.model-theme-name { display: block; margin: 0 0 4px; font-size: 18px; color: var(--topic-color, var(--ink)); }
+.model-two-col, .model-compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.model-compare-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.model-compare-note { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.7; }
+.model-col h4 { margin: 0 0 8px; font-size: 14px; }
+.model-col h5 { margin: 12px 0 6px; font-size: 13px; color: var(--muted); }
+.model-line { margin: 0 0 6px; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.model-line strong { margin-right: 6px; }
+.model-line span { color: var(--muted); }
+.model-compare-pickers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 14px; font-size: 13px; min-width: 0; }
+.model-compare-pickers select {
+  flex: 0 1 auto; min-width: 0; max-width: 100%; font: inherit; padding: 5px 8px;
+  border: 1px solid var(--line); border-radius: 7px; background: white;
+}
+.model-scope { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+
+@media (max-width: 1100px) {
+  .model-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .model-heading { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+@media (max-width: 700px) {
+  .model-cards, .model-two-col, .model-compare-grid { grid-template-columns: minmax(0, 1fr); }
+  .model-compare-pickers select { min-height: 36px; }
+  .model-section { padding: 26px 14px; }
+  .model-compare, .model-feature, .model-theme { padding: 14px 12px; }
+  .model-compare-grid { gap: 12px; }
+  .sound-table th, .sound-table td { padding: 7px 4px; font-size: 13px; }
+  .sound-table th { white-space: nowrap; }
+  #soundPanel .model-compare-pickers label { width: 100%; }
+  #soundGroup { flex: 1; }
+}
+
+/* ---------- 地图上的新模型标点 ---------- */
+.model-dot-wrap { background: none; border: 0; }
+.model-dot {
+  display: block; width: 12px; height: 12px; margin: 2px; border-radius: 50%;
+  background: #22343f; border: 2px solid #fffaf0; box-shadow: 0 0 0 1px rgba(21, 39, 37, 0.35);
+}
+.model-dot-wrap:hover .model-dot, .model-dot-wrap:focus-visible .model-dot { background: #2f6b67; }
+.model-dot-wrap:focus { outline: none; }
+.model-dot-wrap:focus-visible .model-dot { box-shadow: 0 0 0 3px rgba(47, 107, 103, 0.55); }
+
+.model-popup { width: min(268px, 68vw); max-height: min(320px, 45vh); overflow: auto; font-size: 14px; line-height: 1.65; }
+.model-popup .popup-kind { margin: 0 0 4px; color: var(--green); font-size: 11px; letter-spacing: 0.08em; }
+.model-popup h4 { margin: 0 0 8px; font-family: SimSun, serif; font-size: 20px; }
+.model-popup .popup-meta { grid-template-columns: 3.2em 1fr; }
+.model-keys { display: grid; gap: 2px; overflow-wrap: anywhere; }
+.model-excerpt { margin: 0 0 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.model-excerpt p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.model-popup .popup-note strong { display: block; margin-bottom: 4px; color: var(--ink); }
+.model-popup .popup-note p { margin: 0 0 4px; }

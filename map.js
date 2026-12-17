@@ -1491,7 +1491,7 @@
   // 县级图层按「画布范围」筛要素：画布比视野大一圈（padding），凡是画布上画得出来的县
   // 都在这个范围里，范围之外的县既不投影也不裁剪、更不会画。跨 zoom 7 那一步的大头
   // 正是把全国 2957 个县全部投影、裁剪一遍，而画布上实际只看得见其中一小部分。
-  // 范围按「级别 + 像素原点 + 容器尺寸」缓存，并且每变一次就换一个递增的戳记：
+  // 平移会移动 mapPane，但像素原点可以不变。视野和顶点投影分别缓存。
   // 同一步缩放里 zoomend 与 viewreset 会各问一次，画布外的县也会被反复问到，
   // 有了戳记，每个要素一个视野里只需要算一次相交。
   const COUNTY_CANVAS_PADDING = 0.35;
@@ -1501,9 +1501,11 @@
     const size = map.getSize();
     const origin = map.getPixelOrigin();
     const zoom = map.getZoom();
+    const pane = L.DomUtil.getPosition(map.getPane("mapPane"));
     const state = map._atlasCountyViewState ||
-      (map._atlasCountyViewState = { zoom: NaN, x: NaN, y: NaN, w: NaN, h: NaN, stamp: 0, bounds: null });
-    if (state.zoom !== zoom || state.x !== origin.x || state.y !== origin.y ||
+      (map._atlasCountyViewState = { stamp: 0, projection: 0, bounds: null });
+    const reproject = state.zoom !== zoom || state.x !== origin.x || state.y !== origin.y;
+    if (reproject || state.panX !== pane.x || state.panY !== pane.y ||
         state.w !== size.x || state.h !== size.y) {
       // 与渲染器的 _update 同一套算法：画布左上角是容器左上角外扩 padding 之后的图层点。
       const min = map.containerPointToLayerPoint(size.multiplyBy(-COUNTY_CANVAS_PADDING)).round();
@@ -1513,6 +1515,9 @@
       state.zoom = zoom;
       state.x = origin.x;
       state.y = origin.y;
+      state.panX = pane.x;
+      state.panY = pane.y;
+      if (reproject) state.projection += 1;
       state.w = size.x;
       state.h = size.y;
       state.stamp += 1;
@@ -1569,11 +1574,9 @@
       const state = countyViewState();
       if (!state) return fallback.call(this);
       // 同一步缩放里 zoomend 与 viewreset 会各投影一次，视野完全相同：第二次直接复用。
-      // 戳记同时覆盖级别、像素原点与容器尺寸，窗口缩放后画布外的县也会重新算。
-      if (this._atlasProjectStamp === state.stamp) return;
-      this._atlasProjectStamp = state.stamp;
       if (!countyInView(this)) { this._atlasCulled = true; return; }
       this._atlasCulled = false;
+      if (this._atlasProjectStamp === state.projection && this._atlasProjectSource === this._latlngs) return;
       if (!this._atlasProjectBase || this._atlasProjectSource !== this._latlngs) {
         this._atlasProjectBase = projectCountyRings(this, COUNTY_BASE_ZOOM);
         this._atlasProjectSource = this._latlngs;
@@ -1600,6 +1603,7 @@
         rings[r] = ring;
       }
       this._rings = rings;
+      this._atlasProjectStamp = state.projection;
       if (this._bounds.isValid() && base.length && minX <= maxX && minY <= maxY) {
         this._rawPxBounds = new L.Bounds(L.point(minX, minY), L.point(maxX, maxY));
         this._updateBounds();
@@ -1613,6 +1617,10 @@
       const state = countyViewState();
       if (!state) return fallbackUpdate.call(this);
       if (!countyInView(this)) { this._atlasCulled = true; return this; }
+      // 同级平移只触发 _update，刚进入视野的县可能还没有本级别的投影。
+      if (this._atlasProjectStamp !== state.projection || this._atlasProjectSource !== this._latlngs) {
+        this._project();
+      }
       this._atlasCulled = false;
       const bounds = this._renderer && this._renderer._bounds;
       const last = this._atlasUpdateBounds;
@@ -2168,7 +2176,8 @@
   }
 
   function panelLists() {
-    return [legendCounty, legendPoints, legendDialects, legendTree, legendBase].filter(Boolean);
+    return [legendCounty, legendPoints, legendDialects, legendTree, legendBase,
+      shell.classList.contains("show-results") ? null : document.getElementById("modelLayer")].filter(Boolean);
   }
 
   // 面板里此刻真正能勾的图层。禁用项（位置待考这类没有图形可画的条目）点了也没有反应，

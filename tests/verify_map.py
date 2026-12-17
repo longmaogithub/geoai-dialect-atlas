@@ -1513,6 +1513,35 @@ def test_mobile(browser, base, state, marks, report):
     context.close()
 
 
+def test_county_pan(context, base, state, marks, report):
+    """同级平移时 Leaflet 保持像素原点，移入画布的县仍须投影、绘制。"""
+    page, log = open_page(context, base, state, marks)
+    try:
+        wait_points(page)
+        page.evaluate("""() => {
+            atlasMap.setPeriod("modern");
+            atlasMap.map.setView([31, 112], 9, {animate:false});
+        }""")
+        page.wait_for_function("() => Object.values(atlasMap.map._layers).some(l => l._atlasGeoBounds)")
+        counts = []
+        for dx in (0, 1100, 1100, -1100, -1100):
+            if dx:
+                page.evaluate("x => {atlasMap.map.panBy([x, 0], {animate:false})}", dx)
+            wait_idle(page)
+            counts.append(page.evaluate("""() => {
+                const map = atlasMap.map;
+                const visible = Object.values(map._layers).filter(l =>
+                    l._atlasGeoBounds && map.getBounds().intersects(l._atlasGeoBounds));
+                return [visible.length, visible.filter(l =>
+                    l._atlasCulled || !l._rings?.length || !l._pxBounds?.intersects(l._renderer._bounds)).length];
+            }"""))
+        report.check("县界随同级平移更新，往返后没有漏画",
+                     all(n and not missing for n, missing in counts) and counts[0] == counts[-1]
+                     and not log["pageerrors"] and not log["errors"], str(counts))
+    finally:
+        page.close()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--headed", action="store_true")
@@ -1530,6 +1559,7 @@ def main():
             context = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
             try:
                 test_desktop(context, base, state, marks, report)
+                test_county_pan(context, base, state, marks, report)
                 test_modern_links(context, base, state, marks, report)
                 test_merged_points(context, base, state, marks, report)
                 test_engine_missing(context, base, state, marks, report)
