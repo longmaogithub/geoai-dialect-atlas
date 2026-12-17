@@ -323,15 +323,17 @@ class OldNewComparisonTest(Base):
 
     def test_old_audit_status_is_recorded(self):
         audit = self.artifact["sections"]["bashuwu"]["oldModelFromAudit"]
-        self.assertIn("performed", audit)
-        if audit["performed"]:
-            self.assertIsNotNone(audit["bashu"])
-            self.assertIsNotNone(audit["wu"])
-            for key in ("periods", "quorum", "commonUnits", "robustUnits"):
-                self.assertIn(key, audit["bashu"])
-                self.assertIn(key, audit["wu"])
-        else:
-            self.assertIn("未做", audit["reason"])
+        self.assertTrue(audit["performed"])
+        self.assertEqual(audit, checks.parse_old_audit(None))
+        self.assertEqual(audit["bashu"]["commonUnits"], 213)
+        self.assertEqual(audit["wu"]["commonUnits"], 128)
+
+    def test_reject_partial_old_audit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = Path(tmp) / "report.txt"
+            report.write_text("只有表头\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                checks.parse_old_audit(report)
 
 
 class ArtifactShapeTest(Base):

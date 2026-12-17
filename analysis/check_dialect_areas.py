@@ -24,6 +24,7 @@ import argparse
 import hashlib
 import json
 import os
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -45,9 +46,6 @@ TARGET = DATA / "dialect-areas-checks.json"
 
 # 仓库外的临时目录：分节结果与沙箱数据都放这里，不污染仓库。
 FRAGMENT_DIR = Path(os.environ.get("DIALECT_CHECKS_TMP") or (ROOT.parent / "checks-tmp"))
-
-# 旧算法审计输出（由 ``build_historical_comparison.py --check --audit`` 在仓库外副本里跑出）。
-DEFAULT_OLD_AUDIT = ROOT.parent / "output-review" / "evolution" / "old-algorithm-audit.txt"
 
 SECTIONS = ["baseline", "mask", "altgeo", "thin", "counterfactual", "bashuwu"]
 
@@ -1660,16 +1658,20 @@ def section_counterfactual(source: dict, baseline_areas: dict, baseline_evolutio
 
 def parse_old_audit(path: Path | None) -> dict:
     """解析 ``build_historical_comparison.py --check --audit`` 的输出。"""
-    if not path or not path.exists():
-        return {
-            "performed": False,
-            "reason": "旧算法审计未做：没有找到审计输出文件（"
-            + (str(path) if path else "未指定")
-            + "）。",
-        }
+    # 新旧结果只在最终报告相遇。默认重跑基线，不依赖上一台电脑的临时目录。
+    if path is None:
+        command = ["analysis/build_historical_comparison.py", "--check", "--audit"]
+        report = subprocess.check_output(
+            [sys.executable, *command], cwd=ROOT, encoding="utf-8",
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+        )
+        source = " ".join(command)
+    else:
+        report = path.read_text(encoding="utf-8-sig")
+        source = path.name
     rows = {}
     header = None
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in report.splitlines():
         if not line.strip():
             continue
         parts = line.split("\t")
@@ -1684,9 +1686,11 @@ def parse_old_audit(path: Path | None) -> dict:
                 "commonUnits": int(parts[3]),
                 "robustUnits": int(parts[4]),
             }
+    if not header or not {"巴蜀", "吴地"}.issubset(rows):
+        raise ValueError("对照报告缺少表头或巴蜀、吴地的统计")
     return {
         "performed": True,
-        "path": str(path),
+        "source": source,
         "header": header,
         "tracks": rows,
         "bashu": rows.get("巴蜀"),
@@ -1862,7 +1866,7 @@ def main() -> None:
         help="只跑其中一节（每节结果写到仓库外的临时目录，全部跑完再合成产物）",
     )
     parser.add_argument("--assemble", action="store_true", help="只把已跑好的分节结果合成产物")
-    parser.add_argument("--old-audit", default=str(DEFAULT_OLD_AUDIT), help="旧算法审计输出文件")
+    parser.add_argument("--old-audit", type=Path, help="已有的旧算法审计报告，默认从仓库重算")
     parser.add_argument("--fragment-dir", default=str(FRAGMENT_DIR), help="分节结果目录（仓库外）")
     parser.add_argument(
         "--mask-chunk",
@@ -1913,7 +1917,7 @@ def main() -> None:
                 payload = section_counterfactual(source, baseline_areas, baseline_evolution)
             else:
                 payload = section_bashuwu(
-                    source, baseline_areas, baseline_evolution, Path(args.old_audit)
+                    source, baseline_areas, baseline_evolution, args.old_audit
                 )
             write_fragment(
                 f"mask-part-{args.mask_chunk.split('/')[0]}" if name == "mask" and args.mask_chunk else name,
@@ -1926,7 +1930,7 @@ def main() -> None:
     if inputs_before != inputs_after:
         raise SystemExit("输入数据在检验过程中被改动了，必须停下来查原因。")
 
-    merged_mask = read_mask_fragments()
+    merged_mask = read_mask_fragments() if args.assemble or args.mask_chunk else None
     if merged_mask is not None:
         sections["mask"] = merged_mask
     elif "mask" in sections and args.mask_chunk:
