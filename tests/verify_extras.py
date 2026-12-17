@@ -18,7 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.sync_api import sync_playwright
 
 import expected
-from verify_map import PAYLOAD, REPO, load_marks, open_page, start_server, wait_idle, wait_points
+from verify_map import (PAYLOAD, REPO, keep_source_mode, load_marks, open_page, start_server,
+                        wait_idle, wait_points)
 
 INDEX = expected.Index(PAYLOAD)
 
@@ -50,6 +51,8 @@ def open_with_hash(context, base, state, marks, params):
     page, log = open_page(context, base, state, marks)
     page.goto("about:blank")
     page.goto(base + "#" + params, wait_until="domcontentloaded")
+    # 默认地图显示综合重建；这一套核的是文献原图，深链接指定的年代照旧。
+    keep_source_mode(page)
     return page, log
 
 

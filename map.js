@@ -3031,7 +3031,8 @@
   let dialectRangeLabels = [];
 
   function syncLabelSets() {
-    regionLabels = (comparison?.labels || []).concat(dialectRangeLabels, historyRegionLabels);
+    const reconLabels = (window.atlasReconstruction && window.atlasReconstruction.labels) || [];
+    regionLabels = (comparison?.labels || []).concat(reconLabels, dialectRangeLabels, historyRegionLabels);
     contextLabels = historyContextLabels.slice();
   }
 
@@ -3126,12 +3127,17 @@
   // 「以往各年代」的旧证据默认不勾，所以默认只剩本年代自己的证据；近现代同理，不再一刀切。
   function applyHistoryVisibility() {
     if (!map || !historyMounted) return;
+    // 综合重建接管主图时，文献原图整层让位；迁徙路线只在读者单独勾选时才留。
+    const reconstruction = window.atlasReconstruction;
+    const owned = Boolean(reconstruction && reconstruction.ownsMap());
+    const moves = owned && reconstruction.showMoves();
     // 跨期索引可用时，地图上只写追踪名，区域自己的旧称收进图例和点击详情。
     const tracked = comparison?.render(periods[currentPeriod], features, Boolean(searchView));
     historyEntries.forEach(entry => {
       const featureId = `history:${entry.id}`;
       const item = features.get(featureId);
-      const shown = Boolean(item) && item.visible !== false && !hiddenFeatures.has(featureId);
+      const wanted = Boolean(item) && item.visible !== false && !hiddenFeatures.has(featureId);
+      const shown = owned ? (moves && entry.record.kind === "migration" && wanted) : wanted;
       const inherited = Boolean(item && item.inherited);
       const wasShown = entry.shown;
       const wasTipShown = entry.tipShown;
@@ -4787,6 +4793,11 @@
     buildTimeline();
     bindControls();
     initMap();
+    // 综合重建图层换模式、换地区、换年代之后，文献原图这一层要跟着对账一次。
+    document.addEventListener("atlas-reconstruction", () => {
+      applyHistoryVisibility();
+      scheduleDeclutter();
+    });
     if (map && window.HistoricalComparison) {
       comparison = window.HistoricalComparison({
         map, parent: layers.regions, shell, el, periods, recordIndex,
@@ -4796,8 +4807,11 @@
           scheduleDeclutter();
         }
       });
+      window.atlasComparison = comparison;
     }
     syncInsets();
+    // 默认先让综合重建图层把模式定下来，第一次画图就不必先闪一下文献原图。
+    if (window.atlasReconstruction && window.atlasReconstruction.render) window.atlasReconstruction.render();
     setPeriod(currentPeriod);
     applyLevel();
     scheduleDeclutterAfterFonts();
@@ -4849,6 +4863,8 @@
     get basemap() { return "amap"; },
     get level() { return shell.dataset.level || ""; },
     get copy() { return copy; },
+    // 综合重建图层的区域顶点多，沿用文献区域那一套投影缓存。
+    cacheRegionProjection,
     // era 是五个大时期名；没有对应大时期的年代（隋唐五代、元）返回空串。
     get era() { return (periodEra(periods[currentPeriod]) || {}).name || ""; },
     get period() { return (periods[currentPeriod] || {}).name || ""; },

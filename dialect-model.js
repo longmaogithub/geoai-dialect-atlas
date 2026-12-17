@@ -111,11 +111,12 @@
     if (point.note) box.append(el("p", "", point.note));
     const pair = sounds.pairs.find(row => row.place === point.place);
     if (pair) {
-      const button = el("button", "model-row", "对照两期字音 ↓");
+      const button = el("button", "model-row", "对照两个年代的字音 ↓");
       button.type = "button";
       button.onclick = () => {
         byId("modelCompareA").value = "qing";
         byId("modelCompareB").value = "modern";
+        comparePinned = true;
         renderCompare(pair.place);
         byId("soundPanel").scrollIntoView({ block: "center" });
         byId("soundPlace").focus({ preventScroll: true });
@@ -138,7 +139,9 @@
     if (!model || !ensureLayer()) return;
     const period = periodData();
     const points = period ? pointsIn(period) : [];
-    const hide = inSearchView() || !points.length;
+    // 综合重建接管主图时只画重建自己的城邑记载点，语料点这一层让位。
+    const owned = Boolean(recon() && recon().ownsMap());
+    const hide = inSearchView() || owned || !points.length;
     byId("modelLayer").hidden = hide;
     byId("modelTools").hidden = inSearchView();
     const active = !hide && byId("modelToggle").checked ? period.id : "";
@@ -201,17 +204,63 @@
     }
   }
 
+  const recon = () => window.atlasReconstruction || null;
+
+  // 年代称呼统一取综合重建的写法（元代、明代、清代）；重建数据没到时退回模型自带的。
+  const periodLabel = id => {
+    const api = recon();
+    return api && api.ready ? api.periodName(id) : periodName(id);
+  };
+
+  // 一句话结论：跟图例选中的地区、时间轴选中的年代走。
+  function renderConclusion() {
+    const node = byId("modelConclusion");
+    if (!node) return;
+    const api = recon();
+    const pid = currentPeriodId();
+    if (api && api.ready && api.data && pid && pid !== "modern") {
+      const info = api.describe(api.area, pid);
+      if (info) {
+        node.textContent = info.scope;
+        return;
+      }
+      const count = api.data.areas.filter(area => {
+        const row = area.periods[pid];
+        return row && row.shape !== null && row.shape !== undefined;
+      }).length;
+      node.textContent = `${api.periodName(pid)}有 ${count} 个地区画得出范围。在图例里选择地区，可以看它的记载和变化。`;
+      return;
+    }
+    const period = periodData();
+    if (!period) return;
+    const tables = soundTables(period.id);
+    node.textContent = "地图当前显示" + period.name +
+      (period.id === "modern" ? "" : " · 古籍语料点 " + period.points.length + " 处") +
+      (tables.length ? " · 字音表 " + tables.length + " 份" : "");
+  }
+
+  // 记载一行：原称、材料类型、有没有语言内容、出处。
+  function recordLine(record) {
+    const api = recon();
+    const roles = api && api.data ? api.data.roles : {};
+    const row = el("p", "model-line");
+    row.append(el("strong", "", record.name));
+    row.append(el("span", "", ` · ${roles[record.role] || record.role} · ` +
+      (record.language ? "有语言内容" : "没有语言内容")));
+    (record.sources || []).forEach(id => {
+      const node = api && api.sourceLink ? api.sourceLink(id) : null;
+      if (node) row.append(el("span", "", " · "), node);
+    });
+    return row;
+  }
+
   function renderPeriod() {
     const period = periodData();
-    const conclusion = byId("modelConclusion");
-    if (!period || !conclusion) return;
-    const tables = soundTables(period.id);
-    conclusion.textContent = "地图当前显示" + period.name + (period.id === "modern" ? "" : " · 古籍语料点 " + period.points.length + " 处") +
-      (tables.length ? " · 字音表 " + tables.length + " 份" : "");
-    byId("modelArchiveTitle").textContent = "查看" + period.name + "资料";
+    if (!period) return;
+    byId("modelArchiveTitle").textContent = "查看" + periodLabel(period.id) + "资料";
     const points = byId("modelPointsList");
     points.replaceChildren();
-    if (!pointsIn(period).length) points.append(el("p", "model-empty", "本期暂无可定位的语料。"));
+    if (!pointsIn(period).length) points.append(el("p", "model-empty", "这个年代暂无可定位的语料。"));
     for (const point of pointsIn(period)) {
       const button = el("button", "model-row");
       button.type = "button";
@@ -273,47 +322,89 @@
   }
 
   function renderTheme() {
-    if (!model) return;
+    const panel = byId("modelTheme");
     const body = byId("modelThemeBody");
+    if (!panel || !body) return;
     body.replaceChildren();
-    const theme = model.themes.find(item => item.themeId === byId("historyTrack")?.value);
-    byId("modelTheme").hidden = !theme;
-    if (!theme) return;
-    const color = byId("historyReadout")?.style.getPropertyValue("--topic-color");
-    const name = el("strong", "model-theme-name", theme.name);
+    const api = recon();
+    const areaId = api ? api.area : (byId("historyTrack")?.value || "");
+    const info = api && api.ready && areaId ? api.describe(areaId, currentPeriodId()) : null;
+    const theme = model ? model.themes.find(item => item.themeId === areaId) : null;
+    panel.hidden = !info && !theme;
+    if (panel.hidden) return;
+    const name = el("strong", "model-theme-name", info ? info.area.name : theme.name);
+    const color = info ? info.area.color : byId("historyReadout")?.style.getPropertyValue("--topic-color");
     if (color) name.style.setProperty("--topic-color", color);
     const grid = el("div", "model-two-col");
-    const cover = column("记录覆盖");
-    const verdict = column("语言判定");
-    for (const node of theme.placeNodes) {
-      const parts = [];
-      if (node.attestedPeriodIds.length) parts.push("有语料 · " + node.attestedPeriodIds.map(periodName).join("、"));
-      if (node.recordOnlyPeriodIds.length) parts.push("仅提及 · " + node.recordOnlyPeriodIds.map(periodName).join("、"));
-      line(cover, node.place, parts.join(" / ") || "待考");
-    }
-    if (theme.regions.length || theme.unplacedRows.length) {
-      const scope = el("details", "model-scope");
-      scope.append(el("summary", "", "查看原文地名"));
-      for (const region of theme.regions) {
-        line(scope, region.region, [region.upstreamScopes.join("、"), region.periodsMentioned.map(periodName).join("、")]
-          .filter(Boolean).join(" · "));
+    const cover = column("记载指向哪里");
+    const verdict = column("语言有没有变");
+    if (info) {
+      line(cover, "", info.scope);
+      if (info.drawn) line(cover, "依据", info.basis.length ? info.basis.join("、") + "。" : "全部按前后证据推测。");
+      if (info.records.length) {
+        const box = el("details", "model-scope");
+        box.append(el("summary", "", "记载与出处"));
+        info.records.forEach(record => box.append(recordLine(record)));
+        cover.append(box);
       }
-      for (const row of theme.unplacedRows) line(scope, row.place, row.level);
-      cover.append(scope);
+      if (info.unplaced.length) {
+        const box = el("details", "model-scope");
+        box.append(el("summary", "", `范围待考（${info.unplaced.length} 条）`));
+        info.unplaced.forEach(record => box.append(recordLine(record)));
+        cover.append(box);
+      }
+    } else if (theme) {
+      for (const node of theme.placeNodes) {
+        const parts = [];
+        if (node.attestedPeriodIds.length) parts.push("有语料 · " + node.attestedPeriodIds.map(periodLabel).join("、"));
+        if (node.recordOnlyPeriodIds.length) parts.push("只有记载 · " + node.recordOnlyPeriodIds.map(periodLabel).join("、"));
+        line(cover, node.place, parts.join(" / ") || "待考");
+      }
+      if (theme.regions.length || theme.unplacedRows.length) {
+        const scope = el("details", "model-scope");
+        scope.append(el("summary", "", "查看原文地名"));
+        for (const region of theme.regions) {
+          line(scope, region.region, [region.upstreamScopes.join("、"), region.periodsMentioned.map(periodLabel).join("、")]
+            .filter(Boolean).join(" · "));
+        }
+        for (const row of theme.unplacedRows) line(scope, row.place, row.level);
+        cover.append(scope);
+      }
     }
-    if (!theme.crossPeriodSharedKeyPairs) {
-      line(verdict, "", "古籍里还找不到同一地点、两期都记下的同一种说法或读音。");
-    }
-    if (theme.themeId === "bashu") {
-      line(verdict, "东汉到魏晋", "益州的辖境比记载蜀语的地点广。蜀语的范围有没有缩小，暂时无法判断。");
-    }
-    if (theme.themeId === "wu") {
-      line(verdict, "隋唐五代到北宋", "“吴楚”是泛称，两浙路是行政区。吴地口音有没有向外扩展，暂时无法判断。");
-      const paired = (sounds?.pairs || []).filter(p => ["宜兴", "上海"].includes(p.place));
-      if (paired.length) line(verdict, "清代到近现代", paired.map(p => p.place).join("、") + "有字音表可逐字对照。");
+    if (!theme) {
+      line(verdict, "", "对照资料还没有载入，暂时看不出语言有没有变。");
+    } else {
+      if (!theme.crossPeriodSharedKeyPairs) {
+        line(verdict, "", "古籍里还找不到同一地点、两个年代都记下的同一种说法或读音。");
+      }
+      if (theme.themeId === "bashu") {
+        line(verdict, "东汉到魏晋", "益州的辖境比记载蜀语的地点广。蜀语的范围有没有缩小，暂时无法判断。");
+      }
+      if (theme.themeId === "wu") {
+        line(verdict, "隋唐五代到北宋", "“吴楚”是泛称，两浙路是行政区。吴地口音有没有向外扩展，暂时无法判断。");
+        const paired = (sounds?.pairs || []).filter(p => ["宜兴", "上海"].includes(p.place));
+        if (paired.length) line(verdict, "清代到近现代", paired.map(p => p.place).join("、") + "有字音表可逐字对照。");
+      }
     }
     grid.append(cover, verdict);
     body.append(name, grid);
+  }
+
+  // 「年代」跟地图时间轴是同一个年代；「比较年代」默认取相邻的下一个，最后一个往前取。
+  // 用户自己挑过「比较年代」之后就不再自动换，除非它和「年代」撞上了。
+  let comparePinned = false;
+
+  function syncComparePickers() {
+    const a = byId("modelCompareA");
+    const b = byId("modelCompareB");
+    if (!a || !b || !a.options.length) return;
+    const ids = [...a.options].map(option => option.value);
+    const current = currentPeriodId();
+    if (ids.includes(current)) a.value = current;
+    const index = ids.indexOf(a.value);
+    if (index < 0) return;
+    const next = ids[index + 1] || ids[index - 1] || a.value;
+    if (!comparePinned || !b.value || b.value === a.value) b.value = next;
   }
 
   function fillCompare() {
@@ -323,8 +414,8 @@
       a.add(new Option(period.name, period.id));
       b.add(new Option(period.name, period.id));
     }
-    a.value = "qing";
-    b.value = "modern";
+    b.value = "";
+    syncComparePickers();
   }
 
   function renderCompare(preferred) {
@@ -334,17 +425,29 @@
     const target = byId("modelCompareB").value;
     grid.replaceChildren();
     byId("soundPanel").hidden = true;
-    if (source === target) {
+    if (!source || !target || source === target) {
       grid.append(el("p", "model-compare-note", "请选择两个不同的年代。"));
       return;
     }
     const [a, b] = model.periods.filter(p => p.id === source || p.id === target);
-    const records = column("记录变化");
-    const speech = column("语言变化");
-    const pending = column("仍待确认");
+    const records = column("记载");
+    const speech = column("语言");
+    const pending = column("待确认");
     const inPeriod = (p, id) => p.attested.includes(id) || p.recordOnly.includes(id);
     const places = model.places.filter(p => inPeriod(p, a.id) || inPeriod(p, b.id));
     const both = places.filter(p => inPeriod(p, a.id) && inPeriod(p, b.id));
+
+    // 综合重建先写这个地区两期的记载差在哪里；没选地区就说明去哪里选。
+    const reconApi = recon();
+    const areaId = reconApi ? reconApi.area : "";
+    if (reconApi && reconApi.ready && areaId) {
+      const name = reconApi.areaName(areaId);
+      line(records, name, reconApi.changeText(areaId, a.id, b.id) ||
+        `${reconApi.periodName(a.id)}与${reconApi.periodName(b.id)}的记载里都没有${name}。`);
+    } else if (reconApi && reconApi.ready) {
+      line(records, "", "在图例里选择地区，这里会写它两个年代记载的差别。");
+    }
+
     const describe = (title, subset) => {
       const text = subset.slice(0, 4).map(p => p.place).join("、");
       line(records, title, text + (subset.length > 4 ? "等 " + subset.length + " 处" : text ? "" : "无"));
@@ -353,11 +456,11 @@
       group.fromPeriodId === a.id && group.toPeriodId === b.id && group.independentKeys
     ).map(group => ({ place: p.place, ...group })));
     if (b.id === "modern") {
-      describe(a.name + "文献提及", places);
+      describe(periodLabel(a.id) + "有记载", places);
     } else {
-      describe("仅" + a.name + "提及", places.filter(p => !inPeriod(p, b.id)));
-      describe("仅" + b.name + "提及", places.filter(p => !inPeriod(p, a.id)));
-      describe("两期都提及", both);
+      describe("只有" + periodLabel(a.id) + "有记载", places.filter(p => !inPeriod(p, b.id)));
+      describe("只有" + periodLabel(b.id) + "有记载", places.filter(p => !inPeriod(p, a.id)));
+      describe("两个年代都有记载", both);
     }
     const pairs = (sounds?.pairs || []).filter(p =>
       sounds.tables[p.left].period === a.id && sounds.tables[p.right].period === b.id);
@@ -365,7 +468,7 @@
     const only = tables.filter(t => !pairs.some(p => p.place === t.place));
     for (const period of [a, b]) {
       const count = soundTables(period.id).length;
-      if (count) line(records, period.name + "字音表", count + " 份");
+      if (count) line(records, periodLabel(period.id) + "有字音表", count + " 份");
     }
     for (const group of matched) {
       line(speech, group.place, group.independentKeys + " 项可比，" + group.same + " 项相同。");
@@ -385,11 +488,11 @@
       byId("soundPanel").hidden = false;
       fillSounds();
     } else if (!matched.length && (sounds || b.id !== "modern")) {
-      line(speech, "", "缺少同一地点、同一读音或说法的两期记录。");
-      line(pending, "", "两期记载范围不同，方言区是否变化仍待确认。");
+      line(speech, "", "缺少同一地点、同一读音或说法的两个年代记录。");
+      line(pending, "", "两个年代记载范围不同，方言区是否变化仍待确认。");
     }
-    if (only.length) line(pending, "缺另一期字音表", only.map(t => t.place).join("、"));
-    if (both.length > matched.length) line(pending, "古籍", "有些同地记载的内容无法逐项对照。");
+    if (only.length) line(pending, "只有一个年代有字音表", only.map(t => t.place).join("、"));
+    if (both.length > matched.length) line(pending, "同地记载", "有些同地记载的内容无法逐项对照。");
     if (!sounds && [a.id, b.id].some(id => id === "qing" || id === "modern")) {
       line(pending, "", "字音表未加载，本次仅列古籍。");
       if (speech.childElementCount === 1) line(speech, "", "暂无可用的对照资料。");
@@ -498,6 +601,7 @@
   function renderAll() {
     syncLayer();
     renderPeriod();
+    renderConclusion();
     renderTheme();
     renderCompare();
     renderFeature();
@@ -506,10 +610,19 @@
   function start() {
     const section = byId("modelResults");
     if (!section) return;
-    document.addEventListener("atlas-period", () => {
+    // 图例选地区、地图选年代、切换地图内容，都走同一套刷新。
+    const refresh = () => {
       syncLayer();
       renderPeriod();
+      renderConclusion();
+      renderTheme();
+      renderCompare();
+    };
+    document.addEventListener("atlas-period", () => {
+      syncComparePickers();
+      refresh();
     });
+    document.addEventListener("atlas-reconstruction", refresh);
     const shell = byId("mapShell");
     if (shell && window.MutationObserver) {
       new window.MutationObserver(() => syncLayer()).observe(shell, { attributes: true, attributeFilter: ["class"] });
@@ -518,7 +631,13 @@
     if (track) track.addEventListener("change", renderTheme);
     for (const id of ["modelCompareA", "modelCompareB"]) {
       const node = byId(id);
-      if (node) node.addEventListener("change", () => renderCompare());
+      if (node) node.addEventListener("change", () => {
+        // 在这里换「年代」，地图时间轴跟着换到同一个年代。
+        const atlas = api();
+        if (id === "modelCompareA" && atlas && atlas.setPeriod) atlas.setPeriod(node.value);
+        if (id === "modelCompareB") comparePinned = true;
+        renderCompare();
+      });
     }
     byId("modelToggle").addEventListener("change", syncLayer);
     byId("goCompare").addEventListener("click", () => {
@@ -569,11 +688,19 @@
         };
       })
       .catch(error => {
+        console.warn("[atlas] 对照资料不可用", error);
         section.hidden = false;
         byId("modelTools").hidden = true;
-        section.replaceChildren(el("p", "model-empty", "对照资料加载失败，仍可查看原图。"));
-        console.warn("[atlas] 对照资料不可用", error);
+        // 严格模型的数据没到，就把它自己的几块收起来；综合重建照常显示。
+        for (const id of ["modelCompare", "modelArchive", "modelFeature"]) {
+          const node = byId(id);
+          if (node) node.hidden = true;
+        }
+        const note = el("p", "model-empty", "对照资料加载失败，仍可查看原图。");
+        note.id = "modelFailure";
+        byId("modelConclusion").after(note);
         window.atlasModel = { ready: false, error: String(error), data: null };
+        renderAll();
       });
   }
 

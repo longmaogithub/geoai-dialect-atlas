@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import expected
 from playwright.sync_api import sync_playwright
 from verify_map import (
-    ERAS, REPO, Report, load_marks, open_page, start_server, wait_corpus, wait_points,
+    ERAS, REPO, Report, keep_source_mode, load_marks, open_page, start_server, wait_corpus, wait_points,
 )
 
 SELECT_ALL = "#legendSelectAll"
@@ -615,6 +615,9 @@ def open_ready(context, base, state, marks):
     page.set_default_timeout(9000)
     wait_points(page)
     wait_corpus(page)
+    # 默认地图显示综合重建，历史年代下要素树与全选、反选整块让位；
+    # 这一套核的是文献原图的图例，先切过去（不换年代）。
+    keep_source_mode(page)
     return page, log
 
 

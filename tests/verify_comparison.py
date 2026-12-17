@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
-from verify_map import start_server, open_page, load_marks, wait_points, wait_corpus
+from verify_map import start_server, open_page, load_marks, use_source_mode, wait_points, wait_corpus
 
 REPO = Path(__file__).resolve().parents[1]
 MODEL = json.loads((REPO / "data" / "historical-comparison.json").read_text(encoding="utf-8"))
@@ -22,6 +22,8 @@ def exercise(browser, base, width, broken=False):
     page.set_default_timeout(8000)
     wait_points(page)
     wait_corpus(page)
+    # 默认地图显示综合重建；这一套核的是文献原图，先切过去。
+    use_source_mode(page)
 
     def period(name):
         page.locator(f'#timeline [data-period="{name}"]').click()
@@ -90,7 +92,8 @@ def exercise(browser, base, width, broken=False):
         assert all(row["scope"] == "" for row in rows)
         clean_legend()
     else:
-        assert "当前显示原图" in panel.inner_text()
+        # 模式说明只在地图内容那一栏，不在历史地图面板里重复一遍。
+        assert "当前显示文献原图" in page.locator("#modeHint").inner_text()
         rows = single_layer()
         colors(rows)
         clean_legend()

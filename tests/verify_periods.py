@@ -17,7 +17,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from verify_map import load_marks, open_page, start_server, wait_corpus, wait_points
+from verify_map import (keep_source_mode, load_marks, open_page, start_server,
+                        use_source_mode, wait_corpus, wait_points)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import expected  # noqa: E402
@@ -165,6 +166,8 @@ def open_with_hash(context, base, state, marks, params):
     page, log = open_page(context, base, state, marks)
     page.goto("about:blank")
     page.goto(base + "#" + params, wait_until="domcontentloaded")
+    # 默认地图显示综合重建；这一套核的是文献原图，深链接指定的年代照旧。
+    keep_source_mode(page)
     return page, log
 
 
@@ -389,6 +392,8 @@ def exercise(browser, base, width):
     page.set_default_timeout(5500)
     wait_points(page)
     wait_corpus(page)
+    # 默认地图显示综合重建；这一套核的是文献原图，先切过去。
+    use_source_mode(page)
     frame(page)
 
     # 1. 时间轴结构：11 个按钮、无滑块。

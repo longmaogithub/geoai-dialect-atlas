@@ -8,7 +8,7 @@ from shapely.geometry import Point, Polygon
 import expected
 from verify_map import (
     PAYLOAD, REPO, SURVEY_POINTS, load_marks, map_state, open_page, point_accounting, start_server,
-    wait_corpus, wait_points,
+    use_source_mode, wait_corpus, wait_points,
 )
 
 
@@ -142,6 +142,8 @@ def exercise(browser, base, width):
     page.set_default_timeout(5000)
     wait_points(page)
     wait_corpus(page)
+    # 默认地图显示综合重建；这一套核的是文献原图，先切过去。
+    use_source_mode(page)
     data = page.evaluate("ATLAS_DATA")
     CASES = pick_cases(data)
     INDEX = expected.Index(PAYLOAD)

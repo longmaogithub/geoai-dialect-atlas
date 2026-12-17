@@ -261,6 +261,24 @@ def map_box(page):
     return page.locator("#atlasMap").bounding_box()
 
 
+def use_source_mode(page):
+    """默认地图显示综合重建；核对文献原图的脚本先切到「文献原图」。
+
+    模式按钮只在历史年代出现，所以先落到西汉再切。
+    """
+    page.evaluate(
+        "() => { window.atlasMap.setPeriod('xihan'); window.atlasReconstruction.setMode('source'); }"
+    )
+    page.wait_for_timeout(320)
+
+
+def keep_source_mode(page):
+    """只切到「文献原图」，不换年代：深链接用例要保留地址里指定的年代。"""
+    page.wait_for_function("() => window.atlasReconstruction")
+    page.evaluate("() => { window.atlasReconstruction.setMode('source'); }")
+    page.wait_for_timeout(320)
+
+
 def point_selector(place_id):
     """调查点按 ID 定位：补充语料里有同名地点，按名称会点到别的点。
 
@@ -580,7 +598,8 @@ def test_desktop(context, base, state, marks, report):
     # 广域记录不再使用中心点。按城址点击长安。
     changan = next(record["id"] for record in ATLAS_ERAS[0]["records"]
                    if record.get("kind") == "site" and record.get("name") == "长安" and record.get("coordinates"))
-    page.evaluate("() => { atlasMap.setPeriod('xihan'); }")
+    # 默认地图显示综合重建；这一段核的是文献原图，先切过去。
+    use_source_mode(page)
     page.evaluate("() => { window.atlasMap.map.setView([34.32, 108.89], 7, { animate: false }); }")
     wait_idle(page)
     click_point(page, history_selector(changan))
@@ -969,7 +988,8 @@ def test_modern_links(context, base, state, marks, report):
         wait_idle(page)
         items = expected.history_items()
         # 主图只有原图一种读法：区域自己在地图上只留追踪名，原条名称进图例和点击详情。
-        page.evaluate("atlasMap.setPeriod('xihan')")
+        # 默认地图显示综合重建；这一套核的是文献原图，先切过去。
+        use_source_mode(page)
         drawn = {rid: record for rid, record in items.items() if record.get("coordinates")}
         periods = expected.historical_periods()
 
