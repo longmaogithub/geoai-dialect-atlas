@@ -12,13 +12,16 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from verify_map import load_marks, open_page, start_server, wait_corpus, wait_idle, wait_points
+from verify_map import load_marks, open_page, start_server, use_source_mode, wait_corpus, wait_idle, wait_points
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 REPO = Path(__file__).resolve().parents[1]
 SOUND = json.loads((REPO / "data" / "sound-comparison.json").read_text(encoding="utf-8"))
 MODEL = json.loads((REPO / "data" / "dialect-model-ui.json").read_text(encoding="utf-8"))
+RECON = json.loads((REPO / "data" / "dialect-reconstruction.json").read_text(encoding="utf-8"))
+RECON_NAME = {period["id"]: period.get("display") or period["name"] for period in RECON["periods"]}
+RECON_AREA = {area["id"]: area for area in RECON["areas"]}
 PERIODS = {period["id"]: period for period in MODEL["periods"]}
 ORDER = [period["id"] for period in MODEL["periods"]]
 VERDICT_WORDS = ("延续", "分化", "趋同", "融合", "替代")
@@ -73,6 +76,8 @@ def exercise(browser, base, width):
     page.set_default_timeout(20000)
     try:
         ready(page)
+        # 默认地图显示综合重建，语料点这一层让位；这一套核的是语料点，先切到文献原图。
+        use_source_mode(page)
 
         # 1. 区块在地图下方、查词区那一侧，不在图例里。
         place = page.evaluate("""() => {
@@ -107,11 +112,12 @@ def exercise(browser, base, width):
             assert all(row["label"].startswith("语料点 · ") for row in dots), dots
             assert page.evaluate(MAP_CLEAN) == {"modelPaths": 0, "modelTips": 0, "modelLabels": 0}, period_id
 
-        # 3. 一句话结论照抄模型数字。
+        # 3. 一句话结论写这个年代有多少地区画得出范围，数字取自综合重建数据。
         set_period(page, "qing")
         conclusion = page.locator("#modelConclusion").inner_text()
-        assert f"古籍语料点 {len(PERIODS['qing']['points'])} 处" in conclusion
-        assert "字音表 8 份" in conclusion
+        drawn = sum(1 for area in RECON["areas"]
+                    if (area["periods"].get("qing") or {}).get("shape") is not None)
+        assert f"{RECON_NAME['qing']}有 {drawn} 个地区画得出范围" in conclusion, conclusion
         page.locator("#modelArchive summary").click()
 
         # 4. 点击详情：地点、年代、特征键、材料数与来源、原文摘录。
@@ -167,18 +173,17 @@ def exercise(browser, base, width):
             if row["originalScope"] != row["region"]:
                 assert row["originalScope"] in commentaries, row
 
-        # 7. 主题面板：记录覆盖与语言判定分成两栏。
+        # 7. 地区面板：记载指向哪里与语言有没有变分成两栏，记载一栏写重建的范围、依据和出处。
         page.select_option("#historyTrack", "bashu")
         page.wait_for_timeout(420)
         columns = page.evaluate("""() => [...document.querySelectorAll('#modelThemeBody .model-col')].map(node => ({
             name: node.dataset.modelColumn, text: node.innerText
         }))""")
-        assert [column["name"] for column in columns] == ["记录覆盖", "语言判定"], columns
+        assert [column["name"] for column in columns] == ["记载指向哪里", "语言有没有变"], columns
         cover, verdict = columns[0]["text"], columns[1]["text"]
-        theme = next(item for item in MODEL["themes"] if item["themeId"] == "bashu")
-        assert "有语料" in cover, cover[:200]
-        for node in theme["placeNodes"]:
-            assert node["place"] in cover, node["place"]
+        row = RECON_AREA["bashu"]["periods"]["qing"]
+        assert f"{row['units']} 个县" in cover, cover[:200]
+        assert "依据" in cover and "记载与出处" in cover, cover[:200]
         assert "暂时无法判断" in verdict, verdict[:200]
         assert "益州" in verdict and "蜀语" in verdict
 
@@ -199,11 +204,11 @@ def exercise(browser, base, width):
         for key in ("track", "view", "themeName", "themeColor"):
             assert after[key] == before[key], (key, after[key], before[key])
 
-        # 9. 只列所选两期提及的地点，清代与近现代可查逐字原行。
+        # 9. 只列所选两期有记载的地点，清代与近现代可查逐字原行。
         page.select_option("#modelCompareA", "donghan")
         page.select_option("#modelCompareB", "weijin")
         grid = page.evaluate(COLUMNS)
-        assert [column["name"] for column in grid] == ["记录变化", "语言变化", "仍待确认"], grid
+        assert [column["name"] for column in grid] == ["记载", "语言", "待确认"], grid
         assert "东汉" in grid[0]["body"] and "魏晋" in grid[0]["body"] and "94" not in grid[2]["body"]
         assert "缺少" in grid[1]["body"] and page.locator("#soundPanel").is_hidden()
         for word in VERDICT_WORDS:
@@ -257,6 +262,8 @@ def missing_data(browser, base, filename):
         context.route("**/data/" + filename, lambda route: route.fulfill(status=503, body=""))
         page, log = open_page(context, base, {"mode": "ok", "requests": []}, load_marks())
         page.wait_for_function("() => window.atlasModel && (atlasModel.ready || atlasModel.error)")
+        # 默认地图显示综合重建，语料点这一层让位；这一套核的是语料点，先切到文献原图。
+        use_source_mode(page)
         set_period(page, "qing")
         if filename == "sound-comparison.json":
             assert page.evaluate("atlasModel.ready && !atlasModel.sounds")
@@ -271,6 +278,25 @@ def missing_data(browser, base, filename):
     finally:
         context.close()
     print(f"PASS 缺少 {filename} 时保留文献图层")
+
+
+def missing_reconstruction(browser, base):
+    """综合重建数据加载失败：明说正在显示文献原图，地图画的是文献面，不能悄悄回退。"""
+    context = browser.new_context(viewport={"width": 390, "height": 900})
+    try:
+        context.route("**/data/dialect-reconstruction.json", lambda route: route.fulfill(status=503, body=""))
+        page, log = open_page(context, base, {"mode": "ok", "requests": []}, load_marks())
+        page.wait_for_function("() => window.atlasReconstruction && window.atlasReconstruction.error", timeout=20000)
+        set_period(page, "qing")
+        assert page.evaluate("() => window.atlasReconstruction.mode") == "source"
+        assert "加载失败" in page.locator("#modeHint").inner_text()
+        assert page.locator("#modeModel").is_disabled()
+        assert page.locator("#atlasMap .reconstruction-area").count() == 0
+        assert page.locator("#atlasMap .history-area:visible").count() > 0
+        assert not log["pageerrors"], log
+    finally:
+        context.close()
+    print("PASS 综合重建数据缺失时明说改显示文献原图")
 
 
 def measure(browser, base, stub):
@@ -309,6 +335,7 @@ if __name__ == "__main__":
             exercise(browser, base, 390)
             missing_data(browser, base, "sound-comparison.json")
             missing_data(browser, base, "dialect-model-ui.json")
+            missing_reconstruction(browser, base)
             baseline = measure(browser, base, stub=True)
             current = measure(browser, base, stub=False)
             browser.close()

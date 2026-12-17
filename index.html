@@ -41,8 +41,29 @@
                 <i class="layer-panel-caret" aria-hidden="true"></i>
               </button>
               <div class="layer-panel-body" id="layerPanelBody">
+                <section id="mapModePanel" hidden aria-label="地图内容">
+                  <div class="mode-switch" role="radiogroup" aria-label="地图内容">
+                    <button type="button" id="modeModel" role="radio" aria-checked="true">综合重建</button>
+                    <button type="button" id="modeSource" role="radio" aria-checked="false">文献原图</button>
+                  </div>
+                  <p class="compare-hint" id="modeHint" role="status">当前显示综合重建：按历代文献统一重建的方言区绘制。</p>
+                </section>
+                <section id="reconPanel" hidden aria-label="历史方言区">
+                  <div class="history-picker">
+                    <select id="reconArea" aria-label="选择地区"></select>
+                    <button id="reconLocate" type="button">定位</button>
+                  </div>
+                  <label class="recon-check">
+                    <input type="checkbox" class="layer-check" id="reconPoints" checked>
+                    城邑记载点
+                  </label>
+                  <label class="recon-check">
+                    <input type="checkbox" class="layer-check" id="reconMoves">
+                    迁徙路线
+                  </label>
+                  <div id="reconReadout" aria-live="polite"></div>
+                </section>
                 <section id="historyCompare" hidden aria-label="历史地图">
-                  <p class="compare-hint">当前显示原图：按文献记载的方言区绘制</p>
                   <div class="history-picker">
                     <select id="historyTrack" aria-label="选择地区"></select>
                     <button id="locateTrack" type="button">定位</button>
@@ -59,7 +80,7 @@
                       <i class="model-dot" aria-hidden="true"></i>语料点
                     </label>
                   </div>
-                  <button id="goCompare" type="button">两期比较 ↓</button>
+                  <button id="goCompare" type="button">年代比较 ↓</button>
                 </div>
                 <div class="dialect-legend" id="legend"></div>
                 <div class="layer-tree" id="legendTree" hidden></div>
@@ -94,12 +115,15 @@
           <h2 id="modelHeading">方言变迁</h2>
           <p id="modelConclusion" aria-live="polite"></p>
         </div>
-        <section class="model-compare" id="modelCompare" aria-label="两期比较">
+        <section class="model-theme" id="modelTheme" aria-label="地区" hidden>
+          <div id="modelThemeBody"></div>
+        </section>
+        <section class="model-compare" id="modelCompare" aria-label="年代比较">
           <div class="model-compare-pickers">
-            <label for="modelCompareA">比较</label>
-            <select id="modelCompareA" aria-label="第一期"></select>
-            <label for="modelCompareB">与</label>
-            <select id="modelCompareB" aria-label="第二期"></select>
+            <label for="modelCompareA">年代</label>
+            <select id="modelCompareA" aria-label="年代"></select>
+            <label for="modelCompareB">比较年代</label>
+            <select id="modelCompareB" aria-label="比较年代"></select>
           </div>
           <div class="model-compare-grid" id="modelCompareGrid" aria-live="polite"></div>
           <section id="soundPanel" aria-label="同地字音对照" hidden>
@@ -110,9 +134,6 @@
             </div>
             <div id="soundDetails"></div>
           </section>
-        </section>
-        <section class="model-theme" id="modelTheme" aria-label="地区追踪" hidden>
-          <div id="modelThemeBody"></div>
         </section>
         <details class="model-feature" id="modelArchive">
           <summary id="modelArchiveTitle">本期资料</summary>
@@ -254,6 +275,7 @@
     <script src="data/historical-labels.js"></script>
     <script src="lexicon-search.js?v=public1"></script>
     <script src="amap-base.js?v=public1"></script>
+    <script src="dialect-reconstruction.js?v=recon1"></script>
     <script src="historical-comparison.js?v=compare3"></script>
     <script src="map.js?v=perf2"></script>
     <script src="app.js?v=public1"></script>

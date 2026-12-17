@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 import expected
 from verify_map import (
-    REPO, expand_legend_item, load_marks, open_page, start_server, wait_corpus, wait_points,
+    REPO, expand_legend_item, load_marks, open_page, start_server, use_source_mode, wait_corpus, wait_points,
 )
 
 
@@ -93,6 +93,8 @@ def exercise(browser, base, width):
     page.set_default_timeout(8000)
     wait_points(page)
     wait_corpus(page)
+    # 默认地图显示综合重建；这一套核的是文献原图，先切过去。
+    use_source_mode(page)
 
     # A/B 档：「今多属」后面紧跟「模型概率」，三个带 % 的数值加未覆盖清单。
     record = PROBS["records"][SHOWN]

@@ -1343,3 +1343,33 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .model-excerpt p { margin: 0 0 6px; overflow-wrap: anywhere; }
 .model-popup .popup-note strong { display: block; margin-bottom: 4px; color: var(--ink); }
 .model-popup .popup-note p { margin: 0 0 4px; }
+
+/* ---------- 地图内容切换：综合重建 / 文献原图 ---------- */
+.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 0 4px; }
+.mode-switch button {
+  font: inherit; font-size: 13px; padding: 7px 4px; border: 1px solid var(--line); border-radius: 7px;
+  background: #fff; color: var(--ink); cursor: pointer;
+}
+.mode-switch button[aria-checked="true"] { background: #286763; border-color: #286763; color: #fff; }
+.mode-switch button:disabled { opacity: 0.45; cursor: not-allowed; }
+.mode-switch button:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+#mapModePanel { margin: 0 0 8px; }
+#reconPanel { margin: 0 0 10px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+/* 重建面板的勾选不是图例条目，单独一类，免得混进图例清点。 */
+.recon-check { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: center; gap: 5px; cursor: pointer; }
+/* 两个模式互斥：综合重建时，文献原图的面板与要素树整块让位。 */
+.mode-model #historyCompare, .mode-model #legendTree, .mode-model #legendPoints { display: none; }
+/* 要素树让位之后，全选、反选和「地点待考」说的都是文献原图，一并收起。 */
+.mode-model #layerTools, .mode-model .layer-panel-hint, .mode-model #unlocatedNote { display: none; }
+.mode-source #reconPanel { display: none; }
+.recon-head { margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--ink); }
+.region-shape.reconstruction-area { cursor: pointer; }
+.recon-popup { width: min(280px, 70vw); max-height: min(340px, 46vh); overflow: auto; font-size: 14px; line-height: 1.65; }
+.recon-popup .popup-kind { margin: 0 0 4px; color: var(--green); font-size: 11px; letter-spacing: 0.08em; }
+.recon-popup h4 { margin: 0 0 8px; font-family: SimSun, serif; font-size: 20px; }
+.recon-popup p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.recon-subhead { margin: 8px 0 2px; font-size: 12px; color: var(--muted); }
+.recon-record { font-size: 13px; }
+.recon-record strong { font-weight: 700; }
+.recon-sources a { color: #205e5a; text-decoration: underline; }
+.recon-note { color: var(--muted); font-size: 13px; }

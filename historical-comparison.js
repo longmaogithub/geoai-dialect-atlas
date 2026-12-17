@@ -24,6 +24,15 @@
     const byConcept = new Map();
     const record = id => recordIndex.get(id)?.record;
     let model, last = "", failed = false, active = false, drawn = [];
+    // 综合重建接管主图时关掉追踪名与读数；查词区照旧更新。
+    let enabled = true;
+
+    function setEnabled(value) {
+      const next = Boolean(value);
+      if (next === enabled) return;
+      enabled = next;
+      last = "";
+    }
 
     // 多部件坐标压平成一串 [纬度, 经度]，供 latLngBounds 使用。
     function flatten(coordinates) {
@@ -191,10 +200,10 @@
       const historical = !!period && period.id !== "modern" && !searching;
       wordPanel.hidden = !model || searching;
       panel.hidden = !historical || (!model && !failed);
-      active = Boolean(historical && model);
+      active = Boolean(historical && model && enabled);
       if (!model) return false;
       const visible = historical ? period.own.filter(id => features.get("history:" + id)?.visible) : [];
-      const key = JSON.stringify([historical && period.id, track.value, concept.value, visible]);
+      const key = JSON.stringify([historical && period.id, track.value, concept.value, visible, enabled]);
       if (key === last) return active;
       last = key;
       syncLegend();
@@ -203,7 +212,7 @@
       readout.replaceChildren();
       listWords(period);
       drawn = visible;
-      if (!historical) return false;
+      if (!historical || !enabled) return active;
       locate.hidden = !track.value;
       drawTracks(period, visible);
       return active;
@@ -228,6 +237,6 @@
       if (!row || !active) return null;
       return {name: model.tracks[row.track].name, text: caption(r.id)};
     }
-    return {render, labels, style, summary, syncLegend, invalidate() { last = ""; }, get active() { return active; }};
+    return {render, labels, style, summary, syncLegend, setEnabled, invalidate() { last = ""; }, get active() { return active; }};
   };
 })();
