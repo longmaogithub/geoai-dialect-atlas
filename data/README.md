@@ -2,8 +2,9 @@
 
 | 文件 | 生成方式 | 内容 |
 | --- | --- | --- |
-| `atlas-data.js` | 手工维护 + `python analysis/merge_historical_ext.py` | 地图叠加层，包括区域、接触带、迁徙线和证据点。历史四期共 429 条要素、269 个来源 |
+| `atlas-data.js` | 手工维护 + `python analysis/merge_historical_ext.py` | 地图叠加层，包括区域、接触带、迁徙线和证据点。历史四期共 433 条要素、269 个来源 |
 | `historical-tracks.json` | 按原条与来源人工编目 | 30 个主题的固定色、原条编号、材料用途、短标题与补充词例 |
+| `area-language-names.json` | 人工裁决 + `python analysis/check_area_language_names.py` 逐字追溯检查 | 综合重建 30 个地区的显示名：逐字取自该地区某条记录的方言名，带取名记录、名字来源与命名依据；3 个没有可核语言名的地区沿用地域名并写明原因。见[命名依据](../docs/historical-dialect-names.md)第六节 |
 | `historical-labels.js` | 按原条 ID 人工编目 | 地图和图例中的地名简写，完整标题保留在详情中 |
 | `historical-comparison.json` | `python analysis/build_historical_comparison.py` | 共同范围、当期交集、时期和词例索引。见[历代对比](../docs/adr/0012-historical-comparison.md) |
 | `historical-periods.js` | `python analysis/build_historical_periods.py` | 离散时间轴的 11 期分期表：每期 `own`（本期新增）与 `visible`（截至本期期末仍显示，累积）、所属大时期 `eraId`/`eraName`、`gap`（空档期）、`summary`；`records` 给出每条记录的出现年、退场年与所属期。说明见 [docs/historical-periods.md](../docs/historical-periods.md) |
@@ -23,7 +24,7 @@
 | `upstream/mcpdict/` | 从上游取回 | MCPDict 漢字音典提交 d8e44cd3 的固定副本：`_詳情.json` 与 120 份字表 TSV（MIT），扩充语料里 MCPDict 字表部分的唯一来源，说明见 `upstream/mcpdict/SOURCE.md` |
 | `survey-supplement.json` | `python analysis/build_surveys.py` | 两表 25 个调查地、两种来源、刘等 203 个概念和 4,302 条词例 |
 | `survey-coverage.json` | 同上 | 按 16 个方言大区、24 个方言区和各调查地分列扩充前后覆盖，见[可读清单](../docs/survey-coverage.md)；另有 `corpus` 一节按 `atlasGroup` 统计补充语料的 16 大区分布 |
-| `historical-lexicon.json` | 按原文逐段核对 + `python analysis/merge_historical_ext.py` | 四期文献的底本、对读本、历史地名表（280 条）和 380 条词例（48 种来源、136 段引文），见[逐期核对清单](../docs/adr/0008-historical-lexicon.md) |
+| `historical-lexicon.json` | 按原文逐段核对 + `python analysis/merge_historical_ext.py` | 四期文献的底本、对读本、历史地名表（287 条）和 440 条词例（63 种来源、189 段引文），见[逐期核对清单](../docs/adr/0008-historical-lexicon.md) |
 | `lexicon-records.json` | `python analysis/build_lexicon.py` | 词语时空检索数据 |
 | `lexicon-import-report.json` | `python analysis/build_lexicon.py` | 导入数量、合并、无法索引和清理记录 |
 | `dialect-atlas.js` | `python analysis/build_dialect_regions.py` | 近现代分区：16 个方言大区、260 个层级节点、2,982 个单位、10 个示意范围、统计与来源，网页直接加载 |

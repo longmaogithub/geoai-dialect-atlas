@@ -10,6 +10,9 @@
 两条硬规则：
 1. 只在有证据的时期之间推测。某单元最早和最晚的证据之外一律留白，单侧材料不外推。
 2. 泛称不定义范围，政区代理只作弱证据。城邑记载点不归入地区，只作核对。
+
+显示名（语言名）取自 data/area-language-names.json，只作显示，不进任何估计；
+名字是否逐字取自该地区某条记录的 dialectName，由 analysis/check_area_language_names.py 单独核对。
 """
 from __future__ import annotations
 
@@ -30,6 +33,7 @@ from build_historical_continuity import load_js, load_json
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 TARGET = DATA / "dialect-reconstruction.json"
+NAMES = DATA / "area-language-names.json"
 
 # 材料类型：语言性材料可以支持范围，政区代理只说明记载覆盖，泛称不定义范围。
 LANGUAGE_ROLES = {"area", "local", "people", "reading"}
@@ -202,6 +206,43 @@ def has_language_evidence(record: dict, observations: dict[str, dict]) -> bool:
     return False
 
 
+def display_names(tracks: list[dict], catalog: dict[str, tuple[str, str]]) -> dict[str, dict]:
+    """每个地区的显示名：有可核语言名就用语言名，否则保留地域名。
+
+    只作显示，不参与任何估计。取名记录必须在这个地区的编目里；显示名跨地区不得重复。
+    名字与记录 dialectName 是否逐字一致，由 check_area_language_names.py 核对。
+    """
+    rows = load_json(NAMES)["areas"]
+    out: dict[str, dict] = {}
+    used: dict[str, str] = {}
+    for track in tracks:
+        area = track["id"]
+        row = rows.get(area)
+        if row is None:
+            raise ValueError(f"{area} 没有显示名裁决，见 data/area-language-names.json")
+        lang_name = row.get("langName")
+        if lang_name:
+            rid = row.get("sourceRecordId")
+            if catalog.get(rid, (None,))[0] != area:
+                raise ValueError(f"{area} 的取名记录 {rid} 不在这个地区的编目里")
+            if lang_name != row.get("sourceDialectName") and row.get("derivation") != "去括注":
+                raise ValueError(f"{area} 的显示名与记录名不同，只能是去括注")
+            if lang_name in used:
+                raise ValueError(f"显示名「{lang_name}」在 {used[lang_name]} 与 {area} 重复")
+            used[lang_name] = area
+        out[area] = {
+            "displayName": lang_name or track["name"],
+            "langName": lang_name,
+            "langNameSource": row.get("sourceRecordId") if lang_name else None,
+            "langNameFrom": row.get("sourceDialectName") if lang_name else None,
+            "langNameDerivation": row.get("derivation") if lang_name else None,
+            "langNameBasis": row.get("basis") if lang_name else None,
+            "otherNames": list(row.get("alternates") or []),
+            "nameNote": row.get("reason"),
+        }
+    return out
+
+
 def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
           drop_records: tuple[str, ...] = (), drop_sources: tuple[str, ...] = (),
           thin: int | None = None) -> dict:
@@ -225,7 +266,7 @@ def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
     units = {u["id"]: u for u in evidence["units"]}
     scopes = geo.resolve_county_list(county_lists, model)
 
-    # 地区编目：记录 -> (地区, 材料类型)。编目是名称和颜色的唯一来源。
+    # 地区编目：记录 -> (地区, 材料类型)。编目给出地域名和颜色；显示名另见显示名裁决。
     catalog: dict[str, tuple[str, str]] = {}
     for track in tracks["tracks"]:
         for role, ids in track["roles"].items():
@@ -239,6 +280,7 @@ def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
             raise ValueError(f"编目里的 {rid} 不在证据表里")
         if record.get("track") != area or record.get("role") != role:
             raise ValueError(f"{rid} 的地区或材料类型与编目不一致")
+    display = display_names(tracks["tracks"], catalog)
 
     # 遮书与抽稀只用于检验：被遮去的记录不进任何范围，也不进「范围待考」。
     def kept(record: dict) -> bool:
@@ -365,6 +407,7 @@ def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
     changes = []
     for track in tracks["tracks"]:
         area = track["id"]
+        name = display[area]["displayName"]
         for left, right in itertools.combinations(period_ids, 2):
             left_rows, right_rows = ranged_rows(area, left), ranged_rows(area, right)
             left_units, right_units = extents[area, left], extents[area, right]
@@ -379,7 +422,7 @@ def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
                             f"只有「{broad}」这样的泛称，没有可定位的范围。")
                 else:
                     head = (f"{period_name[left]}与{period_name[right]}相比，{period_name[missing]}的记载里"
-                            f"没有{track['name']}。")
+                            f"没有{name}。")
                 tail = ("图中范围按前后证据推测。" if extents[area, missing]
                         else "前后也没有可据以推测的材料，图中留白。")
                 text = head + tail
@@ -393,10 +436,10 @@ def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
                     text = f"{period_name[left]}与{period_name[right]}的记载范围基本一致。"
                 else:
                     kind = "scope"
-                    left_names = "、".join(sorted({row["name"] for row in left_rows})[:2]) or track["name"]
-                    right_names = "、".join(sorted({row["name"] for row in right_rows})[:2]) or track["name"]
+                    left_names = "、".join(sorted({row["name"] for row in left_rows})[:2]) or name
+                    right_names = "、".join(sorted({row["name"] for row in right_rows})[:2]) or name
                     text = (f"{period_name[left]}记的是{left_names}，{period_name[right]}记的是{right_names}。"
-                            f"记载的范围不同，现有材料看不出{track['name']}本身是否变化。")
+                            f"记载的范围不同，现有材料看不出{name}本身是否变化。")
             changes.append({"area": area, "from": left, "to": right, "kind": kind, "text": text,
                             "fromUnits": len(left_units), "toUnits": len(right_units)})
 
@@ -461,7 +504,8 @@ def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
                 continue
             rows[period] = {"shape": shape_index.get((area, period)),
                             "recorded": bool(ranged_rows(area, period)), **stats}
-        out_areas.append({"id": area, "name": track["name"], "color": track["color"], "periods": rows})
+        out_areas.append({"id": area, "name": track["name"], **display[area],
+                          "color": track["color"], "periods": rows})
 
     return {
         "version": 2,
@@ -469,7 +513,7 @@ def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
         "purpose": "跨朝代统一的时空重建：记载指向哪里",
         "inputs": ["data/feature-evidence.json", "data/historical-tracks.json",
                    "data/historical-region-counties.json", "data/historical-periods.js",
-                   "data/county-geometry.json"],
+                   "data/county-geometry.json", "data/area-language-names.json"],
         "params": {"likelihood": LIKELIHOOD, "tauYears": tau, "posteriorMin": posterior_min,
                    "minComponentUnits": MIN_COMPONENT_UNITS, "snapKm": SNAP_KM},
         "roles": ROLE_NAMES,
@@ -533,7 +577,7 @@ def main():
         print(f"单元总数 {result['unitsBefore']} → {result['unitsAfter']}")
         print(f"范围缩小 {len(result['shrunk'])} 处，范围消失 {len(result['vanished'])} 处，"
               f"范围变大 {len(result['grown'])} 处，新出现 {len(result['appeared'])} 处")
-        names = {area["id"]: area["name"] for area in full["areas"]}
+        names = {area["id"]: area["displayName"] for area in full["areas"]}
         for key, (old, new) in sorted(result["grown"].items()):
             print(f"  变大 {names[key[0]]} {key[1]}: {old} → {new}")
         for key in sorted(result["appeared"]):
@@ -559,7 +603,7 @@ def main():
             for period in model["periods"]:
                 row = area["periods"].get(period["id"])
                 cells.append("-" if not row else f"{row['units']}({row['documented']}/{row['statement']}/{row['proxy']}/{row['inferred']})")
-            print(area["name"] + "\t" + "\t".join(cells))
+            print(area["displayName"] + "\t" + "\t".join(cells))
 
 
 if __name__ == "__main__":

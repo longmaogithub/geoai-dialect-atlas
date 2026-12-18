@@ -2581,6 +2581,23 @@ window.HISTORICAL_MODERN_PROBS = {
         ]
       ]
     },
+    "qing-hunan-dilizhi": {
+      "n": 118,
+      "top": [
+        [
+          "湘语",
+          0.4506
+        ],
+        [
+          "西南官话",
+          0.2945
+        ],
+        [
+          "赣语",
+          0.1129
+        ]
+      ]
+    },
     "qing-dongbei": {
       "n": 279,
       "top": [
@@ -2717,6 +2734,23 @@ window.HISTORICAL_MODERN_PROBS = {
         ]
       ]
     },
+    "qing-anhui-dilizhi": {
+      "n": 100,
+      "top": [
+        [
+          "江淮官话",
+          0.3752
+        ],
+        [
+          "中原官话",
+          0.2792
+        ],
+        [
+          "赣语",
+          0.089
+        ]
+      ]
+    },
     "qing-zhejiang": {
       "n": 11,
       "top": [
@@ -2751,7 +2785,41 @@ window.HISTORICAL_MODERN_PROBS = {
         ]
       ]
     },
+    "qing-jiangxi-dilizhi": {
+      "n": 99,
+      "top": [
+        [
+          "赣语",
+          0.4718
+        ],
+        [
+          "客家话",
+          0.1787
+        ],
+        [
+          "西南官话",
+          0.079
+        ]
+      ]
+    },
     "qing-hubei": {
+      "n": 97,
+      "top": [
+        [
+          "西南官话",
+          0.5553
+        ],
+        [
+          "江淮官话",
+          0.1863
+        ],
+        [
+          "赣语",
+          0.1354
+        ]
+      ]
+    },
+    "qing-hubei-dilizhi": {
       "n": 97,
       "top": [
         [

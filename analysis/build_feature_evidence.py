@@ -188,6 +188,9 @@ RE_QUOTE = re.compile(r"「([^「」]{4,})」")
 RE_CITE = re.compile(r"引《([^》]+)》")
 RE_TRAILING_GLOSS = re.compile(r"（[^（）]*）\s*$")
 
+# 《说文》系字书的构字成分标记：「从 X 从 Y」「从 X 聲」里的 X 不是被记的词形。
+COMPONENT_MARKERS = ("从", "從")
+
 
 class SourceError(RuntimeError):
     """源数据读不出来或自相矛盾。"""
@@ -344,6 +347,23 @@ def strip_gloss(designation: str) -> tuple[str, str]:
     if not base:
         return (designation, "")
     return (base, gloss)
+
+
+def appears_as_word_form(text: str, value: str) -> bool:
+    """词形是否在引文里以「被记的词」的身份出现。
+
+    《说文》系字书的「从 X 从 Y」「从 X 聲」里，X 只是构字成分，不是被记的词形。
+    记录级引文若只在这种位置出现某个字（如「秦謂之筆。从聿从竹。」里的「聿」），
+    不能据此认定该词形已在本记录立项，否则会把别的记录的语言证据当成复录删掉。
+    """
+    start = 0
+    while True:
+        hit = text.find(value, start)
+        if hit < 0:
+            return False
+        if hit == 0 or text[hit - 1] not in COMPONENT_MARKERS:
+            return True
+        start = hit + 1
 
 
 def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -1301,7 +1321,7 @@ def build() -> dict:
             value = word_obs.get("value")
             if not value:
                 continue
-            if value in text or value in (observation.get("placeName") or ""):
+            if appears_as_word_form(text, value) or value in (observation.get("placeName") or ""):
                 matched = word_obs
                 break
         if matched is not None:
@@ -1707,6 +1727,7 @@ def build() -> dict:
                            "全部命中项记在 featureTypeCandidates。",
             "dedup": "同一来源链下同一材料的复录只算一次观察：记录级引文里出现的词形若已在词例中立过项，"
                      "记入 duplicates；词例之间同链、同行、同义项同词形也只算一次。"
+                     "《说文》系字书「从 X 从 Y」「从 X 聲」里的 X 只是构字成分，不算该词形在引文里出现。"
                      "后书新增的观察单独保留。",
             "material": "观察按「材料 × 地方」计数。同一段原文若分列数地方的说法（如《说文》雉条同时记"
                         "伊洛而南、江淮而南、南方、東方、北方、西方），每一方言仍各是一条观察，但共用同一个 "

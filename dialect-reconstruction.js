@@ -40,7 +40,12 @@
   const periodId = () => (api() ? api().periodId : "") || "";
   const isHistorical = () => Boolean(periodId()) && periodId() !== "modern" && !inSearchView();
   const periodName = id => (periods.get(id) || {}).display || (periods.get(id) || {}).name || id;
-  const areaName = id => (areas.get(id) || {}).name || id;
+  // 显示名：有可核语言名就用语言名，否则沿用地域名。地域名与名称依据只进详情。
+  const displayName = area => (area && (area.displayName || area.name)) || "";
+  const areaName = id => {
+    const area = areas.get(id);
+    return area ? displayName(area) : id;
+  };
 
   // 重建数据没到之前也先接管主图：默认不该先闪一下文献原图。
   // 载入失败才交回文献原图，并且明说。
@@ -95,23 +100,47 @@
     return parts;
   }
 
+  // 名称依据：显示名取自哪条记录的方言名、地域名是什么、该地区记录里的其他名称。
+  // 点击详情和「方言变迁」共用这一份，图例读数里不重复。
+  function nameDetails(area) {
+    if (!area) return null;
+    const box = el("details", "recon-names");
+    box.append(el("summary", "", "名称依据"));
+    if (area.langName) {
+      const from = area.langNameFrom || area.langName;
+      const how = area.langNameDerivation ? `（${area.langNameDerivation}）` : "";
+      box.append(el("p", "",
+        `显示名「${area.langName}」取自记录 ${area.langNameSource} 的方言名「${from}」${how}。`));
+      if (area.langNameBasis) box.append(el("p", "", "依据：" + area.langNameBasis));
+      box.append(el("p", "", `地域名：${area.name}。`));
+    } else {
+      box.append(el("p", "", `这个地区没有可核的语言名，沿用地域名「${area.name}」。`));
+      if (area.nameNote) box.append(el("p", "", area.nameNote));
+    }
+    if (area.otherNames && area.otherNames.length) {
+      box.append(el("p", "", "该地区记录里的其他名称：" + area.otherNames.join("、") + "。"));
+    }
+    return box;
+  }
+
   // 一个地区在一个年代里的全部说法：图例读数、点击详情和「方言变迁」共用这一份。
   function describe(areaId, pid) {
     const area = areas.get(areaId);
     if (!area || !data) return null;
     const row = area.periods[pid];
     const period = periodName(pid);
+    const name = displayName(area);
     const drawn = Boolean(row) && row.shape !== null && row.shape !== undefined;
     let scope;
-    if (!row) scope = `${period}的记载里没有${area.name}，图中留白。`;
-    else if (!drawn) scope = `${period}有${area.name}的记载，但画不出范围。`;
-    else scope = `${period}的记载指向${area.name} ${row.units} 个县。`;
+    if (!row) scope = `${period}的记载里没有${name}，图中留白。`;
+    else if (!drawn) scope = `${period}有${name}的记载，但画不出范围。`;
+    else scope = `${period}的记载指向${name} ${row.units} 个县。`;
     return {
       area,
       period,
       row: row || null,
       drawn,
-      head: `${area.name} · ${period}`,
+      head: `${name} · ${period}`,
       scope,
       shortScope: drawn ? `记载指向 ${row.units} 个县。` : scope,
       basis: drawn ? basisParts(row) : [],
@@ -162,7 +191,9 @@
     if (!info) return;
     const box = el("div", "recon-popup");
     box.append(el("p", "popup-kind", info.period));
-    box.append(el("h4", "", info.area.name));
+    box.append(el("h4", "", displayName(info.area)));
+    const names = nameDetails(info.area);
+    if (names) box.append(names);
     box.append(el("p", "recon-scope", info.shortScope));
     if (info.drawn) {
       box.append(el("p", "recon-basis",
@@ -225,10 +256,10 @@
         node.dataset.scope = muted ? "muted" : "region";
         node.dataset.area = area.id;
         node.style.setProperty("--topic-color", area.color);
-        node.setAttribute("aria-label", `${area.name} · ${periodName(pid)}`);
+        node.setAttribute("aria-label", `${displayName(area)} · ${periodName(pid)}`);
       }
       if (!shape.point || muted) continue;
-      const box = el("span", "comparison-title", area.name);
+      const box = el("span", "comparison-title", displayName(area));
       box.style.setProperty("--topic-color", area.color);
       const marker = leaflet.circleMarker(shape.point, {
         pane: "regionsPane", radius: 0, stroke: false, fill: false, interactive: false
@@ -329,7 +360,7 @@
     const select = byId("reconArea");
     if (!select || !data) return;
     select.replaceChildren(new Option("全部地区", ""));
-    data.areas.forEach(area => select.add(new Option(area.name, area.id)));
+    data.areas.forEach(area => select.add(new Option(displayName(area), area.id)));
     select.value = state.area;
   }
 
@@ -475,6 +506,7 @@
     changeText,
     sourceLink,
     areaName,
+    nameDetails,
     periodName
   };
 

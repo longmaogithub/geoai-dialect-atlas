@@ -426,8 +426,8 @@ class RealDataTest(unittest.TestCase):
 
     def test_evidence_without_sense_and_value_is_counted(self):
         block = self.stats["evidenceWithoutSenseAndValue"]
-        self.assertEqual(block["count"], 116)
-        self.assertEqual(sum(block["byPeriod"].values()), 116)
+        self.assertEqual(block["count"], 107)
+        self.assertEqual(sum(block["byPeriod"].values()), 107)
         self.assertEqual(block["byPeriod"]["modern"], 0)
 
     def test_themes_never_affect_verdicts(self):

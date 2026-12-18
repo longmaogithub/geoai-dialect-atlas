@@ -192,7 +192,7 @@ def exercise(browser, base, width):
         page.wait_for_timeout(420)
         assert "两浙路" in page.locator("#modelThemeBody").inner_text()
         before = page.evaluate(TRACK_STATE)
-        assert before["track"] == "wu" and before["themeName"] == "吴地", before
+        assert before["track"] == "wu" and before["themeName"] == "吴音", before
         assert before["color"] and before["themeColor"] == before["color"], before
         assert "吴地" in before["labels"], before
         for period_id in ("xihan", "beisong", "nansong", "qing"):

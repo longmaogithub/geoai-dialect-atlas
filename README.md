@@ -27,17 +27,17 @@
 
 | 内容 | 数量 |
 | --- | --- |
-| 历史要素（四个时期） | 共 429 条，汉代 123、魏晋南北朝 138、宋代 81、明清 87 |
-| 历代对比 | 173 条区域记录，分为 30 个主题，其中 16 个可画出跨期共同范围 |
-| 历史词例 | 380 条：汉代 77、魏晋南北朝 65、宋代 66、明清 172 |
-| 历史文献 | 48 种来源、136 段引文、280 个历史地名 |
+| 历史要素（四个时期） | 共 433 条，汉代 123、魏晋南北朝 138、宋代 81、明清 91 |
+| 历代对比 | 177 条区域记录，分为 30 个主题，其中 16 个可画出跨期共同范围 |
+| 历史词例 | 440 条：汉代 137、魏晋南北朝 65、宋代 66、明清 172 |
+| 历史文献 | 63 种来源、189 段引文、287 个历史地名 |
 | 地图来源 | 269 个 |
 | 北大《汉语方言词汇》 | 18 个调查点、18,059 条记录 |
 | 刘俐李等《现代汉语方言核心词·特征词集》 | 25 个调查地、203 个概念、4,302 条记录 |
 | 近现代补充语料 | 58 个来源、458 个调查点、12,207 条记录，按 `atlasGroup` 覆盖 15 个方言大区 |
 | 近现代分区 | 16 个方言大区、10 个示意范围、2,982 个县级单位，其中 2,957 个有行政边界 |
 
-站内可检索的记录合计 34,948 条。历史要素和词例都能回到文献原文；位置无法确定的条目单列在「位置待考」名录里，不在地图上标出。
+站内可检索的记录合计 35,008 条。历史要素和词例都能回到文献原文；位置无法确定的条目单列在「位置待考」名录里，不在地图上标出。
 
 ## 本地运行
 
@@ -52,7 +52,7 @@ python -m http.server 8000
 ## 数据从哪来
 
 - 历史四期：逐条来源与回查方式见 [docs/sources-historical-a.md](docs/sources-historical-a.md) 和 [docs/sources-historical-b.md](docs/sources-historical-b.md)，分期与口径见 [docs/adr/0005-historical-geography.md](docs/adr/0005-historical-geography.md) 与 [docs/adr/0008-historical-lexicon.md](docs/adr/0008-historical-lexicon.md)。
-- 历史方言区的名字与出处：见 [docs/historical-dialect-names.md](docs/historical-dialect-names.md)。
+- 历史方言区的名字与出处：见 [docs/historical-dialect-names.md](docs/historical-dialect-names.md)；综合重建 30 个地区改用语言名（蜀语、吴音、南楚音、齐言……）的裁决表见该文件第六节。
 - [历代对比怎样划定范围](docs/adr/0012-historical-comparison.md)说明地域归类、词例核对和逐期移除测试。
 - 近现代补充语料：58 个来源的作者、年份、定位与许可见 [docs/sources-modern.md](docs/sources-modern.md)。
 - 词表调查点覆盖：见 [docs/survey-coverage.md](docs/survey-coverage.md)。

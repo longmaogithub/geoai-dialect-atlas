@@ -8,10 +8,11 @@
 python analysis/build_dialect_reconstruction.py            # 重建 data/dialect-reconstruction.json
 python analysis/build_dialect_reconstruction.py --check    # 断言产物与脚本一致
 python analysis/build_dialect_reconstruction.py --audit    # 逐地区列出各期单元数与依据构成
-python -m unittest tests.test_dialect_reconstruction       # 16 项回归测试
+python analysis/check_area_language_names.py               # 断言显示名逐字取自该地区记录的方言名
+python -m unittest tests.test_dialect_reconstruction tests.test_area_language_names   # 16 + 5 项回归测试
 ```
 
-脚本只读五份数据：`feature-evidence.json`（证据表）、`historical-tracks.json`（地区编目）、`historical-region-counties.json`（释地单元清单）、`historical-periods.js`（11 个年代）、`county-geometry.json`（县级单元）。不读旧图多边形，不读现代方言归属，不读跨期投票轮廓。
+脚本只读六份数据：`feature-evidence.json`（证据表）、`historical-tracks.json`（地区编目）、`historical-region-counties.json`（释地单元清单）、`historical-periods.js`（11 个年代）、`county-geometry.json`（县级单元）、`area-language-names.json`（显示名裁决）。不读旧图多边形，不读现代方言归属，不读跨期投票轮廓。显示名只作显示，不进任何估计。
 
 ## 参数
 
@@ -29,6 +30,7 @@ python -m unittest tests.test_dialect_reconstruction       # 16 项回归测试
 
 `data/dialect-reconstruction.json`：
 
+- `areas[]`：`name`（编目地域名）、`displayName`（界面显示名）、`langName`（语言名，没有可核语言名时为 `null`）、`langNameSource`（取名记录）、`langNameFrom`（该记录的方言名）、`langNameDerivation`（原词／归纳／推断／去括注）、`langNameBasis`（该记录的命名依据，逐字）、`otherNames`（该地区记录里的其他方言名）、`nameNote`（沿用地域名的原因）。显示名的裁决与逐条依据见 [历史方言区的命名依据](historical-dialect-names.md) 第六节。
 - `areas[].periods[年代]`：`shape`（轮廓序号，无范围时为 `null`）、`recorded`（本期有没有可定位的记载）、`units`、`documented`、`statement`、`proxy`、`inferred`、`records[]`（记录 id、原称、材料类型、有没有语言内容）、`names[]`。
 - `shapes[]`：相同单元集合只存一份几何；`units` 是单元数，`point` 是标注点。
 - `points[]`：城邑记载点，含年代、地点、经纬度、单元、特征类型、义项、词形、出处；`coveredBy` 是结果反查出来的「本期范围覆盖该点的地区」，只作核对，不参与估计。
@@ -38,10 +40,10 @@ python -m unittest tests.test_dialect_reconstruction       # 16 项回归测试
 
 ## 检验
 
-| 检验 | 命令 | 本轮结果（2026-12-17） |
+| 检验 | 命令 | 本轮结果（2026-12-18 重跑） |
 | --- | --- | --- |
-| 遮去一部书 | `--compare --drop-source songshi-89` | 单元总数 25019 → 24576，11 处范围缩小，没有范围消失、变大或新出现 |
-| 模拟资料变少 | `--compare --thin 2` | 单元总数 25019 → 11784，60 处缩小、69 处消失，0 处变大，0 处新出现 |
+| 遮去一部书 | `--compare --drop-source songshi-89` | 单元总数 26452 → 26009，11 处范围缩小，没有范围消失、变大或新出现 |
+| 模拟资料变少 | `--compare --thin 2` | 单元总数 26452 → 12118，63 处缩小、76 处消失，0 处变大，0 处新出现 |
 | 参数敏感性 | `--tau`、`--posterior` | 可复算；默认参数不随出图调整 |
 | 换一种古地名释法 | — | **未做**：需要另一套释地清单，本轮没有 |
 
@@ -49,10 +51,10 @@ python -m unittest tests.test_dialect_reconstruction       # 16 项回归测试
 
 ## 现在的覆盖情况
 
-- 25 个地区有范围，共 154 个地区-年代范围；30 个编目主题里有 5 个没有任何可定位的记载，图中留白。
-- 176 个城邑记载点，169 个落在本期某个地区的范围内。
-- 55 条编目记录没有释地清单，其中 47 条有语言内容。扬雄《方言》的多数条目（梁益之間、趙魏之間、南楚、中夏、三輔、涼州等）都在这一类，所以西汉一栏只有徐淮、湖湘、吴地画得出范围。
-- 118 条有释地清单的记录里，只有 8 条在证据表里有可核实的语言特征，其余是地名或政区记载；地图上多数范围靠的是「记载指向这里」，不是「记载说了这里的语言」。
+- 25 个地区有范围，共 158 个地区-年代范围；30 个编目主题里有 5 个没有任何可定位的记载，图中留白。
+- 200 个城邑记载点，192 个落在本期某个地区的范围内。
+- 55 条编目记录没有释地清单，其中 48 条有语言内容。扬雄《方言》的多数条目（梁益之間、趙魏之間、南楚、中夏、三輔、涼州等）都在这一类，所以西汉一栏只有徐淮、湖湘、吴地画得出范围。
+- 122 条有释地清单的记录里，只有 14 条在证据表里有可核实的语言特征，其余是地名或政区记载；地图上多数范围靠的是「记载指向这里」，不是「记载说了这里的语言」。
 
 ## 没做的事
 
