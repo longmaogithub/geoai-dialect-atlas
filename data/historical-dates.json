@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedAt": "2026-12-15",
   "scope": {
-    "mapRecords": 433,
+    "mapRecords": 434,
     "mapDistinctDates": 95,
     "passages": 189,
     "passageDistinctDates": 21,
@@ -1730,26 +1730,26 @@
     },
     {
       "date": "清末",
-      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 3,
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 4,
       "yearStart": 1875, "yearEnd": 1911,
       "precision": "century", "confidence": "medium",
       "openEnded": false, "labelAmbiguous": true,
       "attestation": { "yearStart": 1916, "yearEnd": 1917, "note": "徐珂《清稗类钞》民国五年至六年（1916—1917）编成；方言类各条多录晚清至民初见闻，内容年代与成书年代相差数十年。" },
       "anchors": [],
-      "basis": "「清末」取光绪元年至宣统三年 1875—1911，宽度 36 年，落 century；appearYear 取区间中点 1893，落清期。本串为本次明清方言区重划新增，用于《清稗类钞》方言类所记的三条新增区域。宽口径可收窄为宣统朝 1909—1911，但《清稗类钞》材料多出光绪朝，故不收窄。",
+      "basis": "「清末」取光绪元年至宣统三年 1875—1911，宽度 36 年，落 century；appearYear 取区间中点 1893，落清期。本串为本次明清方言区重划新增，用于《清稗类钞》方言类所记的四条新增区域。宽口径可收窄为宣统朝 1909—1911，但《清稗类钞》材料多出光绪朝，故不收窄。",
       "links": ["https://zh.wikisource.org/wiki/清稗類鈔/046"]
     }
   ],
   "stats": {
     "byPrecisionAll99": { "year": 13, "decade": 13, "century": 52, "dynasty": 21 },
     "byPrecisionMap95": { "year": 13, "decade": 12, "century": 49, "dynasty": 21 },
-    "byPrecisionRecords433": { "year": 32, "decade": 39, "century": 214, "dynasty": 148 },
+    "byPrecisionRecords434": { "year": 32, "decade": 39, "century": 215, "dynasty": 148 },
     "byConfidenceAll99": { "high": 27, "medium": 57, "low": 15 },
     "openEnded": 6,
     "labelAmbiguous": 40,
     "notes": [
-      "433 条地图要素中只有 32 条（7.4%）能精确到年，39 条（9.0%）到年代，214 条（49.4%）到世纪，148 条（34.2%）仅朝代。",
-      "朝代级的 148 条集中在「清」24、「南宋」23、「北宋」20 三项，合计 67 条，占 15.5%。",
+      "434 条地图要素中只有 32 条（7.4%）能精确到年，39 条（9.0%）到年代，215 条（49.5%）到世纪，148 条（34.1%）仅朝代。",
+      "朝代级的 148 条集中在「清」24、「南宋」23、「北宋」20 三项，合计 67 条，占 15.4%。",
       "区间重叠普遍：「南宋」与「南宋追述」完全重合；「六世纪后期」567—600 与「六世纪末至七世纪初」581—601 重叠 20 年；「西汉」-202—8 完全包含「西汉末前后」-50—20；「四世纪初（晋）」301—320 与「四世纪初（晋，郭璞 276–324）」301—324 重叠。区间显示模式会产生大量重复。",
       "40 个取值同时携带「内容年代」与「成书年代」两层语义，必须分列字段，界面不得只显示一个年份。"
     ]

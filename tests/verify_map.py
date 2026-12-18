@@ -587,7 +587,6 @@ def test_desktop(context, base, state, marks, report):
         and "汉语方言词汇" in survey["text"]
         and "1964" in survey["text"]
         and "WGS84" in survey["text"]
-        and "底图地名为现代名称。" in survey["text"]
         and any("doi.org" in link for link in survey["links"]),
         (survey["text"].replace("\n", "｜")[:120] if survey else "没有气泡"),
     )
@@ -611,8 +610,7 @@ def test_desktop(context, base, state, marks, report):
         and "城址级示意" in historical["text"]
         and "汉代" in historical["text"]
         and "班固《汉书》" in historical["text"]
-        and "示意" in historical["text"]
-        and "底图为现代地名" in historical["text"],
+        and "示意" in historical["text"],
         (historical["text"].replace("\n", "｜")[:120] if historical else "没有气泡"),
     )
     page.screenshot(path=str(OUT / "desktop-popup-historical.png"))
@@ -1118,9 +1116,9 @@ def test_modern_links(context, base, state, marks, report):
             }"""
         )
         report.check(
-            "今多属：汉代「吴扬之间」气泡写「今多属 吴语（承袭）」",
+            "今多属：汉代「吴扬之间」气泡写「今多属 吴语」，不带档位说明",
             pair is not None
-            and pair["value"] == "吴语（承袭）"
+            and pair["value"] == "吴语"
             and "history-modern-link--a" in pair["cls"]
             and "承袭关系" not in pair["note"],
             str(pair),

@@ -1,7 +1,7 @@
 """核对补充语料的 atlasGroup 口径真的进了界面。
 
 改判过的调查点（atlasGroup 与字表原标的 group 不同）要在方言筛选里归到新大区、
-条数与 expected 复算一致，弹窗写出新大区并带出字表原标。
+条数与 expected 复算一致，弹窗只写新大区，不写字表原标一类改判理由。
 """
 import json
 
@@ -63,7 +63,7 @@ def exercise(browser, base, width):
     assert card.count() == 1, record["id"]
     assert place["atlasGroup"] in card.inner_text(), card.inner_text()
 
-    # 调查点气泡：大区写 atlasGroup，并带出字表原标。
+    # 调查点气泡：大区只写 atlasGroup，不写字表原标一类改判理由。
     page.click("#clearSearch")
     page.evaluate("([lat, lon]) => window.atlasMap.map.setView([lat, lon], 12, {animate: false})",
                   [place["latitude"], place["longitude"]])
@@ -73,12 +73,12 @@ def exercise(browser, base, width):
     node.wait_for()
     popup = node.inner_text()
     assert place["atlasGroup"] in popup, popup
-    assert f"原标{place['group']}" in popup, popup
+    assert "原标" not in popup, popup
 
     page.click("#clearSearch")
     assert not log["pageerrors"] and not log["errors"], log
     context.close()
-    print(f"PASS {width}px · atlasGroup 筛选 {len(NEW_GROUPS)} 个改判大区、条数复算、弹窗原标")
+    print(f"PASS {width}px · atlasGroup 筛选 {len(NEW_GROUPS)} 个改判大区、条数复算、弹窗不写原标")
 
 
 if __name__ == "__main__":

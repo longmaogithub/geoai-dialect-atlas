@@ -24,7 +24,7 @@
       "id": "jiangnan", "name": "江南", "color": "#8465aa",
       "roles": {
         "broad": ["weijin-jiangnan","song-jiangnan","mingqing-jiangnan"],
-        "local": ["nanbei-jinling","ming-nanzhi"],
+        "local": ["nanbei-jinling","ming-nanzhi","qing-jiangning"],
         "context": ["beisong-jiangnan","yuan-jiangzhe"]
       }
     },
@@ -254,6 +254,7 @@
     {"record":"weijin-guopu-shu","concept":"茶","form":"苦荼","source":"qmss-10","scope":"蜀人，郭璞注经《齐民要术》转引"},
     {"record":"suitang-jiangnan","concept":"乳汁","form":"湩","source":"suitang-huilin-yinyi-79","scope":"慧琳所记吴音，兼述江南用法"},
     {"record":"beisong-liangzhe","concept":"打的反切","form":"丁梗反","source":"mengxi-bubitan","scope":"沈括论陆德明音注"},
-    {"record":"beisong-kuizhou","concept":"句末语助","form":"些","source":"mengxi-3","scope":"夔峡，按仓库该条释文"}
+    {"record":"beisong-kuizhou","concept":"句末语助","form":"些","source":"mengxi-3","scope":"夔峡，按仓库该条释文"},
+    {"record":"qing-jiangning","concept":"敲诈/讹诈","form":"敲釘錘兒","source":"qingbaileichao-046","scope":"江寧語"}
   ]
 }

@@ -30,12 +30,12 @@ python -m unittest tests.test_build_historical_continuity
 
 ### 2.1 数据口径
 
-- 记录：`data/atlas-data.js` 的 `eras[].records`，本表只收 `kind="region"`（177 条），
+- 记录：`data/atlas-data.js` 的 `eras[].records`，本表只收 `kind="region"`（178 条），
   两端 id 都必须能在 `data/historical-periods.js` 的某一期 `own` 里找到。
 - 时期：`data/historical-periods.js` 的 `periods[].own`，**以首次出现的那一期为准**；
   年代先后按 `periods` 数组顺序（xihan → donghan → weijin → nanbeichao → suitang → beisong →
   nansong → yuan → ming → qing）。生成器强制 `from` 的年代早于 `to`。
-- 几何：`data/historical-region-shapes.json`，8 个 group 合计 177 条，坐标是 Leaflet 的 `[纬度, 经度]`。
+- 几何：`data/historical-region-shapes.json`，8 个 group 合计 178 条，坐标是 Leaflet 的 `[纬度, 经度]`。
 
 ### 2.2 投影与误差
 
@@ -55,7 +55,7 @@ python -m unittest tests.test_build_historical_continuity
 - `overlapFromPct` = 交面积 / 面积(A) × 100 —— 前一时期的区域有多少被后一时期接走
 
 生成器用 shapely 重算每一对的这两个数；与源文件记录相差超过 **3 个百分点**时在 `--check` 里报警，
-**不改等级、不改源文件**。当前 161 对的漂移为 0。
+**不改等级、不改源文件**。当前 161 对里，本轮几何变动涉及的 23 对已按重算值人工回写（含 5 对档位变化，见 §2.6）；另有 3 对明代→清代的边留有 0.01–0.02 个百分点的微差（`ming-huguang → qing-hunan`、`ming-huguang → qing-hubei`、`ming-jiangxi → qing-jiangxi`），低于报警线，未回写。
 
 ### 2.4 判定规则（候选报告 R1–R5）
 
@@ -89,6 +89,28 @@ python -m unittest tests.test_build_historical_continuity
     `ming-zhejiang → qing-hangzhou`；`song-jiangnan → mingqing-wu → qing-zhejiang` 只剩
     `mingqing-wu → qing-zhejiang`；`nanbei-jinan → beisong-fujian → song-min → qing-fujian` 只剩
     `beisong-fujian → song-min → qing-fujian`。
+
+### 2.6 本轮重叠回写（2026-12-18）
+
+本轮改了几何：清代江宁府新增 1 条；`donghan-yang-huainan`（剔江西 100 县）、`donghan-yang-wu` 与
+`han-dongnandanyangkuaiji`（剔福建 80 县）、`nanbei-jiangling`（收窄到江北诸郡，146→46 县）按现代县清单重算；
+另有 6 条与上述记录同组、共享弧段被平滑的连带变化（`donghan-jing-jianghan`、`ming-nanzhi`、
+`nanbei-yingzhou`、`suitang-lingnan`、`suitang-qianzhong`、`weijin-changsha-jun`，县数不变）。
+按口径把重算值人工回写进源文件——生成器只报警、不改源文件。
+
+- 回写 23 对：只改 `overlapFromPct`／`overlapToPct` 与 evidence 里「几何：后 X% / 前 Y%（档位，…）」那一行，
+  档位按 R3 重算；`grade`／`kind`／`note`／`display`／`decision` 一律未动，没有删除任何边。
+- 5 对档位变化：`donghan-yang-huainan → weijin-huainan` 中→高；`nanbei-jiangling → beisong-jinghu` 高→中；
+  `donghan-jing-jiangxiang → nanbei-jiangling` 高→低；`donghan-yang-huainan → nanbei-jiangzhou` 高→低；
+  `donghan-yang-wu → nanbei-jinan` 高→低。
+- 3 对重叠塌到接近 0，**等级与决定本轮未改，留待人工裁决**：
+  `donghan-yang-huainan → nanbei-jiangzhou`（C，不上屏：族称；前 15.44→0.0、后 99.5→0.0）、
+  `donghan-yang-wu → nanbei-jinan`（C，不上屏：仅几何；前 39.74→0.05、后 95.47→0.07）、
+  `donghan-jing-jiangxiang → nanbei-jiangling`（B，上屏；前 53.52→2.17、后 67.01→8.04）。
+  前两对 evidence 里的「政区沿革产物，不作独立证据」是按旧重叠写的，重叠归零后这句前提已不成立。
+- 连带微调里数值最大的两处：`nanbei-jinling → ming-nanzhi`（B，上屏）前 97.61→97.13、后 73.01→73.81；
+  `ming-nanzhi → qing-anhui`（C，不上屏：仅几何）前 2.46→0.3、后 0.17→0.02。
+- 范围外未回写 3 对（明代→清代，0.01–0.02 个百分点，低于报警线），见 §2.3。
 
 ## 3. 等级含义
 

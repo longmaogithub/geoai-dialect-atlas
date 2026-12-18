@@ -11,6 +11,7 @@ import contextlib
 import io
 import json
 import math
+import re
 import sys
 import tempfile
 import unittest
@@ -22,7 +23,7 @@ sys.path.insert(0, str(REPO / "analysis"))
 import build_historical_modern_probs as builder  # noqa: E402
 
 TOP_KEYS = {"version", "generatedBy", "source", "note", "uncovered", "records"}
-REGION_COUNT = 177
+REGION_COUNT = 178
 
 
 def run_main(argv):
@@ -64,7 +65,7 @@ class HistoricalModernProbsTestCase(unittest.TestCase):
         self.assertTrue(self.committed.rstrip().endswith(";"))
 
     def test_records_complete_and_all_regions(self):
-        """177 条记录齐全，键顺序照 data/atlas-data.js，且都是 kind=region。"""
+        """178 条记录齐全，键顺序照 data/atlas-data.js，且都是 kind=region。"""
         self.assertEqual(len(self.order), REGION_COUNT)
         self.assertEqual(len(self.payload["records"]), REGION_COUNT)
         self.assertEqual(list(self.payload["records"]), self.order)
@@ -142,9 +143,14 @@ class HistoricalModernProbsTestCase(unittest.TestCase):
 
     def test_check_mode_detects_drift_without_writing(self):
         """产物被改过时 --check 返回 1、报出差异要点，且不改文件。"""
+        # 取产物里第一条四位小数的概率、改掉末位一位，模拟「产物被改过」。
+        match = re.search(r"\n\s+(0\.\d{4})\n", self.expected)
+        self.assertIsNotNone(match, "产物里应当有四位小数的概率")
+        token = match.group(1)
+        tampered_token = token[:-1] + ("1" if token[-1] != "1" else "2")
         with tempfile.TemporaryDirectory() as tmp:
             tampered = Path(tmp) / "historical-modern-probs.js"
-            tampered.write_text(self.expected.replace("0.4231", "0.4232"), encoding="utf-8")
+            tampered.write_text(self.expected.replace(token, tampered_token), encoding="utf-8")
             before = tampered.read_bytes()
             code, output = run_main(["--check", "--out", str(tampered)])
             self.assertEqual(code, 1, output)
@@ -185,10 +191,24 @@ class HistoricalModernProbsTestCase(unittest.TestCase):
                 self.assertFalse(out.exists(), output)
 
     def test_strict_mode_rejects_ties(self):
-        """--strict 把并列当错误：真实数据里有并列（条数随实验产物变化，例如本轮是 1 条），所以拒绝写文件。"""
+        """--strict 把并列当错误：源数据里造出并列时拒绝写文件。
+
+        真实数据里的并列条数随 ``output/historical-inference.json`` 的每次重跑而变
+        （2026-12-18 这一轮是 0 条），所以这里用自造的源数据，不依赖真实产物。
+        """
+        data = json.loads(json.dumps(self.inference))
+        record = data["historical_regions"]["records"][0]
+        top = record["model"]["top_areas"]
+        record["model"]["top_areas"] = [
+            [top[0][0], 0.5],
+            [top[1][0], 0.2],
+            [top[2][0], 0.2],
+        ]
         with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "inference.json"
+            source.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
             out = Path(tmp) / "out.js"
-            code, output = run_main(["--strict", "--out", str(out)])
+            code, output = run_main(["--strict", "--source", str(source), "--out", str(out)])
             self.assertEqual(code, 1, output)
             self.assertIn("并列", output)
             self.assertFalse(out.exists(), output)

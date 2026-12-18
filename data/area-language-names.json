@@ -1,7 +1,7 @@
 {
   "version": 1,
   "purpose": "综合重建的显示名：方言区改用语言名，地域名退为参考",
-  "rule": "显示名逐字取自该地区某条记录的 dialectName，只有「去括注」一种情形允许去掉末尾括注；只作显示，不作证据，不参与任何估计。",
+  "rule": "显示名优先用该地区记录里学界最通用、最标准的语言名，没有更通用的名字才退回该地区最早的记录名；名字仍逐字取自该地区某条记录的 dialectName，只有「去括注」一种情形允许去掉末尾括注；只作显示，不作证据，不参与任何估计。",
   "derivation": {
     "原词": "文献原文径称此名",
     "归纳": "文献以地名或区域称其音，名字是本仓库的归纳",
@@ -25,16 +25,17 @@
       ]
     },
     "wu": {
-      "langName": "吴音",
-      "sourceRecordId": "song-wu",
-      "sourceDialectName": "吴音",
-      "derivation": "原词",
-      "basis": "陆游《老学庵笔记》卷二「錢王名其居曰握髮殿，吳音『握』『惡』相亂，錢塘人遂謂其處曰：『此錢大王惡發殿也』」；卷六「吳人訛『魚』字，則一韻皆開口」",
+      "langName": "吴语",
+      "sourceRecordId": "song-hang",
+      "sourceDialectName": "吴语",
+      "derivation": "归纳",
+      "basis": "「唐人称淮水以南为『吴语』，钱塘流域属之」——该句出处本轮未核到，暂不作已核证据，dialectName「吴语」待核（所据三条来源原文均未出现「吴语」字样）",
+      "reason": "「吴语」是学界通用名，编目里只有 song-hang 一条带这个名字，而这条记录自己的命名依据注明「吴语」待核（所据三条来源原文均未出现「吴语」字样）；名字仍逐字取自这条记录，「吴音」退回候选。",
       "alternates": [
         "丹阳会稽方言",
         "吴人土音",
         "吴扬方言",
-        "吴语",
+        "吴音",
         "吴音（江南音）",
         "杭音",
         "武林乡音",
@@ -48,6 +49,7 @@
       "sourceDialectName": "江南音",
       "derivation": "归纳",
       "basis": "颜之推以「江南」为次方言区并记其音",
+      "reason": "「金陵音」是音韵学里更通行的标准名，但编目里它只出现在南北朝金陵一条（local），本区跨期收的是整个江南次方言区，故仍用「江南音」。",
       "alternates": [
         "南都方言",
         "吴音（江东）",
@@ -72,6 +74,7 @@
       "sourceDialectName": "江西音",
       "derivation": "原词",
       "basis": "五代可洪《随函录》引「江西音」为方音标签",
+      "reason": "现代标准名「赣语」编目里没有对应记录，不得凭空新增；「傒语」虽更像语言名，但学界对其所指（赣或客）并无定论，故沿用文献原词「江西音」。",
       "alternates": [
         "傒语",
         "江右乡音",
@@ -79,16 +82,16 @@
       ]
     },
     "jianghuai": {
-      "langName": "淮音",
-      "sourceRecordId": "nansong-huainan",
-      "sourceDialectName": "淮音",
-      "derivation": "原词",
-      "basis": "刘一止诗称淮南语音「淮音近吴语」",
+      "langName": "江淮方言",
+      "sourceRecordId": "donghan-yang-huainan",
+      "sourceDialectName": "江淮方言",
+      "derivation": "推断",
+      "basis": "《说文》三次以「江淮之間」标方音；豫章无东汉语料，此名属推断",
       "alternates": [
         "安徽土音",
         "江淮南楚方言",
-        "江淮方言",
-        "淮南方言"
+        "淮南方言",
+        "淮音"
       ]
     },
     "huizhou": {
@@ -97,6 +100,7 @@
       "sourceDialectName": "新安乡音",
       "derivation": "归纳",
       "basis": "李渔《闲情偶寄》「正音」：「新安、武林二郡，較他處為稍難」",
+      "reason": "现代标准名「徽语」编目里没有对应记录，不得凭空新增；本区只有「新安乡音」一条，沿用。",
       "alternates": []
     },
     "jianghan": {
@@ -114,14 +118,15 @@
       ]
     },
     "huxiang": {
-      "langName": "南楚音",
-      "sourceRecordId": "donghan-jing-jiangxiang",
-      "sourceDialectName": "南楚音",
+      "langName": "南楚方言",
+      "sourceRecordId": "han-nanchu",
+      "sourceDialectName": "南楚方言",
       "derivation": "归纳",
-      "basis": "《说文》三次以「南楚」标方音（卷四「睇」、卷十二「嫷」「㩃」）",
+      "basis": "《方言》卷一郭注「湘，水名，今在零陵」；卷六「南楚謂之父，或謂之父老」",
+      "reason": "现代标准名「湘语」编目里没有对应记录，不得凭空新增；「南楚方言」是《方言》「南楚」区加「方言」的学界通称，取自 han-nanchu，「南楚音」退回候选。",
       "alternates": [
-        "南楚方言",
         "南楚方言（湘潭）",
+        "南楚音",
         "楚音（湖南）",
         "沅湘之南方言",
         "湖湘方言"
@@ -133,6 +138,7 @@
       "sourceDialectName": "闽音",
       "derivation": "原词",
       "basis": "陆游《老学庵笔记》卷六「閩人訛『高』字，則謂『高』為『歌』，謂『勞』為『羅』」；卷八「陳師錫家享儀，謂冬至前一日為『冬住』……蓋閩音也」",
+      "reason": "现代标准名「闽语」编目里没有对应记录，不得凭空新增；「闽音」是音韵学通用名，沿用。",
       "alternates": [
         "八闽乡音",
         "闽海之音",
@@ -145,6 +151,7 @@
       "sourceDialectName": "广州语",
       "derivation": "原词",
       "basis": "屈大均《广东新语》卷十一：「廣州語多與吳趨相近」",
+      "reason": "现代标准名「粤语」编目里没有对应记录，不得凭空新增；「广州语」是屈大均原词，也是粤语区的通行代称，沿用。",
       "alternates": [
         "南越方言",
         "岭南方言",
@@ -234,6 +241,7 @@
       "sourceDialectName": "晋音",
       "derivation": "原词",
       "basis": "李渔《闲情偶寄》「正音」：「晉音無真文」",
+      "reason": "现代标准名「晋语」编目里没有对应记录，不得凭空新增；「晋音」是音韵学通用名，沿用。",
       "alternates": [
         "晋绛方言",
         "晋赵方言"
@@ -245,6 +253,7 @@
       "sourceDialectName": "陇右方言",
       "derivation": "归纳",
       "basis": "郭璞《方言注》以「今隴右人」称其方言",
+      "reason": "「秦陇方言」是《切韵》序「秦陇」分区的学界通行名，但这个名字同时出现在关中（guan）的记录里，跨地区重名无法区分，故退回「陇右方言」。",
       "alternates": [
         "凉州方言",
         "河西方言",
@@ -282,16 +291,16 @@
       ]
     },
     "qilu": {
-      "langName": "齐言",
-      "sourceRecordId": "weijin-shandong",
-      "sourceDialectName": "齐言",
-      "derivation": "原词",
-      "basis": "颜之推《音辞》径称「齊言」",
+      "langName": "齐鲁方言",
+      "sourceRecordId": "han-qilu",
+      "sourceDialectName": "齐鲁方言",
+      "derivation": "归纳",
+      "basis": "《方言》卷一「齊魯曰勗茲」；卷十一「齊魯之間謂之蚼蟓」",
       "alternates": [
         "东齐方言",
         "东齐海岱方言",
         "海岱方言",
-        "齐鲁方言",
+        "齐言",
         "齐鲁音"
       ]
     },
@@ -307,15 +316,16 @@
       ]
     },
     "hebei": {
-      "langName": "河北音",
-      "sourceRecordId": "weijin-hebei",
-      "sourceDialectName": "河北音",
+      "langName": "河北方言",
+      "sourceRecordId": "suitang-hebei",
+      "sourceDialectName": "河北方言",
       "derivation": "归纳",
-      "basis": "颜之推以「河北」为次方言区并记其音",
+      "basis": "《切韵》序以「河北」与「江东」对举论取韵之殊",
+      "reason": "「河北方言」与「燕赵方言」同出《切韵》序：前者是「江东／河北」对举的通行分区名，与本区地域名一致，故取之；「燕赵」偏文化地理通称，退回候选。",
       "alternates": [
         "兖冀方言",
         "天津方言",
-        "河北方言",
+        "河北音",
         "河朔音",
         "燕赵方言",
         "赵魏方言"
@@ -327,6 +337,7 @@
       "sourceDialectName": "燕代方言",
       "derivation": "归纳",
       "basis": "《说文》卷三「燕、代、東齊」并举；「燕代」为古籍常称",
+      "reason": "「京语」更接近现代标准名（北京话），但编目里只有清代直隶一条带它，范围只到北京一地；本区跨汉至清、含并州·幽州与幽州·营州，故仍用古籍常称「燕代方言」。",
       "alternates": [
         "京语",
         "北燕方言",

@@ -138,11 +138,6 @@
     return window.ATLAS_HISTORY_LABELS?.[record.id] || recordDisplayName(record);
   }
 
-  // 气泡「范围」一行后面括注的说法：范围是按当时政区示意的。
-  function rangeProxyNoteText() {
-    return copyText("map.rangeProxyNote", "范围按当时政区示意");
-  }
-
   // 图例副标题的分组键：一律按记录类型分组。
   function historyGroupKey(record) {
     return record.kind;
@@ -2273,44 +2268,6 @@
 
   /* ---------- 近现代图例：大区 → 方言区 → 方言片 三级树 ---------- */
 
-  // 证据等级只看两件事：有多少个县能干净地归到这一片，以及这一片和大区示意范围合不合。
-  const BRANCH_GRADE_FALLBACK = { high: "证据充足", mid: "证据中等", low: "证据偏少" };
-
-  function branchGrade(clean, rate) {
-    if (clean >= 20 && rate !== null && rate >= 0.9) return "high";
-    if (clean >= 5) return "mid";
-    return "low";
-  }
-
-  function branchEvidenceText(node, clean) {
-    const match = node.stats && node.stats.rangeMatch;
-    const rate = match && Number.isFinite(match.rate) ? match.rate : null;
-    const grade = branchGrade(clean, rate);
-    const gradeLabel = copyText(
-      `map.branchGrade${grade.charAt(0).toUpperCase()}${grade.slice(1)}`,
-      BRANCH_GRADE_FALLBACK[grade]
-    );
-    const template = copyText(
-      "map.branchEvidence",
-      "{grade} {clean}个县全域属于此片 此片{rate}属于所属方言大类范围"
-    );
-    // 没有范围对照时整段吻合率从句不渲染，只留等级与整县归属两段，不出现占位的「—」。
-    // 从句写成「此片{rate}…」，{rate} 前面还有字，所以截到 {rate} 之前最近的空格。
-    let text = template;
-    if (rate === null) {
-      const at = template.indexOf("{rate}");
-      if (at >= 0) {
-        const cut = template.lastIndexOf(" ", at);
-        text = (cut < 0 ? template.slice(0, at) : template.slice(0, cut))
-          .replace(/\s*·\s*$/, "");
-      }
-    }
-    return text
-      .replace("{grade}", gradeLabel)
-      .replace("{clean}", String(clean))
-      .replace("{rate}", rate === null ? "" : `${Math.round(rate * 100)}%`);
-  }
-
   // 点方言节点（大区 / 区 / 片）时的高亮只落在我们自己的行上，用单独的类名，
   // 免得和图层的 .is-selected 混在一起，被「全选 / 反选」的验收当成图层条目。
   function markDialectNode(id) {
@@ -2345,7 +2302,7 @@
     return { body, caret, setCollapsed };
   }
 
-  // 片条目：色块 + 片名 + 证据等级。0 干净县的片保留名称但置灰，写明不出几何。
+  // 片条目：色块 + 片名。0 干净县的片保留名称但置灰；图例不写证据等级与不着色的原因。
   function buildBranchItem(node, index) {
     const clean = index.branchClean.get(node.id) || 0;
     const empty = clean === 0;
@@ -2360,10 +2317,7 @@
     else swatch.classList.add("is-none");
     name.append(swatch, el("span", "branch-text", node.name));
     name.addEventListener("click", () => focusDialectNode(node.id, { fit: true, scale: "county" }));
-    li.append(name, el("span", "branch-evidence", branchEvidenceText(node, clean)));
-    if (empty) {
-      li.append(el("span", "branch-note", copyText("map.branchNoCleanCounty", "没有全域属于此片的县，地图上不着色")));
-    }
+    li.append(name);
     return li;
   }
 
@@ -2734,7 +2688,6 @@
       button.addEventListener("click", () => focusHistory(edge.other));
       line.append(button);
       line.append(el("strong", "history-lineage-current", continuityGradeText(edge.grade)));
-      if (edge.note && !comparison?.active) line.append(el("span", "", edge.note));
       value.append(line);
     });
     if (!value.childElementCount) return;
@@ -2760,30 +2713,21 @@
     const meta = el("dl", "popup-meta");
     const row = (key, value) => meta.append(el("dt", "", key), el("dd", "", value));
     row("原称", record.original);
-    // 范围按当时政区示意的记录不写「精度」：说法已经在下面「范围」一行里。
+    // 范围按当时政区示意的记录不写「精度」行；范围怎么取的不在弹窗里解释。
     if (!isProxyRecord(record)) row("精度", record.precision);
-    if (isProxyRecord(record)) row("范围", `${record.name}（${rangeProxyNoteText()}）`);
-    if (record.dialectNameBasis) row("命名依据", record.dialectNameBasis);
-    // 「今多属」只写今日构成；A 档有承袭依据时补「（承袭）」，其余一律不加说明句。
+    // 「今多属」只写今日构成，不带任何说明句。
     const modern = modernLink(record.id);
     if (modern) {
       const value = el("dd", `history-modern-link history-modern-link--${modern.level}`);
-      value.textContent = modern.today.join("、") + (modern.continuity
-        ? copyText("map.modernLinkContinuity", "（承袭）") : "");
+      value.textContent = modern.today.join("、");
       meta.append(el("dt", "history-modern-link-label", copyText("map.modernLinkLabel", "今多属")), value);
     }
-    // 「模型概率」只跟在「今多属」后面，档位修饰符一律不加：它不是「今多属」的档位。
+    // 「模型概率」只跟在「今多属」后面，只写数值。
     const prob = modernProb(record.id);
     if (prob) {
       const value = el("dd", "history-modern-link");
       value.textContent = prob.top.slice(0, 3)
         .map(item => item[0] + " " + (item[1] * 100).toFixed(1) + "%").join("、");
-      value.append(el("span", "",
-        copyText("map.modernProbNote", "模型估计，仅供参考") + " · "
-        + copyText("map.modernProbSample", "样本") + " " + prob.n
-        + copyText("map.modernProbSampleUnit", "县") + " · "
-        + copyText("map.modernProbUncovered", "模型未覆盖") + "："
-        + modernProbs.uncovered.join("、")));
       meta.append(el("dt", "history-modern-link-label", copyText("map.modernProbLabel", "模型概率")), value);
     }
     if (word?.scope) row("所指", word.scope);
@@ -2798,7 +2742,6 @@
       }
     }
     if (record.direction) row("方向", record.direction);
-    row("释地", record.basis);
     const refs = el("dd");
     record.sources.forEach(key => {
       const [name, url] = data.sources[key];
@@ -2806,7 +2749,7 @@
       link.textContent = name;
       refs.append(link);
     });
-    meta.append(el("dt", "", word?.quote ? "释地来源" : "来源"), refs);
+    meta.append(el("dt", "", "来源"), refs);
     // 来源年代：这条记录是哪一年代的证据，读者从哪一期打开都写得明明白白。
     const source = sourcePeriodNote(record);
     if (source) meta.append(el("dt", "history-source-period-label", ""), el("dd", "history-source-period", source));
@@ -2814,16 +2757,21 @@
     appendLineageRow(meta, record);
     // 「承袭关系」是另一套口径（跨时期延续），单独一行，不动上面的承袭链。
     appendContinuityRow(meta, record);
-    const note = el("p", "popup-note", record.coordinates ? "底图为现代地名。" : "地点待考");
+    // 只有画不上图的记录写一句状态；能上图的不写任何说明。
+    const note = record.coordinates ? null : el("p", "popup-note", "地点待考");
     if (brief) {
       if (word?.date) card.append(el("p", "history-date", word.date));
       const details = el("details", "history-details");
-      details.append(el("summary", "", "地名和出处"), meta, note);
+      details.append(el("summary", "", "地名和出处"), meta);
+      if (note) details.append(note);
       details.addEventListener("toggle", () => {
         if (historyPopup?.isOpen() && card.isConnected) historyPopup.update();
       });
       card.append(details);
-    } else card.append(meta, note);
+    } else {
+      card.append(meta);
+      if (note) card.append(note);
+    }
     return card;
   }
 
@@ -3519,14 +3467,9 @@
   }
 
   function lexiconCoordinateText(point) {
-    const region = point.coordinateKind === "region";
-    const label = region
+    return point.coordinateKind === "region"
       ? copyText("map.lexiconCoordinateRegion", COPY_FALLBACK.map.lexiconCoordinateRegion)
       : copyText("map.lexiconCoordinateSite", COPY_FALLBACK.map.lexiconCoordinateSite);
-    const note = region
-      ? copyText("map.lexiconCoordinateUncertain", COPY_FALLBACK.map.lexiconCoordinateUncertain)
-      : "";
-    return { label, note };
   }
 
   function lexiconPeriodText(point) {
@@ -3566,9 +3509,8 @@
     }
     meta.append(el("dt", "", "词例"), citation);
     row("年代", lexiconPeriodText(point));
-    const coordinate = lexiconCoordinateText(point);
-    row("坐标", `${coordinate.label}：${formatCoord(point.coordinates[0], point.coordinates[1])}`);
-    card.append(meta, el("p", "popup-note", coordinate.note || "底图为现代地名。"));
+    row("坐标", `${lexiconCoordinateText(point)}：${formatCoord(point.coordinates[0], point.coordinates[1])}`);
+    card.append(meta);
     return card;
   }
 
@@ -4343,10 +4285,7 @@
     row("时期", [...point.eras].join("、") || "近现代");
     if (point.adminPath) row("行政路径", point.adminPath);
     const dialectParts = [...new Set([point.group, point.region, point.subregion])].filter(Boolean);
-    // 改判过大区的点，把字表原标的大区一并写出，免得大区与区对不上。
-    if (point.groupSource && point.groupSource !== point.group) dialectParts[0] += `（原标${point.groupSource}）`;
-    row("方言", point.groupUpstream === "Pinghua" ? "平话（整理版 Pinghua）" :
-      dialectParts.join("，") || "—");
+    row("方言", dialectParts.join("，") || "—");
     point.sources.forEach(source => {
       const period = source.surveyPeriod === "未注明" ? "，调查年代未注明"
         : source.surveyPeriod ? `，${source.surveyPeriod}调查` : "";
@@ -4354,7 +4293,6 @@
       row(source.declaredOnly ? "字表出处" : "来源", source.name + period + published, sourceLink(source.url));
     });
     row("坐标", [formatCoord(point.lat, point.lon), "WGS84", point.precision].filter(Boolean).join("，"));
-    if (point.coordSource) row("坐标来源", point.coordSource);
     root.append(meta);
 
     const list = el("ul", "popup-records");
@@ -4396,7 +4334,6 @@
     button.addEventListener("click", () => searchPlace(point));
     actions.append(button);
     root.append(actions);
-    root.append(el("p", "popup-note", "底图地名为现代名称。"));
     return root;
   }
 

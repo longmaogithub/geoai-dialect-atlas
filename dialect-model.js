@@ -100,8 +100,6 @@
       excerpt.append(line);
     }
     box.append(excerpt);
-
-    box.append(el("p", "popup-note", "这条材料能定位到当地，周边范围待考。"));
     return box;
   }
 
@@ -224,7 +222,8 @@
         node.textContent = info.scope;
         return;
       }
-      const count = api.data.areas.filter(area => {
+      // 西汉模拟接管时按模拟数据数，其余年代按综合重建数。
+      const count = api.drawnCount ? api.drawnCount(pid) : api.data.areas.filter(area => {
         const row = area.periods[pid];
         return row && row.shape !== null && row.shape !== undefined;
       }).length;
@@ -336,7 +335,6 @@
       info ? (info.area.displayName || info.area.name) : theme.name);
     const color = info ? info.area.color : byId("historyReadout")?.style.getPropertyValue("--topic-color");
     if (color) name.style.setProperty("--topic-color", color);
-    const nameBox = info && api.nameDetails ? api.nameDetails(info.area) : null;
     const grid = el("div", "model-two-col");
     const cover = column("记载指向哪里");
     const verdict = column("语言有没有变");
@@ -389,9 +387,7 @@
       }
     }
     grid.append(cover, verdict);
-    body.append(name);
-    if (nameBox) body.append(nameBox);
-    body.append(grid);
+    body.append(name, grid);
   }
 
   // 「年代」跟地图时间轴是同一个年代；「比较年代」默认取相邻的下一个，最后一个往前取。

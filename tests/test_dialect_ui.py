@@ -81,12 +81,12 @@ class DialectUiTestCase(unittest.TestCase):
     # ---------- 每期条数 ----------
 
     def test_period_counts(self):
-        """11 个年代；标点 47／留白 58／不上图 171／评音 50。"""
+        """11 个年代；标点 47／留白 58／不上图 172／评音 50。"""
         periods = self.model["periods"]
         self.assertEqual(len(periods), 11)
         self.assertEqual(sum(len(p["points"]) for p in periods), 47)
         self.assertEqual(sum(len(p["blanks"]) for p in periods), 58)
-        self.assertEqual(sum(len(p["unplaced"]) for p in periods), 171)
+        self.assertEqual(sum(len(p["unplaced"]) for p in periods), 172)
         self.assertEqual(sum(len(p["commentaries"]) for p in periods), 50)
 
     def test_counts_match_model_stats(self):
