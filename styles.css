@@ -1373,3 +1373,6 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .recon-record strong { font-weight: 700; }
 .recon-sources a { color: #205e5a; text-decoration: underline; }
 .recon-note { color: var(--muted); font-size: 13px; }
+.recon-names { margin: 0 0 8px; }
+.recon-names summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+.recon-names p { margin: 4px 0 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }

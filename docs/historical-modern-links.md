@@ -6,6 +6,9 @@
 > 依据：`C:\WINDOWSTEMP\geoai-work\output-review\historical-naming-evaluation.md`（下称「评估报告」）
 > 性质：只加旁注，**不改动** `data/atlas-data.js`、`data/dialect-atlas.js`、`data/historical-years.js`，
 > 也不把现代方言名写进 `lineage`。
+> 当前范围（2026-12-18 重生成）：**177 条文献区域，A 档 4、B 档 78、C 档 95**。§4 的合计与 §5 的「158 条」
+> 是 158 条那一轮的快照，没有回改；新增的清代安徽／江西／湖北／湖南四条政区代理（`qing-*-dilizhi`）
+> 全部落 C 档、不加注。
 
 ## 0. 一句话
 

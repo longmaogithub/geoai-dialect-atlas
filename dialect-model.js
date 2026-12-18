@@ -332,9 +332,11 @@
     const theme = model ? model.themes.find(item => item.themeId === areaId) : null;
     panel.hidden = !info && !theme;
     if (panel.hidden) return;
-    const name = el("strong", "model-theme-name", info ? info.area.name : theme.name);
+    const name = el("strong", "model-theme-name",
+      info ? (info.area.displayName || info.area.name) : theme.name);
     const color = info ? info.area.color : byId("historyReadout")?.style.getPropertyValue("--topic-color");
     if (color) name.style.setProperty("--topic-color", color);
+    const nameBox = info && api.nameDetails ? api.nameDetails(info.area) : null;
     const grid = el("div", "model-two-col");
     const cover = column("记载指向哪里");
     const verdict = column("语言有没有变");
@@ -381,13 +383,15 @@
         line(verdict, "东汉到魏晋", "益州的辖境比记载蜀语的地点广。蜀语的范围有没有缩小，暂时无法判断。");
       }
       if (theme.themeId === "wu") {
-        line(verdict, "隋唐五代到北宋", "“吴楚”是泛称，两浙路是行政区。吴地口音有没有向外扩展，暂时无法判断。");
+        line(verdict, "隋唐五代到北宋", "“吴楚”是泛称，两浙路是行政区。吴音有没有向外扩展，暂时无法判断。");
         const paired = (sounds?.pairs || []).filter(p => ["宜兴", "上海"].includes(p.place));
         if (paired.length) line(verdict, "清代到近现代", paired.map(p => p.place).join("、") + "有字音表可逐字对照。");
       }
     }
     grid.append(cover, verdict);
-    body.append(name, grid);
+    body.append(name);
+    if (nameBox) body.append(nameBox);
+    body.append(grid);
   }
 
   // 「年代」跟地图时间轴是同一个年代；「比较年代」默认取相邻的下一个，最后一个往前取。

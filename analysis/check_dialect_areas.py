@@ -1407,8 +1407,8 @@ def _sandbox_run(sandbox: Path, variant: str) -> tuple[str, str, list[str], list
     data.mkdir(parents=True, exist_ok=True)
     for name in ("feature-evidence.json", "dialect-areas.json"):
         target = data / name
-        if not target.exists():
-            target.write_bytes((DATA / name).read_bytes())
+        # 每次都重新拷贝：沙箱目录跨次运行保留，旧输入会让「产物逐字节相同」的比对失真。
+        target.write_bytes((DATA / name).read_bytes())
 
     old_map = data / "historical-comparison.json"
     if variant == "present":

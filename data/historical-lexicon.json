@@ -417,6 +417,96 @@
       "edition": "维基文库 · 修订 617610",
       "url": "https://zh.wikisource.org/wiki/七修類稿/卷26",
       "parallels": []
+    },
+    "shiming-1": {
+      "name": "刘熙《释名》",
+      "locator": "卷一",
+      "edition": "维基文库 · 点校本",
+      "url": "https://zh.wikisource.org/wiki/%E9%87%8B%E5%90%8D_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7%E4%B8%80"
+    },
+    "shiming-4": {
+      "name": "刘熙《释名》",
+      "locator": "卷四",
+      "edition": "维基文库 · 点校本",
+      "url": "https://zh.wikisource.org/wiki/%E9%87%8B%E5%90%8D_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7%E5%9B%9B"
+    },
+    "shiming-5": {
+      "name": "刘熙《释名》",
+      "locator": "卷五",
+      "edition": "维基文库 · 点校本",
+      "url": "https://zh.wikisource.org/wiki/%E9%87%8B%E5%90%8D_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7%E4%BA%94"
+    },
+    "shiming-7": {
+      "name": "刘熙《释名》",
+      "locator": "卷七",
+      "edition": "维基文库 · 点校本",
+      "url": "https://zh.wikisource.org/wiki/%E9%87%8B%E5%90%8D_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7%E4%B8%83"
+    },
+    "shuowen-10": {
+      "name": "许慎《说文解字》",
+      "locator": "卷十",
+      "edition": "维基文库 · 大徐本段落版",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/10"
+    },
+    "shuowen-11": {
+      "name": "许慎《说文解字》",
+      "locator": "卷十一",
+      "edition": "维基文库 · 大徐本段落版",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/11"
+    },
+    "shuowen-12": {
+      "name": "许慎《说文解字》",
+      "locator": "卷十二",
+      "edition": "维基文库 · 大徐本段落版",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/12"
+    },
+    "shuowen-13": {
+      "name": "许慎《说文解字》",
+      "locator": "卷十三",
+      "edition": "维基文库 · 大徐本段落版",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/13"
+    },
+    "shuowen-2": {
+      "name": "许慎《说文解字》",
+      "locator": "卷二",
+      "edition": "维基文库 · 大徐本段落版",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/02"
+    },
+    "shuowen-3": {
+      "name": "许慎《说文解字》",
+      "locator": "卷三",
+      "edition": "维基文库 · 大徐本段落版",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/03"
+    },
+    "shuowen-4": {
+      "name": "许慎《说文解字》",
+      "locator": "卷四",
+      "edition": "维基文库 · 大徐本段落版",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/04"
+    },
+    "shuowen-5": {
+      "name": "许慎《说文解字》",
+      "locator": "卷五",
+      "edition": "维基文库 · 大徐本段落版",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/05"
+    },
+    "shuowen-6": {
+      "name": "许慎《说文解字》",
+      "locator": "卷六",
+      "edition": "维基文库 · 大徐本段落版",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/06"
+    },
+    "shuowen-7": {
+      "name": "许慎《说文解字》",
+      "locator": "卷七",
+      "edition": "维基文库 · 大徐本段落版",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/07"
+    },
+    "shuowen-9": {
+      "name": "许慎《说文解字》",
+      "locator": "卷九",
+      "edition": "维基文库 · 大徐本段落版",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/09"
     }
   },
   "places": {
@@ -1420,10 +1510,9 @@
       "unlocated": true
     },
     "donghan-yanji": {
-      "name": "兗冀",
-      "nameUpstream": "兗冀",
-      "precision": "范围待考",
-      "unlocated": true
+      "name": "兖州·冀州",
+      "nameUpstream": "兗州·冀州",
+      "precision": "政区代理示意"
     },
     "donghan-youzhou": {
       "name": "幽州",
@@ -1929,6 +2018,41 @@
       "nameUpstream": "庶無『之』、『知』不辨，『王』、『楊』不分，及諸方語之病矣",
       "precision": "范围待考",
       "unlocated": true
+    },
+    "donghan-liangzhou": {
+      "name": "凉州",
+      "nameUpstream": "涼州",
+      "precision": "政区代理示意"
+    },
+    "donghan-qilu": {
+      "name": "齐鲁",
+      "nameUpstream": "齊魯",
+      "precision": "跨地域示意"
+    },
+    "donghan-qingzhou": {
+      "name": "青州·齐",
+      "nameUpstream": "靑州·齊",
+      "precision": "政区代理示意"
+    },
+    "donghan-sanfu": {
+      "name": "关西·三辅",
+      "nameUpstream": "關西·三輔",
+      "precision": "政区代理示意"
+    },
+    "donghan-songqi": {
+      "name": "宋齐",
+      "nameUpstream": "宋齊",
+      "precision": "跨地域示意"
+    },
+    "donghan-xu": {
+      "name": "徐州",
+      "nameUpstream": "徐州",
+      "precision": "政区代理示意"
+    },
+    "donghan-yang-wu": {
+      "name": "扬州·吴会",
+      "nameUpstream": "揚州·吳會",
+      "precision": "政区代理示意"
     }
   },
   "passages": [
@@ -5869,6 +5993,910 @@
           "historyId": "mingqing-hangzhou",
           "scope": "杭州江干",
           "note": "同条记「唯江幹人言語躁動，為杭人之舊音」，与城中汴音相对。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-5",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "大屋曰廡；廡，幠也。幠覆也并冀人謂之庌；庌，正也。屋之正大者也。",
+      "words": [
+        {
+          "id": "hist-sm5-han-ya",
+          "concept": "大屋",
+          "form": "庌",
+          "historyId": "donghan-bingji",
+          "scope": "并冀人",
+          "note": "《释名》卷五「釋宮室」廡条：「大屋曰廡；廡，幠也。幠覆也并冀人謂之庌；庌，正也。屋之正大者也。」以「庌」为「廡」的并冀异名；「廡」即大屋，词义取自同条「大屋曰廡」。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-2",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "咺：朝鮮謂兒泣不止曰咺。",
+      "words": [
+        {
+          "id": "hist-sw2-han-xuan",
+          "concept": "儿泣不止",
+          "form": "咺",
+          "historyId": "donghan-chaoxian",
+          "scope": "朝鮮",
+          "note": "《说文解字》卷二口部咺：「朝鮮謂兒泣不止曰咺。」词义「兒泣不止」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-7",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "癆：朝鮮謂藥毒曰癆。",
+      "words": [
+        {
+          "id": "hist-sw7-han-lao",
+          "concept": "药毒",
+          "form": "癆",
+          "historyId": "donghan-chaoxian",
+          "scope": "朝鮮",
+          "note": "《说文解字》卷七疒部癆：「朝鮮謂藥毒曰癆。」词义「藥毒」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-4",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "腒：北方謂鳥腊曰腒。",
+      "words": [
+        {
+          "id": "hist-sw4-han-ju",
+          "concept": "鸟腊",
+          "form": "腒",
+          "historyId": "donghan-beifang",
+          "scope": "北方",
+          "note": "《说文解字》卷四肉部腒：「北方謂鳥腊曰腒。」词义「鳥腊」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-3",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "訦：燕、代、東齊謂信訦。从言冘聲。",
+      "words": [
+        {
+          "id": "hist-sw3-han-chen",
+          "concept": "信",
+          "form": "訦",
+          "historyId": "donghan-yan",
+          "scope": "燕",
+          "note": "《说文解字》卷三言部訦：「燕、代、東齊謂信訦。从言冘聲。」词义「信」取自引文「謂信訦」。"
+        },
+        {
+          "id": "hist-sw3-han-chen2",
+          "concept": "信",
+          "form": "訦",
+          "historyId": "donghan-dai",
+          "scope": "代",
+          "note": "《说文解字》卷三言部訦：「燕、代、東齊謂信訦。从言冘聲。」词义「信」取自引文「謂信訦」。"
+        },
+        {
+          "id": "hist-sw3-han-chen3",
+          "concept": "信",
+          "form": "訦",
+          "historyId": "donghan-dongqi",
+          "scope": "東齊",
+          "note": "《说文解字》卷三言部訦：「燕、代、東齊謂信訦。从言冘聲。」词义「信」取自引文「謂信訦」。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-10",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "懼也。陳楚謂懼曰悼。从心卓聲。",
+      "words": [
+        {
+          "id": "hist-sw10-han-dao",
+          "concept": "惧",
+          "form": "悼",
+          "historyId": "donghan-chenchu",
+          "scope": "陳楚",
+          "note": "《说文解字》卷十心部悼：「懼也。陳楚謂懼曰悼。从心卓聲。」词义「懼」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-5",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "𩝍也。从食非聲。陳楚之閒相謁食麥飯曰餥。",
+      "words": [
+        {
+          "id": "hist-sw5-han-fei",
+          "concept": "相谒食麦饭",
+          "form": "餥",
+          "historyId": "donghan-chenchu",
+          "scope": "陳楚之閒",
+          "note": "《说文解字》卷五食部餥：「𩝍也。从食非聲。陳楚之閒相謁食麥飯曰餥。」词义「相謁食麥飯」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-10",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "楚潁之閒謂憂曰𢟤。从心𠩺聲。",
+      "words": [
+        {
+          "id": "hist-sw10-han-u227e4",
+          "concept": "忧",
+          "form": "𢟤",
+          "historyId": "donghan-chuying",
+          "scope": "楚潁之閒",
+          "note": "《说文解字》卷十心部𢟤：「楚潁之閒謂憂曰𢟤。从心𠩺聲。」词义「憂」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-2",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "逆：迎也。从辵屰聲。關東曰逆，關西曰迎。",
+      "words": [
+        {
+          "id": "hist-sw2-han-ni",
+          "concept": "迎",
+          "form": "逆",
+          "historyId": "donghan-guandong",
+          "scope": "關東",
+          "note": "《说文解字》卷二辵部逆：「迎也。从辵屰聲。關東曰逆，關西曰迎。」词义「迎」取自同条训释「迎也」及「關西曰迎」。"
+        },
+        {
+          "id": "hist-sw2-han-ying",
+          "concept": "迎",
+          "form": "迎",
+          "historyId": "donghan-guanxi",
+          "scope": "關西",
+          "note": "《说文解字》卷二辵部逆：「迎也。从辵屰聲。關東曰逆，關西曰迎。」词义「迎」取自同条训释「迎也」。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-10",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "愛也。韓鄭曰憮。一曰不動。从心無聲。",
+      "words": [
+        {
+          "id": "hist-sw10-han-wu",
+          "concept": "爱",
+          "form": "憮",
+          "historyId": "donghan-hanzheng",
+          "scope": "韓鄭",
+          "note": "《说文解字》卷十心部憮：「愛也。韓鄭曰憮。一曰不動。从心無聲。」词义「愛」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-4",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "瞯：戴目也。从目閒聲。江淮之間謂眄曰瞯。",
+      "words": [
+        {
+          "id": "hist-sw4-han-xian",
+          "concept": "眄",
+          "form": "瞯",
+          "historyId": "donghan-jianghuai",
+          "scope": "江淮之間",
+          "note": "《说文解字》卷四目部瞯：「戴目也。从目閒聲。江淮之間謂眄曰瞯。」词义「眄」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-5",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "飵：楚人相謁食麥曰飵。",
+      "words": [
+        {
+          "id": "hist-sw5-han-zuo",
+          "concept": "相谒食麦",
+          "form": "飵",
+          "historyId": "donghan-chu",
+          "scope": "楚人",
+          "note": "《说文解字》卷五食部飵：「楚人相謁食麥曰飵。」词义「相謁食麥」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-7",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "𡫽：楚人謂寐曰𡫽。",
+      "words": [
+        {
+          "id": "hist-sw7-han-u21afd",
+          "concept": "寐",
+          "form": "𡫽",
+          "historyId": "donghan-chu",
+          "scope": "楚人",
+          "note": "《说文解字》卷七㝱部𡫽：「楚人謂寐曰𡫽。」词义「寐」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-12",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "㩃：拔取也。南楚語。从手寒聲。",
+      "words": [
+        {
+          "id": "hist-sw12-han-u3a43",
+          "concept": "拔取",
+          "form": "㩃",
+          "historyId": "donghan-nanchu",
+          "scope": "南楚",
+          "note": "《说文解字》卷十二手部㩃：「拔取也。南楚語。从手寒聲。」词义「拔取」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-5",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "䖘：楚人謂虎爲烏䖘。从虎兔聲。",
+      "words": [
+        {
+          "id": "hist-sw5-han-wutu",
+          "concept": "虎",
+          "form": "烏䖘",
+          "historyId": "donghan-chu",
+          "scope": "楚人",
+          "note": "《说文解字》卷五虎部䖘：「楚人謂虎爲烏䖘。从虎兔聲。」词义「虎」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-2",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "咷：楚謂兒泣不止曰噭咷。从口兆聲。",
+      "words": [
+        {
+          "id": "hist-sw2-han-jiaotao",
+          "concept": "儿泣不止",
+          "form": "噭咷",
+          "historyId": "donghan-chu",
+          "scope": "楚",
+          "note": "《说文解字》卷二口部咷：「楚謂兒泣不止曰噭咷。从口兆聲。」词义「兒泣不止」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-12",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "嫷：南楚之外謂好曰嫷。从女隋聲。",
+      "words": [
+        {
+          "id": "hist-sw12-han-tuo2",
+          "concept": "好",
+          "form": "嫷",
+          "historyId": "donghan-nanchu",
+          "scope": "南楚之外",
+          "note": "《说文解字》卷十二女部嫷：「南楚之外謂好曰嫷。从女隋聲。」词义「好」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-4",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "睇：目小視也。从目弟聲。南楚謂眄曰睇。",
+      "words": [
+        {
+          "id": "hist-sw4-han-di",
+          "concept": "眄",
+          "form": "睇",
+          "historyId": "donghan-nanchu",
+          "scope": "南楚",
+          "note": "《说文解字》卷四目部睇：「目小視也。从目弟聲。南楚謂眄曰睇。」词义「眄」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-3",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "𩱷：涼州謂鬻爲𩱸。从𩰲𥽘聲。",
+      "words": [
+        {
+          "id": "hist-sw3-han-u29c78",
+          "concept": "鬻",
+          "form": "𩱸",
+          "historyId": "donghan-liangzhou",
+          "scope": "涼州",
+          "note": "《说文解字》卷三䰜部𩱷：「涼州謂鬻爲𩱸。从𩰲𥽘聲。」词义「鬻」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-4",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "簂，恢也，恢廓覆髮上也。魯人曰頍；頍，傾也，著之傾近前也。齊人曰幌，飾形貌也。",
+      "words": [
+        {
+          "id": "hist-sm4-han-kui",
+          "concept": "簂（覆发首饰）",
+          "form": "頍",
+          "historyId": "donghan-lu",
+          "scope": "魯人",
+          "note": "《释名》卷四「釋首飾」簂：「簂，恢也，恢廓覆髮上也。魯人曰頍；頍，傾也，著之傾近前也。齊人曰幌，飾形貌也。」词义「簂」取自同条被释词，「覆髮」取自「恢廓覆髮上」；鲁人称「頍」。"
+        },
+        {
+          "id": "hist-sm4-han-huang",
+          "concept": "簂（覆发首饰）",
+          "form": "幌",
+          "historyId": "donghan-qi",
+          "scope": "齊人",
+          "note": "《释名》卷四「釋首飾」簂：「簂，恢也，恢廓覆髮上也。魯人曰頍；頍，傾也，著之傾近前也。齊人曰幌，飾形貌也。」词义「簂」取自同条被释词；齐人称「幌」。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-2",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "往也。从辵且聲。䢐，齊語。",
+      "words": [
+        {
+          "id": "hist-sw2-han-cu",
+          "concept": "往",
+          "form": "䢐",
+          "historyId": "donghan-qi",
+          "scope": "齊語",
+          "note": "《说文解字》卷二辵部䢐：「往也。从辵且聲。䢐，齊語。」词义「往」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-6",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "斫也，齊謂之鎡錤。一曰斤柄，性自曲者。从木屬聲。",
+      "words": [
+        {
+          "id": "hist-sw6-han-ziji",
+          "concept": "斫（锄斧类农具）",
+          "form": "鎡錤",
+          "historyId": "donghan-qi",
+          "scope": "齊",
+          "note": "《说文解字》卷六木部欘：「斫也，齊謂之鎡錤。一曰斤柄，性自曲者。从木屬聲。」词义「斫」逐字取自引文；同条「一曰斤柄」为另一义，未取。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-6",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "臿也。从木㠯聲。一曰徙土輂，齊人語也。",
+      "words": [
+        {
+          "id": "hist-sw6-han-tuzhu",
+          "concept": "臿（锸）",
+          "form": "徙土輂",
+          "historyId": "donghan-qi",
+          "scope": "齊人語",
+          "note": "《说文解字》卷六木部㭒：「臿也。从木㠯聲。一曰徙土輂，齊人語也。」词义「臿」逐字取自同条训释；齐人语词形取「徙土輂」。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-5",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "袍，丈夫著下至跗者也。袍，苞也；苞，內衣也。婦人以絳作衣裳，上下連，四起施緣。亦曰袍，義亦然也。齊人謂如衫而小袖曰侯頭，侯頭猶言解瀆，臂直通之言也。",
+      "words": [
+        {
+          "id": "hist-sm5-han-houtou",
+          "concept": "如衫而小袖",
+          "form": "侯頭",
+          "historyId": "donghan-qi",
+          "scope": "齊人",
+          "note": "《释名》卷五「釋衣服」袍：「袍，丈夫著下至跗者也。袍，苞也；苞，內衣也。婦人以絳作衣裳，上下連，四起施緣。亦曰袍，義亦然也。齊人謂如衫而小袖曰侯頭，侯頭猶言解瀆，臂直通之言也。」词义「如衫而小袖」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-4",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "豉，嗜也。五味調和，須之而成，乃可甘嗜也。故齊人謂豉聲如嗜也。",
+      "words": [
+        {
+          "id": "hist-sm4-han-shi",
+          "concept": "讀音（豉／嗜）",
+          "form": "嗜",
+          "historyId": "donghan-qi",
+          "scope": "齊人",
+          "note": "《释名》卷四「釋飲食」豉：「豉，嗜也。五味調和，須之而成，乃可甘嗜也。故齊人謂豉聲如嗜也。」齐人读「豉」如「嗜」，故作读音类词例。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-7",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "鋤助也去穢助苗長也齊人謂其柄曰橿橿然正直也頭曰鶴似鶴頭也",
+      "words": [
+        {
+          "id": "hist-sm7-han-jiang",
+          "concept": "锄柄",
+          "form": "橿",
+          "historyId": "donghan-qi",
+          "scope": "齊人",
+          "note": "《释名》卷七「釋用器」鋤：「鋤助也去穢助苗長也齊人謂其柄曰橿橿然正直也頭曰鶴似鶴頭也」词义取自引文「其柄」（锄柄），齐人称「橿」；该条原文无标点，引文逐字照录。"
+        },
+        {
+          "id": "hist-sm7-han-he",
+          "concept": "锄头",
+          "form": "鶴",
+          "historyId": "donghan-qi",
+          "scope": "齊人",
+          "note": "《释名》卷七「釋用器」鋤：「鋤助也去穢助苗長也齊人謂其柄曰橿橿然正直也頭曰鶴似鶴頭也」词义取自引文「頭曰鶴」（锄头），齐人称「鶴」；该条原文无标点，引文逐字照录。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-11",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "雨䨘爲霄。从雨肖聲。齊語也。",
+      "words": [
+        {
+          "id": "hist-sw11-han-xiao",
+          "concept": "雨䨘（霰）",
+          "form": "霄",
+          "historyId": "donghan-qi",
+          "scope": "齊語",
+          "note": "《说文解字》卷十一雨部霄：「雨䨘爲霄。从雨肖聲。齊語也。」词义「雨䨘」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-5",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "韠，蔽也，所以蔽膝前也，婦人蔽膝亦如之。齊人謂之巨巾。",
+      "words": [
+        {
+          "id": "hist-sm5-han-jujin",
+          "concept": "韠（蔽膝）",
+          "form": "巨巾",
+          "historyId": "donghan-qi",
+          "scope": "齊人",
+          "note": "《释名》卷五「釋衣服」韠：「韠，蔽也，所以蔽膝前也，婦人蔽膝亦如之。齊人謂之巨巾。」词义取自同条被释词「韠」与训释「蔽也，所以蔽膝前也」；齐人称「巨巾」。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-7",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "齊人謂車枕以前曰縮言局縮也",
+      "words": [
+        {
+          "id": "hist-sm7-han-suo",
+          "concept": "车枕以前（车前部）",
+          "form": "縮",
+          "historyId": "donghan-qi",
+          "scope": "齊人",
+          "note": "《释名》卷七「釋車」：「齊人謂車枕以前曰縮言局縮也」词义「車枕以前」逐字取自引文；该条原文无标点，引文逐字照录。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-5",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "齊人謂韋屨曰屝；屝，皮也，以皮作之不借言賤易有宜各自蓄之不假借人也。",
+      "words": [
+        {
+          "id": "hist-sm5-han-fei",
+          "concept": "韋屨（皮鞋）",
+          "form": "屝",
+          "historyId": "donghan-qi",
+          "scope": "齊人",
+          "note": "《释名》卷五「釋衣服」屝：「齊人謂韋屨曰屝；屝，皮也，以皮作之不借言賤易有宜各自蓄之不假借人也。」词义「韋屨」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-1",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "四達曰衢；齊、魯謂四齒杷為欋；欋杷地，則有四處，此道似之也。",
+      "words": [
+        {
+          "id": "hist-sm1-han-qu",
+          "concept": "四齿杷",
+          "form": "欋",
+          "historyId": "donghan-qilu",
+          "scope": "齊、魯",
+          "note": "《释名》卷一「釋道」：「四達曰衢；齊、魯謂四齒杷為欋；欋杷地，則有四處，此道似之也。」词义「四齒杷」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-5",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "庫，舍也，物所在之舍也。故齊魯謂庫曰舍也。",
+      "words": [
+        {
+          "id": "hist-sm5-han-she",
+          "concept": "庫",
+          "form": "舍",
+          "historyId": "donghan-qilu",
+          "scope": "齊魯",
+          "note": "《释名》卷五「釋宮室」庫：「庫，舍也，物所在之舍也。故齊魯謂庫曰舍也。」词义「庫」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-1",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "枉矢，齊魯謂光景為枉矢，言其光行若射矢之所至也。亦言其氣枉暴有所災害也。",
+      "words": [
+        {
+          "id": "hist-sm1-han-wangshi",
+          "concept": "光景（光影）",
+          "form": "枉矢",
+          "historyId": "donghan-qilu",
+          "scope": "齊魯",
+          "note": "《释名》卷一「釋天」：「枉矢，齊魯謂光景為枉矢，言其光行若射矢之所至也。亦言其氣枉暴有所災害也。」词义「光景」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-5",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "楹，亭也。亭亭然孤立，旁無所依也。齊魯讀曰輕；輕，勝也。孤立獨處能勝任上重也。",
+      "words": [
+        {
+          "id": "hist-sm5-han-qing",
+          "concept": "讀音（楹／輕）",
+          "form": "輕",
+          "historyId": "donghan-qilu",
+          "scope": "齊魯",
+          "note": "《释名》卷五「釋宮室」楹：「楹，亭也。亭亭然孤立，旁無所依也。齊魯讀曰輕；輕，勝也。孤立獨處能勝任上重也。」齐鲁读「楹」为「輕」，故作读音类词例。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-13",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "綾：東齊謂布帛之細曰綾。",
+      "words": [
+        {
+          "id": "hist-sw13-han-ling",
+          "concept": "布帛之细",
+          "form": "绫",
+          "historyId": "donghan-qingzhou",
+          "scope": "東齊",
+          "note": "《说文解字》卷十三糸部綾：「東齊謂布帛之細曰綾。」词义「布帛之細」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-12",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "𠃉：玄鳥也。齊魯謂之𠃉。",
+      "words": [
+        {
+          "id": "hist-sw12-han-u200c9",
+          "concept": "玄鸟",
+          "form": "𠃉",
+          "historyId": "donghan-qilu",
+          "scope": "齊魯",
+          "note": "《说文解字》卷十二𠃉部𠃉：「玄鳥也。齊魯謂之𠃉。」词义「玄鳥」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-6",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "栚：槌之橫者也。關西謂之㯢。",
+      "words": [
+        {
+          "id": "hist-sw6-han-u3be2",
+          "concept": "槌之横者",
+          "form": "㯢",
+          "historyId": "donghan-sanfu",
+          "scope": "關西",
+          "note": "《说文解字》卷六木部栚：「槌之横者也。關西謂之㯢。」词义「槌之横者」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-5",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "篇：書也。一曰關西謂榜曰篇。",
+      "words": [
+        {
+          "id": "hist-sw5-han-pian",
+          "concept": "榜",
+          "form": "篇",
+          "historyId": "donghan-sanfu",
+          "scope": "關西",
+          "note": "《说文解字》卷五竹部篇：「書也。一曰關西謂榜曰篇。」词义「榜」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-2",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "之也。从辵啻聲。適，宋魯語。",
+      "words": [
+        {
+          "id": "hist-sw2-han-shi",
+          "concept": "之（往）",
+          "form": "適",
+          "historyId": "donghan-songlu",
+          "scope": "宋魯",
+          "note": "《说文解字》卷二辵部適：「之也。从辵啻聲。適，宋魯語。」词义「之」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-4",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "醢，海也，冥也，封塗使密冥乃成也。醢多汁者曰醯；醯，瀋也。宋魯人皆謂汁為瀋。",
+      "words": [
+        {
+          "id": "hist-sm4-han-shen",
+          "concept": "汁",
+          "form": "瀋",
+          "historyId": "donghan-songlu",
+          "scope": "宋魯人",
+          "note": "《释名》卷四「釋飲食」醢：「醢，海也，冥也，封塗使密冥乃成也。醢多汁者曰醯；醯，瀋也。宋魯人皆謂汁為瀋。」词义「汁」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-2",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "宋齊謂兒泣不止曰喑。从口音聲。",
+      "words": [
+        {
+          "id": "hist-sw2-han-yin",
+          "concept": "儿泣不止",
+          "form": "喑",
+          "historyId": "donghan-songqi",
+          "scope": "宋齊",
+          "note": "《说文解字》卷二口部喑：「宋齊謂兒泣不止曰喑。从口音聲。」词义「兒泣不止」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-4",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "吳楚謂瞋目、顧視曰眮。从目同聲。",
+      "words": [
+        {
+          "id": "hist-sw4-han-tong",
+          "concept": "瞋目、顾视",
+          "form": "眮",
+          "historyId": "donghan-wuchu",
+          "scope": "吳楚",
+          "note": "《说文解字》卷四目部眮：「吳楚謂瞋目、顧視曰眮。从目同聲。」词义「瞋目、顧視」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-12",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "圜深目皃。或曰吳楚之閒謂好曰娃。从女圭聲。",
+      "words": [
+        {
+          "id": "hist-sw12-han-wa",
+          "concept": "好",
+          "form": "娃",
+          "historyId": "donghan-wuchu",
+          "scope": "吳楚之閒",
+          "note": "《说文解字》卷十二女部娃：「圜深目皃。或曰吳楚之閒謂好曰娃。从女圭聲。」词义「好」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-13",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "圯：東楚謂橋爲圯。从土巳聲。",
+      "words": [
+        {
+          "id": "hist-sw13-han-yi",
+          "concept": "桥",
+          "form": "圯",
+          "historyId": "donghan-xu",
+          "scope": "東楚",
+          "note": "《说文解字》卷十三土部圯：「東楚謂橋爲圯。从土巳聲。」词义「橋」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-12",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "甾：東楚名缶曰甾。象形。凡甾之屬皆从甾。",
+      "words": [
+        {
+          "id": "hist-sw12-han-zi",
+          "concept": "缶",
+          "form": "甾",
+          "historyId": "donghan-xu",
+          "scope": "東楚",
+          "note": "《说文解字》卷十二甾部甾：「東楚名缶曰甾。象形。凡甾之屬皆从甾。」词义「缶」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-13",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "緍：釣魚𦅾也。从糸昏聲。吳人解衣相被，謂之緍。",
+      "words": [
+        {
+          "id": "hist-sw13-han-min",
+          "concept": "解衣相被",
+          "form": "緍",
+          "historyId": "donghan-yang-wu",
+          "scope": "吳人",
+          "note": "《说文解字》卷十三糸部緍：「釣魚𦅾也。从糸昏聲。吳人解衣相被，謂之緍。」吴人义「解衣相被」逐字取自引文；本条「釣魚𦅾」为另一义，未取。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-3",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "聿：所以書也。楚謂之聿，吳謂之不律，燕謂之弗。从𦘒一聲。",
+      "words": [
+        {
+          "id": "hist-sw3-han-yu",
+          "concept": "所以書（筆）",
+          "form": "聿",
+          "historyId": "donghan-chu",
+          "scope": "楚",
+          "note": "《说文解字》卷三聿部聿：「所以書也。楚謂之聿，吳謂之不律，燕謂之弗。从𦘒一聲。」词义「所以書」逐字取自引文。"
+        },
+        {
+          "id": "hist-sw3-han-bulv",
+          "concept": "所以書（筆）",
+          "form": "不律",
+          "historyId": "donghan-yang-wu",
+          "scope": "吳",
+          "note": "《说文解字》卷三聿部聿：「所以書也。楚謂之聿，吳謂之不律，燕謂之弗。从𦘒一聲。」词义「所以書」逐字取自引文。"
+        },
+        {
+          "id": "hist-sw3-han-fu",
+          "concept": "所以書（筆）",
+          "form": "弗",
+          "historyId": "donghan-yan",
+          "scope": "燕",
+          "note": "《说文解字》卷三聿部聿：「所以書也。楚謂之聿，吳謂之不律，燕謂之弗。从𦘒一聲。」词义「所以書」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-5",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "餽：吳人謂祭曰餽。从食从鬼，鬼亦聲。",
+      "words": [
+        {
+          "id": "hist-sw5-han-kui",
+          "concept": "祭",
+          "form": "餽",
+          "historyId": "donghan-yang-wu",
+          "scope": "吳人",
+          "note": "《说文解字》卷五食部餽：「吳人謂祭曰餽。从食从鬼，鬼亦聲。」词义「祭」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-9",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "𩴪：鬼俗也。从鬼幾聲。《淮南傳》曰：“吳人鬼，越人𩴪。”",
+      "words": [
+        {
+          "id": "hist-sw9-han-gui",
+          "concept": "鬼俗",
+          "form": "鬼",
+          "historyId": "donghan-yang-wu",
+          "scope": "吳人",
+          "note": "《说文解字》卷九鬼部𩴪：「鬼俗也。从鬼幾聲。《淮南傳》曰：“吳人鬼，越人𩴪。”」词义「鬼俗」逐字取自同条训释；吴人称「鬼」。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-7",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "人聲曰歌歌柯也所歌之言是其質也以聲吟詠有上下如草木之有柯葉也故兗冀言歌聲如柯也",
+      "words": [
+        {
+          "id": "hist-sm7-han-ke",
+          "concept": "讀音（歌／柯）",
+          "form": "柯",
+          "historyId": "donghan-yanji",
+          "scope": "兗冀",
+          "note": "《释名》卷七「釋樂器」歌：「人聲曰歌歌柯也所歌之言是其質也以聲吟詠有上下如草木之有柯葉也故兗冀言歌聲如柯也」兖冀读「歌」如「柯」，故作读音类词例；该条原文无标点，引文逐字照录。"
+        }
+      ]
+    },
+    {
+      "source": "shiming-7",
+      "era": "汉代",
+      "date": "东汉末（刘熙《释名》）",
+      "quote": "齊人謂車枕以前曰縮言局縮也兗冀曰育御者坐中執御育育然也",
+      "words": [
+        {
+          "id": "hist-sm7-han-yu",
+          "concept": "车枕以前（车前部）",
+          "form": "育",
+          "historyId": "donghan-yanji",
+          "scope": "兗冀",
+          "note": "《释名》卷七「釋車」：「齊人謂車枕以前曰縮言局縮也兗冀曰育御者坐中執御育育然也」词义「車枕以前」取自同句前半；兖冀称「育」；该条原文无标点，引文逐字照录。"
+        }
+      ]
+    },
+    {
+      "source": "shuowen-3",
+      "era": "汉代",
+      "date": "东汉（许慎《说文解字》）",
+      "quote": "權詐也。益、梁曰謬欺，天下曰譎。从言矞聲。",
+      "words": [
+        {
+          "id": "hist-sw3-han-miuqi",
+          "concept": "权诈",
+          "form": "謬欺",
+          "historyId": "donghan-yiliang",
+          "scope": "益、梁",
+          "note": "《说文解字》卷三言部譎：「權詐也。益、梁曰謬欺，天下曰譎。从言矞聲。」词义「權詐」逐字取自引文。"
+        }
+      ]
+    },
+    {
+      "source": "fangyan-1",
+      "era": "汉代",
+      "date": "西汉末前后",
+      "quote": "秦晉之北鄙、燕之北郊、翟縣之郊謂賊爲虔。",
+      "words": [
+        {
+          "id": "hist-fy1-han-qian",
+          "concept": "賊",
+          "form": "虔",
+          "historyId": "han-lu",
+          "scope": "翟縣之郊",
+          "note": "扬雄《方言》卷一：「秦晉之北鄙、燕之北郊、翟縣之郊謂賊爲虔。」词义「賊」逐字取自引文；仅取「翟縣之郊」一侧。"
         }
       ]
     }

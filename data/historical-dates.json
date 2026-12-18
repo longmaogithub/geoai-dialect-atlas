@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "generatedAt": "2026-12-15",
   "scope": {
-    "mapRecords": 429,
+    "mapRecords": 433,
     "mapDistinctDates": 95,
-    "passages": 136,
-    "passageDistinctDates": 19,
-    "lexiconHistoricalRecords": 380,
-    "lexiconDistinctDates": 19,
+    "passages": 189,
+    "passageDistinctDates": 21,
+    "lexiconHistoricalRecords": 440,
+    "lexiconDistinctDates": 21,
     "unionDistinctDates": 99,
     "note": "95 个取值来自 data/atlas-data.js 的历史要素；另有 4 个取值只出现在 historical-lexicon.json 的引文或 lexicon-records.json 的历史词条中（六世纪末至七世纪初（序作于隋仁寿元年 601，记开皇初论音） / 北宋末 / 北宋末（追述崇宁至宣和年间） / 四世纪初（晋，郭璞 276–324）），一并归一，inMap=false。"
   },
@@ -1367,7 +1367,7 @@
     },
     {
       "date": "东汉（许慎《说文解字》）",
-      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 27,
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 27,
       "yearStart": 100, "yearEnd": 121,
       "precision": "century", "confidence": "high",
       "openEnded": false, "labelAmbiguous": false,
@@ -1409,7 +1409,7 @@
     },
     {
       "date": "东汉末（刘熙《释名》）",
-      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 11,
+      "inMap": true, "inPassages": true, "inLexicon": true, "recordCount": 11,
       "yearStart": 150, "yearEnd": 220,
       "precision": "century", "confidence": "medium",
       "openEnded": false, "labelAmbiguous": false,
@@ -1690,11 +1690,11 @@
     },
     {
       "date": "清",
-      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 20,
+      "inMap": true, "inPassages": false, "inLexicon": false, "recordCount": 24,
       "yearStart": 1644, "yearEnd": 1911,
       "precision": "dynasty", "confidence": "high",
       "openEnded": false, "labelAmbiguous": false,
-      "attestation": { "yearStart": 1647, "yearEnd": 1928, "note": "本组来源的成书年：周亮工《闽小记》顺治四年（1647）起在闽撰、康熙五年（1666）汪楫序；屈大均《广东新语》康熙十七年（1678）成书、康熙二十六年（1687）初刻；翟灝《通俗编》成书于乾隆十六年（1751）；《清史稿》民国十六年（1927）成书、民国十七年（1928）刊印。20 条记录全部是政区代理示意，内容年代为清代，见证年代跨清初至民国。" },
+      "attestation": { "yearStart": 1647, "yearEnd": 1928, "note": "本组来源的成书年：周亮工《闽小记》顺治四年（1647）起在闽撰、康熙五年（1666）汪楫序；屈大均《广东新语》康熙十七年（1678）成书、康熙二十六年（1687）初刻；翟灝《通俗编》成书于乾隆十六年（1751）；《清史稿》民国十六年（1927）成书、民国十七年（1928）刊印。24 条记录全部是政区代理示意，内容年代为清代，见证年代跨清初至民国。" },
       "anchors": [
         { "scope": "source:qingshigao-54", "yearStart": 1927, "yearEnd": 1928, "note": "卷五四·志二十九 地理一 直隶；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
         { "scope": "source:qingshigao-58", "yearStart": 1927, "yearEnd": 1928, "note": "卷五八·志三十三 地理五 江苏；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
@@ -1714,7 +1714,7 @@
         { "scope": "source:qingshigao-75", "yearStart": 1927, "yearEnd": 1928, "note": "卷七五·志五十 地理二十二 贵州；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" },
         { "scope": "source:qingshigao-dilizhi-xu", "yearStart": 1927, "yearEnd": 1928, "note": "《清史稿·地理志序》；赵尔巽等修《清史稿》，民国十六年（1927）成书，民国十七年（1928）刊印。" }
       ],
-      "basis": "清代自顺治元年（1644）至宣统三年（1911），宽度 267 年，仅朝代级；本表与 analysis/build_historical_periods.py 的 qing 期（1644—1911）首尾相接。20 条记录是以《清史稿》地理志所载各省／府建置为代理的政区示意（precision=政区代理示意），现代县清单见 data/historical-region-counties.json。",
+      "basis": "清代自顺治元年（1644）至宣统三年（1911），宽度 267 年，仅朝代级；本表与 analysis/build_historical_periods.py 的 qing 期（1644—1911）首尾相接。24 条记录是以《清史稿》地理志所载各省／府建置为代理的政区示意（precision=政区代理示意），现代县清单见 data/historical-region-counties.json。",
       "links": ["https://zh.wikisource.org/wiki/清史稿", "https://zh.wikisource.org/wiki/廣東新語/卷11"]
     },
     {
@@ -1743,13 +1743,13 @@
   "stats": {
     "byPrecisionAll99": { "year": 13, "decade": 13, "century": 52, "dynasty": 21 },
     "byPrecisionMap95": { "year": 13, "decade": 12, "century": 49, "dynasty": 21 },
-    "byPrecisionRecords429": { "year": 32, "decade": 39, "century": 214, "dynasty": 144 },
+    "byPrecisionRecords433": { "year": 32, "decade": 39, "century": 214, "dynasty": 148 },
     "byConfidenceAll99": { "high": 27, "medium": 57, "low": 15 },
     "openEnded": 6,
     "labelAmbiguous": 40,
     "notes": [
-      "429 条地图要素中只有 32 条（7.5%）能精确到年，39 条（9.1%）到年代，214 条（49.9%）到世纪，144 条（33.6%）仅朝代。",
-      "朝代级的 144 条集中在「南宋」23、「北宋」20、「清」20 三项，合计 63 条，占 14.7%。",
+      "433 条地图要素中只有 32 条（7.4%）能精确到年，39 条（9.0%）到年代，214 条（49.4%）到世纪，148 条（34.2%）仅朝代。",
+      "朝代级的 148 条集中在「清」24、「南宋」23、「北宋」20 三项，合计 67 条，占 15.5%。",
       "区间重叠普遍：「南宋」与「南宋追述」完全重合；「六世纪后期」567—600 与「六世纪末至七世纪初」581—601 重叠 20 年；「西汉」-202—8 完全包含「西汉末前后」-50—20；「四世纪初（晋）」301—320 与「四世纪初（晋，郭璞 276–324）」301—324 重叠。区间显示模式会产生大量重复。",
       "40 个取值同时携带「内容年代」与「成书年代」两层语义，必须分列字段，界面不得只显示一个年份。"
     ]

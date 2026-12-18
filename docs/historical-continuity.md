@@ -30,12 +30,12 @@ python -m unittest tests.test_build_historical_continuity
 
 ### 2.1 数据口径
 
-- 记录：`data/atlas-data.js` 的 `eras[].records`，本表只收 `kind="region"`（173 条），
+- 记录：`data/atlas-data.js` 的 `eras[].records`，本表只收 `kind="region"`（177 条），
   两端 id 都必须能在 `data/historical-periods.js` 的某一期 `own` 里找到。
 - 时期：`data/historical-periods.js` 的 `periods[].own`，**以首次出现的那一期为准**；
   年代先后按 `periods` 数组顺序（xihan → donghan → weijin → nanbeichao → suitang → beisong →
   nansong → yuan → ming → qing）。生成器强制 `from` 的年代早于 `to`。
-- 几何：`data/historical-region-shapes.json`，8 个 group 合计 173 条，坐标是 Leaflet 的 `[纬度, 经度]`。
+- 几何：`data/historical-region-shapes.json`，8 个 group 合计 177 条，坐标是 Leaflet 的 `[纬度, 经度]`。
 
 ### 2.2 投影与误差
 

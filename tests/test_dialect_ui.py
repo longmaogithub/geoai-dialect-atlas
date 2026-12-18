@@ -81,12 +81,12 @@ class DialectUiTestCase(unittest.TestCase):
     # ---------- 每期条数 ----------
 
     def test_period_counts(self):
-        """11 个年代；标点 37／留白 68／不上图 162／评音 50。"""
+        """11 个年代；标点 47／留白 58／不上图 171／评音 50。"""
         periods = self.model["periods"]
         self.assertEqual(len(periods), 11)
-        self.assertEqual(sum(len(p["points"]) for p in periods), 37)
-        self.assertEqual(sum(len(p["blanks"]) for p in periods), 68)
-        self.assertEqual(sum(len(p["unplaced"]) for p in periods), 162)
+        self.assertEqual(sum(len(p["points"]) for p in periods), 47)
+        self.assertEqual(sum(len(p["blanks"]) for p in periods), 58)
+        self.assertEqual(sum(len(p["unplaced"]) for p in periods), 171)
         self.assertEqual(sum(len(p["commentaries"]) for p in periods), 50)
 
     def test_counts_match_model_stats(self):
@@ -164,7 +164,7 @@ class DialectUiTestCase(unittest.TestCase):
         self.assertEqual(cross["crossPeriodGroups"], 0)
         self.assertEqual(cross["comparisons"], 0)
         self.assertEqual(cross["gapStatus"], "未知")
-        self.assertEqual(cross["gapCells"], 979)
+        self.assertEqual(cross["gapCells"], 969)
         self.assertEqual(cross["inferredObservations"], 0)
         self.assertEqual(cross["inferredValues"], 0)
         self.assertEqual(cross["modernRecords"], 0)
@@ -247,7 +247,7 @@ class DialectUiTestCase(unittest.TestCase):
     def test_feature_keys_reference_known_periods(self):
         """特征视图的每条观察都指向已知年代与地点。"""
         period_ids = {period["id"] for period in self.model["periods"]}
-        self.assertEqual(len(self.model["featureKeys"]), 147)
+        self.assertEqual(len(self.model["featureKeys"]), 170)
         for key in self.model["featureKeys"]:
             self.assertTrue(key["type"] and key["sense"] and key["register"], key)
             for period_id, place, value in key["observations"]:

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15",
-  "note": "四批历史缺口记录（v2 36 + redraw 37 + donghan 45 + suitang 40 = 158 条）的逐条溯源，另加本次明清方言区重划的 43 条（mingqing-redraw 批）与第二批历史方言区重划的 47 条（han-weijin-song-yuan-redraw 批）。三个 data/historical-ext-*.json 只存记录本体与来源键，不存溯源字段，因此本文件单独保存 recordMeta 与 lexiconPlacesMeta；记录本体字段与 data/atlas-data.js 一一对应。",
+  "generatedAt": "2026-12-18",
+  "note": "四批历史缺口记录（v2 36 + redraw 37 + donghan 45 + suitang 40 = 158 条）的逐条溯源，另加本次明清方言区重划的 43 条（mingqing-redraw 批）与第二批历史方言区重划的 47 条（han-weijin-song-yuan-redraw 批）。三个 data/historical-ext-*.json 只存记录本体与来源键，不存溯源字段，因此本文件单独保存 recordMeta 与 lexiconPlacesMeta；记录本体字段与 data/atlas-data.js 一一对应；另加 2026-12-18 新增的 4 条《清史稿》地理志政区代理（qing-dilizhi-2026-12 批）。",
   "source": "historical-gaps-import-merged.json（output-review 交付物 2）",
   "batches": [
     {
@@ -47,31 +47,38 @@
       "expected": 2,
       "actual": 2,
       "note": "本轮只补 recordMeta 缺失的两条（donghan-yizhou-region、song-hang），记录本体与几何不动。"
+    },
+    {
+      "batch": "qing-dilizhi-2026-12",
+      "file": "证据核对/apply_qing4.py（仓库外补丁脚本）",
+      "expected": 4,
+      "actual": 4,
+      "note": "清代安徽、江西、湖北、湖南四条《清史稿》地理志政区代理记录；证据 B 级（该四卷无风俗、方言记载）。"
     }
   ],
   "crs": "WGS84 / EPSG:4326，Leaflet [纬度, 经度]",
   "coordinateBasisNote": "四批都采用「方案 A」：历史政区治所点位库只写在 recordMeta.coordinateBasis，不写进 records[].sources；原始点位数据一律不入库，本文件只保留 sysId 与出处说明，派生坐标已移除，坐标仅在本地保留。",
   "counts": {
-    "total": 244,
+    "total": 248,
     "byKind": {
       "contact": 11,
       "site": 29,
       "unlocated": 99,
-      "region": 104,
+      "region": 108,
       "migration": 1
     },
     "byEra": {
       "han": 68,
       "weijin": 81,
       "song": 42,
-      "mingqing": 53
+      "mingqing": 57
     },
     "byPrecision": {
       "跨地域示意": 32,
       "县级": 12,
       "范围待考": 99,
       "城址级": 17,
-      "政区代理示意": 70,
+      "政区代理示意": 74,
       "起讫城市示意": 2,
       "区域示意": 10,
       "城域接触示意": 1,
@@ -84,9 +91,10 @@
       "suitang": 40,
       "mingqing-redraw": 43,
       "han-weijin-song-yuan-redraw": 41,
-      "primary-source-review-2026-12": 2
+      "primary-source-review-2026-12": 2,
+      "qing-dilizhi-2026-12": 4
     },
-    "withCoordinates": 145,
+    "withCoordinates": 149,
     "withPlaceId": 171,
     "withDirection": 12,
     "lexiconPlaces": 144,
@@ -11898,6 +11906,23 @@
         "徽州府同时属于本条与另一条，两条为「省名泛称代理 + 有界子区」的有意重叠。"
       ]
     },
+    "qing-anhui-dilizhi": {
+      "batch": "qing-dilizhi-2026-12",
+      "batchFile": "证据核对/apply_qing4.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "证据核对/qsg/juan59.txt、juan66.txt、juan67.txt、juan68.txt（仓库外，wikisource 原文）",
+      "quoteLocator": "赵尔巽等《清史稿》卷五九·志三十四 地理六 安徽「領府八，直隸州五，屬州四，縣五十一」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/清史稿/卷59",
+      "verification": "本次已复核：总括句与府／直隶州／直隶厅／属州／属厅名单逐条核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "复用 qing-anhui 的历史政区并集外环与 data/historical-region-counties.json 释地清单（新增键 qing-anhui-dilizhi，单元清单与 qing-anhui 相同）",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（仅据地理志定位的政区），dialectName 置空。",
+        "几何与释地清单完全复用同省既有记录，不新造几何、不新造县清单。",
+        "与 qing-anhui 几何相同，文献原图上两条有意重叠。"
+      ],
+      "manualConfirm": []
+    },
     "qing-chaozhou": {
       "batch": "mingqing-redraw",
       "batchFile": "output-review/redraw/ming.json + qing.json（仓库外提案）",
@@ -12089,6 +12114,23 @@
         "与另一条同据《闲情偶寄》同一段「楚」材料；清代「楚」涵盖鄂湘两省，两条同源不同指，是否合并待人工裁决。"
       ]
     },
+    "qing-hubei-dilizhi": {
+      "batch": "qing-dilizhi-2026-12",
+      "batchFile": "证据核对/apply_qing4.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "证据核对/qsg/juan59.txt、juan66.txt、juan67.txt、juan68.txt（仓库外，wikisource 原文）",
+      "quoteLocator": "赵尔巽等《清史稿》卷六七·志四十二 地理十四 湖北「共領府十，直隸州一，直隸廳一，縣六十」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/清史稿/卷67",
+      "verification": "本次已复核：总括句与府／直隶州／直隶厅／属州／属厅名单逐条核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "复用 qing-hubei 的历史政区并集外环与 data/historical-region-counties.json 释地清单（新增键 qing-hubei-dilizhi，单元清单与 qing-hubei 相同）",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（仅据地理志定位的政区），dialectName 置空。",
+        "几何与释地清单完全复用同省既有记录，不新造几何、不新造县清单。",
+        "与 qing-hubei 几何相同，文献原图上两条有意重叠。"
+      ],
+      "manualConfirm": []
+    },
     "qing-hunan": {
       "batch": "mingqing-redraw",
       "batchFile": "output-review/redraw/ming.json + qing.json（仓库外提案）",
@@ -12106,6 +12148,25 @@
       ],
       "manualConfirm": [
         "与另一条同据《闲情偶寄》同一段「楚」材料；清代「楚」涵盖鄂湘两省，两条同源不同指，是否合并待人工裁决。"
+      ]
+    },
+    "qing-hunan-dilizhi": {
+      "batch": "qing-dilizhi-2026-12",
+      "batchFile": "证据核对/apply_qing4.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "证据核对/qsg/juan59.txt、juan66.txt、juan67.txt、juan68.txt（仓库外，wikisource 原文）",
+      "quoteLocator": "赵尔巽等《清史稿》卷六八·志四十三 地理十五 湖南「領府九，直隸廳五，直隸州四，屬州三，縣六十四」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/清史稿/卷68",
+      "verification": "本次已复核：总括句与府／直隶州／直隶厅／属州／属厅名单逐条核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "复用 qing-hunan 的历史政区并集外环与 data/historical-region-counties.json 释地清单（新增键 qing-hunan-dilizhi，单元清单与 qing-hunan 相同）",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（仅据地理志定位的政区），dialectName 置空。",
+        "几何与释地清单完全复用同省既有记录，不新造几何、不新造县清单。",
+        "与 qing-hunan 几何相同，文献原图上两条有意重叠。"
+      ],
+      "manualConfirm": [
+        "乾州、凤凰、永绥、晃州四直隶厅（今吉首市、凤凰县、花垣县、新晃侗族自治县）不在现有释地清单内，本条未计入；补齐需历史政区切片几何，待人工裁决。"
       ]
     },
     "qing-jiangsu": {
@@ -12139,6 +12200,23 @@
         "本轮按决策保留原 id，不删记录、不改 kind、不改几何以外的字段。",
         "coordinates 改为历史政区并集最大部件的外环（[纬度, 经度]，≤200 顶点）。",
         "precision 统一为仓库既有取值「政区代理示意」（提案的「府城一带示意」「省名泛称代理示意」等不在既有取值表内，不得新造）。"
+      ],
+      "manualConfirm": []
+    },
+    "qing-jiangxi-dilizhi": {
+      "batch": "qing-dilizhi-2026-12",
+      "batchFile": "证据核对/apply_qing4.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "证据核对/qsg/juan59.txt、juan66.txt、juan67.txt、juan68.txt（仓库外，wikisource 原文）",
+      "quoteLocator": "赵尔巽等《清史稿》卷六六·志四十一 地理十三 江西「凡領府十三，直隸州一，廳四，州一，縣七十四」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/清史稿/卷66",
+      "verification": "本次已复核：总括句与府／直隶州／直隶厅／属州／属厅名单逐条核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "复用 qing-jiangxi 的历史政区并集外环与 data/historical-region-counties.json 释地清单（新增键 qing-jiangxi-dilizhi，单元清单与 qing-jiangxi 相同）",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（仅据地理志定位的政区），dialectName 置空。",
+        "几何与释地清单完全复用同省既有记录，不新造几何、不新造县清单。",
+        "与 qing-jiangxi 几何相同，文献原图上两条有意重叠。"
       ],
       "manualConfirm": []
     },

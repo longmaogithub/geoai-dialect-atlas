@@ -38,7 +38,7 @@
       "id": "jiangyou", "name": "江右", "color": "#98639d",
       "roles": {
         "area": ["nanbei-jiangzhou"],
-        "context": ["suitang-yuzhang","yuan-jiangxi","ming-jiangxi"],
+        "context": ["suitang-yuzhang","yuan-jiangxi","ming-jiangxi","qing-jiangxi-dilizhi"],
         "broad": ["qing-jiangxi"]
       }
     },
@@ -46,7 +46,7 @@
       "id": "jianghuai", "name": "江淮", "color": "#ab7b24",
       "roles": {
         "area": ["han-huai","donghan-yang-huainan","weijin-huainan"],
-        "context": ["beisong-huainan","nansong-huainan"],
+        "context": ["beisong-huainan","nansong-huainan","qing-anhui-dilizhi"],
         "broad": ["qing-anhui"]
       }
     },
@@ -61,7 +61,7 @@
       "roles": {
         "area": ["donghan-jing-jianghan","weijin-gujin-jing","nanbei-yingzhou"],
         "local": ["nanbei-jiangling"],
-        "context": ["yuan-huguang","ming-huguang","suitang-nanyang"],
+        "context": ["yuan-huguang","ming-huguang","suitang-nanyang","qing-hubei-dilizhi"],
         "broad": ["qing-hubei"]
       }
     },
@@ -70,6 +70,7 @@
       "roles": {
         "area": ["han-nanchu","donghan-jing-jiangxiang","beisong-jinghu","nansong-jinghu"],
         "local": ["han-xiangtan","han-yuanxiangzhinan","weijin-changsha-jun","nanbei-lingling-jun"],
+        "context": ["qing-hunan-dilizhi"],
         "broad": ["qing-hunan"]
       }
     },

@@ -30,12 +30,12 @@
   "reproduced_counts": {
    "A": 4,
    "B": 78,
-   "C": 91
+   "C": 95
   },
   "committed_counts": {
    "A": 4,
    "B": 78,
-   "C": 91
+   "C": 95
   },
   "expected_counts": {
    "A": 4,
@@ -515,6 +515,7 @@
      "admin_qing-shandong",
      "admin_qing-henan",
      "admin_qing-hunan",
+     "admin_qing-hunan-dilizhi",
      "admin_qing-dongbei",
      "admin_qing-guangzhou",
      "admin_qing-chaozhou",
@@ -523,9 +524,12 @@
      "admin_qing-shaanxi",
      "admin_qing-gansu",
      "admin_qing-anhui",
+     "admin_qing-anhui-dilizhi",
      "admin_qing-zhejiang",
      "admin_qing-jiangxi",
+     "admin_qing-jiangxi-dilizhi",
      "admin_qing-hubei",
+     "admin_qing-hubei-dilizhi",
      "admin_qing-sichuan",
      "admin_qing-guangxi",
      "admin_qing-yunnan",
@@ -3204,7 +3208,7 @@
     "feature_set_label": "加上所属历史政区（泄漏诊断）",
     "model": "logreg",
     "scheme": "spatial_8",
-    "n_features": 180,
+    "n_features": 184,
     "outer_fold_sizes": [
      374,
      239,
@@ -3257,14 +3261,14 @@
      ]
     ],
     "inner_oof_accuracy_predictable": [
-     0.5445,
-     0.6846,
-     0.79,
-     0.7239,
-     0.6422,
-     0.582,
+     0.5423,
+     0.6888,
+     0.7912,
+     0.7183,
+     0.6409,
+     0.5895,
      0.7368,
-     0.6522
+     0.6487
     ],
     "missing_classes_in_some_fold": [
      5,
@@ -3274,57 +3278,57 @@
      11
     ],
     "temperature_by_fold": [
-     2.4211,
-     2.2242,
-     1.8338,
-     1.8928,
-     2.2881,
-     2.2378,
-     2.1474,
-     1.9669
+     2.4486,
+     2.2215,
+     1.8244,
+     1.918,
+     2.3004,
+     2.2218,
+     2.1709,
+     1.9894
     ],
     "platt_negative_slope_classes": [
      "江淮官话"
     ],
     "uncalibrated": {
      "accuracy": 0.6167,
-     "balanced_accuracy": 0.3499,
-     "macro_f1": 0.3165,
-     "brier": 0.649,
-     "log_loss": 4.4368,
-     "ece_top_label": 0.2722,
+     "balanced_accuracy": 0.3508,
+     "macro_f1": 0.3177,
+     "brier": 0.6526,
+     "log_loss": 4.4436,
+     "ece_top_label": 0.2737,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.2626
+     "brier_skill": 0.2585
     },
     "temperature": {
      "accuracy": 0.6167,
-     "balanced_accuracy": 0.3499,
-     "macro_f1": 0.3165,
-     "brier": 0.569,
-     "log_loss": 3.6682,
-     "ece_top_label": 0.0946,
+     "balanced_accuracy": 0.3508,
+     "macro_f1": 0.3177,
+     "brier": 0.5696,
+     "log_loss": 3.6668,
+     "ece_top_label": 0.0925,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.3535
+     "brier_skill": 0.3528
     },
     "platt": {
-     "accuracy": 0.4545,
+     "accuracy": 0.455,
      "balanced_accuracy": 0.2006,
-     "macro_f1": 0.1705,
-     "brier": 0.8207,
-     "log_loss": 9.3934,
-     "ece_top_label": 0.2585,
+     "macro_f1": 0.1706,
+     "brier": 0.8202,
+     "log_loss": 9.3948,
+     "ece_top_label": 0.2575,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.0675
+     "brier_skill": 0.0681
     },
     "isotonic": {
-     "accuracy": 0.4441,
-     "balanced_accuracy": 0.1924,
-     "macro_f1": 0.1608,
-     "brier": 0.8839,
-     "log_loss": 9.6328,
-     "ece_top_label": 0.3243,
+     "accuracy": 0.4453,
+     "balanced_accuracy": 0.1956,
+     "macro_f1": 0.163,
+     "brier": 0.8802,
+     "log_loss": 9.6084,
+     "ece_top_label": 0.3221,
      "brier_climatology": 0.8801,
-     "brier_skill": -0.0043
+     "brier_skill": -0.0001
     }
    },
    {
@@ -3332,7 +3336,7 @@
     "feature_set_label": "加上所属历史政区（泄漏诊断）",
     "model": "logreg",
     "scheme": "random_8",
-    "n_features": 180,
+    "n_features": 184,
     "outer_fold_sizes": [
      299,
      299,
@@ -3385,66 +3389,66 @@
      ]
     ],
     "inner_oof_accuracy_predictable": [
-     0.5321,
-     0.7025,
-     0.5162,
-     0.6966,
-     0.5163,
-     0.6044,
-     0.7373,
-     0.7365
+     0.5327,
+     0.7036,
+     0.5258,
+     0.6919,
+     0.519,
+     0.6028,
+     0.7411,
+     0.7348
     ],
     "missing_classes_in_some_fold": [],
     "temperature_by_fold": [
-     2.495,
-     2.0396,
-     2.5496,
-     2.1626,
-     2.4802,
-     2.3609,
-     2.1294,
-     2.0395
+     2.4994,
+     2.0397,
+     2.5388,
+     2.1795,
+     2.5082,
+     2.3646,
+     2.1549,
+     2.0504
     ],
     "platt_negative_slope_classes": [],
     "uncalibrated": {
-     "accuracy": 0.9355,
-     "balanced_accuracy": 0.8997,
-     "macro_f1": 0.9052,
+     "accuracy": 0.9359,
+     "balanced_accuracy": 0.9002,
+     "macro_f1": 0.9055,
      "brier": 0.1036,
-     "log_loss": 0.2256,
-     "ece_top_label": 0.0154,
+     "log_loss": 0.2261,
+     "ece_top_label": 0.0147,
      "brier_climatology": 0.8801,
      "brier_skill": 0.8823
     },
     "temperature": {
-     "accuracy": 0.9355,
-     "balanced_accuracy": 0.8997,
-     "macro_f1": 0.9052,
-     "brier": 0.1437,
-     "log_loss": 0.3332,
-     "ece_top_label": 0.1428,
+     "accuracy": 0.9359,
+     "balanced_accuracy": 0.9002,
+     "macro_f1": 0.9055,
+     "brier": 0.144,
+     "log_loss": 0.3341,
+     "ece_top_label": 0.144,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.8367
+     "brier_skill": 0.8364
     },
     "platt": {
-     "accuracy": 0.8098,
-     "balanced_accuracy": 0.6005,
-     "macro_f1": 0.5821,
-     "brier": 0.2943,
-     "log_loss": 2.8161,
-     "ece_top_label": 0.0752,
+     "accuracy": 0.8094,
+     "balanced_accuracy": 0.6007,
+     "macro_f1": 0.581,
+     "brier": 0.295,
+     "log_loss": 2.8169,
+     "ece_top_label": 0.0756,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.6656
+     "brier_skill": 0.6648
     },
     "isotonic": {
-     "accuracy": 0.8111,
-     "balanced_accuracy": 0.6114,
-     "macro_f1": 0.5831,
-     "brier": 0.3156,
-     "log_loss": 2.5586,
-     "ece_top_label": 0.0462,
+     "accuracy": 0.8098,
+     "balanced_accuracy": 0.6106,
+     "macro_f1": 0.582,
+     "brier": 0.3174,
+     "log_loss": 2.5761,
+     "ece_top_label": 0.0441,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.6414
+     "brier_skill": 0.6394
     }
    },
    {
@@ -3452,7 +3456,7 @@
     "feature_set_label": "加上所属历史政区（泄漏诊断）",
     "model": "rf",
     "scheme": "spatial_8",
-    "n_features": 180,
+    "n_features": 184,
     "outer_fold_sizes": [
      374,
      239,
@@ -3505,14 +3509,14 @@
      ]
     ],
     "inner_oof_accuracy_predictable": [
-     0.6888,
-     0.6713,
-     0.7619,
-     0.7066,
-     0.6365,
-     0.7229,
-     0.6996,
-     0.6302
+     0.6654,
+     0.6707,
+     0.7585,
+     0.7015,
+     0.6358,
+     0.7206,
+     0.6934,
+     0.6175
     ],
     "missing_classes_in_some_fold": [
      5,
@@ -3522,57 +3526,57 @@
      11
     ],
     "temperature_by_fold": [
-     1.6923,
-     1.7108,
-     1.555,
-     1.1538,
-     1.0761,
-     0.8038,
-     1.2547,
-     1.6116
+     1.2326,
+     1.1509,
+     1.4408,
+     1.1327,
+     1.2707,
+     0.8092,
+     1.524,
+     1.2533
     ],
     "platt_negative_slope_classes": [
      "江淮官话"
     ],
     "uncalibrated": {
-     "accuracy": 0.6313,
-     "balanced_accuracy": 0.3509,
-     "macro_f1": 0.3202,
-     "brier": 0.5333,
-     "log_loss": 4.033,
-     "ece_top_label": 0.0782,
+     "accuracy": 0.6259,
+     "balanced_accuracy": 0.3481,
+     "macro_f1": 0.3116,
+     "brier": 0.5461,
+     "log_loss": 3.9578,
+     "ece_top_label": 0.0731,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.3941
+     "brier_skill": 0.3795
     },
     "temperature": {
-     "accuracy": 0.6313,
-     "balanced_accuracy": 0.3509,
-     "macro_f1": 0.3202,
-     "brier": 0.5493,
-     "log_loss": 3.952,
-     "ece_top_label": 0.1517,
+     "accuracy": 0.6259,
+     "balanced_accuracy": 0.3481,
+     "macro_f1": 0.3116,
+     "brier": 0.5427,
+     "log_loss": 3.9357,
+     "ece_top_label": 0.1412,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.3759
+     "brier_skill": 0.3834
     },
     "platt": {
-     "accuracy": 0.4579,
-     "balanced_accuracy": 0.2037,
-     "macro_f1": 0.1651,
-     "brier": 0.8038,
-     "log_loss": 9.5278,
-     "ece_top_label": 0.2321,
+     "accuracy": 0.4566,
+     "balanced_accuracy": 0.203,
+     "macro_f1": 0.1677,
+     "brier": 0.7978,
+     "log_loss": 9.4472,
+     "ece_top_label": 0.2235,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.0867
+     "brier_skill": 0.0935
     },
     "isotonic": {
-     "accuracy": 0.4617,
-     "balanced_accuracy": 0.2051,
-     "macro_f1": 0.1604,
-     "brier": 0.8245,
-     "log_loss": 9.548,
-     "ece_top_label": 0.2687,
+     "accuracy": 0.4621,
+     "balanced_accuracy": 0.2075,
+     "macro_f1": 0.1627,
+     "brier": 0.8045,
+     "log_loss": 9.6156,
+     "ece_top_label": 0.249,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.0632
+     "brier_skill": 0.0859
     }
    },
    {
@@ -3580,7 +3584,7 @@
     "feature_set_label": "加上所属历史政区（泄漏诊断）",
     "model": "rf",
     "scheme": "random_8",
-    "n_features": 180,
+    "n_features": 184,
     "outer_fold_sizes": [
      299,
      299,
@@ -3633,68 +3637,68 @@
      ]
     ],
     "inner_oof_accuracy_predictable": [
-     0.6309,
-     0.7333,
-     0.5615,
-     0.7045,
-     0.568,
-     0.6672,
-     0.7848,
-     0.724
+     0.6298,
+     0.7232,
+     0.5514,
+     0.7024,
+     0.549,
+     0.6746,
+     0.7854,
+     0.7143
     ],
     "missing_classes_in_some_fold": [],
     "temperature_by_fold": [
-     1.4434,
-     1.2384,
-     1.5183,
-     1.703,
-     1.192,
-     2.6666,
-     1.2383,
-     1.7325
+     1.6157,
+     1.197,
+     1.4338,
+     2.0767,
+     1.2342,
+     3.7695,
+     1.2532,
+     2.5112
     ],
     "platt_negative_slope_classes": [
      "江淮官话"
     ],
     "uncalibrated": {
-     "accuracy": 0.9577,
-     "balanced_accuracy": 0.9334,
-     "macro_f1": 0.9402,
+     "accuracy": 0.9581,
+     "balanced_accuracy": 0.9336,
+     "macro_f1": 0.9411,
      "brier": 0.0756,
-     "log_loss": 0.1743,
-     "ece_top_label": 0.0477,
+     "log_loss": 0.1764,
+     "ece_top_label": 0.0481,
      "brier_climatology": 0.8801,
      "brier_skill": 0.9141
     },
     "temperature": {
-     "accuracy": 0.9577,
-     "balanced_accuracy": 0.9334,
-     "macro_f1": 0.9402,
-     "brier": 0.1078,
-     "log_loss": 0.2479,
-     "ece_top_label": 0.1164,
+     "accuracy": 0.9581,
+     "balanced_accuracy": 0.9336,
+     "macro_f1": 0.9411,
+     "brier": 0.1262,
+     "log_loss": 0.2794,
+     "ece_top_label": 0.1406,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.8775
+     "brier_skill": 0.8566
     },
     "platt": {
-     "accuracy": 0.827,
-     "balanced_accuracy": 0.6204,
-     "macro_f1": 0.5935,
-     "brier": 0.2696,
-     "log_loss": 2.6918,
-     "ece_top_label": 0.0445,
+     "accuracy": 0.8278,
+     "balanced_accuracy": 0.6234,
+     "macro_f1": 0.5955,
+     "brier": 0.2697,
+     "log_loss": 2.6976,
+     "ece_top_label": 0.0346,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.6937
+     "brier_skill": 0.6936
     },
     "isotonic": {
-     "accuracy": 0.8375,
-     "balanced_accuracy": 0.6439,
-     "macro_f1": 0.6131,
-     "brier": 0.2632,
-     "log_loss": 2.6925,
-     "ece_top_label": 0.0593,
+     "accuracy": 0.8362,
+     "balanced_accuracy": 0.6438,
+     "macro_f1": 0.6083,
+     "brier": 0.2602,
+     "log_loss": 2.6974,
+     "ece_top_label": 0.0333,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.7009
+     "brier_skill": 0.7044
     }
    }
   ]
@@ -4105,37 +4109,37 @@
  },
  "historical_regions": {
   "summary": {
-   "regions": 173,
+   "regions": 177,
    "no_model_footprint": 0,
-   "compared_regions": 173,
+   "compared_regions": 177,
    "compared_note": "下面所有一致性/分歧统计只算模型足迹非空的区域；足迹为空的区域模型没有开口，不计入一致或分歧。",
    "rule_levels": {
     "B": 78,
-    "C": 91,
+    "C": 95,
     "A": 4
    },
    "model_auto_levels": {
-    "C": 106,
+    "C": 110,
     "B": 67
    },
-   "top_group_agree": 73,
-   "top_group_disagree": 100,
-   "auto_level_agree": 133,
+   "top_group_agree": 74,
+   "top_group_disagree": 103,
+   "auto_level_agree": 137,
    "auto_level_disagree": 40,
-   "tvd_mean": 0.0844,
-   "tvd_median": 0.0505,
-   "tvd_p90": 0.1895,
+   "tvd_mean": 0.0854,
+   "tvd_median": 0.0507,
+   "tvd_p90": 0.1926,
    "tvd_max": 0.3877,
    "no_evidence_top_group_changed": 2,
    "shape_footprint_top_group_changed": 0,
-   "tvd_equal_weight_vs_rule_mean": 0.0289,
-   "tvd_model_vs_equal_weight_mean": 0.0797,
-   "tvd_model_vs_equal_weight_median": 0.0507,
+   "tvd_equal_weight_vs_rule_mean": 0.0296,
+   "tvd_model_vs_equal_weight_mean": 0.0805,
+   "tvd_model_vs_equal_weight_median": 0.0513,
    "equal_weight_top_group_same_as_model": 58,
-   "equal_weight_top_group_same_as_rule": 124,
-   "model_adds_little_over_equal_weight": 132,
-   "regions_with_rule_mass_on_unlearnable_groups": 27,
-   "rule_mass_on_unlearnable_groups_mean": 0.0162,
+   "equal_weight_top_group_same_as_rule": 126,
+   "model_adds_little_over_equal_weight": 134,
+   "regions_with_rule_mass_on_unlearnable_groups": 28,
+   "rule_mass_on_unlearnable_groups_mean": 0.0164,
    "landing_gate_pass": 9
   },
   "aggregation": "足迹内每个现代县等权，取校准概率的均值；规则按归属记录条数加权，两者口径不同。注意：足迹里绝大部分县在训练集内（见 model.in_sample_share），所以这个均值接近「按县等权重算的今日构成」，不是独立证据；外推口径的估计见 divergence.tvd_group_oof。为此另设一个不建模的对照（equal_weight_baseline）：把同一批县按「县等权 + 多方言县存在性归一」直接数出来，再与规则比（divergence.tvd_equal_weight_vs_rule），并与模型比（divergence.tvd_model_vs_equal_weight）。模型与这个对照的距离很小，就说明分歧来自加权口径而不是模型学到了新东西。",
@@ -26991,6 +26995,169 @@
     }
    },
    {
+    "id": "qing-hunan-dilizhi",
+    "name": "湖南（地理志）",
+    "original": "湖南",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "C",
+     "show": false,
+     "label": "",
+     "note": "今跨湘语、西南官话、赣语，无单一对应，不加注。",
+     "modern": "湘语",
+     "share": 0.492,
+     "today": [],
+     "units": 118,
+     "records": 183,
+     "auto_level": "C",
+     "modern_group": "乡话",
+     "top_groups": [
+      [
+       "湘语",
+       0.4918032786885246
+      ],
+      [
+       "官话",
+       0.22950819672131148
+      ],
+      [
+       "赣语",
+       0.11475409836065574
+      ]
+     ],
+     "top_areas": [
+      [
+       "湘语",
+       0.4918032786885246
+      ],
+      [
+       "西南官话",
+       0.22950819672131148
+      ],
+      [
+       "赣语",
+       0.11475409836065574
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 118,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 0.7288,
+     "top_area": "湘语",
+     "top_share": 0.4506,
+     "top_group": "湘语",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "湘语",
+       0.45057785190332883
+      ],
+      [
+       "官话",
+       0.3338302827051351
+      ],
+      [
+       "赣语",
+       0.11294068728637276
+      ]
+     ],
+     "top_areas": [
+      [
+       "湘语",
+       0.45057785190332883
+      ],
+      [
+       "西南官话",
+       0.2944669779445198
+      ],
+      [
+       "赣语",
+       0.11294068728637276
+      ]
+     ],
+     "area_weighted_top_area": "湘语"
+    },
+    "divergence": {
+     "tvd_group": 0.1642,
+     "tvd_group_no_evidence": 0.194,
+     "tvd_group_oof": 0.704,
+     "tvd_equal_weight_vs_rule": 0.0598,
+     "tvd_model_vs_equal_weight": 0.133,
+     "rule_mass_on_unlearnable_groups": 0.0874,
+     "unlearnable_groups_in_rule": [
+      "乡话",
+      "平话和土话"
+     ],
+     "top_group_disagree": true,
+     "auto_level_disagree": false,
+     "level_disagree": false
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "湘语",
+       0.5190677966101694
+      ],
+      [
+       "官话",
+       0.26200564971751406
+      ],
+      [
+       "赣语",
+       0.1115819209039548
+      ]
+     ],
+     "top_group": "乡话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "湘语",
+     "oof_cover": 86,
+     "oof_top_area": "西南官话",
+     "shape_footprint": {
+      "n_counties": 118,
+      "top_area": "湘语",
+      "top_share": 0.4506,
+      "top_group": "湘语",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 10
+    },
+    "reading": {
+     "rule_says": "规则（C 档）按归属记录条数统计，118 个现代单位、183 条记录，首位方言区「湘语」占 0.492，不加注。",
+     "model_says": "模型对足迹内 118 个现代县等权平均，首位方言区「湘语」概率 0.451，大区层面 湘语 0.45、官话 0.33、赣语 0.11。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「乡话」；模型与这个对照口径的距离 0.133，该对照与规则的距离 0.060。",
+     "verdict": "需要人工",
+     "reasons": [
+      "两边首位大区不同，且模型并不特别犹豫，属于实质分歧。",
+      "规则有 0.09 的记录落在模型学不到的大区（乡话、平话和土话）上，模型在这些大区上概率恒为 0，这部分分歧是结构性缺口，不是模型判断。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。"
+     ],
+     "evidence_needed": [
+      "足迹内已有 10 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。",
+      "需要在两个候选方言区的交界带补现代调查点，并核对区域多边形的手绘精度（政区代理示意）。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": false,
+     "not_c_level": false
+    }
+   },
+   {
     "id": "qing-dongbei",
     "name": "东三省",
     "original": "東三省",
@@ -28213,6 +28380,164 @@
     }
    },
    {
+    "id": "qing-anhui-dilizhi",
+    "name": "安徽（地理志）",
+    "original": "安徽",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "C",
+     "show": false,
+     "label": "",
+     "note": "今跨江淮官话、中原官话、吴语，无单一对应，不加注。",
+     "modern": "江淮官话",
+     "share": 0.383,
+     "today": [],
+     "units": 100,
+     "records": 141,
+     "auto_level": "C",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       0.6666666666666666
+      ],
+      [
+       "吴语",
+       0.1347517730496454
+      ],
+      [
+       "徽语",
+       0.1276595744680851
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.3829787234042553
+      ],
+      [
+       "中原官话",
+       0.24113475177304963
+      ],
+      [
+       "吴语",
+       0.1347517730496454
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 100,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 0.84,
+     "top_area": "江淮官话",
+     "top_share": 0.3752,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.7171820411602883
+      ],
+      [
+       "赣语",
+       0.08903291156363985
+      ],
+      [
+       "徽语",
+       0.08643081274312003
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.3752145138631871
+      ],
+      [
+       "中原官话",
+       0.27919317039165603
+      ],
+      [
+       "赣语",
+       0.08903291156363985
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.1187,
+     "tvd_group_no_evidence": 0.1225,
+     "tvd_group_oof": 0.296,
+     "tvd_equal_weight_vs_rule": 0.1101,
+     "tvd_model_vs_equal_weight": 0.0661,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": false,
+     "level_disagree": false
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       0.7735
+      ],
+      [
+       "徽语",
+       0.09616666666666668
+      ],
+      [
+       "赣语",
+       0.07416666666666666
+      ]
+     ],
+     "top_group": "吴语"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 84,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 100,
+      "top_area": "江淮官话",
+      "top_share": 0.3752,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 19
+    },
+    "reading": {
+     "rule_says": "规则（C 档）按归属记录条数统计，100 个现代单位、141 条记录，首位方言区「江淮官话」占 0.383，不加注。",
+     "model_says": "模型对足迹内 100 个现代县等权平均，首位方言区「江淮官话」概率 0.375，大区层面 官话 0.72、赣语 0.09、徽语 0.09。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「吴语」；模型与这个对照口径的距离 0.066，该对照与规则的距离 0.110。",
+     "verdict": "规则更可能（仅口径差异）",
+     "reasons": [
+      "两边首位大区相同，分歧只来自加权口径：规则按归属记录条数计数（官话有 8 个方言区，一个县常登记多条官话记录，会被系统性放大），模型按县等权并对多方言县做存在性归一。地图上显示的「今多属」应继续以规则为准。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。"
+     ],
+     "evidence_needed": [
+      "足迹内已有 19 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": false,
+     "oof_top_area_stable": false,
+     "not_c_level": false
+    }
+   },
+   {
     "id": "qing-zhejiang",
     "name": "浙江·嘉湖（嘉兴府、湖州府）",
     "original": "浙江·嘉湖（嘉興府、湖州府）",
@@ -28521,8 +28846,317 @@
     }
    },
    {
+    "id": "qing-jiangxi-dilizhi",
+    "name": "江西（地理志）",
+    "original": "江西",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "C",
+     "show": false,
+     "label": "",
+     "note": "今跨赣语、客家话、闽语，无单一对应，不加注。",
+     "modern": "赣语",
+     "share": 0.545,
+     "today": [],
+     "units": 99,
+     "records": 132,
+     "auto_level": "C",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "赣语",
+       0.5454545454545454
+      ],
+      [
+       "客家话",
+       0.2727272727272727
+      ],
+      [
+       "闽语",
+       0.06060606060606061
+      ]
+     ],
+     "top_areas": [
+      [
+       "赣语",
+       0.5454545454545454
+      ],
+      [
+       "客家话",
+       0.2727272727272727
+      ],
+      [
+       "闽语",
+       0.06060606060606061
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 99,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 0.697,
+     "top_area": "赣语",
+     "top_share": 0.4718,
+     "top_group": "赣语",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "赣语",
+       0.4717651873703576
+      ],
+      [
+       "官话",
+       0.21663655637248624
+      ],
+      [
+       "客家话",
+       0.17870379264900585
+      ]
+     ],
+     "top_areas": [
+      [
+       "赣语",
+       0.4717651873703576
+      ],
+      [
+       "客家话",
+       0.17870379264900585
+      ],
+      [
+       "西南官话",
+       0.0790054170668972
+      ]
+     ],
+     "area_weighted_top_area": "赣语"
+    },
+    "divergence": {
+     "tvd_group": 0.1967,
+     "tvd_group_no_evidence": 0.2442,
+     "tvd_group_oof": 0.5,
+     "tvd_equal_weight_vs_rule": 0.0631,
+     "tvd_model_vs_equal_weight": 0.2132,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": true,
+     "auto_level_disagree": false,
+     "level_disagree": false
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "赣语",
+       0.6035353535353535
+      ],
+      [
+       "客家话",
+       0.2601010101010101
+      ],
+      [
+       "官话",
+       0.050505050505050504
+      ]
+     ],
+     "top_group": "徽语"
+    },
+    "robustness": {
+     "no_evidence_top_group": "赣语",
+     "oof_cover": 69,
+     "oof_top_area": "赣语",
+     "shape_footprint": {
+      "n_counties": 99,
+      "top_area": "赣语",
+      "top_share": 0.4718,
+      "top_group": "赣语",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 16
+    },
+    "reading": {
+     "rule_says": "规则（C 档）按归属记录条数统计，99 个现代单位、132 条记录，首位方言区「赣语」占 0.545，不加注。",
+     "model_says": "模型对足迹内 99 个现代县等权平均，首位方言区「赣语」概率 0.472，大区层面 赣语 0.47、官话 0.22、客家话 0.18。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「徽语」；模型与这个对照口径的距离 0.213，该对照与规则的距离 0.063。",
+     "verdict": "模型更可能",
+     "reasons": [
+      "规则首位是官话下面的方言区，而官话有 8 个方言区，记录条数加权会把它放大；模型按县等权后首位落到非官话大区。这类分歧多半是加权口径造成的，不是模型发现了新证据。"
+     ],
+     "evidence_needed": [
+      "足迹内已有 16 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。",
+      "需要在两个候选方言区的交界带补现代调查点，并核对区域多边形的手绘精度（政区代理示意）。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": true,
+     "not_c_level": false
+    }
+   },
+   {
     "id": "qing-hubei",
     "name": "湖北",
+    "original": "湖北",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "C",
+     "show": false,
+     "label": "",
+     "note": "今跨西南官话、江淮官话、赣语，无单一对应，不加注。",
+     "modern": "西南官话",
+     "share": 0.663,
+     "today": [],
+     "units": 101,
+     "records": 101,
+     "auto_level": "C",
+     "modern_group": "赣语",
+     "top_groups": [
+      [
+       "官话",
+       0.8712871287128713
+      ],
+      [
+       "赣语",
+       0.12871287128712872
+      ]
+     ],
+     "top_areas": [
+      [
+       "西南官话",
+       0.6633663366336634
+      ],
+      [
+       "江淮官话",
+       0.2079207920792079
+      ],
+      [
+       "赣语",
+       0.12871287128712872
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 97,
+     "has_footprint": true,
+     "coverage_of_rule_units": 0.9604,
+     "in_sample_share": 1.0,
+     "top_area": "西南官话",
+     "top_share": 0.5553,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.8253456710158493
+      ],
+      [
+       "赣语",
+       0.13540200113255424
+      ],
+      [
+       "湘语",
+       0.01623975054701664
+      ]
+     ],
+     "top_areas": [
+      [
+       "西南官话",
+       0.555280405939007
+      ],
+      [
+       "江淮官话",
+       0.1863411404021122
+      ],
+      [
+       "赣语",
+       0.13540200113255424
+      ]
+     ],
+     "area_weighted_top_area": "西南官话"
+    },
+    "divergence": {
+     "tvd_group": 0.0459,
+     "tvd_group_no_evidence": 0.0963,
+     "tvd_group_oof": 0.1932,
+     "tvd_equal_weight_vs_rule": 0.0053,
+     "tvd_model_vs_equal_weight": 0.0406,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": true,
+     "auto_level_disagree": false,
+     "level_disagree": false
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       0.865979381443299
+      ],
+      [
+       "赣语",
+       0.13402061855670103
+      ]
+     ],
+     "top_group": "赣语"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 97,
+     "oof_top_area": "西南官话",
+     "shape_footprint": {
+      "n_counties": 97,
+      "top_area": "西南官话",
+      "top_share": 0.5553,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 0
+    },
+    "reading": {
+     "rule_says": "规则（C 档）按归属记录条数统计，101 个现代单位、101 条记录，首位方言区「西南官话」占 0.663，不加注。",
+     "model_says": "模型对足迹内 97 个现代县等权平均，首位方言区「西南官话」概率 0.555，大区层面 官话 0.83、赣语 0.14、湘语 0.02。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「赣语」；模型与这个对照口径的距离 0.041，该对照与规则的距离 0.005。",
+     "verdict": "规则更可能（模型没有新信息）",
+     "reasons": [
+      "模型分布与「不用模型、只把同一批县等权重算」的对照口径几乎重合（距离 0.041），说明这条分歧是加权口径造成的，不是模型学到了新东西。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内没有任何有受控词例记录的现代调查点，需要先补县级方言调查或方言志才能定今日构成。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。",
+      "需要在两个候选方言区的交界带补现代调查点，并核对区域多边形的手绘精度（政区代理示意）。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": false,
+     "oof_top_area_stable": true,
+     "not_c_level": false
+    }
+   },
+   {
+    "id": "qing-hubei-dilizhi",
+    "name": "湖北（地理志）",
     "original": "湖北",
     "era": {
      "eraId": "mingqing",
@@ -32875,6 +33509,164 @@
    }
   },
   {
+   "id": "qing-jiangxi-dilizhi",
+   "name": "江西（地理志）",
+   "original": "江西",
+   "era": {
+    "eraId": "mingqing",
+    "eraName": "明清"
+   },
+   "precision": "政区代理示意",
+   "from_county_list": true,
+   "covered_no_geometry": [],
+   "rule": {
+    "level": "C",
+    "show": false,
+    "label": "",
+    "note": "今跨赣语、客家话、闽语，无单一对应，不加注。",
+    "modern": "赣语",
+    "share": 0.545,
+    "today": [],
+    "units": 99,
+    "records": 132,
+    "auto_level": "C",
+    "modern_group": "官话",
+    "top_groups": [
+     [
+      "赣语",
+      0.5454545454545454
+     ],
+     [
+      "客家话",
+      0.2727272727272727
+     ],
+     [
+      "闽语",
+      0.06060606060606061
+     ]
+    ],
+    "top_areas": [
+     [
+      "赣语",
+      0.5454545454545454
+     ],
+     [
+      "客家话",
+      0.2727272727272727
+     ],
+     [
+      "闽语",
+      0.06060606060606061
+     ]
+    ]
+   },
+   "model": {
+    "n_counties": 99,
+    "has_footprint": true,
+    "coverage_of_rule_units": 1.0,
+    "in_sample_share": 0.697,
+    "top_area": "赣语",
+    "top_share": 0.4718,
+    "top_group": "赣语",
+    "auto_level": "C",
+    "top_groups": [
+     [
+      "赣语",
+      0.4717651873703576
+     ],
+     [
+      "官话",
+      0.21663655637248624
+     ],
+     [
+      "客家话",
+      0.17870379264900585
+     ]
+    ],
+    "top_areas": [
+     [
+      "赣语",
+      0.4717651873703576
+     ],
+     [
+      "客家话",
+      0.17870379264900585
+     ],
+     [
+      "西南官话",
+      0.0790054170668972
+     ]
+    ],
+    "area_weighted_top_area": "赣语"
+   },
+   "divergence": {
+    "tvd_group": 0.1967,
+    "tvd_group_no_evidence": 0.2442,
+    "tvd_group_oof": 0.5,
+    "tvd_equal_weight_vs_rule": 0.0631,
+    "tvd_model_vs_equal_weight": 0.2132,
+    "rule_mass_on_unlearnable_groups": 0.0,
+    "unlearnable_groups_in_rule": [],
+    "top_group_disagree": true,
+    "auto_level_disagree": false,
+    "level_disagree": false
+   },
+   "equal_weight_baseline": {
+    "top_groups": [
+     [
+      "赣语",
+      0.6035353535353535
+     ],
+     [
+      "客家话",
+      0.2601010101010101
+     ],
+     [
+      "官话",
+      0.050505050505050504
+     ]
+    ],
+    "top_group": "徽语"
+   },
+   "robustness": {
+    "no_evidence_top_group": "赣语",
+    "oof_cover": 69,
+    "oof_top_area": "赣语",
+    "shape_footprint": {
+     "n_counties": 99,
+     "top_area": "赣语",
+     "top_share": 0.4718,
+     "top_group": "赣语",
+     "shape_group": "mingqing-countylist"
+    }
+   },
+   "evidence": {
+    "own_evidence_points": 0,
+    "era_evidence_points": 171,
+    "survey_points_in_footprint": 16
+   },
+   "reading": {
+    "rule_says": "规则（C 档）按归属记录条数统计，99 个现代单位、132 条记录，首位方言区「赣语」占 0.545，不加注。",
+    "model_says": "模型对足迹内 99 个现代县等权平均，首位方言区「赣语」概率 0.472，大区层面 赣语 0.47、官话 0.22、客家话 0.18。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「徽语」；模型与这个对照口径的距离 0.213，该对照与规则的距离 0.063。",
+    "verdict": "模型更可能",
+    "reasons": [
+     "规则首位是官话下面的方言区，而官话有 8 个方言区，记录条数加权会把它放大；模型按县等权后首位落到非官话大区。这类分歧多半是加权口径造成的，不是模型发现了新证据。"
+    ],
+    "evidence_needed": [
+     "足迹内已有 16 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+     "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。",
+     "需要在两个候选方言区的交界带补现代调查点，并核对区域多边形的手绘精度（政区代理示意）。"
+    ]
+   },
+   "landing_gate": {
+    "pass": false,
+    "n_counties_ok": true,
+    "adds_over_equal_weight": true,
+    "oof_top_area_stable": true,
+    "not_c_level": false
+   }
+  },
+  {
    "id": "ming-jiangxi",
    "name": "江西布政使司",
    "original": "江西布政使司",
@@ -33351,175 +34143,13 @@
     "oof_top_area_stable": true,
     "not_c_level": false
    }
-  },
-  {
-   "id": "weijin-changsha-jun",
-   "name": "长沙郡",
-   "original": "今長沙人呼野蘓為𦵯",
-   "era": {
-    "eraId": "weijin",
-    "eraName": "魏晋南北朝"
-   },
-   "precision": "政区代理示意",
-   "from_county_list": true,
-   "covered_no_geometry": [],
-   "rule": {
-    "level": "B",
-    "show": true,
-    "label": "今多属湘语、赣语",
-    "note": "今多属湘语、赣语；另有客家话。",
-    "modern": "湘语",
-    "share": 0.603,
-    "today": [
-     "湘语",
-     "赣语"
-    ],
-    "units": 58,
-    "records": 73,
-    "auto_level": "C",
-    "modern_group": "客家话",
-    "top_groups": [
-     [
-      "湘语",
-      0.6027397260273972
-     ],
-     [
-      "赣语",
-      0.3013698630136986
-     ],
-     [
-      "客家话",
-      0.0958904109589041
-     ]
-    ],
-    "top_areas": [
-     [
-      "湘语",
-      0.6027397260273972
-     ],
-     [
-      "赣语",
-      0.3013698630136986
-     ],
-     [
-      "客家话",
-      0.0958904109589041
-     ]
-    ]
-   },
-   "model": {
-    "n_counties": 58,
-    "has_footprint": true,
-    "coverage_of_rule_units": 1.0,
-    "in_sample_share": 0.8621,
-    "top_area": "湘语",
-    "top_share": 0.5629,
-    "top_group": "湘语",
-    "auto_level": "C",
-    "top_groups": [
-     [
-      "湘语",
-      0.5628926432875694
-     ],
-     [
-      "赣语",
-      0.23274843033610673
-     ],
-     [
-      "官话",
-      0.1400607863640985
-     ]
-    ],
-    "top_areas": [
-     [
-      "湘语",
-      0.5628926432875694
-     ],
-     [
-      "赣语",
-      0.23274843033610673
-     ],
-     [
-      "西南官话",
-      0.09138816181940933
-     ]
-    ],
-    "area_weighted_top_area": "湘语"
-   },
-   "divergence": {
-    "tvd_group": 0.1839,
-    "tvd_group_no_evidence": 0.2696,
-    "tvd_group_oof": 0.9136,
-    "tvd_equal_weight_vs_rule": 0.0553,
-    "tvd_model_vs_equal_weight": 0.1839,
-    "rule_mass_on_unlearnable_groups": 0.0,
-    "unlearnable_groups_in_rule": [],
-    "top_group_disagree": true,
-    "auto_level_disagree": false,
-    "level_disagree": true
-   },
-   "equal_weight_baseline": {
-    "top_groups": [
-     [
-      "湘语",
-      0.6580459770114944
-     ],
-     [
-      "赣语",
-      0.2873563218390805
-     ],
-     [
-      "客家话",
-      0.05459770114942528
-     ]
-    ],
-    "top_group": "客家话"
-   },
-   "robustness": {
-    "no_evidence_top_group": "湘语",
-    "oof_cover": 50,
-    "oof_top_area": "西南官话",
-    "shape_footprint": {
-     "n_counties": 58,
-     "top_area": "湘语",
-     "top_share": 0.5629,
-     "top_group": "湘语",
-     "shape_group": "weijin-countylist"
-    }
-   },
-   "evidence": {
-    "own_evidence_points": 0,
-    "era_evidence_points": 66,
-    "survey_points_in_footprint": 4
-   },
-   "reading": {
-    "rule_says": "规则（B 档）按归属记录条数统计，58 个现代单位、73 条记录，首位方言区「湘语」占 0.603，加注「今多属湘语、赣语」。",
-    "model_says": "模型对足迹内 58 个现代县等权平均，首位方言区「湘语」概率 0.563，大区层面 湘语 0.56、赣语 0.23、官话 0.14。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「客家话」；模型与这个对照口径的距离 0.184，该对照与规则的距离 0.055。",
-    "verdict": "需要人工",
-    "reasons": [
-     "两边首位大区不同，且模型并不特别犹豫，属于实质分歧。",
-     "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。"
-    ],
-    "evidence_needed": [
-     "足迹内已有 4 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
-     "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。",
-     "需要在两个候选方言区的交界带补现代调查点，并核对区域多边形的手绘精度（政区代理示意）。"
-    ]
-   },
-   "landing_gate": {
-    "pass": false,
-    "n_counties_ok": true,
-    "adds_over_equal_weight": true,
-    "oof_top_area_stable": false,
-    "not_c_level": true
-   }
   }
  ],
  "divergence_ranking_note": "只对模型足迹非空的区域排序；足迹为空的区域（模型没有开口，不构成分歧）单列在 no_model_footprint_regions。",
  "no_model_footprint_regions": [],
  "landing_plan": {
   "note": "只写方案，本次不改任何文件；下面每一条都指向具体文件与具体位置。",
-  "recommendation": "可以只做实验性落地：173 个可比较区域中有 9 个通过「足迹 ≥5 县 / 模型比等权对照多出信息 / 折外首位稳定 / 非 C 档」四道门槛，另有 132 个区域模型相对不建模的等权对照没有带来新信息。建议只在通过门槛的区域弹窗里追加一行「模型概率（实验）」，地图标签与「今多属」原文一律不动；未通过的区域仍只显示规则结果。",
+  "recommendation": "可以只做实验性落地：177 个可比较区域中有 9 个通过「足迹 ≥5 县 / 模型比等权对照多出信息 / 折外首位稳定 / 非 C 档」四道门槛，另有 134 个区域模型相对不建模的等权对照没有带来新信息。建议只在通过门槛的区域弹窗里追加一行「模型概率（实验）」，地图标签与「今多属」原文一律不动；未通过的区域仍只显示规则结果。",
   "new_file": "data/historical-modern-probs.js（window.HISTORICAL_MODERN_PROBS = {meta:{...}, regions:{id:{...}}}）。每个 region 只放：top（[{area, p}] 前 3 个方言区）、topGroup、nCounties、tvdVsRule、tvdVsEqualWeight、verdict、uncoveredGroups（模型恒为 0 的大区，界面必须标注）。生成方式：给本脚本加一个 --write-links 分支，只写这一个新文件，不碰 data/historical-modern-links.js。",
   "index_html": "在 data/historical-modern-links.js 之后加一行 <script src=\"data/historical-modern-probs.js\"></script>。",
   "map_js": "改 map.js 的 modernLink()（约 269 行）与 inspectHistory()（约 2459 行）：保持「今多属」原文与 map-label-modern 标签一字不动，只在弹窗 dl 里追加一行「模型概率（实验）」，并在 modernLink 返回值里多带一个 probs 字段。地图标签不改，避免撑宽区域名。",
