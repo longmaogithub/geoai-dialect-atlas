@@ -54,31 +54,38 @@
       "expected": 4,
       "actual": 4,
       "note": "清代安徽、江西、湖北、湖南四条《清史稿》地理志政区代理记录；证据 B 级（该四卷无风俗、方言记载）。"
+    },
+    {
+      "batch": "qing-jiangning-2026-12",
+      "file": "本次直接编辑 data/atlas-data.js（无仓库外补丁脚本）",
+      "expected": 1,
+      "actual": 1,
+      "note": "清代江苏江宁府一条：《清史稿》卷五十八政区代理 +《清稗类钞》卷046「江寧語」词例。"
     }
   ],
   "crs": "WGS84 / EPSG:4326，Leaflet [纬度, 经度]",
   "coordinateBasisNote": "四批都采用「方案 A」：历史政区治所点位库只写在 recordMeta.coordinateBasis，不写进 records[].sources；原始点位数据一律不入库，本文件只保留 sysId 与出处说明，派生坐标已移除，坐标仅在本地保留。",
   "counts": {
-    "total": 248,
+    "total": 249,
     "byKind": {
       "contact": 11,
       "site": 29,
       "unlocated": 99,
-      "region": 108,
+      "region": 109,
       "migration": 1
     },
     "byEra": {
       "han": 68,
       "weijin": 81,
       "song": 42,
-      "mingqing": 57
+      "mingqing": 58
     },
     "byPrecision": {
       "跨地域示意": 32,
       "县级": 12,
       "范围待考": 99,
       "城址级": 17,
-      "政区代理示意": 74,
+      "政区代理示意": 75,
       "起讫城市示意": 2,
       "区域示意": 10,
       "城域接触示意": 1,
@@ -92,9 +99,10 @@
       "mingqing-redraw": 43,
       "han-weijin-song-yuan-redraw": 41,
       "primary-source-review-2026-12": 2,
-      "qing-dilizhi-2026-12": 4
+      "qing-dilizhi-2026-12": 4,
+      "qing-jiangning-2026-12": 1
     },
-    "withCoordinates": 149,
+    "withCoordinates": 150,
     "withPlaceId": 171,
     "withDirection": 12,
     "lexiconPlaces": 144,
@@ -13130,6 +13138,29 @@
       "manualConfirm": [
         "三条来源（wang、wangSiku、lu）均为北宋／南宋文献的追述或自述，无一条为五代当时的记录。",
         "陆游《老學庵筆記》卷二同时转引《酉陽雜俎》卷十九（该条无地域标签），此转引链未在仓库登记。"
+      ]
+    },
+    "qing-jiangning": {
+      "batch": "qing-jiangning-2026-12",
+      "batchFile": "本次工作副本内直接编辑 data/atlas-data.js（无仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "《清史稿》卷五十八、《清稗类钞》卷046 原文（任务方已逐字核对）",
+      "quote": "拆梢之語，猶杭州語之敲竹槓，江寧語之敲釘錘兒是也。",
+      "quoteLocator": "徐珂《清稗类钞》方言类「上海方言」条",
+      "quoteUrl": "https://zh.wikisource.org/wiki/清稗類鈔/046",
+      "verification": "引文已由任务方逐字核对原文，本次未再抓取页面",
+      "confidence": "高",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 qing-jiangning，12 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 local（清代江宁府一府），dialectName 取《清稗类钞》原文「江寧語」。",
+        "释地清单取 data/historical-region-counties.json 的 ming-nanzhi 13 个江苏单元去掉 d:江苏省:常州市:溧阳市（《清史稿》卷五十八「雍正八年，改溧陽屬鎮江」），得 12 个单元。",
+        "coordinates 由 analysis/make_countylist_ring.py qing-jiangning --from-list data/historical-region-counties.json 生成，4 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「清末」。"
+      ],
+      "manualConfirm": [
+        "当前没有历史政区面层，本条几何系人工裁决的现代县代理，不是历史政区并集；与 ming-nanzhi 的释地清单只差溧阳一县。",
+        "上元、江寧两县清代同城分治，现代县级单元无法按清代县界拆分，南京市主城各区整体代理。",
+        "《清史稿》卷五十八该府条下无风俗、方言记载；本条语言内容只来自《清稗类钞》一条词例。"
       ]
     }
   },

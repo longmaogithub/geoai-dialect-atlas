@@ -28,7 +28,7 @@ class LinkTests(unittest.TestCase):
     # ------------------------------------------------------------------ 范围
     def test_scope_is_every_literary_region(self):
         regions = [record["id"] for record in links.region_records(self.atlas)]
-        self.assertEqual(len(regions), 177)
+        self.assertEqual(len(regions), 178)
         self.assertEqual(list(self.records), regions)
         for record_id, item in self.records.items():
             self.assertEqual(item["kind"], "region")

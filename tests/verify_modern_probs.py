@@ -2,7 +2,7 @@
 
 data/historical-modern-probs.js 由 analysis/build_historical_modern_probs.py 生成，
 这里只核对页面把它接到了历史气泡里：紧跟「今多属」之后另起一行「模型概率」，
-先写前三项「方言区名 概率%」，再在同一 dd 里补样本量与「模型未覆盖」清单。
+只写前三项「方言区名 概率%」，样本量、未覆盖清单一类说明一律不上屏。
 """
 import json
 import re
@@ -96,7 +96,7 @@ def exercise(browser, base, width):
     # 默认地图显示综合重建；这一套核的是文献原图，先切过去。
     use_source_mode(page)
 
-    # A/B 档：「今多属」后面紧跟「模型概率」，三个带 % 的数值加未覆盖清单。
+    # A/B 档：「今多属」后面紧跟「模型概率」，只写三个带 % 的数值。
     record = PROBS["records"][SHOWN]
     card = open_card(page, SHOWN)
     row = card.evaluate(ROW)
@@ -107,15 +107,11 @@ def exercise(browser, base, width):
     assert len(PERCENT.findall(row["value"])) == 3, row["value"]
     for name, prob in record["top"][:3]:
         assert f"{name} {prob * 100:.1f}%" in row["value"], (name, row["value"])
-    assert "模型估计，仅供参考" in row["value"], row["value"]
-    assert f"样本 {record['n']}县" in row["value"], row["value"]
-    assert "模型未覆盖" in row["value"], row["value"]
-    for name in PROBS["uncovered"]:
-        assert name in row["value"], (name, row["value"])
+    # 弹窗只写数值：样本量、未覆盖清单与「仅供参考」一类说明一律不上屏。
+    assert row["spans"] == [], row["spans"]
+    for phrase in ("模型估计", "仅供参考", "样本", "模型未覆盖"):
+        assert phrase not in row["value"], (phrase, row["value"])
     assert len(PROBS["uncovered"]) == 8, PROBS["uncovered"]
-    # 说明、样本量与未覆盖清单都写在同一个 dd 里的那个 span 里。
-    assert len(row["spans"]) == 1, row["spans"]
-    assert "模型估计，仅供参考" in row["spans"][0] and "模型未覆盖" in row["spans"][0], row["spans"]
     # 「今多属」那一行原样不动。
     modern = card.evaluate(MODERN_ROW)
     assert modern is not None and modern["cls"].startswith("history-modern-link history-modern-link--"), modern
@@ -132,7 +128,7 @@ def exercise(browser, base, width):
     page.wait_for_load_state("networkidle")
     assert not log["pageerrors"] and not log["errors"], log
     context.close()
-    print(f"PASS {width}px · A/B 档 {SHOWN} 挂上「模型概率」三项 + 8 个未覆盖方言区，C 档 {HIDDEN} 一字不加")
+    print(f"PASS {width}px · A/B 档 {SHOWN} 挂上「模型概率」三项且不写任何说明，C 档 {HIDDEN} 一字不加")
 
 
 if __name__ == "__main__":

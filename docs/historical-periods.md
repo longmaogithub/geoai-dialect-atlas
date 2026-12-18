@@ -8,7 +8,7 @@ python analysis/build_historical_periods.py           # 重新生成
 python analysis/build_historical_periods.py --check   # 只核对，不写文件；不一致时非零退出
 ```
 
-源数据只有两份，都不改动：`data/atlas-data.js`（433 条历史要素，取记录 id 与先后顺序）
+源数据只有两份，都不改动：`data/atlas-data.js`（434 条历史要素，取记录 id 与先后顺序）
 和 `data/historical-years.js`（每条记录的 `appearYear` 与溯源配对 `lineage`）。
 
 ## 1. 分期依据：按 `date` 串整体定期
@@ -48,8 +48,8 @@ python analysis/build_historical_periods.py --check   # 只核对，不写文件
 | nansong | 南宋 | 1127年至1279年 | 1127 | 1279 | song | 宋代 | false | 31 | 301 |
 | yuan | 元 | 1280年至1367年 | 1280 | 1367 | song | 宋代 | false | 25 | 326 |
 | ming | 明 | 1368年至1643年 | 1368 | 1643 | mingqing | 明清 | false | 31 | 355 |
-| qing | 清 | 1644年至1911年 | 1644 | 1911 | mingqing | 明清 | false | 60 | 414 |
-| modern | 近现代 | 1912年至今 | 1912 | 2026 | modern | 近现代 | false | 0 | 414 |
+| qing | 清 | 1644年至1911年 | 1644 | 1911 | mingqing | 明清 | false | 61 | 415 |
+| modern | 近现代 | 1912年至今 | 1912 | 2026 | modern | 近现代 | false | 0 | 415 |
 
 东汉期含新莽（9—23 年），该期 `summary` 里写明。
 
@@ -119,7 +119,7 @@ python analysis/build_historical_periods.py --check   # 只核对，不写文件
 ## 6. 近现代期不画历史要素
 
 近现代期（`modern`，1912 年至今）`own` 为空，**界面不绘制历史要素**：这一期只显示
-调查点、方言区与县级行政区分布。它表里的 `visible`（414 条）只是按上面的规则推导出来的
+调查点、方言区与县级行政区分布。它表里的 `visible`（415 条）只是按上面的规则推导出来的
 数据结果，页面不用它，也不显示「此前各期延续」分组。历史要素此时仍留在 DOM 里，
 只是全部 `display: none`，切回历史各期时不必重新挂载。
 

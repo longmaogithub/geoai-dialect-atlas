@@ -236,10 +236,12 @@ def exercise(browser, base, width):
         card.wait_for()
         if card.locator("details.history-details").count():
             card.locator("summary").click()
-        # 范围按当时政区示意的记录，气泡不写「精度」行、改写「范围」行（见 map.js 的 isProxyRecord）。
-        extent_term = "范围" if precision == "政区代理示意" else "精度"
-        assert all(term in card.inner_text()
-                   for term in [original, source, "原称", extent_term, "释地", "现代地名"])
+        # 弹窗只写原称、精度与来源：政区代理示意的记录不写「精度」行，
+        # 范围怎么取、释地依据、命名依据一类说明一律不上屏。
+        text = card.inner_text()
+        terms = [original, source, "原称"] + ([] if precision == "政区代理示意" else ["精度"])
+        assert all(term in text for term in terms)
+        assert "释地" not in text and "命名依据" not in text and "现代地名" not in text
         assert card.locator('a[href^="https://"]').count() > 0
         page.wait_for_timeout(320)
         rect = page.locator(".leaflet-popup").bounding_box()

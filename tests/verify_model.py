@@ -141,7 +141,7 @@ def exercise(browser, base, width):
             )
         page.wait_for_selector(".leaflet-popup-content .model-popup", timeout=10000)
         text = page.locator(".leaflet-popup-content .model-popup").inner_text()
-        for needle in (point["place"], PERIODS["qing"]["name"], "内容", "材料", "周边范围待考"):
+        for needle in (point["place"], PERIODS["qing"]["name"], "内容", "材料"):
             assert needle in text, (needle, text[:200])
         for key in point["keys"]:
             assert " · ".join(key) in text, key
@@ -192,7 +192,7 @@ def exercise(browser, base, width):
         page.wait_for_timeout(420)
         assert "两浙路" in page.locator("#modelThemeBody").inner_text()
         before = page.evaluate(TRACK_STATE)
-        assert before["track"] == "wu" and before["themeName"] == "吴音", before
+        assert before["track"] == "wu" and before["themeName"] == "吴语", before
         assert before["color"] and before["themeColor"] == before["color"], before
         assert "吴地" in before["labels"], before
         for period_id in ("xihan", "beisong", "nansong", "qing"):

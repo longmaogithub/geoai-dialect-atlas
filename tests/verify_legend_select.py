@@ -11,7 +11,6 @@
 近现代图例里「现代调查点」排第二位、390px 窄屏可点、全程无脚本错误。
 """
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -255,42 +254,6 @@ for group in DIALECT_ATLAS["nodes"]:
     EXPECTED_TREE[group["id"]] = areas
 
 
-def evidence_pattern():
-    """证据文案的形状：等级取自文案文件，全域归属是数字，吻合率从句可整段缺席。
-
-    没有范围对照的片只渲染前两段，所以「此片{rate}属于所属方言大类范围」整体是可选的。
-    从句的起点是 {rate} 之前最近的空格，口径和 map.js 的截断一致。
-    """
-    template = expected.copy_text(
-        "map.branchEvidence", "{grade} {clean}个县全域属于此片 此片{rate}属于所属方言大类范围")
-    grades = [expected.copy_text(f"map.branchGrade{key}", key)
-              for key in ("High", "Mid", "Low")]
-    at = template.find("{rate}")
-    if at < 0:
-        head, prefix, suffix = template, "", ""
-    else:
-        cut = template.rfind(" ", 0, at)
-        head = template[:cut] if cut >= 0 else template[:at]
-        prefix = template[cut:at] if cut >= 0 else ""
-        suffix = template[at + len("{rate}"):]
-    parts = []
-    for part in re.split(r"(\{grade\}|\{clean\})", head):
-        if part == "{grade}":
-            parts.append("(?:" + "|".join(re.escape(g) for g in grades) + ")")
-        elif part == "{clean}":
-            parts.append(r"\d+")
-        else:
-            parts.append(re.escape(part))
-    core = "".join(parts)
-    if at < 0:
-        return re.compile("^" + core + "$")
-    clause = re.escape(prefix) + r"\d+%" + re.escape(suffix)
-    return re.compile("^" + core + "(?:" + clause + ")?$")
-
-
-EVIDENCE_RE = evidence_pattern()
-NO_CLEAN_NOTE = expected.copy_text("map.branchNoCleanCounty", "没有全域属于此片的县，地图上不着色")
-
 # 图例里的方言树：大区（沿用图层条目）→ 方言区 → 方言片，外加「按方言片着色」开关。
 BRANCH_STATE = """() => {
     const root = document.getElementById('legend');
@@ -434,15 +397,10 @@ def test_branch_tree(browser, base, state, marks, report):
                  not any(b["isLayerItem"] for b in branches) and tree["layerItems"] == 10,
                  f"片 {len(branches)} 条，图层条目 {tree['layerItems']} 条")
 
-    # 证据等级与全域归属数。
-    evidence_ok = all(EVIDENCE_RE.match(b["evidence"]) for b in branches)
-    report.check("桌面：每个片都显示证据等级与全域归属数；有范围对照的片再写出吻合率", evidence_ok,
+    # 图例只写片名：证据等级、全域归属数、吻合率与不着色原因一律不上屏。
+    evidence_ok = all(not b["evidence"] and not b["note"] for b in branches)
+    report.check("桌面：片条目只写片名，不写证据等级、全域归属数与不着色原因", evidence_ok,
                  branches[0]["evidence"] if branches else "没有片")
-    clean_ok = all(
-        f"{CLEAN_COUNTS.get(b['id'], 0)}个县全域属于此片" in b["evidence"] for b in branches
-    )
-    report.check("桌面：全域归属数与 atlas.units 现算结果一致", clean_ok,
-                 f"{len(branches)} 个片逐个核对")
     gaps_ok = all(not b["gaps"] for b in branches)
     report.check("桌面：图例里不再渲染缺口说明", gaps_ok,
                  branches[0]["gaps"][:40] if branches else "没有片")
@@ -451,10 +409,10 @@ def test_branch_tree(browser, base, state, marks, report):
     want_empty = [bid for bid in ids if CLEAN_COUNTS.get(bid, 0) == 0]
     empty_ok = (
         sorted(b["id"] for b in empty) == sorted(want_empty)
-        and all(b["note"] == NO_CLEAN_NOTE and b["name"] for b in empty)
+        and all(b["name"] and not b["note"] for b in empty)
     )
-    report.check("桌面：没有整县归属的片保留名称但置灰，并写明地图上不着色", empty_ok,
-                 "、".join(f"{b['name']}（{b['note']}）" for b in empty) or "没有 0 干净县的片")
+    report.check("桌面：没有整县归属的片保留名称但置灰，图例不写原因", empty_ok,
+                 "、".join(b["name"] for b in empty) or "没有 0 干净县的片")
 
     # 放大到县级尺度：开关可用，提示消失。
     page.evaluate("() => window.atlasMap.map.setZoom(8, { animate: false })")

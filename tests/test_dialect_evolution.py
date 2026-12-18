@@ -336,10 +336,10 @@ class RealDataTest(unittest.TestCase):
         self.assertEqual(cross["difference"], ["unit:城邑:杭州江干"])
 
     def test_unplaced_rows_never_take_part_in_comparison(self):
-        self.assertEqual(self.stats["unplaced"]["rows"], 279)
+        self.assertEqual(self.stats["unplaced"]["rows"], 280)
         self.assertEqual(
             self.stats["unplaced"]["byLevel"],
-            {"城邑": 4, "宽泛地名": 120, "接触带": 28, "政区代理": 115, "迁徙群体": 12},
+            {"城邑": 4, "宽泛地名": 120, "接触带": 28, "政区代理": 116, "迁徙群体": 12},
         )
         place_ids = {place["unitId"] for place in self.places}
         for row in self.unplaced:

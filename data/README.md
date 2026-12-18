@@ -2,7 +2,7 @@
 
 | 文件 | 生成方式 | 内容 |
 | --- | --- | --- |
-| `atlas-data.js` | 手工维护 + `python analysis/merge_historical_ext.py` | 地图叠加层，包括区域、接触带、迁徙线和证据点。历史四期共 433 条要素、269 个来源 |
+| `atlas-data.js` | 手工维护 + `python analysis/merge_historical_ext.py` | 地图叠加层，包括区域、接触带、迁徙线和证据点。历史四期共 434 条要素、269 个来源 |
 | `historical-tracks.json` | 按原条与来源人工编目 | 30 个主题的固定色、原条编号、材料用途、短标题与补充词例 |
 | `area-language-names.json` | 人工裁决 + `python analysis/check_area_language_names.py` 逐字追溯检查 | 综合重建 30 个地区的显示名：逐字取自该地区某条记录的方言名，带取名记录、名字来源与命名依据；3 个没有可核语言名的地区沿用地域名并写明原因。见[命名依据](../docs/historical-dialect-names.md)第六节 |
 | `historical-labels.js` | 按原条 ID 人工编目 | 地图和图例中的地名简写，完整标题保留在详情中 |
