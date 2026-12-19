@@ -8,7 +8,7 @@ python analysis/build_historical_periods.py           # 重新生成
 python analysis/build_historical_periods.py --check   # 只核对，不写文件；不一致时非零退出
 ```
 
-源数据只有两份，都不改动：`data/atlas-data.js`（434 条历史要素，取记录 id 与先后顺序）
+源数据只有两份，都不改动：`data/atlas-data.js`（455 条历史要素，取记录 id 与先后顺序）
 和 `data/historical-years.js`（每条记录的 `appearYear` 与溯源配对 `lineage`）。
 
 ## 1. 分期依据：按 `date` 串整体定期

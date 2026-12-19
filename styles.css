@@ -1345,14 +1345,23 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .model-popup .popup-note p { margin: 0 0 4px; }
 
 /* ---------- 地图内容切换：综合重建 / 文献原图 ---------- */
-.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 0 4px; }
-.mode-switch button {
-  font: inherit; font-size: 13px; padding: 7px 4px; border: 1px solid var(--line); border-radius: 7px;
-  background: #fff; color: var(--ink); cursor: pointer;
+/* 文献原图只留一个小开关：默认画综合重建，勾上才切到原图。 */
+.mode-switch { position: relative; display: flex; align-items: center; gap: 7px; margin: 0 0 4px; font-size: 12px; color: var(--muted); cursor: pointer; }
+/* 输入框铺满整个开关：点哪里都是点它，键盘与读屏照常用。 */
+.mode-switch-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.mode-switch-track {
+  flex: none; position: relative; width: 30px; height: 17px; border-radius: 9px;
+  background: #d9cfc0; border: 1px solid #c3b7a4; transition: background 0.15s ease;
 }
-.mode-switch button[aria-checked="true"] { background: #286763; border-color: #286763; color: #fff; }
-.mode-switch button:disabled { opacity: 0.45; cursor: not-allowed; }
-.mode-switch button:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+.mode-switch-track::after {
+  content: ""; position: absolute; top: 1px; left: 1px; width: 13px; height: 13px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px #0003; transition: transform 0.15s ease;
+}
+.mode-switch-input:checked + .mode-switch-track { background: #286763; border-color: #286763; }
+.mode-switch-input:checked + .mode-switch-track::after { transform: translateX(13px); }
+.mode-switch-input:disabled + .mode-switch-track { opacity: 0.45; }
+.mode-switch-input:disabled ~ .mode-switch-text { opacity: 0.6; }
+.mode-switch-input:focus-visible + .mode-switch-track { outline: 2px solid var(--green); outline-offset: 1px; }
 #mapModePanel { margin: 0 0 8px; }
 #reconPanel { margin: 0 0 10px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
 /* 重建面板的勾选不是图例条目，单独一类，免得混进图例清点。 */
@@ -1361,7 +1370,36 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .mode-model #historyCompare, .mode-model #legendTree, .mode-model #legendPoints { display: none; }
 /* 要素树让位之后，全选、反选和「地点待考」说的都是文献原图，一并收起。 */
 .mode-model #layerTools, .mode-model .layer-panel-hint, .mode-model #unlocatedNote { display: none; }
-.mode-source #reconPanel { display: none; }
+.mode-source #reconPanel, .mode-source #reconLegend { display: none; }
+/* 综合重建的图例条目只定位、不勾选：没有复选框那一列。 */
+.layer-item.is-plain { grid-template-columns: minmax(0, 1fr); }
+.layer-group-button {
+  margin: 0; padding: 0; background: none; border: 0; font: inherit; color: inherit;
+  letter-spacing: inherit; text-align: left; cursor: pointer;
+}
+.layer-group-button:hover, .layer-group-button:focus-visible { color: var(--ink); text-decoration: underline; }
+/* 气泡里的折叠块：记载、词例、待考、以往各年代。 */
+.recon-section { margin: 6px 0 0; border-top: 1px solid var(--line); padding-top: 5px; }
+.recon-section.is-nested { border-top: 0; padding-top: 0; margin-top: 4px; }
+.recon-section > summary, .recon-record > summary, .recon-words > summary {
+  cursor: pointer; font-size: 13px; color: var(--green);
+}
+.recon-section-summary { display: flex; align-items: baseline; gap: 6px; }
+.recon-count { color: var(--muted); font-size: 11px; }
+.recon-record { margin: 4px 0 0 8px; }
+.recon-record-summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+.recon-record-name { color: var(--ink); font-weight: 700; }
+.recon-record-role { color: var(--muted); font-size: 11px; }
+.recon-record-reason { color: var(--muted); font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; }
+.recon-record .history-card { margin: 4px 0 0; }
+.recon-record .history-card .popup-kind, .recon-record .history-card h4 { display: none; }
+.recon-words { margin: 4px 0 0 16px; }
+.recon-word { margin: 3px 0 0; font-size: 12px; }
+.recon-word-form { color: var(--ink); }
+.recon-word-scope { margin-left: 6px; color: var(--muted); }
+.recon-word a { margin-left: 6px; color: #205e5a; }
+.recon-word.is-current .recon-word-form { font-weight: 700; }
+.history-lineage-name { color: var(--ink); }
 .recon-head { margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--ink); }
 .region-shape.reconstruction-area { cursor: pointer; }
 .recon-popup { width: min(280px, 70vw); max-height: min(340px, 46vh); overflow: auto; font-size: 14px; line-height: 1.65; }

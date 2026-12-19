@@ -6,10 +6,11 @@
 > 依据：`C:\WINDOWSTEMP\geoai-work\output-review\historical-naming-evaluation.md`（下称「评估报告」）
 > 性质：只加旁注，**不改动** `data/atlas-data.js`、`data/dialect-atlas.js`、`data/historical-years.js`，
 > 也不把现代方言名写进 `lineage`。
-> 当前范围（2026-12-18 重生成）：**178 条文献区域，A 档 4、B 档 80、C 档 94**。§4 的合计与 §5 的「158 条」
+> 当前范围（2026-12-19 重生成）：**199 条文献区域，A 档 4、B 档 93、C 档 102**。§4 的合计与 §5 的「158 条」
 > 是 158 条那一轮的快照，没有回改；新增的清代安徽／江西／湖北／湖南四条政区代理（`qing-*-dilizhi`）
-> 全部落 C 档、不加注。本轮（清代江宁府一条、三条释地收窄、江陵收窄）只回改了 §4 表里受影响的 3 行，
-> 并补 `han-dongnandanyangkuaiji`、`qing-jiangning` 两行；表里其余 31 行旧值、19 条缺行与 `han-guandong`
+> 全部落 C 档、不加注。2026-12-18 那一轮（清代江宁府一条、三条释地收窄、江陵收窄）只回改了 §4 表里
+> 受影响的 3 行，并补 `han-dongnandanyangkuaiji`、`qing-jiangning` 两行；2026-12-19 新增的 21 条江苏
+> 政区代理（清单见 `data/jiangsu-fuzhou.json`）没有在表内补行。表里其余旧值、缺行与 `han-guandong`
 > 一行（产物里已无此记录）**尚未回改**，完整取值一律以 `data/historical-modern-links.js` 为准。
 
 ## 0. 一句话
@@ -236,9 +237,9 @@ python -m unittest tests.test_build_historical_modern_links
 | `qing-guizhou` | 贵州 | B | 西南官话 | 100.0% | 今多属西南官话 | 88 / 90 | 今多属西南官话。 |
 | `qing-jiangning` | 江苏·江宁府 | C | 江淮官话 | 73.3% | —（不加注） | 12 / 15 | 今跨江淮官话、吴语，无单一对应，不加注。 |
 
-合计（产物全量，178 条）：**A 档 4 条、B 档 80 条、C 档 94 条**。表内只列 160 行：158 条那一轮的快照
-＋本轮补的 `han-dongnandanyangkuaiji`、`qing-jiangning` 两行；其中 `han-guandong` 一行在产物里已不存在，
-另有 19 条记录还没有行、31 行旧值与产物不一致，均未回改。每条记录完整的 `groups`（16 类大区分布）与
+合计（产物全量，199 条）：**A 档 4 条、B 档 93 条、C 档 102 条**。表内只列 160 行：158 条那一轮的快照
+＋2026-12-18 补的 `han-dongnandanyangkuaiji`、`qing-jiangning` 两行；其中 `han-guandong` 一行在产物里已不存在，
+2026-12-19 新增的 21 条江苏政区代理没有补行，另有旧值与产物不一致的行，均未回改。每条记录完整的 `groups`（16 类大区分布）与
 `areas`（24 类方言区分布）在产物里，不在本表重复。
 
 ## 5. 与评估报告的核对与差异

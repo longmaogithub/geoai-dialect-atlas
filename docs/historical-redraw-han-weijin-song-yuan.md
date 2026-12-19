@@ -301,3 +301,14 @@
     `docs/historical-continuity.md` §2.6）与 `data/historical-continuity.js`、`data/dialect-areas-checks.json`、
     `data/dialect-reconstruction.json`（地区-年代范围 158→159）。`data/historical-region-shapes.json` 全量重跑后
     178 个区域、2.67 MB，体积预算 2.5 MB 的阶梯已用尽仍超，脚本照写并打印警告（未改预算）。
+14. **2026-12-19 江苏三期补全后全量重跑**（分支 `feat/jiangsu-fill`，未提交、未推送）。新增 21 条江苏政区代理记录（清单 `data/jiangsu-fuzhou.json`）：`data/atlas-data.js` 由 434 条增至 455 条，`kind="region"` 由 178 条增至 199 条。
+    `data/historical-region-shapes.json` 全量重跑后 **199 个区域、2,874,364 字节（2.74 MB）**，体积预算 2.5 MB 的阶梯已用尽仍超，
+    脚本照写并打印警告（未改预算）。同批重跑的产物：`data/historical-lexicon-points.json`（406 个点）、
+    `data/feature-evidence.json`（455 条记录、771 条观察）、`data/dialect-reconstruction.json`（地区-年代范围 159→165、
+    城邑记载点 200、范围待考 55）、`data/historical-comparison.json`（199 条区域、30 个主题、65 个轮廓、452 条特征）、
+    `data/historical-continuity.js`（161 对、上屏 87、链 44，字节数与旧产物相同）、`data/dialect-areas.json`、
+    `data/dialect-evolution.json`（不上图 298 行）、`data/dialect-model-ui.json`（标点 47／留白 58／不上图 173／评音 50）、
+    `data/historical-modern-links.js`（199 条，A 4／B 93／C 102）与 `data/dialect-areas-checks.json`（遮书 116 本，
+    出现「区」=False、出现延续／分化=False、判定翻转 0 本）。
+    同批还重跑了 `output/historical-inference.json`（199 条记录，未覆盖方言区仍 8 个）与
+    `data/historical-modern-probs.js`（199 条）。

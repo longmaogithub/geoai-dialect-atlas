@@ -22,6 +22,7 @@
     const names = new Map(periods.map(p => [p.id, p.name]));
     const index = new Map(periods.map((p, i) => [p.id, i]));
     const byConcept = new Map();
+    const byRecord = new Map();
     const record = id => recordIndex.get(id)?.record;
     let model, last = "", failed = false, active = false, drawn = [];
     // 综合重建接管主图时关掉追踪名与读数；查词区照旧更新。
@@ -70,6 +71,8 @@
       for (const word of data.words) {
         if (!byConcept.has(word.concept)) byConcept.set(word.concept, []);
         byConcept.get(word.concept).push(word);
+        if (!byRecord.has(word.record)) byRecord.set(word.record, []);
+        byRecord.get(word.record).push(word);
       }
       const list = [...byConcept].map(([name, words]) => {
         words.sort((a, b) => index.get(a.period) - index.get(b.period));
@@ -77,6 +80,8 @@
       }).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "zh-CN"));
       list.forEach(({name}) => concept.add(new Option(name, name)));
       model = data;
+      // 词例晚到：综合重建的气泡里已经摆好的「词例」折叠块要补上内容。
+      document.dispatchEvent(new CustomEvent("atlas-comparison"));
     }
 
     fetch("data/historical-comparison.json", {cache: "no-cache"})
@@ -171,7 +176,9 @@
         const entry = el("div", "compare-word" + (word.period === period?.id ? " is-current" : ""));
         const text = names.get(word.period) + " · " + word.form + (r.coordinates ? "" : "（地点待考）");
         entry.append(control(text, () => {
-          focusHistory(id, word);
+          // 综合重建接管主图时，词例也开在综合重建的气泡里，不跳回文献原图。
+          const recon = window.atlasReconstruction;
+          if (!(recon && recon.focusWord && recon.focusWord(id, word))) focusHistory(id, word);
           shell.scrollIntoView({block: "start"});
         }, "compare-record"));
         const [book, url] = model.sources[word.source];
@@ -237,6 +244,17 @@
       if (!row || !active) return null;
       return {name: model.tracks[row.track].name, text: caption(r.id)};
     }
-    return {render, labels, style, summary, syncLegend, setEnabled, invalidate() { last = ""; }, get active() { return active; }};
+
+    // 一条记载下挂着的词例，以及词例的出处：综合重建的气泡按记载查。
+    function wordsOf(id) {
+      return byRecord.get(id) || [];
+    }
+
+    function sourceOf(key) {
+      return model && model.sources[key] ? model.sources[key] : null;
+    }
+
+    return {render, labels, style, summary, syncLegend, setEnabled, wordsOf, sourceOf,
+      invalidate() { last = ""; }, get active() { return active; }};
   };
 })();

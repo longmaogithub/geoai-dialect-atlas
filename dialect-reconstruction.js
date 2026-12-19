@@ -38,6 +38,12 @@
     return node;
   }
 
+  // 界面上的分类名一律取自 data/site-copy.json，与文献原图的图例同一套说法。
+  const copyText = (path, fallback) => {
+    const site = window.SiteCopy;
+    return site && site.text ? site.text(path, fallback) : fallback;
+  };
+
   const inSearchView = () => {
     const shell = byId("mapShell");
     return Boolean(shell && shell.classList.contains("show-results"));
@@ -81,6 +87,9 @@
     if (shapes) shapes.clearLayers();
     if (markers) markers.clearLayers();
     closePopup();
+    // 这张图归综合重建时，气泡也只该有综合重建这一种：文献原图留下的气泡一并收起。
+    const atlas = api();
+    if (atlas && atlas.map && ownsMap()) atlas.map.closePopup();
   }
 
   function closePopup() {
@@ -97,6 +106,25 @@
     popup = leaflet.popup({ maxWidth: 320, minWidth: 250, className: "recon-popup-shell" })
       .setLatLng(latlng).setContent(content);
     popup.openOn(atlas.map);
+  }
+
+  // 选中了哪条记载告诉深链接（deeplink.js 监听 atlas-select），地址栏才记下选中项。
+  function notifySelection(id) {
+    document.dispatchEvent(new CustomEvent("atlas-select", {
+      detail: { kind: id ? "history" : "", id: id || "" }
+    }));
+  }
+
+  // 此刻开着哪一条记载：重建数据或西汉分区晚到会重画一次并收起气泡，
+  // 读者还开着的那条原样再开一次；读者自己关掉的不会补开。
+  let lastFocus = null;
+
+  function rememberFocus(id, word) {
+    lastFocus = id ? { id, word: word || null } : null;
+  }
+
+  function currentFocus() {
+    return popup && popup.isOpen() ? lastFocus : null;
   }
 
   /* ---------- 文案 ---------- */
@@ -182,20 +210,212 @@
     return node;
   }
 
-  // 点击详情只写年代、名称和范围：依据、记载与待考留在「方言变迁」区块里，弹窗不写理由。
-  function openArea(areaId, pid, latlng) {
+  /* ---------- 记载卡片：与文献原图同一套写法 ---------- */
+
+  // 记载卡片直接取文献原图那一份，带词例时也照原图的写法在卡片上写明这个词。
+  // 原卡片里承袭链与承袭关系的名字是按钮，点了会跳回文献原图自己的年代；
+  // 综合重建的气泡里这两行只留文字。
+  function plainCard(id, word) {
+    const atlas = api();
+    const card = atlas && atlas.history ? atlas.history.card(id, word) : null;
+    if (!card) return null;
+    const node = card.cloneNode(true);
+    node.querySelectorAll("button.history-lineage-link").forEach(button => {
+      button.replaceWith(el("span", "history-lineage-name", button.textContent));
+    });
+    return node;
+  }
+
+  // 一条记载下挂着的词例：折叠块，第一次展开才填内容，词例数据晚到也能补上。
+  function wordsBox(id, wordId) {
+    const comparison = window.atlasComparison;
+    if (!comparison || !comparison.wordsOf) return null;
+    const details = el("details", "recon-words");
+    const body = el("div", "recon-words-body");
+    details.append(el("summary", "", "词例"), body);
+    const fill = () => {
+      body.replaceChildren();
+      for (const word of comparison.wordsOf(id)) {
+        const row = el("p", "recon-word" + (word.id === wordId ? " is-current" : ""));
+        row.append(el("span", "recon-word-form", [word.concept, word.form].filter(Boolean).join("：")));
+        if (word.scope) row.append(el("span", "recon-word-scope", word.scope));
+        const source = comparison.sourceOf(word.source);
+        if (source) row.append(link(source[1], source[0]));
+        body.append(row);
+      }
+      details.hidden = !body.childElementCount;
+    };
+    details._reconFill = fill;
+    details.addEventListener("toggle", () => {
+      if (details.open) fill();
+      if (popup && popup.isOpen()) popup.update();
+    });
+    fill();
+    if (wordId && !details.hidden) details.open = true;
+    return details;
+  }
+
+  function section(label, count, children, className) {
+    const details = el("details", "recon-section" + (className ? " " + className : ""));
+    const summary = el("summary", "recon-section-summary");
+    summary.append(el("span", "recon-section-name", label));
+    if (count !== null && count !== undefined) summary.append(el("span", "recon-count", String(count)));
+    details.append(summary);
+    for (const child of children) if (child) details.append(child);
+    details.addEventListener("toggle", () => {
+      if (popup && popup.isOpen()) popup.update();
+    });
+    return details;
+  }
+
+  // 一条记载：折叠块，默认收起；焦点指定的那一条直接展开。
+  function recordBlock(id, name, role, focus, reason) {
+    const card = plainCard(id);
+    if (!card) return null;
+    const atlas = api();
+    const label = (atlas && atlas.history ? atlas.history.mapName(id) : "") || name || id;
+    const details = el("details", "recon-record");
+    const summary = el("summary", "recon-record-summary");
+    summary.append(el("span", "recon-record-name", label));
+    const roleText = role && data && data.roles ? data.roles[role] : "";
+    if (roleText) summary.append(el("span", "recon-record-role", roleText));
+    // 画不出范围的记载带上数据里的 reason，不另造说法。
+    if (reason) summary.append(el("span", "recon-record-reason", reason));
+    details.append(summary, card);
+    const words = wordsBox(id, focus ? focus.wordId : "");
+    if (words) details.append(words);
+    details.addEventListener("toggle", () => {
+      if (popup && popup.isOpen()) popup.update();
+    });
+    if (focus && focus.recordId === id) details.open = true;
+    return details;
+  }
+
+  function recordBlocks(items, focus) {
+    return (items || [])
+      .map(item => recordBlock(item.id, item.name, item.role, focus, item.reason))
+      .filter(Boolean);
+  }
+
+  // 此前各年代：与文献原图「以往各年代」同一口径，不含本年代，也不含其后的年代。
+  function earlierPeriods(pid) {
+    if (!data) return [];
+    const order = data.periods.map(item => item.id);
+    const here = order.indexOf(pid);
+    return here < 0 ? [] : data.periods.slice(0, here);
+  }
+
+  // 这个地区在以前的年代有哪些记载：每个年代一节，都收在「以往各年代」里。
+  // 画不出范围的记载在这一节里照样列出，并标明 reason。
+  function earlierSections(areaId, pid) {
+    const area = areas.get(areaId);
+    if (!area || !data) return [];
+    const sections = [];
+    for (const period of earlierPeriods(pid)) {
+      const row = area.periods[period.id];
+      const own = row && row.records ? row.records : [];
+      const pending = data.unplaced.filter(item => item.area === areaId && item.period === period.id);
+      const blocks = recordBlocks(own.concat(pending), null);
+      if (blocks.length) {
+        sections.push(section(periodName(period.id), blocks.length, blocks, "is-nested"));
+      }
+    }
+    return sections;
+  }
+
+  // 一条记载在综合重建里归哪个地区：地区自己的记载表里找，找不到再看待考。
+  function areaOfRecord(id, pid) {
+    if (!data) return "";
+    for (const area of data.areas) {
+      const row = area.periods[pid];
+      if (row && row.records && row.records.some(item => item.id === id)) return area.id;
+    }
+    const pending = data.unplaced.find(item => item.id === id && item.period === pid);
+    return pending ? pending.area : "";
+  }
+
+  // 气泡开在哪里：优先开在这个地区自己的标签点上，没有范围就开在视野中央。
+  function anchorOf(areaId, pid) {
+    const atlas = api();
+    let shape = null;
+    if (simCovers(pid)) {
+      const row = simArea(areaId);
+      shape = row ? sim.shapes[row.shape] : null;
+    } else {
+      const area = areas.get(areaId);
+      const row = area ? area.periods[pid] : null;
+      shape = row && row.shape !== null && row.shape !== undefined ? data.shapes[row.shape] : null;
+    }
+    if (shape && shape.point) return shape.point;
+    return atlas && atlas.map ? atlas.map.getCenter() : null;
+  }
+
+  // 定位到一条记载：跳到它自己的年代，开综合重建的气泡。
+  // 归在某个地区下的记载开那个地区的气泡并展开这一条，其余记载开它自己的卡片。
+  // 重建数据还没到就先记下，载入后由 render() 补开。
+  let pendingFocus = null;
+
+  function openFocused(id, word) {
+    const pid = periodId();
+    const areaId = areaOfRecord(id, pid);
+    const focus = { recordId: id, wordId: word && word.id ? word.id : "" };
+    if (areaId) return openArea(areaId, pid, anchorOf(areaId, pid), focus);
+    return openRecordAt(id, word);
+  }
+
+  function focusRecord(id, word) {
+    const atlas = api();
+    if (!atlas || !atlas.history || !atlas.history.has(id)) return false;
+    const index = atlas.history.periodIndex(id);
+    if (index < 0) return false;
+    atlas.setPeriod(index);
+    if (!ownsMap()) return false;
+    if (!data) {
+      pendingFocus = { id, word: word || null };
+      return true;
+    }
+    return openFocused(id, word);
+  }
+
+  // 查词区点词例：与文献原图的 focusHistory 同一个入口，只是气泡开在综合重建里。
+  function focusWord(recordId, word) {
+    return focusRecord(recordId, word);
+  }
+
+  // 点击详情：年代、名称、范围直接写；记载、词例和待考都收在折叠块里，
+  // 每一层都要读者自己展开，弹窗才不会一口气堆出几十条资料。
+  function openArea(areaId, pid, latlng, focus) {
     const info = describe(areaId, pid);
-    if (!info) return;
+    if (!info) return false;
     const box = el("div", "recon-popup");
     box.append(el("p", "popup-kind", info.period));
     box.append(el("h4", "", displayName(info.area)));
     box.append(el("p", "recon-scope", info.shortScope));
+    const own = recordBlocks(info.records || [], focus);
+    if (own.length) {
+      box.append(section(copyText("map.legendGroups.current", "本年代"), own.length, own));
+    }
+    const pending = recordBlocks(info.unplaced || [], focus);
+    if (pending.length) {
+      // 「范围待考」这个说法取自数据里的 reason，界面不另造。
+      const label = (info.unplaced[0] && info.unplaced[0].reason) ||
+        copyText("map.legendGroups.unlocated", "待考");
+      box.append(section(label, pending.length, pending));
+    }
+    const earlier = earlierSections(areaId, pid);
+    if (earlier.length) {
+      box.append(section(copyText("map.legendGroups.earlier", "以往各年代"), earlier.length, earlier, "is-nested"));
+    }
     openPopup(latlng, box);
+    const recordId = focus && focus.recordId ? focus.recordId : "";
+    notifySelection(recordId);
+    rememberFocus(recordId, null);
+    return true;
   }
 
-  function openPoint(point, marker) {
+  function openPoint(point, latlng) {
     const box = el("div", "recon-popup");
-    box.append(el("p", "popup-kind", periodName(point.period) + " · 城邑记载点"));
+    box.append(el("p", "popup-kind", periodName(point.period) + " · " + POINT_LABEL));
     box.append(el("h4", "", point.place));
     const detail = [point.featureType, point.sense].filter(Boolean).join(" · ");
     const value = point.ipa || point.value || "";
@@ -214,7 +434,13 @@
     if (covered.length) {
       box.append(el("p", "recon-note", "落在" + covered.map(areaName).join("、") + "的范围内。"));
     }
-    openPopup(marker.getLatLng(), box);
+    const block = point.record ? recordBlock(point.record, point.place, "", null) : null;
+    if (block) box.append(block);
+    openPopup(latlng, box);
+    // 城邑记载点不是一条记载：地址栏里不记选中项。
+    notifySelection("");
+    rememberFocus("");
+    return true;
   }
 
   /* ---------- 画图 ---------- */
@@ -273,11 +499,238 @@
         className: "evidence-dot point-historical is-current reconstruction-point",
         bubblingMouseEvents: false
       });
-      marker.on("click", () => openPoint(point, marker));
+      marker.on("click", () => openPoint(point, marker.getLatLng()));
       markers.addLayer(marker);
       const node = marker.getElement();
       if (node) node.setAttribute("aria-label", `城邑记载点 · ${point.place} · ${periodName(pid)}`);
     }
+  }
+
+  /* ---------- 图例：本年代 → 类型 → 地区 → 记载 ---------- */
+
+  const POINT_LABEL = "城邑记载点";
+  // 读者展开过哪些节点：重画图例时照旧展开。本年代这一层默认展开。
+  const openNodes = new Set(["current"]);
+
+  function recordName(id) {
+    const atlas = api();
+    return (atlas && atlas.history ? atlas.history.mapName(id) : "") || id;
+  }
+
+  // 「今多属」括注与「承袭」小标签：与文献原图的图例同一套写法。
+  function recordNote(id) {
+    const atlas = api();
+    const modern = atlas && atlas.history ? atlas.history.modern(id) : null;
+    return modern ? `（${modern.label}）` : "";
+  }
+
+  function lineageTag(id) {
+    const atlas = api();
+    const chain = atlas && atlas.history ? atlas.history.lineage(id) : [];
+    return chain.length > 1 ? copyText("map.lineageTag", "承袭") : "";
+  }
+
+  function groupRow(key, label, count, body, level, onName) {
+    const row = el("div", "layer-group");
+    row.dataset.group = key;
+    row.dataset.level = String(level);
+    if (count !== null && count !== undefined) row.dataset.count = String(count);
+    const caret = el("button", "layer-node-caret");
+    caret.type = "button";
+    caret.setAttribute("aria-label", copyText("map.collapseLabel", "收起") + "：" + label);
+    const collapsed = !openNodes.has(key);
+    caret.setAttribute("aria-expanded", String(!collapsed));
+    caret.addEventListener("click", () => {
+      if (openNodes.has(key)) openNodes.delete(key);
+      else openNodes.add(key);
+      renderLegend();
+    });
+    let name;
+    if (onName) {
+      name = el("button", "layer-group-name layer-group-button", label);
+      name.type = "button";
+      name.addEventListener("click", onName);
+    } else {
+      name = el("span", "layer-group-name", label);
+    }
+    row.append(caret, name);
+    body.hidden = collapsed;
+    row.classList.toggle("is-collapsed", collapsed);
+    return row;
+  }
+
+  function legendNode(key, label, count, level, children, onName) {
+    const body = el("div", "layer-node-body");
+    children.forEach(node => body.append(node));
+    const node = el("div", "layer-node");
+    node.append(groupRow(key, label, count, body, level, onName), body);
+    return node;
+  }
+
+  function legendItem(key, label, note, tag, swatchClass, swatchColor, onClick) {
+    const li = el("li", "layer-item is-plain");
+    li.dataset.layerId = "recon:" + key;
+    const name = el("button", "layer-name");
+    name.type = "button";
+    name.dataset.recon = key;
+    const text = el("span", "layer-name-text" + (note || tag ? " has-note" : ""), label);
+    if (note) text.append(el("span", "legend-modern-link", note));
+    if (tag) text.append(el("span", "legend-lineage-tag", tag));
+    const swatch = el("i", "legend-swatch" + (swatchClass ? " " + swatchClass : ""));
+    if (swatchColor) swatch.style.background = swatchColor;
+    name.append(swatch, text);
+    name.addEventListener("click", onClick);
+    li.append(name);
+    return li;
+  }
+
+  function legendList(items) {
+    const list = el("ul", "layer-list");
+    items.forEach(node => list.append(node));
+    return list;
+  }
+
+  // 这一期文献原图自己的记载 id：迁徙路线沿用原图的记录。
+  function ownRecords(pid) {
+    const table = window.ATLAS_PERIODS;
+    const period = table && Array.isArray(table.periods) ? table.periods.find(item => item.id === pid) : null;
+    return period && Array.isArray(period.own) ? period.own : [];
+  }
+
+  function openRecord(id, latlng, word) {
+    const card = plainCard(id, word);
+    if (!card) return false;
+    const box = el("div", "recon-popup");
+    box.append(card);
+    openPopup(latlng, box);
+    notifySelection(id);
+    rememberFocus(id, word);
+    return true;
+  }
+
+  // 一条记载自己的位置：城址是一对坐标，接触带与迁徙是折线取首点；
+  // 没有任何坐标的记载（待考）返回 null。
+  function recordLatLng(id) {
+    const atlas = api();
+    const record = atlas && atlas.history ? atlas.history.record(id) : null;
+    const coords = record ? record.coordinates : null;
+    if (!Array.isArray(coords) || !coords.length) return null;
+    const pair = Array.isArray(coords[0]) ? coords[0] : coords;
+    return Number.isFinite(pair[0]) && Number.isFinite(pair[1]) ? [pair[0], pair[1]] : null;
+  }
+
+  // 图例里点一条记载：开它自己的记载卡片；没有坐标的开在视野中央。
+  function openRecordAt(id, word) {
+    const atlas = api();
+    if (!atlas || !atlas.map) return false;
+    return openRecord(id, recordLatLng(id) || atlas.map.getCenter(), word);
+  }
+
+  // 图例的类型顺序与文献原图一致：方言区、城址、接触带、迁徙方向、待考。
+  const KIND_ORDER = ["region", "site", "contact", "migration", "unlocated"];
+
+  function kindLabel(kind) {
+    return copyText(`map.legendGroups.${kind}`, kind);
+  }
+
+  // 一组记载按类型分节点：条目写法与文献原图一致，点名字开这条记载自己的卡片。
+  // 这些记载在综合重建里不再另画一层，读者要看内容就点名字。
+  function kindNodes(ids, level, keyPrefix, kinds) {
+    const atlas = api();
+    if (!atlas || !atlas.history) return [];
+    const nodes = [];
+    for (const kind of kinds || KIND_ORDER) {
+      const members = ids.filter(id => atlas.history.kind(id) === kind);
+      if (!members.length) continue;
+      const items = members.map(id => legendItem(
+        id, recordName(id), recordNote(id), lineageTag(id), atlas.history.swatchClass(kind), "",
+        () => openRecordAt(id)
+      ));
+      nodes.push(legendNode(`${keyPrefix}:${kind}`, kindLabel(kind), items.length, level, [legendList(items)]));
+    }
+    return nodes;
+  }
+
+  function renderLegend() {
+    const host = byId("reconLegend");
+    if (!host) return;
+    host.replaceChildren();
+    // 文献原图模式下这块必须空着：那一套的图例清点只看这一栏。
+    if (!data || !ownsMap()) {
+      host.hidden = true;
+      return;
+    }
+    const pid = periodId();
+    const groups = [];
+
+    // 方言区：每个地区一个节点，下面是它在综合重建里挂着的记载。
+    const areaNodes = [];
+    for (const area of data.areas) {
+      const info = describe(area.id, pid);
+      if (!info) continue;
+      const records = info.records || [];
+      if (!info.drawn && !records.length) continue;
+      const items = records.map(item => legendItem(
+        item.id, recordName(item.id), recordNote(item.id), lineageTag(item.id), "", area.color,
+        () => openArea(area.id, pid, anchorOf(area.id, pid), {recordId: item.id})
+      ));
+      const children = items.length ? [legendList(items)] : [];
+      areaNodes.push(legendNode(`area:${area.id}`, displayName(info.area), records.length || null, 3, children,
+        () => openArea(area.id, pid, anchorOf(area.id, pid), null)));
+    }
+    if (areaNodes.length) {
+      groups.push(legendNode("region", copyText("map.legendGroups.region", "方言区"), areaNodes.length, 2, areaNodes));
+    }
+
+    // 其余记载按类型分组，顺序与文献原图一致：城址、接触带、迁徙方向、待考。
+    // 迁徙方向跟着「迁徙路线」勾选：图例里有这一组，地图上才画路线。
+    const kinds = state.moves ? ["site", "contact", "migration", "unlocated"] : ["site", "contact", "unlocated"];
+    groups.push(...kindNodes(ownRecords(pid), 2, "kind", kinds));
+
+    if (state.points) {
+      const points = data.points.filter(item => item.period === pid);
+      if (points.length) {
+        const items = points.map(point => legendItem(
+          point.id, point.place, point.sense ? `（${point.sense}）` : "", "", "history-site", "",
+          () => openPoint(point, [point.lat, point.lon])
+        ));
+        groups.push(legendNode("site", POINT_LABEL, items.length, 2, [legendList(items)]));
+      }
+    }
+
+    const pending = data.unplaced.filter(item => item.period === pid);
+    if (pending.length) {
+      // 「范围待考」这个说法取自数据里的 reason，界面不另造。
+      const label = pending[0].reason || copyText("map.legendGroups.unlocated", "待考");
+      const items = pending.map(item => legendItem(
+        item.id, recordName(item.id) || item.name,
+        data.roles[item.role] ? `（${data.roles[item.role]}）` : "", "", "history-unlocated", "",
+        () => openArea(item.area, pid, anchorOf(item.area, pid), null)
+      ));
+      groups.push(legendNode("unlocated", label, items.length, 2, [legendList(items)]));
+    }
+
+    // 以往各年代：此前各年代的记载按年代分节，每节再按类型分组；默认收起。
+    const earlierNodes = [];
+    for (const period of earlierPeriods(pid)) {
+      const nodes = kindNodes(ownRecords(period.id), 3, `earlier:${period.id}`, KIND_ORDER);
+      if (nodes.length) {
+        earlierNodes.push(legendNode(`earlier:${period.id}`, periodName(period.id), nodes.length, 2, nodes));
+      }
+    }
+
+    if (!groups.length && !earlierNodes.length) {
+      host.hidden = true;
+      return;
+    }
+    if (groups.length) {
+      host.append(legendNode("current", copyText("map.legendGroups.current", "本年代"), groups.length, 1, groups));
+    }
+    if (earlierNodes.length) {
+      host.append(legendNode("earlier", copyText("map.legendGroups.earlier", "以往各年代"),
+        earlierNodes.length, 1, earlierNodes));
+    }
+    host.hidden = false;
   }
 
   /* ---------- 图例面板 ---------- */
@@ -294,12 +747,13 @@
   }
 
   function syncModeButtons() {
-    const model = byId("modeModel");
     const source = byId("modeSource");
-    if (!model || !source) return;
-    model.setAttribute("aria-checked", String(state.mode === "model" && !state.error));
-    source.setAttribute("aria-checked", String(state.mode !== "model" || Boolean(state.error)));
-    model.disabled = Boolean(state.error);
+    if (!source) return;
+    const on = state.mode !== "model" || Boolean(state.error);
+    source.checked = on;
+    source.setAttribute("aria-checked", String(on));
+    // 重建数据没到就没有综合重建可切回：开关只能停在原图这一侧。
+    source.disabled = Boolean(state.error);
   }
 
   function syncReadout() {
@@ -371,8 +825,11 @@
   function setMode(mode) {
     if (mode !== "model" && mode !== "source") return;
     if (mode === "model" && state.error) return;
+    const changed = state.mode !== mode;
     state.mode = mode;
     render();
+    // 两种模式看的是同一批记载：切开关后由深链接把选中的那条在新模式里重新打开。
+    if (changed) document.dispatchEvent(new CustomEvent("atlas-mode", { detail: { mode } }));
   }
 
   function render() {
@@ -401,8 +858,22 @@
       drawAreas(atlas, pid);
       drawPoints(pid);
     }
+    renderLegend();
     syncReadout();
     document.dispatchEvent(new CustomEvent("atlas-reconstruction"));
+    // 深链接或查词区在重建数据到达前点过一条记载：数据到了就在这里补开。
+    if (pendingFocus && data) {
+      const item = pendingFocus;
+      pendingFocus = null;
+      if (ownsMap()) openFocused(item.id, item.word);
+    }
+  }
+
+  // 数据晚到后的那一次重画：重画会收起气泡，读者还开着的那条记载原样再开一次。
+  function renderAfterLoad() {
+    const keep = currentFocus();
+    render();
+    if (keep && !popup) openFocused(keep.id, keep.word);
   }
 
   function load(payload) {
@@ -439,10 +910,10 @@
   }
 
   function start() {
-    const model = byId("modeModel");
     const source = byId("modeSource");
-    if (model) model.addEventListener("click", () => setMode("model"));
-    if (source) source.addEventListener("click", () => setMode("source"));
+    if (source) {
+      source.addEventListener("change", () => setMode(source.checked ? "source" : "model"));
+    }
     const areaSelect = byId("reconArea");
     if (areaSelect) areaSelect.addEventListener("change", () => select(areaSelect.value));
     const locateButton = byId("reconLocate");
@@ -467,6 +938,12 @@
       render();
     });
     document.addEventListener("atlas-period", render);
+    // 词例数据晚到：已经摆出来的「词例」折叠块补上内容。
+    document.addEventListener("atlas-comparison", () => {
+      document.querySelectorAll(".recon-words").forEach(node => {
+        if (node._reconFill) node._reconFill();
+      });
+    });
     const shell = byId("mapShell");
     if (shell && window.MutationObserver) {
       // 检索视图进出时主图要跟着换：只看这一项，别的地方改 class 不必重画。
@@ -485,7 +962,7 @@
       })
       .then(load);
     strict
-      .then(render)
+      .then(renderAfterLoad)
       .catch(error => {
         console.warn("[atlas] 综合重建数据不可用，改显示文献原图", error);
         state.error = String(error);
@@ -500,7 +977,7 @@
         return response.json();
       })
       .then(loadSim)
-      .then(render)
+      .then(renderAfterLoad)
       .catch(error => {
         // 综合重建没到时提示已经写明，这里不必再报一次。
         if (state.error) return;
@@ -532,7 +1009,9 @@
     changeText,
     sourceLink,
     areaName,
-    periodName
+    periodName,
+    focusWord,
+    focusRecord
   };
 
   try {

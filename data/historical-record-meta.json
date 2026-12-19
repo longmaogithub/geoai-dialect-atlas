@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18",
-  "note": "四批历史缺口记录（v2 36 + redraw 37 + donghan 45 + suitang 40 = 158 条）的逐条溯源，另加本次明清方言区重划的 43 条（mingqing-redraw 批）与第二批历史方言区重划的 47 条（han-weijin-song-yuan-redraw 批）。三个 data/historical-ext-*.json 只存记录本体与来源键，不存溯源字段，因此本文件单独保存 recordMeta 与 lexiconPlacesMeta；记录本体字段与 data/atlas-data.js 一一对应；另加 2026-12-18 新增的 4 条《清史稿》地理志政区代理（qing-dilizhi-2026-12 批）。",
+  "generatedAt": "2026-12-19",
+  "note": "四批历史缺口记录（v2 36 + redraw 37 + donghan 45 + suitang 40 = 158 条）的逐条溯源，另加本次明清方言区重划的 43 条（mingqing-redraw 批）与第二批历史方言区重划的 47 条（han-weijin-song-yuan-redraw 批）。三个 data/historical-ext-*.json 只存记录本体与来源键，不存溯源字段，因此本文件单独保存 recordMeta 与 lexiconPlacesMeta；记录本体字段与 data/atlas-data.js 一一对应；另加 2026-12-18 新增的 4 条《清史稿》地理志政区代理（qing-dilizhi-2026-12 批）。另加 2026-12-19 新增的 21 条江苏隋唐五代、明、清三期政区代理（jiangsu-fill-2026-12 批）。",
   "source": "historical-gaps-import-merged.json（output-review 交付物 2）",
   "batches": [
     {
@@ -61,31 +61,38 @@
       "expected": 1,
       "actual": 1,
       "note": "清代江苏江宁府一条：《清史稿》卷五十八政区代理 +《清稗类钞》卷046「江寧語」词例。"
+    },
+    {
+      "batch": "jiangsu-fill-2026-12",
+      "file": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "expected": 21,
+      "actual": 21,
+      "note": "隋唐五代、明、清三期江苏政区代理 21 条：淮南道扬州、楚州，河南道泗州、海州、徐州；南直隶扬州府、淮安府（淮南）、淮安府（淮北）、徐州、镇江府、泗州（淮北）、泗州（淮南）；江苏扬州府、淮安府（淮南）、淮安府（淮北）、海州直隶州、通州直隶州、海门直隶厅、徐州府、常州府、镇江府。证据 B 级（各卷无风俗、方言记载），扬州府一条另有《清稗类钞》卷046「揚州語」词例；明镇江府、清常州府、清镇江府只作 wu 条带 context 的政区代理旁证，不进 documented／statement 通道。"
     }
   ],
   "crs": "WGS84 / EPSG:4326，Leaflet [纬度, 经度]",
   "coordinateBasisNote": "四批都采用「方案 A」：历史政区治所点位库只写在 recordMeta.coordinateBasis，不写进 records[].sources；原始点位数据一律不入库，本文件只保留 sysId 与出处说明，派生坐标已移除，坐标仅在本地保留。",
   "counts": {
-    "total": 249,
+    "total": 270,
     "byKind": {
       "contact": 11,
       "site": 29,
       "unlocated": 99,
-      "region": 109,
+      "region": 130,
       "migration": 1
     },
     "byEra": {
       "han": 68,
-      "weijin": 81,
+      "weijin": 86,
       "song": 42,
-      "mingqing": 58
+      "mingqing": 74
     },
     "byPrecision": {
       "跨地域示意": 32,
       "县级": 12,
       "范围待考": 99,
       "城址级": 17,
-      "政区代理示意": 75,
+      "政区代理示意": 96,
       "起讫城市示意": 2,
       "区域示意": 10,
       "城域接触示意": 1,
@@ -100,9 +107,10 @@
       "han-weijin-song-yuan-redraw": 41,
       "primary-source-review-2026-12": 2,
       "qing-dilizhi-2026-12": 4,
-      "qing-jiangning-2026-12": 1
+      "qing-jiangning-2026-12": 1,
+      "jiangsu-fill-2026-12": 21
     },
-    "withCoordinates": 150,
+    "withCoordinates": 171,
     "withPlaceId": 171,
     "withDirection": 12,
     "lexiconPlaces": 144,
@@ -13161,6 +13169,468 @@
         "当前没有历史政区面层，本条几何系人工裁决的现代县代理，不是历史政区并集；与 ming-nanzhi 的释地清单只差溧阳一县。",
         "上元、江寧两县清代同城分治，现代县级单元无法按清代县界拆分，南京市主城各区整体代理。",
         "《清史稿》卷五十八该府条下无风俗、方言记载；本条语言内容只来自《清稗类钞》一条词例。"
+      ]
+    },
+    "suitang-yangzhou": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/舊唐書_(維基文庫點校本)/卷40（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "刘昫等《旧唐书》卷四十·地理志三 淮南道扬州「舊領縣四：江都、六合、海陵、高郵」「天寶領縣七」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/舊唐書_(維基文庫點校本)/卷40",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 suitang-yangzhou，20 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（江淮条带），dialectName 置空。",
+        "释地清单按该州「舊領縣四：江都、六合、海陵、高郵」与「天寶領縣七」取江都、江阳、六合、海陵、高邮、扬子六县今境，共 20 个县级单元（天长县今属安徽，不取）。",
+        "coordinates 由 analysis/make_countylist_ring.py suitang-yangzhou --from-list data/historical-region-counties.json 生成，7 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「隋唐五代」。"
+      ],
+      "manualConfirm": [
+        "今泰州、南通一带唐属海陵县境，五代始置泰州、通州，本条按唐境归扬州，属推定。",
+        "现代县级单元无法按唐代县界拆分，泰州市、南通市各单元与东台市整体计入。",
+        "浦口区唐境属六合县境，按境归本州，属推定；《明史》卷四〇应天府江浦县条记「本六合縣浦子口巡檢司，洪武九年六月改爲縣」，可旁证浦子口明初仍属六合县。",
+        "《旧唐书》卷四十该州条下只记建置沿革、户口、里数，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "suitang-chuzhou": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/舊唐書_(維基文庫點校本)/卷40（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "刘昫等《旧唐书》卷四十·地理志三 淮南道楚州「天寶領縣五」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/舊唐書_(維基文庫點校本)/卷40",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 suitang-chuzhou，15 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（江淮条带），dialectName 置空。",
+        "释地清单按该州「天寶領縣五」取山阳、盐城、盱眙、宝应、淮阴五县今境，共 15 个县级单元。",
+        "coordinates 由 analysis/make_countylist_ring.py suitang-chuzhou --from-list data/historical-region-counties.json 生成，7 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「隋唐五代」。"
+      ],
+      "manualConfirm": [
+        "清江浦、洪泽、金湖三单元唐境分属山阳、盱眙、宝应诸县，按境归楚州，属推定。",
+        "《旧唐书》卷四十该州条下只记建置沿革、户口、里数，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "suitang-sizhou": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/舊唐書_(維基文庫點校本)/卷38（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "刘昫等《旧唐书》卷三十八·地理志一 河南道泗州「舊領縣五…領宿豫、漣水、徐城、虹、下邳」「今領縣三：臨淮、漣水、徐城。其虹縣割隸宿州，宿預、下邳隸徐州」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/舊唐書_(維基文庫點校本)/卷38",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 suitang-sizhou，8 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（徐淮条带），dialectName 置空。",
+        "释地清单取今宿豫（宿城区、宿豫区、泗阳县）、涟水、临淮与徐城（泗洪县）、下邳（邳州市、新沂市、睢宁县）共 8 个县级单元；虹县今属安徽，不取。",
+        "coordinates 由 analysis/make_countylist_ring.py suitang-sizhou --from-list data/historical-region-counties.json 生成，5 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「隋唐五代」。"
+      ],
+      "manualConfirm": [
+        "宿豫、下邳唐末改隶徐州，本条按唐初口径归泗州，属推定；同批新增的「河南道·徐州」一条按此不重复计入宿豫、下邳。",
+        "下邳县治在今睢宁县古邳镇，睢宁县按境归下邳，属推定。",
+        "《旧唐书》卷三十八该州条下只记建置沿革、户口、里数，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "suitang-haizhou": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/舊唐書_(維基文庫點校本)/卷38（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "刘昫等《旧唐书》卷三十八·地理志一 河南道海州「舊領縣四：朐山、東海、沐陽、懷仁」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/舊唐書_(維基文庫點校本)/卷38",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 suitang-haizhou，7 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（徐淮条带），dialectName 置空。",
+        "释地清单按该州「舊領縣四：朐山、東海、沐陽、懷仁」取今境，共 7 个县级单元。",
+        "coordinates 由 analysis/make_countylist_ring.py suitang-haizhou --from-list data/historical-region-counties.json 生成，5 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「隋唐五代」。"
+      ],
+      "manualConfirm": [
+        "灌云、灌南为后世析置，按境归海州，属推定。",
+        "《旧唐书》卷三十八该州条下只记建置沿革、户口、里数，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "ming-yangzhoufu": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷40（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "张廷玉等《明史》卷四〇·地理一 南京扬州府「領州三，縣七」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷40",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 ming-yangzhoufu，20 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（江淮条带），dialectName 置空。",
+        "释地清单按该府「領州三，縣七」取江都、仪真、泰兴三直辖县与高邮州（领宝应、兴化）、泰州（领如皋）、通州（领海门）三属州今境，共 20 个县级单元。",
+        "coordinates 由 analysis/make_countylist_ring.py ming-yangzhoufu --from-list data/historical-region-counties.json 生成，7 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「明」。"
+      ],
+      "manualConfirm": [
+        "如东、启东、海安、东台为后世析置，按境归本府，属推定；金湖明境分属宝应、盱眙，按宝应归本府，属推定。",
+        "六合明属应天府（南京），不计入本府。",
+        "《明史》卷四〇该府条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "ming-huaianfu": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷40（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "张廷玉等《明史》卷四〇·地理一 南京淮安府「領州二，縣九」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷40",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 ming-huaianfu，12 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（江淮条带），dialectName 置空。",
+        "释地清单取该府淮河以南的山阳、清河、盐城三县今境，共 12 个县级单元；淮北州县另立「淮安府（淮北）」一条。",
+        "coordinates 由 analysis/make_countylist_ring.py ming-huaianfu --from-list data/historical-region-counties.json 生成，6 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「明」。"
+      ],
+      "manualConfirm": [
+        "淮安府辖境跨淮河，本条只取淮河以南三县，淮南／淮北按淮河地形线拆分，属推定。",
+        "洪泽、阜宁、射阳、滨海、响水、建湖、大丰为后世析置，按境归本府，属推定。",
+        "《明史》卷四〇该府条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "ming-huaianfu-huaibei": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷40（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "张廷玉等《明史》卷四〇·地理一 南京淮安府「領州二，縣九」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷40",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 ming-huaianfu-huaibei，14 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（徐淮条带），dialectName 置空。",
+        "释地清单取该府淮河以北的安东、桃源、沭阳三县与海州（领赣榆）、邳州（领宿迁、睢宁）二属州今境，共 14 个县级单元。",
+        "coordinates 由 analysis/make_countylist_ring.py ming-huaianfu-huaibei --from-list data/historical-region-counties.json 生成，8 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「明」。"
+      ],
+      "manualConfirm": [
+        "淮北州县按淮河地形线归徐淮条带，属推定。",
+        "灌云、灌南、新沂为后世析置，按境归本府，属推定。",
+        "沭阳明为淮安府直辖县，不属海州。",
+        "《明史》卷四〇该府条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "ming-xuzhou": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷40（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "张廷玉等《明史》卷四〇·地理一 南京徐州「領縣四」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷40",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 ming-xuzhou，7 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（徐淮条带），dialectName 置空。",
+        "释地清单按该州「領縣四」取徐州本境与沛、丰二县今境，共 7 个县级单元；萧、砀山二县今属安徽，不取。",
+        "coordinates 由 analysis/make_countylist_ring.py ming-xuzhou --from-list data/historical-region-counties.json 生成，5 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「明」。"
+      ],
+      "manualConfirm": [
+        "明徐州为直隶州，睢宁、邳州、新沂属邳州（淮安府），不计入本条。",
+        "《明史》卷四〇该州条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "qing-yangzhoufu": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/清史稿/卷58 与 https://zh.wikisource.org/wiki/清稗類鈔/046（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quote": "瞎三話四，妄語也，猶京語之瞎撩，揚州語之嚼咀也。",
+      "quoteLocator": "徐珂《清稗类钞》方言类「上海方言」节「瞎三話四」条",
+      "quoteUrl": "https://zh.wikisource.org/wiki/清稗類鈔/046",
+      "quoteLocator2": "赵尔巽等《清史稿》卷五八·志三十三 地理五 江苏扬州府「領州二，縣六」",
+      "quoteUrl2": "https://zh.wikisource.org/wiki/清史稿/卷58",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "高",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 qing-yangzhoufu，13 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 local（江淮条带），dialectName 取《清稗类钞》原文「揚州語」。",
+        "释地清单按《清史稿》卷五八该府「領州二，縣六」取江都、甘泉、扬子、兴化、宝应、东台六县与高邮州、泰州二属州今境，共 13 个县级单元（泰兴、如皋二县雍正二年改属通州直隶州，不取）。",
+        "另在 data/historical-tracks.json 末尾追加 5 条词例观察（嚼咀、青皮、答話說話、紅臉、丟醜），来源同为《清稗类钞》卷046，scope 分别作「揚州語」「揚州」「揚州人」。",
+        "coordinates 由 analysis/make_countylist_ring.py qing-yangzhoufu --from-list data/historical-region-counties.json 生成，7 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「清末」。"
+      ],
+      "manualConfirm": [
+        "海安、金湖为后世析置，按境归本府，属推定。",
+        "现代县级单元无法按清代县界拆分，江都、甘泉同城分治亦无法拆分。",
+        "本条语言内容只来自《清稗类钞》卷046 五条词例；《清史稿》卷五八该府条下无风俗、方言记载。"
+      ]
+    },
+    "qing-huaianfu": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/清史稿/卷58（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "赵尔巽等《清史稿》卷五八·志三十三 地理五 江苏淮安府「領縣六」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/清史稿/卷58",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 qing-huaianfu，12 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（江淮条带），dialectName 置空。",
+        "释地清单取该府淮河以南的山阳、阜宁、盐城、清河四县今境，共 12 个县级单元；淮北的安东、桃源二县另立「淮安府（淮北）」一条。",
+        "coordinates 由 analysis/make_countylist_ring.py qing-huaianfu --from-list data/historical-region-counties.json 生成，6 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「清」。"
+      ],
+      "manualConfirm": [
+        "淮安府辖境跨淮河，本条只取淮河以南四县，淮南／淮北按淮河地形线拆分，属推定。",
+        "洪泽、射阳、滨海、响水、大丰、建湖为后世析置，按境归本府，属推定。",
+        "《清史稿》卷五八该府条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "qing-huaianfu-huaibei": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/清史稿/卷58（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "赵尔巽等《清史稿》卷五八·志三十三 地理五 江苏淮安府「領縣六」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/清史稿/卷58",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 qing-huaianfu-huaibei，2 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（徐淮条带），dialectName 置空。",
+        "释地清单取该府淮河以北的安东、桃源二县今境，共 2 个县级单元。",
+        "coordinates 由 analysis/make_countylist_ring.py qing-huaianfu-huaibei --from-list data/historical-region-counties.json 生成，12 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「清」。"
+      ],
+      "manualConfirm": [
+        "二县按淮河地形线归徐淮条带，属推定。",
+        "本条只 2 个县级单元，是为了与唐、明两期的淮南／淮北拆分保持同一口径而单独立条。",
+        "《清史稿》卷五八该府条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "qing-haizhou": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/清史稿/卷58（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "赵尔巽等《清史稿》卷五八·志三十三 地理五 江苏海州直隶州「領縣二」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/清史稿/卷58",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 qing-haizhou，7 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（徐淮条带），dialectName 置空。",
+        "释地清单按该州「領縣二」取赣榆、沭阳二县与海州本境今境，共 7 个县级单元。",
+        "coordinates 由 analysis/make_countylist_ring.py qing-haizhou --from-list data/historical-region-counties.json 生成，5 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「清」。"
+      ],
+      "manualConfirm": [
+        "灌云、灌南为后世析置，按境归本州，属推定。",
+        "《清史稿》卷五八该州条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "qing-tongzhou": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/清史稿/卷58（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "赵尔巽等《清史稿》卷五八·志三十三 地理五 江苏通州直隶州「順治初，因明制，屬揚州府。縣一，海門。康熙十一年，縣省。雍正二年，升直隸州，割揚州府之如皋、泰興來屬。…領縣二。」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/清史稿/卷58",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 qing-tongzhou，5 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（江淮条带），dialectName 置空。",
+        "释地清单按该州「領縣二」取如皋、泰兴二县与通州本境今境，共 5 个县级单元。",
+        "coordinates 由 analysis/make_countylist_ring.py qing-tongzhou --from-list data/historical-region-counties.json 生成，4 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「清」。"
+      ],
+      "manualConfirm": [
+        "如东为后世析置，按境归本州，属推定。",
+        "《清史稿》卷五八该州条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "qing-haimen": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/清史稿/卷58（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "赵尔巽等《清史稿》卷五八·志三十三 地理五 江苏海门直隶厅「舊本沙洲。乾隆初，設沙務同知。三十三年，割通州之安慶、南安十九沙，崇明之半洋、富民十一沙，及天南沙，置廳。」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/清史稿/卷58",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 qing-haimen，2 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（江淮条带），dialectName 置空。",
+        "释地清单按该厅条取今海门、启东二单元，共 2 个县级单元。",
+        "coordinates 由 analysis/make_countylist_ring.py qing-haimen --from-list data/historical-region-counties.json 生成，9 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「清」。"
+      ],
+      "manualConfirm": [
+        "启东清境分属海门厅与崇明县，按境归本厅，属推定。",
+        "《清史稿》卷五八该厅条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "qing-xuzhoufu": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/清史稿/卷58（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "赵尔巽等《清史稿》卷五八·志三十三 地理五 江苏徐州府「領州一，縣七」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/清史稿/卷58",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 qing-xuzhoufu，12 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（徐淮条带），dialectName 置空。",
+        "释地清单按该府「領州一，縣七」取铜山、丰、沛、睢宁四县与邳州一属州及宿迁县今境，共 12 个县级单元；萧、砀山二县今属安徽，不取。",
+        "coordinates 由 analysis/make_countylist_ring.py qing-xuzhoufu --from-list data/historical-region-counties.json 生成，7 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「清」。"
+      ],
+      "manualConfirm": [
+        "新沂为后世析置，按境归本府，属推定。",
+        "《清史稿》卷五八该府条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "suitang-xuzhou": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/舊唐書_(維基文庫點校本)/卷38（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "刘昫等《旧唐书》卷三十八·地理志一 河南道徐州「徐州領彭城、蕭、沛、豐、滕、符離、諸陽七縣」及该条下彭城、蕭、豐、沛、滕縣、宿遷、下邳七条县传",
+      "quoteUrl": "https://zh.wikisource.org/wiki/舊唐書_(維基文庫點校本)/卷38",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 suitang-xuzhou，7 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（徐淮条带），dialectName 置空。",
+        "释地清单取彭城、丰、沛三县今江苏境，共 7 个县级单元；萧县今属安徽、滕县今属山东、符离与诸阳今属安徽宿州，均不取。",
+        "coordinates 由 analysis/make_countylist_ring.py suitang-xuzhou --from-list data/historical-region-counties.json 生成，5 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「隋唐五代」。"
+      ],
+      "manualConfirm": [
+        "铜山、贾汪按彭城县境计入，属推定。",
+        "宿迁、下邳两县不计入本条：同批「河南道·泗州」一条按唐初口径计入，《旧唐书》该州条「宿預、下邳隸徐州」是唐末改隶后的口径，属推定。",
+        "《旧唐书》卷三十八该州条下只记建置沿革、户口、里数，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "ming-zhenjiangfu": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷40（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "张廷玉等《明史》卷四〇·地理一 南京镇江府「領縣三」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷40",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 ming-zhenjiangfu，6 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（吴地条带），dialectName 置空。",
+        "释地清单按该府「領縣三」取丹徒、丹阳、金坛三县今境，共 6 个县级单元。",
+        "coordinates 由 analysis/make_countylist_ring.py ming-zhenjiangfu --from-list data/historical-region-counties.json 生成，4 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「明」。"
+      ],
+      "manualConfirm": [
+        "太平洲（今扬中市）明时已成陆，《明史》该府条未载其隶属，按丹徒县境归本府，属推定。",
+        "句容明属应天府（南京），不计入本府。",
+        "本条只是政区代理旁证，不作吴音边界的文献陈述；编目角色取 wu 条带 context。",
+        "《明史》卷四〇该府条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "ming-sizhou-huaibei": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷40（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "张廷玉等《明史》卷四〇·地理一 南京凤阳府泗州「領縣二：盱眙、天長」「後以州治臨淮縣省入」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷40",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 ming-sizhou-huaibei，1 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（徐淮条带），dialectName 置空。",
+        "释地清单取州治临淮县今江苏境（泗洪县）1 个县级单元；天长县今属安徽，不取。",
+        "coordinates 由 analysis/make_countylist_ring.py ming-sizhou-huaibei --from-list data/historical-region-counties.json 生成，11 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「明」。"
+      ],
+      "manualConfirm": [
+        "泗州为凤阳府属州，非直隶州。",
+        "泗州治所与泗洪县境在淮河以北，按淮河地形线归徐淮，属推定；泗洪县为后世析置，按境归本州，属推定。",
+        "《明史》卷四〇该州条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "ming-sizhou-huainan": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷40（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "张廷玉等《明史》卷四〇·地理一 南京凤阳府泗州「領縣二：盱眙、天長」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/明史_(維基文庫點校本)/卷40",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 ming-sizhou-huainan，1 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（江淮条带），dialectName 置空。",
+        "释地清单取盱眙县今境 1 个县级单元；天长县今属安徽，不取。",
+        "coordinates 由 analysis/make_countylist_ring.py ming-sizhou-huainan --from-list data/historical-region-counties.json 生成，11 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「明」。"
+      ],
+      "manualConfirm": [
+        "盱眙在淮河以南，按淮河地形线归江淮，属推定。",
+        "州治临淮另见「泗州（淮北）」。",
+        "《明史》卷四〇该州条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "qing-changzhoufu": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/清史稿/卷58（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "赵尔巽等《清史稿》卷五八·志三十三 地理五 江苏常州府「領縣八」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/清史稿/卷58",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 qing-changzhoufu，12 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（吴地条带），dialectName 置空。",
+        "释地清单按该府「領縣八」取武进、阳湖、无锡、金匮、江阴、宜兴、荆溪、靖江八县今境，共 12 个县级单元。",
+        "coordinates 由 analysis/make_countylist_ring.py qing-changzhoufu --from-list data/historical-region-counties.json 生成，7 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「清」。"
+      ],
+      "manualConfirm": [
+        "武进、阳湖同城分治，无锡、金匮同城分治，宜兴、荆溪同城分治，现代县级单元无法拆分。",
+        "本条只是政区代理旁证，不作吴音边界的文献陈述；qing-jiangsu 因李渔《闲情偶寄》两条旁证不足而未并常州府，与本条的政区代理旁证不冲突。",
+        "《清史稿》卷五八该府条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
+      ]
+    },
+    "qing-zhenjiangfu": {
+      "batch": "jiangsu-fill-2026-12",
+      "batchFile": "证据核对/apply_jiangsu_fill.py（仓库外补丁脚本）",
+      "targetExtFile": "data/atlas-data.js",
+      "sourceReport": "https://zh.wikisource.org/wiki/清史稿/卷58（wikisource 原文页面，本轮逐字核对，页面文本未另存）",
+      "quoteLocator": "赵尔巽等《清史稿》卷五八·志三十三 地理五 江苏镇江府「領廳一，縣四」",
+      "quoteUrl": "https://zh.wikisource.org/wiki/清史稿/卷58",
+      "verification": "本轮已逐字核对原文：总括句与领州领县名单核到原文；该卷「風俗」「方言」「言語」「土音」「語音」逐字检索均为 0 处",
+      "confidence": "中",
+      "coordinatesSource": "无历史政区面层；现代县清单（data/historical-region-counties.json 的 qing-zhenjiangfu，7 个县级单元）→ analysis/make_countylist_ring.py 生成县级单元质心凸包环",
+      "finalizationNote": [
+        "本轮新增记录：编目角色 context（吴地条带），dialectName 置空。",
+        "释地清单按该府「領廳一，縣四」取太平厅、丹徒、丹阳、金坛、溧阳今境，共 7 个县级单元。",
+        "coordinates 由 analysis/make_countylist_ring.py qing-zhenjiangfu --from-list data/historical-region-counties.json 生成，4 顶点、不闭合、[纬度, 经度]。",
+        "precision 取仓库既有取值「政区代理示意」；date 取仓库既有 date 串「清」。"
+      ],
+      "manualConfirm": [
+        "同卷记「雍正八年，以江寧府之溧陽來屬」，故溧阳计入本府；qing-jiangning 已按此不取溧阳。",
+        "本条只是政区代理旁证，不作吴音边界的文献陈述；编目角色取 wu 条带 context。",
+        "《清史稿》卷五八该府条下只记建置沿革，无风俗、方言记载，方言名置空待考。"
       ]
     }
   },
