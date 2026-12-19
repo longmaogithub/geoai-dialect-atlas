@@ -134,8 +134,13 @@ test("没有字形的记录仍可按音标和概念检索", () => {
 });
 
 test("调查地的简体和繁体写法都能命中", () => {
-  const simplified = lexiconSearch.search(index, { query: "扬州" });
-  const traditional = lexiconSearch.search(index, { query: "揚州" });
+  const simplified = lexiconSearch.search(index, { query: "扬州", era: "近现代" });
+  const traditional = lexiconSearch.search(index, { query: "揚州", era: "近现代" });
+  // 全时期检索还会匹配东汉的“扬州·吴会”。
+  const all = query => lexiconSearch.search(index, {query}).map(r => r.id);
+  assert.deepEqual(all("扬州"), all("揚州"));
+  const history = payload.records.filter(r=>r.place === "donghan-yang-wu").map(r=>r.id);
+  assert.ok(history.length > 0 && history.every(id => all("扬州").includes(id)));
   assert.equal(simplified.length, 1028);
   assert.deepEqual(simplified.map(record => record.id), traditional.map(record => record.id));
   assert.ok(simplified.every(record => record.placeId === "Yangzhou"));

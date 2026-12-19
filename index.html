@@ -6,7 +6,9 @@
     <meta name="description" content="中国方言地图：查一个词在各地怎么说，从什么时候开始这么说" />
     <title>中国方言地图</title>
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=model2" />
+    <link rel="stylesheet" href="styles.css?v=editor1" />
+    <script defer src="editor-core.js"></script>
+    <script defer src="atlas-content.js"></script>
   </head>
   <body>
     <main>
@@ -33,6 +35,7 @@
                 </span>
                 <p class="zoom-hint" id="zoomHint" data-copy="map.zoomHint" role="status" aria-live="polite">1 倍看全国</p>
               </form>
+              <div class="custom-actions" id="mapActions"></div>
             </div>
 
             <aside class="layer-panel" id="layerPanel" aria-label="图层与图例">
@@ -41,11 +44,13 @@
                 <i class="layer-panel-caret" aria-hidden="true"></i>
               </button>
               <div class="layer-panel-body" id="layerPanelBody">
+                <div class="custom-actions" id="panelActions"></div>
+                <div id="extraLegend"></div>
                 <section id="mapModePanel" hidden aria-label="地图内容">
                   <label class="mode-switch">
                     <input type="checkbox" id="modeSource" class="mode-switch-input" role="switch" aria-checked="false">
                     <span class="mode-switch-track" aria-hidden="true"></span>
-                    <span class="mode-switch-text">文献原图</span>
+                    <span class="mode-switch-text"><span data-editor="modeSource">文献原图</span></span>
                   </label>
                   <p class="compare-hint" id="modeHint" role="status">当前显示综合重建：按历代文献统一重建的方言区绘制。</p>
                 </section>
@@ -56,11 +61,11 @@
                   </div>
                   <label class="recon-check">
                     <input type="checkbox" class="layer-check" id="reconPoints" checked>
-                    城邑记载点
+                    <span data-editor="reconPoints">城邑记载点</span>
                   </label>
                   <label class="recon-check">
                     <input type="checkbox" class="layer-check" id="reconMoves">
-                    迁徙路线
+                    <span data-editor="reconMoves">迁徙路线</span>
                   </label>
                   <div id="reconReadout" aria-live="polite"></div>
                 </section>
@@ -79,7 +84,7 @@
                   <div id="modelLayer">
                     <label class="layer-item" data-layer-id="model-dots">
                       <input type="checkbox" class="layer-check" id="modelToggle" checked>
-                      <i class="model-dot" aria-hidden="true"></i>语料点
+                      <i class="model-dot" aria-hidden="true"></i><span data-editor="modelToggle">语料点</span>
                     </label>
                   </div>
                   <button id="goCompare" type="button">年代比较 ↓</button>
@@ -159,7 +164,7 @@
           </div>
         </details>
         <details class="model-feature" id="modelFeature">
-          <summary>查历代读音和说法</summary>
+          <summary><span data-editor="archiveWords">查历代读音和说法</span></summary>
           <div class="model-compare-pickers">
             <label for="modelFeatureKey">比较内容</label>
             <select id="modelFeatureKey"></select>
@@ -175,7 +180,7 @@
         </div>
 
         <details id="historyWords" hidden>
-          <summary>比较历代说法</summary>
+          <summary><span data-editor="compareWords">比较历代说法</span></summary>
           <div class="history-picker">
             <select id="historyConcept" aria-label="选择词语或读音">
               <option value="">选择词语或读音</option>
@@ -275,27 +280,15 @@
     <script src="data/historical-periods.js"></script>
     <script src="data/historical-continuity.js"></script>
     <script src="data/historical-labels.js"></script>
-    <script src="lexicon-search.js?v=public1"></script>
-    <script src="amap-base.js?v=public1"></script>
-    <script src="dialect-reconstruction.js?v=recon1"></script>
+    <template id="atlasScripts">
+    <script src="lexicon-search.js?v=editor1"></script>
+    <script src="amap-base.js?v=editor1"></script>
+    <script src="dialect-reconstruction.js?v=editor1"></script>
     <script src="historical-comparison.js?v=compare3"></script>
-    <script src="map.js?v=perf2"></script>
-    <script src="app.js?v=public1"></script>
-    <script src="deeplink.js?v=public1"></script>
-    <script>
-      // 新模型结果等页面加载完、浏览器空闲下来再加载：启动阶段不抢网络与主线程。
-      (function () {
-        var add = function () {
-          var s = document.createElement("script");
-          s.src = "dialect-model.js?v=model2";
-          document.body.appendChild(s);
-        };
-        var idle = window.requestIdleCallback
-          ? function (cb) { window.requestIdleCallback(cb, { timeout: 1500 }); }
-          : function (cb) { window.setTimeout(cb, 300); };
-        if (document.readyState === "complete") idle(add);
-        else window.addEventListener("load", function () { idle(add); }, { once: true });
-      })();
-    </script>
+    <script src="map.js?v=editor1"></script>
+    <script src="app.js?v=editor1"></script>
+    <script data-last src="deeplink.js?v=editor1"></script>
+    </template>
+    <script>document.addEventListener("DOMContentLoaded", () => window.startAtlas(), {once:true});</script>
   </body>
 </html>

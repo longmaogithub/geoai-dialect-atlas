@@ -672,6 +672,9 @@
         if (!data || data.version !== 1 || !Array.isArray(data.periods) || !Array.isArray(data.places)) {
           throw new Error("派生数据格式不对");
         }
+        for (const period of data.periods) {
+          window.EditorCore.pick(period, window.atlasEdits["period:"+period.id], "name years");
+        }
         model = data;
         for (const period of model.periods) periodById.set(period.id, period);
         section.hidden = false;

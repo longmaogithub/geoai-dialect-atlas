@@ -166,7 +166,15 @@
   let pending;
   let extended;
 
-  function load() {
+  const applyEdits = raw => typeof window !== "undefined" && window.atlasEdits && raw?.places
+    ? window.EditorCore.corpus(raw, window.atlasEdits) : raw;
+  let baseView, fullView;
+  function load() { return baseView ||= loadRaw().then(applyEdits); }
+  function loadExtended() {
+    return fullView ||= loadExtendedRaw().then(async raw => raw === await loadRaw() ? load() : applyEdits(raw));
+  }
+
+  function loadRaw() {
     if (!pending) {
       pending = Promise.all([
         read("lexicon-records.json"), read("survey-supplement.json").catch(() => null)
@@ -179,9 +187,9 @@
   }
 
   // 扩展语料到达后返回合并结果；没有扩展、读不到或数据损坏时原样返回词表数据。
-  function loadExtended() {
+  function loadExtendedRaw() {
     if (!extended) {
-      extended = Promise.all([load(), loadExtensions()]).then(([payload, extensions]) => {
+      extended = Promise.all([loadRaw(), loadExtensions()]).then(([payload, extensions]) => {
         if (!payload || !Array.isArray(payload.places) || !extensions.length) return payload;
         let merged = payload;
         for (const extension of extensions) {
