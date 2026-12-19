@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 54" fill="none" stroke="#907346" stroke-width=".7">
+  <defs>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".7" stop-color="white" stop-opacity=".23"/><stop offset="1" stop-color="white" stop-opacity=".1"/></linearGradient>
+    <mask id="crop"><rect width="180" height="54" fill="url(#fade)" stroke="none"/></mask>
+  </defs>
+  <g mask="url(#crop)">
+    <path d="M-8 6 C28 18 42 -29 70 -12 S118 9 128 -17 S160 -44 186 -21"/>
+    <path d="M-8 11 C28 23 42 -24 70 -7 S118 14 128 -12 S160 -39 186 -16"/>
+    <path d="M-8 16 C28 28 42 -19 70 -2 S118 19 128 -7 S160 -34 186 -11"/>
+    <path d="M-8 21 C28 33 42 -14 70 3 S118 24 128 -2 S160 -29 186 -6"/>
+    <path d="M-8 26 C28 38 42 -9 70 8 S118 29 128 3 S160 -24 186 -1"/>
+    <path d="M-8 31 C28 43 42 -4 70 13 S118 34 128 8 S160 -19 186 4"/>
+    <path d="M-8 36 C28 48 42 1 70 18 S118 39 128 13 S160 -14 186 9"/>
+    <path d="M-8 41 C28 53 42 6 70 23 S118 44 128 18 S160 -9 186 14"/>
+    <path d="M-8 46 C28 58 42 11 70 28 S118 49 128 23 S160 -4 186 19"/>
+    <path d="M-8 51 C28 63 42 16 70 33 S118 54 128 28 S160 1 186 24"/>
+    <path d="M-8 56 C28 68 42 21 70 38 S118 59 128 33 S160 6 186 29"/>
+    <path d="M-8 61 C28 73 42 26 70 43 S118 64 128 38 S160 11 186 34"/>
+    <path d="M-8 66 C28 78 42 31 70 48 S118 69 128 43 S160 16 186 39"/>
+    <path d="M-8 71 C28 83 42 36 70 53 S118 74 128 48 S160 21 186 44"/>
+    <path d="M-8 76 C28 88 42 41 70 58 S118 79 128 53 S160 26 186 49"/>
+    <path d="M-8 81 C28 93 42 46 70 63 S118 84 128 58 S160 31 186 54"/>
+    <path d="M-8 86 C28 98 42 51 70 68 S118 89 128 63 S160 36 186 59"/>
+  </g>
+</svg>
