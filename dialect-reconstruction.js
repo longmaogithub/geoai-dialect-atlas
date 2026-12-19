@@ -51,11 +51,17 @@
   const periodId = () => (api() ? api().periodId : "") || "";
   const isHistorical = () => Boolean(periodId()) && periodId() !== "modern" && !inSearchView();
   const periodName = id => (periods.get(id) || {}).display || (periods.get(id) || {}).name || id;
-  // 显示名：有可核语言名就用语言名，否则沿用地域名。命名依据留在数据里，界面不写。
-  const displayName = area => (area && (area.displayName || area.name)) || "";
-  const areaName = id => {
+  // 显示名：每个年代各有一个名字，有可核语言名就用语言名，否则沿用地域名。
+  // 命名依据留在数据里，界面不写。西汉分区整份数据只有一个年代，名字直接带在地区上。
+  const displayName = (area, pid) => {
+    if (!area) return "";
+    const row = pid && area.periods ? area.periods[pid] : null;
+    if (row && row.displayName) return row.displayName;
+    return area.displayName || area.name || "";
+  };
+  const areaName = (id, pid) => {
     const area = areas.get(id);
-    return area ? displayName(area) : id;
+    return area ? displayName(area, pid) : id;
   };
 
   // 西汉分区：只有西汉、综合重建模式、数据已到时才接管主图；画法与文案和其他分区完全一样。
@@ -145,7 +151,7 @@
     if (!area || !data) return null;
     const row = area.periods[pid];
     const period = periodName(pid);
-    const name = displayName(area);
+    const name = displayName(area, pid);
     const drawn = Boolean(row) && row.shape !== null && row.shape !== undefined;
     let scope;
     if (!row) scope = `${period}的记载里没有${name}，图中留白。`;
@@ -156,6 +162,7 @@
       period,
       row: row || null,
       drawn,
+      name,
       head: `${name} · ${period}`,
       scope,
       shortScope: drawn ? `记载指向 ${row.units} 个县。` : scope,
@@ -170,12 +177,14 @@
   function describeSim(areaId, pid) {
     const row = simArea(areaId);
     if (!row) return null;
+    const name = displayName(row, pid);
     return {
       area: row,
       period: periodName(pid),
       row,
       drawn: true,
-      head: `${displayName(row)} · ${periodName(pid)}`,
+      name,
+      head: `${name} · ${periodName(pid)}`,
       scope: row.scope,
       shortScope: row.shortScope,
       basis: row.basis || [],
@@ -389,7 +398,7 @@
     if (!info) return false;
     const box = el("div", "recon-popup");
     box.append(el("p", "popup-kind", info.period));
-    box.append(el("h4", "", displayName(info.area)));
+    box.append(el("h4", "", info.name));
     box.append(el("p", "recon-scope", info.shortScope));
     const own = recordBlocks(info.records || [], focus);
     if (own.length) {
@@ -427,12 +436,17 @@
       line.firstChild.title = source[0];
       box.append(line);
     }
-    // 模拟图上按模拟范围说落在哪里，其余情况按综合重建的范围说。
-    const covered = simCovers(point.period) && sim.pointCoverage
+    // 模拟图上按模拟范围说落在哪里，其余情况按综合重建的范围说；名字取记载点自己那个年代。
+    const simulated = simCovers(point.period);
+    const covered = simulated && sim.pointCoverage
       ? (sim.pointCoverage[point.id] || [])
       : (point.coveredBy || []);
     if (covered.length) {
-      box.append(el("p", "recon-note", "落在" + covered.map(areaName).join("、") + "的范围内。"));
+      const names = covered.map(id => {
+        const area = simulated ? simArea(id) : areas.get(id);
+        return area ? displayName(area, point.period) : id;
+      });
+      box.append(el("p", "recon-note", "落在" + names.join("、") + "的范围内。"));
     }
     const block = point.record ? recordBlock(point.record, point.place, "", null) : null;
     if (block) box.append(block);
@@ -471,10 +485,10 @@
         node.dataset.scope = muted ? "muted" : "region";
         node.dataset.area = area.id;
         node.style.setProperty("--topic-color", area.color);
-        node.setAttribute("aria-label", `${displayName(area)} · ${periodName(pid)}`);
+        node.setAttribute("aria-label", `${displayName(area, pid)} · ${periodName(pid)}`);
       }
       if (!shape.point || muted) continue;
-      const box = el("span", "comparison-title", displayName(area));
+      const box = el("span", "comparison-title", displayName(area, pid));
       box.style.setProperty("--topic-color", area.color);
       const marker = leaflet.circleMarker(shape.point, {
         pane: "regionsPane", radius: 0, stroke: false, fill: false, interactive: false
@@ -675,7 +689,7 @@
         () => openArea(area.id, pid, anchorOf(area.id, pid), {recordId: item.id})
       ));
       const children = items.length ? [legendList(items)] : [];
-      areaNodes.push(legendNode(`area:${area.id}`, displayName(info.area), records.length || null, 3, children,
+      areaNodes.push(legendNode(`area:${area.id}`, info.name, records.length || null, 3, children,
         () => openArea(area.id, pid, anchorOf(area.id, pid), null)));
     }
     if (areaNodes.length) {
@@ -804,7 +818,8 @@
     const select = byId("reconArea");
     if (!select || !data) return;
     select.replaceChildren(new Option("全部地区", ""));
-    data.areas.forEach(area => select.add(new Option(displayName(area), area.id)));
+    // 下拉列的是地域名：它不随年代变，和文献原图的地区下拉是同一套说法。
+    data.areas.forEach(area => select.add(new Option(area.name, area.id)));
     select.value = state.area;
   }
 

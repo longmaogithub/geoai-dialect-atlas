@@ -103,11 +103,19 @@ class ArtifactTest(unittest.TestCase):
         self.assertNotIn("reconSim", script)
 
     def test_areas_follow_the_shared_naming(self):
+        names = json.loads((sim_model.DATA / "area-language-names.json").read_text(encoding="utf-8"))["areas"]
         strict = {area["id"]: area for area in self.strict["areas"]}
         for area_id, area in self.areas.items():
             self.assertIn(area_id, strict)
-            self.assertEqual(area["displayName"], strict[area_id]["displayName"])
             self.assertEqual(area["color"], strict[area_id]["color"])
+            # 模拟分区用的是西汉这一期的名字，与裁决文件逐字一致。
+            entry = names[area_id]["periods"]["xihan"]
+            self.assertEqual(area["langName"], entry["name"])
+            self.assertEqual(area["displayName"], entry["name"] or area["name"])
+            # 严格模型西汉只有三条有范围的记载，这三条的名字与模拟分区必须一致。
+            row = strict[area_id]["periods"].get("xihan")
+            if row:
+                self.assertEqual(area["displayName"], row["displayName"], area_id)
             # 范围文字与其他分区同一种写法：不写「模拟」，也不冒充「记载指向」。
             self.assertNotIn("模拟", area["scope"])
             self.assertNotIn("模拟", area["shortScope"])

@@ -1,370 +1,1661 @@
 {
-  "version": 1,
-  "purpose": "综合重建的显示名：方言区改用语言名，地域名退为参考",
-  "rule": "显示名优先用该地区记录里学界最通用、最标准的语言名，没有更通用的名字才退回该地区最早的记录名；名字仍逐字取自该地区某条记录的 dialectName，只有「去括注」一种情形允许去掉末尾括注；只作显示，不作证据，不参与任何估计。",
+  "version": 2,
+  "purpose": "综合重建的显示名：每个地区在每个年代各有一个语言名，地域名退为参考",
+  "rule": "名字按年代取：① 本期有记载、记载的方言名是语言名、其地域成分能代表本期所画范围，就用同期记载的名字，多条记载取覆盖本期范围最大的一条；② 本期没有这样的记载，取本地区其他年代记载里的语言名（邻期），其地域成分须在本时代仍成立；③ 仍没有，用本时代仍成立的地域称谓加「方言」构造；④ 确实没有语言名的槽位沿用地域名并写明原因。不把古名带到后世，也不把后世专名倒推到早期；现代方言分区名（官话、晋语、吴语、闽语、粤语、湘语、赣语、客家话、徽语）不套到没有文献支持的年代。名字只作显示，不作证据，不参与任何估计。",
   "derivation": {
     "原词": "文献原文径称此名",
     "归纳": "文献以地名或区域称其音，名字是本仓库的归纳",
-    "推断": "记录本身注明是据地域习称推断",
-    "去括注": "记录名带末尾括注，显示时只留主名"
+    "推断": "记录本身注明是据地域习称或学界通称推断",
+    "去括注": "记录名带末尾括注，显示时只留主名",
+    "邻期": "本期没有可用的记载名，取本地区其他年代记载里的语言名",
+    "构造": "本地区没有任何记载给得出这个名字，用本时代仍成立的地域称谓加「方言」构造"
   },
   "areas": {
     "bashu": {
-      "langName": "蜀语",
-      "sourceRecordId": "song-shu",
-      "sourceDialectName": "蜀语",
-      "derivation": "原词",
-      "basis": "陆游记「蜀语鲜翠犹言鲜明」，洪迈记蜀人「作蜀音声喏」",
-      "alternates": [
-        "夔峡方言",
-        "巴蜀方言",
-        "巴音",
-        "成都言语",
-        "梁益方言",
-        "蜀音"
-      ]
-    },
-    "wu": {
-      "langName": "吴语",
-      "sourceRecordId": "song-hang",
-      "sourceDialectName": "吴语",
-      "derivation": "归纳",
-      "basis": "「唐人称淮水以南为『吴语』，钱塘流域属之」——该句出处本轮未核到，暂不作已核证据，dialectName「吴语」待核（所据三条来源原文均未出现「吴语」字样）",
-      "reason": "「吴语」是学界通用名，编目里只有 song-hang 一条带这个名字，而这条记录自己的命名依据注明「吴语」待核（所据三条来源原文均未出现「吴语」字样）；名字仍逐字取自这条记录，「吴音」退回候选。",
-      "alternates": [
-        "丹阳会稽方言",
-        "吴人土音",
-        "吴扬方言",
-        "吴音",
-        "吴音（江南音）",
-        "杭音",
-        "武林乡音",
-        "江东音",
-        "越语"
-      ]
-    },
-    "jiangnan": {
-      "langName": "江南音",
-      "sourceRecordId": "weijin-jiangnan",
-      "sourceDialectName": "江南音",
-      "derivation": "归纳",
-      "basis": "颜之推以「江南」为次方言区并记其音",
-      "reason": "「金陵音」是音韵学里更通行的标准名，但编目里它只出现在南北朝金陵一条（local），本区跨期收的是整个江南次方言区，故仍用「江南音」。",
-      "alternates": [
-        "南都方言",
-        "吴音（江东）",
-        "吴音（江南）",
-        "江南人土音",
-        "金陵音"
-      ]
-    },
-    "wuchu": {
-      "langName": "吴楚方言",
-      "sourceRecordId": "weijin-wuchu",
-      "sourceDialectName": "吴楚方言",
-      "derivation": "归纳",
-      "basis": "《切韵》序以「吴楚」为方音分区，称其音「时伤轻浅」",
-      "alternates": [
-        "荆扬方言"
-      ]
-    },
-    "jiangyou": {
-      "langName": "江西音",
-      "sourceRecordId": "suitang-yuzhang",
-      "sourceDialectName": "江西音",
-      "derivation": "原词",
-      "basis": "五代可洪《随函录》引「江西音」为方音标签",
-      "reason": "现代标准名「赣语」编目里没有对应记录，不得凭空新增；「傒语」虽更像语言名，但学界对其所指（赣或客）并无定论，故沿用文献原词「江西音」。",
-      "alternates": [
-        "傒语",
-        "江右乡音",
-        "江右方言"
-      ]
-    },
-    "jianghuai": {
-      "langName": "江淮方言",
-      "sourceRecordId": "donghan-yang-huainan",
-      "sourceDialectName": "江淮方言",
-      "derivation": "推断",
-      "basis": "《说文》三次以「江淮之間」标方音；豫章无东汉语料，此名属推断",
-      "alternates": [
-        "安徽土音",
-        "江淮南楚方言",
-        "淮南方言",
-        "淮音"
-      ]
-    },
-    "huizhou": {
-      "langName": "新安乡音",
-      "sourceRecordId": "qing-xinan",
-      "sourceDialectName": "新安乡音",
-      "derivation": "归纳",
-      "basis": "李渔《闲情偶寄》「正音」：「新安、武林二郡，較他處為稍難」",
-      "reason": "现代标准名「徽语」编目里没有对应记录，不得凭空新增；本区只有「新安乡音」一条，沿用。",
-      "alternates": []
-    },
-    "jianghan": {
-      "langName": "楚方言",
-      "sourceRecordId": "donghan-jing-jianghan",
-      "sourceDialectName": "楚方言",
-      "derivation": "归纳",
-      "basis": "《说文》十余次以「楚」标方音，如卷五「楚人謂虎爲烏䖘」",
-      "alternates": [
-        "楚郢方言",
-        "楚音（湖北）",
-        "江陵音",
-        "荆楚方言",
-        "襄邓方言"
-      ]
-    },
-    "huxiang": {
-      "langName": "南楚方言",
-      "sourceRecordId": "han-nanchu",
-      "sourceDialectName": "南楚方言",
-      "derivation": "归纳",
-      "basis": "《方言》卷一郭注「湘，水名，今在零陵」；卷六「南楚謂之父，或謂之父老」",
-      "reason": "现代标准名「湘语」编目里没有对应记录，不得凭空新增；「南楚方言」是《方言》「南楚」区加「方言」的学界通称，取自 han-nanchu，「南楚音」退回候选。",
-      "alternates": [
-        "南楚方言（湘潭）",
-        "南楚音",
-        "楚音（湖南）",
-        "沅湘之南方言",
-        "湖湘方言"
-      ]
-    },
-    "min": {
-      "langName": "闽音",
-      "sourceRecordId": "song-min",
-      "sourceDialectName": "闽音",
-      "derivation": "原词",
-      "basis": "陆游《老学庵笔记》卷六「閩人訛『高』字，則謂『高』為『歌』，謂『勞』為『羅』」；卷八「陳師錫家享儀，謂冬至前一日為『冬住』……蓋閩音也」",
-      "reason": "现代标准名「闽语」编目里没有对应记录，不得凭空新增；「闽音」是音韵学通用名，沿用。",
-      "alternates": [
-        "八闽乡音",
-        "闽海之音",
-        "闽粤方言（闽人）"
-      ]
-    },
-    "lingnan": {
-      "langName": "广州语",
-      "sourceRecordId": "qing-guangzhou",
-      "sourceDialectName": "广州语",
-      "derivation": "原词",
-      "basis": "屈大均《广东新语》卷十一：「廣州語多與吳趨相近」",
-      "reason": "现代标准名「粤语」编目里没有对应记录，不得凭空新增；「广州语」是屈大均原词，也是粤语区的通行代称，沿用。",
-      "alternates": [
-        "南越方言",
-        "岭南方言",
-        "广中方言",
-        "广州语（东莞）",
-        "粤东音"
-      ]
-    },
-    "gui": {
-      "langName": "桂林正音",
-      "sourceRecordId": "qing-guangxi",
-      "sourceDialectName": "桂林正音",
-      "derivation": "原词",
-      "basis": "《清稗类钞》「桂林正音」条：「自昭平以上，皆桂林正音，柳慶亦然」",
-      "alternates": [
-        "蔞语"
-      ]
-    },
-    "ke": {
-      "langName": "客话",
-      "sourceRecordId": "qing-kehua",
-      "sourceDialectName": "客话",
-      "derivation": "原词",
-      "basis": "《清稗类钞》「廣東有客話」条：五属及七县「均操客話」",
-      "alternates": []
+      "periods": {
+        "beisong": {
+          "name": "蜀音",
+          "sourceRecordId": "beisong-chengdu",
+          "sourceDialectName": "蜀音",
+          "derivation": "原词",
+          "basis": "宋人称四川方言为「蜀音」「巴音」，见朱弁《曲洧旧闻》",
+          "alternates": [
+            "夔峡方言",
+            "梁益方言"
+          ]
+        },
+        "donghan": {
+          "name": "巴蜀方言",
+          "sourceRecordId": "donghan-yizhou-region",
+          "sourceDialectName": "巴蜀方言",
+          "derivation": "归纳",
+          "basis": "《说文》十五卷以「益州」标方音者 3 条（矔、䑋、坥），另有 1 条残缺（䒢「益州云」）与 5 条政区／地理条目；避政区名改取「巴蜀」",
+          "alternates": []
+        },
+        "ming": {
+          "name": "蜀语",
+          "sourceRecordId": "song-shu",
+          "sourceDialectName": "蜀语",
+          "derivation": "邻期",
+          "basis": "明代四川一条没有核到方言材料；取本地区南宋一条的「蜀语」，「蜀」在明代仍是四川的通称。",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "梁益方言",
+          "sourceRecordId": "nanbei-liang-yi",
+          "sourceDialectName": "梁益方言",
+          "derivation": "归纳",
+          "basis": "陆法言《切韵》序以「梁益」为一方言区",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "蜀语",
+          "sourceRecordId": "song-shu",
+          "sourceDialectName": "蜀语",
+          "derivation": "原词",
+          "basis": "陆游记「蜀语鲜翠犹言鲜明」，洪迈记蜀人「作蜀音声喏」",
+          "alternates": [
+            "巴音"
+          ]
+        },
+        "qing": {
+          "name": "蜀语",
+          "sourceRecordId": "song-shu",
+          "sourceDialectName": "蜀语",
+          "derivation": "邻期",
+          "basis": "清《清稗类钞》只立「成都方言」一条，范围仅成都府；取本地区南宋一条的「蜀语」，「蜀」在清代仍是四川的通称。",
+          "alternates": [
+            "成都言语"
+          ]
+        },
+        "suitang": {
+          "name": "梁益方言",
+          "sourceRecordId": "weijin-liangyi",
+          "sourceDialectName": "梁益方言",
+          "derivation": "归纳",
+          "basis": "《切韵》序以「梁益」为方音分区，称其「平声似去」",
+          "alternates": []
+        },
+        "weijin": {
+          "name": "蜀语",
+          "sourceRecordId": "weijin-guopu-shu",
+          "sourceDialectName": "蜀语",
+          "derivation": "原词",
+          "basis": "葛洪《抱朴子·道意》径称「蜀語」——该句出处本轮未核到，暂不作已核证据，dialectName「蜀语」待核",
+          "alternates": []
+        },
+        "xihan": {
+          "name": "梁益方言",
+          "sourceRecordId": "han-liangyi",
+          "sourceDialectName": "梁益方言",
+          "derivation": "归纳",
+          "basis": "《方言》卷十一径称「西南梁益之間」；卷五「西南蜀漢之郊」可互证",
+          "alternates": []
+        },
+        "yuan": {
+          "name": "梁益方言",
+          "sourceRecordId": "yuan-sichuan",
+          "sourceDialectName": "梁益方言",
+          "derivation": "归纳",
+          "basis": "虞集《中原音韵序》以「梁、益」为五方言语之一",
+          "alternates": []
+        }
+      }
     },
     "chao": {
-      "langName": "潮语",
-      "sourceRecordId": "qing-chaozhou",
-      "sourceDialectName": "潮语（福语）",
-      "derivation": "去括注",
-      "basis": "《清稗类钞》「潮語」条：粤省土语三种之一「福語」即潮州语",
-      "alternates": []
-    },
-    "qiong": {
-      "langName": "琼语",
-      "sourceRecordId": "qing-qiongzhou",
-      "sourceDialectName": "琼语",
-      "derivation": "原词",
-      "basis": "屈大均《广东新语》：「琼语有数种」",
-      "alternates": []
-    },
-    "yungui": {
-      "langName": null,
-      "reason": "三个候选名都撑不起滇黔全境：黔音只指贵州（李渔《闲情偶寄》），南中方言与蛮语是据地域通称或族称推断，清代云南一条已注明没有可核的方言材料。保留地域名。",
-      "alternates": [
-        "南中方言",
-        "蛮语",
-        "黔音"
-      ]
+      "periods": {
+        "qing": {
+          "name": "潮语",
+          "sourceRecordId": "qing-chaozhou",
+          "sourceDialectName": "潮语（福语）",
+          "derivation": "去括注",
+          "basis": "《清稗类钞》「潮語」条：粤省土语三种之一「福語」即潮州语",
+          "alternates": []
+        }
+      }
     },
     "communities": {
-      "langName": null,
-      "reason": "这个地区收的是元代云南四个族称（白人、罗罗、末些、金齿）的记载，不是同一种语言：白人语、罗罗语各只指其中一族，末些、金齿两条没有语名。保留族称名。",
-      "alternates": [
-        "白人语",
-        "罗罗语"
-      ]
+      "periods": {
+        "yuan": {
+          "name": null,
+          "reason": "这个槽位收的是元代云南四个族称（白人、罗罗、末些、金齿）的记载，不是同一种语言：白人语、罗罗语各只指其中一族，末些、金齿两条没有语名。沿用地域名。",
+          "alternates": [
+            "白人语",
+            "罗罗语"
+          ]
+        }
+      }
     },
     "guan": {
-      "langName": "秦音",
-      "sourceRecordId": "qing-shaanxi",
-      "sourceDialectName": "秦音",
-      "derivation": "原词",
-      "basis": "李渔《闲情偶寄》「正音」：「秦音無東鐘」",
-      "alternates": [
-        "关西方言",
-        "关西方言（三辅）",
-        "关西语",
-        "秦语",
-        "秦陇方言"
-      ]
+      "periods": {
+        "beisong": {
+          "name": "秦音",
+          "sourceRecordId": "beisong-shanxi",
+          "sourceDialectName": "秦音",
+          "derivation": "归纳",
+          "basis": "沈括《补笔谈》记「此秦人音也，至今秦人谓尚为常」",
+          "alternates": []
+        },
+        "donghan": {
+          "name": "关西方言",
+          "sourceRecordId": "donghan-sanfu",
+          "sourceDialectName": "关西方言",
+          "derivation": "归纳",
+          "basis": "《说文》四次以「關西」标方音，与「關東」成对",
+          "alternates": []
+        },
+        "ming": {
+          "name": "秦音",
+          "sourceRecordId": "beisong-shanxi",
+          "sourceDialectName": "秦音",
+          "derivation": "邻期",
+          "basis": "明代陕西一条是布政使司级政区代理，没有方言名；取本地区北宋一条的「秦音」，「秦」在明代仍是这一带的通称。",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "秦语",
+          "sourceRecordId": "weijin-guanzhong",
+          "sourceDialectName": "秦语",
+          "derivation": "原词",
+          "basis": "扬雄《方言》卷一径称「此秦語也」",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "秦音",
+          "sourceRecordId": "song-qin",
+          "sourceDialectName": "秦音",
+          "derivation": "归纳",
+          "basis": "陆游《老学庵笔记》卷六「秦人訛『青』字，則謂『青』為『萋』，謂『經』為『稽』」；祝穆《方舆胜览》所记均州「民多秦音」、沔州「人已作秦音」两条州级证据本轮未核到原文，待核（均州属京西南路、沔州属利州路，已分别归 nansong-jingxi、nansong-li-kui，本条不另建区）",
+          "alternates": []
+        },
+        "qing": {
+          "name": "秦音",
+          "sourceRecordId": "qing-shaanxi",
+          "sourceDialectName": "秦音",
+          "derivation": "原词",
+          "basis": "李渔《闲情偶寄》「正音」：「秦音無東鐘」",
+          "alternates": []
+        },
+        "suitang": {
+          "name": "秦陇方言",
+          "sourceRecordId": "weijin-qinlong",
+          "sourceDialectName": "秦陇方言",
+          "derivation": "归纳",
+          "basis": "《切韵》序以「秦陇」为方音分区，称其「去声为入」",
+          "alternates": []
+        },
+        "weijin": {
+          "name": "关西语",
+          "sourceRecordId": "weijin-guanxi",
+          "sourceDialectName": "关西语",
+          "derivation": "原词",
+          "basis": "郭璞《方言注》径称「今關西語」",
+          "alternates": []
+        },
+        "xihan": {
+          "name": "关西方言（三辅）",
+          "sourceRecordId": "han-sanfu",
+          "sourceDialectName": "关西方言（三辅）",
+          "derivation": "归纳",
+          "basis": "《方言》卷十二径称「三輔謂之淤」；卷一「自關而西秦晉之故都曰妍」郭注定点",
+          "alternates": []
+        },
+        "yuan": {
+          "name": "秦陇方言",
+          "sourceRecordId": "yuan-shanxi",
+          "sourceDialectName": "秦陇方言",
+          "derivation": "归纳",
+          "basis": "虞集《中原音韵序》以「秦、陇」为五方言语之一",
+          "alternates": []
+        }
+      }
     },
-    "qinjin": {
-      "langName": "秦晋语",
-      "sourceRecordId": "han-qinjin",
-      "sourceDialectName": "秦晋语",
-      "derivation": "原词",
-      "basis": "《方言》卷一径称「秦晉語也」；郭注「秦舊都，今扶風雍丘也。晉舊都，今太原晉陽也」定点",
-      "alternates": [
-        "秦晋方言"
-      ]
-    },
-    "jin": {
-      "langName": "晋音",
-      "sourceRecordId": "qing-shanxi",
-      "sourceDialectName": "晋音",
-      "derivation": "原词",
-      "basis": "李渔《闲情偶寄》「正音」：「晉音無真文」",
-      "reason": "现代标准名「晋语」编目里没有对应记录，不得凭空新增；「晋音」是音韵学通用名，沿用。",
-      "alternates": [
-        "晋绛方言",
-        "晋赵方言"
-      ]
-    },
-    "long": {
-      "langName": "陇右方言",
-      "sourceRecordId": "weijin-longyou",
-      "sourceDialectName": "陇右方言",
-      "derivation": "归纳",
-      "basis": "郭璞《方言注》以「今隴右人」称其方言",
-      "reason": "「秦陇方言」是《切韵》序「秦陇」分区的学界通行名，但这个名字同时出现在关中（guan）的记录里，跨地区重名无法区分，故退回「陇右方言」。",
-      "alternates": [
-        "凉州方言",
-        "河西方言",
-        "秦陇方言"
-      ]
-    },
-    "plain": {
-      "langName": "中州音",
-      "sourceRecordId": "yuan-zhongshu",
-      "sourceDialectName": "中州音",
-      "derivation": "归纳",
-      "basis": "虞集称周德清所著为《中州音韵》，音节「为中州之正」",
-      "alternates": [
-        "中原方言",
-        "中原音",
-        "中夏语",
-        "关东方言",
-        "河南言语",
-        "洛下音",
-        "秦楚方言",
-        "豫方言",
-        "陈魏宋楚方言",
-        "韩郑方言"
-      ]
-    },
-    "songlu": {
-      "langName": "宋鲁语",
-      "sourceRecordId": "han-songlu",
-      "sourceDialectName": "宋鲁语",
-      "derivation": "原词",
-      "basis": "《方言》卷一直称「宋魯語也」",
-      "alternates": [
-        "宋卫方言",
-        "陈宋方言"
-      ]
-    },
-    "qilu": {
-      "langName": "齐鲁方言",
-      "sourceRecordId": "han-qilu",
-      "sourceDialectName": "齐鲁方言",
-      "derivation": "归纳",
-      "basis": "《方言》卷一「齊魯曰勗茲」；卷十一「齊魯之間謂之蚼蟓」",
-      "alternates": [
-        "东齐方言",
-        "东齐海岱方言",
-        "海岱方言",
-        "齐言",
-        "齐鲁音"
-      ]
-    },
-    "xuhuai": {
-      "langName": "东楚方言",
-      "sourceRecordId": "donghan-xu",
-      "sourceDialectName": "东楚方言",
-      "derivation": "归纳",
-      "basis": "《说文》卷十二、卷十三两次以「東楚」标方音",
-      "alternates": [
-        "徐土邳圻方言",
-        "青徐方言"
-      ]
+    "gui": {
+      "periods": {
+        "ming": {
+          "name": "广西方言",
+          "sourceRecordId": null,
+          "sourceDialectName": null,
+          "derivation": "构造",
+          "basis": "明代广西一条是布政使司级政区代理，没有方言名；「广西」自元起是这一带的政区名，取「广西方言」为构造名。",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "蔞语",
+          "sourceRecordId": "song-guangxi",
+          "sourceDialectName": "蔞语",
+          "derivation": "原词",
+          "basis": "周去非称广西土人语为「广西之蔞语」",
+          "alternates": []
+        },
+        "qing": {
+          "name": "桂林正音",
+          "sourceRecordId": "qing-guangxi",
+          "sourceDialectName": "桂林正音",
+          "derivation": "原词",
+          "basis": "《清稗类钞》「桂林正音」条：「自昭平以上，皆桂林正音，柳慶亦然」",
+          "alternates": []
+        }
+      }
     },
     "hebei": {
-      "langName": "河北方言",
-      "sourceRecordId": "suitang-hebei",
-      "sourceDialectName": "河北方言",
-      "derivation": "归纳",
-      "basis": "《切韵》序以「河北」与「江东」对举论取韵之殊",
-      "reason": "「河北方言」与「燕赵方言」同出《切韵》序：前者是「江东／河北」对举的通行分区名，与本区地域名一致，故取之；「燕赵」偏文化地理通称，退回候选。",
-      "alternates": [
-        "兖冀方言",
-        "天津方言",
-        "河北音",
-        "河朔音",
-        "燕赵方言",
-        "赵魏方言"
-      ]
+      "periods": {
+        "beisong": {
+          "name": "河朔音",
+          "sourceRecordId": "beisong-hebei",
+          "sourceDialectName": "河朔音",
+          "derivation": "归纳",
+          "basis": "沈括《补笔谈》以「河朔人」「北人音」并举实例",
+          "alternates": []
+        },
+        "donghan": {
+          "name": "兖冀方言",
+          "sourceRecordId": "donghan-yanji",
+          "sourceDialectName": "兖冀方言",
+          "derivation": "归纳",
+          "basis": "《释名》两以「兗冀」标语音，《说文》作「沇冀」",
+          "alternates": []
+        },
+        "ming": {
+          "name": "河北方言",
+          "sourceRecordId": "suitang-hebei",
+          "sourceDialectName": "河北方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区隋唐一条的「河北方言」，「河北」在明代仍是这一带的通称。",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "河北音",
+          "sourceRecordId": "weijin-hebei",
+          "sourceDialectName": "河北音",
+          "derivation": "归纳",
+          "basis": "颜之推以「河北」为次方言区并记其音",
+          "alternates": [
+            "赵魏方言"
+          ]
+        },
+        "nansong": {
+          "name": "河北方言",
+          "sourceRecordId": "suitang-hebei",
+          "sourceDialectName": "河北方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区隋唐一条的「河北方言」，「河北」在南宋仍是这一带的通称。",
+          "alternates": []
+        },
+        "qing": {
+          "name": "河北方言",
+          "sourceRecordId": "suitang-hebei",
+          "sourceDialectName": "河北方言",
+          "derivation": "邻期",
+          "basis": "清《清稗类钞》只立「天津方言」一条，范围仅天津府；取本地区隋唐一条的「河北方言」，「河北」在清代仍是这一带的通称。",
+          "alternates": [
+            "天津方言"
+          ]
+        },
+        "suitang": {
+          "name": "河北方言",
+          "sourceRecordId": "suitang-hebei",
+          "sourceDialectName": "河北方言",
+          "derivation": "归纳",
+          "basis": "《切韵》序以「河北」与「江东」对举论取韵之殊",
+          "alternates": [
+            "燕赵方言"
+          ]
+        },
+        "weijin": {
+          "name": "河北音",
+          "sourceRecordId": "weijin-hebei",
+          "sourceDialectName": "河北音",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区南北朝一条的「河北音」，「河北」在魏晋已是这一带的通称。",
+          "alternates": []
+        },
+        "xihan": {
+          "name": "赵魏方言",
+          "sourceRecordId": "han-zhaowei",
+          "sourceDialectName": "赵魏方言",
+          "derivation": "归纳",
+          "basis": "《方言》卷一、卷三、卷五屡以「趙魏之間」为区",
+          "alternates": []
+        },
+        "yuan": {
+          "name": "河北方言",
+          "sourceRecordId": "suitang-hebei",
+          "sourceDialectName": "河北方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区隋唐一条的「河北方言」，「河北」在元代仍是这一带的通称。",
+          "alternates": []
+        }
+      }
     },
-    "yan": {
-      "langName": "燕代方言",
-      "sourceRecordId": "donghan-bingyou",
-      "sourceDialectName": "燕代方言",
-      "derivation": "归纳",
-      "basis": "《说文》卷三「燕、代、東齊」并举；「燕代」为古籍常称",
-      "reason": "「京语」更接近现代标准名（北京话），但编目里只有清代直隶一条带它，范围只到北京一地；本区跨汉至清、含并州·幽州与幽州·营州，故仍用古籍常称「燕代方言」。",
-      "alternates": [
-        "京语",
-        "北燕方言",
-        "北燕朝鲜方言",
-        "燕齐方言"
-      ]
+    "huizhou": {
+      "periods": {
+        "qing": {
+          "name": "新安乡音",
+          "sourceRecordId": "qing-xinan",
+          "sourceDialectName": "新安乡音",
+          "derivation": "归纳",
+          "basis": "李渔《闲情偶寄》「正音」：「新安、武林二郡，較他處為稍難」",
+          "alternates": []
+        }
+      }
+    },
+    "huxiang": {
+      "periods": {
+        "beisong": {
+          "name": "湖湘方言",
+          "sourceRecordId": "beisong-jinghu",
+          "sourceDialectName": "湖湘方言",
+          "derivation": "归纳",
+          "basis": "沈括《梦溪笔谈》卷三记湖、湘句尾语助皆称「些」",
+          "alternates": []
+        },
+        "donghan": {
+          "name": "南楚音",
+          "sourceRecordId": "donghan-jing-jiangxiang",
+          "sourceDialectName": "南楚音",
+          "derivation": "归纳",
+          "basis": "《说文》三次以「南楚」标方音（卷四「睇」、卷十二「嫷」「㩃」）",
+          "alternates": []
+        },
+        "ming": {
+          "name": "湖湘方言",
+          "sourceRecordId": "beisong-jinghu",
+          "sourceDialectName": "湖湘方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区北宋一条的「湖湘方言」，「湖湘」在明代仍是这一带的通称。",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "南楚方言",
+          "sourceRecordId": "han-nanchu",
+          "sourceDialectName": "南楚方言",
+          "derivation": "邻期",
+          "basis": "本期一条只记零陵郡的单条词形，没有分区专名；取本地区西汉一条的「南楚方言」，「南楚」在南北朝仍是这一带的通称。",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "湖湘方言",
+          "sourceRecordId": "nansong-jinghu",
+          "sourceDialectName": "湖湘方言",
+          "derivation": "归纳",
+          "basis": "周去非以「湖湘」与福建、中州并举论方言",
+          "alternates": []
+        },
+        "qing": {
+          "name": "楚音（湖南）",
+          "sourceRecordId": "qing-hunan",
+          "sourceDialectName": "楚音（湖南）",
+          "derivation": "归纳",
+          "basis": "李渔《闲情偶寄》以「楚」为四方声音各别之地",
+          "alternates": []
+        },
+        "suitang": {
+          "name": "湖湘方言",
+          "sourceRecordId": "beisong-jinghu",
+          "sourceDialectName": "湖湘方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区北宋一条的「湖湘方言」，「湖湘」在唐代已是这一带的通称。",
+          "alternates": []
+        },
+        "weijin": {
+          "name": "南楚方言",
+          "sourceRecordId": "han-nanchu",
+          "sourceDialectName": "南楚方言",
+          "derivation": "邻期",
+          "basis": "本期一条只记长沙郡的单条词形，没有分区专名；取本地区西汉一条的「南楚方言」，「南楚」在魏晋仍是这一带的通称。",
+          "alternates": []
+        },
+        "xihan": {
+          "name": "沅湘之南方言",
+          "sourceRecordId": "han-yuanxiangzhinan",
+          "sourceDialectName": "沅湘之南方言",
+          "derivation": "归纳",
+          "basis": "《方言》卷三径称「沅湘之南」；郭注「今長沙人呼野蘓為𦵯，音車轄」把「沅湘之南」锚在长沙",
+          "alternates": [
+            "南楚方言",
+            "南楚方言（湘潭）"
+          ]
+        },
+        "yuan": {
+          "name": "湖湘方言",
+          "sourceRecordId": "beisong-jinghu",
+          "sourceDialectName": "湖湘方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区北宋一条的「湖湘方言」，「湖湘」在元代仍是这一带的通称。",
+          "alternates": []
+        }
+      }
+    },
+    "jianghan": {
+      "periods": {
+        "beisong": {
+          "name": "楚方言",
+          "sourceRecordId": "donghan-jing-jianghan",
+          "sourceDialectName": "楚方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区东汉一条的「楚方言」，「楚」在北宋仍是这一带的通称。",
+          "alternates": []
+        },
+        "donghan": {
+          "name": "楚方言",
+          "sourceRecordId": "donghan-jing-jianghan",
+          "sourceDialectName": "楚方言",
+          "derivation": "归纳",
+          "basis": "《说文》十余次以「楚」标方音，如卷五「楚人謂虎爲烏䖘」",
+          "alternates": []
+        },
+        "ming": {
+          "name": "楚方言",
+          "sourceRecordId": "donghan-jing-jianghan",
+          "sourceDialectName": "楚方言",
+          "derivation": "邻期",
+          "basis": "明代湖广一条是布政使司级政区代理，没有方言名；取本地区东汉一条的「楚方言」，「楚」在明代仍是这一带的通称。",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "楚郢方言",
+          "sourceRecordId": "nanbei-yingzhou",
+          "sourceDialectName": "楚郢方言",
+          "derivation": "归纳",
+          "basis": "扬雄《方言》以「楚郢」为一方言区",
+          "alternates": [
+            "江陵音"
+          ]
+        },
+        "nansong": {
+          "name": "楚方言",
+          "sourceRecordId": "donghan-jing-jianghan",
+          "sourceDialectName": "楚方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区东汉一条的「楚方言」，「楚」在南宋仍是这一带的通称。",
+          "alternates": []
+        },
+        "qing": {
+          "name": "楚音（湖北）",
+          "sourceRecordId": "qing-hubei",
+          "sourceDialectName": "楚音（湖北）",
+          "derivation": "归纳",
+          "basis": "李渔《闲情偶寄》以「楚」为四方声音各别之地",
+          "alternates": []
+        },
+        "suitang": {
+          "name": "楚方言",
+          "sourceRecordId": "donghan-jing-jianghan",
+          "sourceDialectName": "楚方言",
+          "derivation": "邻期",
+          "basis": "本期一条「襄邓方言」只指南阳一带；取本地区东汉一条的「楚方言」，「楚」在唐代仍是这一带的通称。",
+          "alternates": [
+            "襄邓方言"
+          ]
+        },
+        "weijin": {
+          "name": "荆楚方言",
+          "sourceRecordId": "weijin-gujin-jing",
+          "sourceDialectName": "荆楚方言",
+          "derivation": "归纳",
+          "basis": "汪启明分魏晋南北朝为九大方言区，其一即荆楚方言区",
+          "alternates": []
+        },
+        "yuan": {
+          "name": "楚方言",
+          "sourceRecordId": "yuan-huguang",
+          "sourceDialectName": "楚方言",
+          "derivation": "归纳",
+          "basis": "虞集《中原音韵序》以「吴、楚」为五方言语之一",
+          "alternates": []
+        }
+      }
+    },
+    "jianghuai": {
+      "periods": {
+        "beisong": {
+          "name": "淮音",
+          "sourceRecordId": "beisong-huainan",
+          "sourceDialectName": "淮音",
+          "derivation": "原词",
+          "basis": "刘一止《苕溪集》「巳覺淮音近吴語」；诗作于南宋初，据以回溯北宋淮南（推断）",
+          "alternates": []
+        },
+        "donghan": {
+          "name": "江淮方言",
+          "sourceRecordId": "donghan-yang-huainan",
+          "sourceDialectName": "江淮方言",
+          "derivation": "推断",
+          "basis": "《说文》三次以「江淮之間」标方音；豫章无东汉语料，此名属推断",
+          "alternates": []
+        },
+        "ming": {
+          "name": "江淮方言",
+          "sourceRecordId": "donghan-yang-huainan",
+          "sourceDialectName": "江淮方言",
+          "derivation": "邻期",
+          "basis": "明代三条只记淮安府、泗州、扬州府的建置沿革，没有方言名；取本地区东汉一条的「江淮方言」，「江淮」在明代仍是这一带的通称。",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "江淮方言",
+          "sourceRecordId": "donghan-yang-huainan",
+          "sourceDialectName": "江淮方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区东汉一条的「江淮方言」，「江淮」在南北朝仍是这一带的通称。",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "淮音",
+          "sourceRecordId": "nansong-huainan",
+          "sourceDialectName": "淮音",
+          "derivation": "原词",
+          "basis": "刘一止诗称淮南语音「淮音近吴语」",
+          "alternates": []
+        },
+        "qing": {
+          "name": "江淮方言",
+          "sourceRecordId": "donghan-yang-huainan",
+          "sourceDialectName": "江淮方言",
+          "derivation": "邻期",
+          "basis": "清《清稗类钞》只记「安徽土音」「揚州語」两处，各只覆盖本期所画范围的一部分；取本地区东汉一条的「江淮方言」，「江淮」在清代仍是这一带的通称。",
+          "alternates": [
+            "安徽土音",
+            "揚州語"
+          ]
+        },
+        "suitang": {
+          "name": "江淮方言",
+          "sourceRecordId": "donghan-yang-huainan",
+          "sourceDialectName": "江淮方言",
+          "derivation": "邻期",
+          "basis": "本期两条只记楚州、扬州的建置沿革，没有方言名；取本地区东汉一条的「江淮方言」，「江淮」在唐代仍是这一带的通称。",
+          "alternates": []
+        },
+        "weijin": {
+          "name": "淮南方言",
+          "sourceRecordId": "weijin-huainan",
+          "sourceDialectName": "淮南方言",
+          "derivation": "归纳",
+          "basis": "汪启明九大方言区之一即「淮南方言区」",
+          "alternates": []
+        },
+        "xihan": {
+          "name": "江淮南楚方言",
+          "sourceRecordId": "han-huai",
+          "sourceDialectName": "江淮南楚方言",
+          "derivation": "归纳",
+          "basis": "《方言》卷八「江淮南楚之间谓之李耳」；横跨楚与南楚两区",
+          "alternates": []
+        },
+        "yuan": {
+          "name": "江淮方言",
+          "sourceRecordId": "donghan-yang-huainan",
+          "sourceDialectName": "江淮方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区东汉一条的「江淮方言」，「江淮」在元代仍是这一带的通称。",
+          "alternates": []
+        }
+      }
+    },
+    "jiangnan": {
+      "periods": {
+        "beisong": {
+          "name": "江南音",
+          "sourceRecordId": "weijin-jiangnan",
+          "sourceDialectName": "江南音",
+          "derivation": "邻期",
+          "basis": "本期一条作「吴音（江南）」，其依据自注与江南路名实不符；取本地区南北朝一条的「江南音」，「江南」在北宋仍是路名。",
+          "alternates": [
+            "吴音（江南）"
+          ]
+        },
+        "ming": {
+          "name": "南都方言",
+          "sourceRecordId": "ming-nanzhi",
+          "sourceDialectName": "南都方言",
+          "derivation": "原词",
+          "basis": "顾起元《客座赘语》卷一径称「南都方言」",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "金陵音",
+          "sourceRecordId": "nanbei-jinling",
+          "sourceDialectName": "金陵音",
+          "derivation": "归纳",
+          "basis": "《颜氏家训》卷七·音辞第十八：「共以帝王都邑，參校方俗，考覈古今，為之折衷。搉而量之，獨金陵與洛下耳。」以「金陵」与「洛下」对举为南北两大正音之准；「金陵音」是本条的归纳词，不是文献原词。",
+          "alternates": [
+            "江南音"
+          ]
+        },
+        "nansong": {
+          "name": "江南音",
+          "sourceRecordId": "weijin-jiangnan",
+          "sourceDialectName": "江南音",
+          "derivation": "邻期",
+          "basis": "本期一条作「吴音（江东）」，其依据自注待核；取本地区南北朝一条的「江南音」，「江南」在南宋仍是这一带的通称。",
+          "alternates": [
+            "吴音（江东）"
+          ]
+        },
+        "qing": {
+          "name": "江寧語",
+          "sourceRecordId": "qing-jiangning",
+          "sourceDialectName": "江寧語",
+          "derivation": "原词",
+          "basis": "《清稗类钞》卷046「上海方言」条径称「江寧語」：「拆梢之語，猶杭州語之敲竹槓，江寧語之敲釘錘兒是也。」",
+          "alternates": [
+            "江南人土音"
+          ]
+        },
+        "suitang": {
+          "name": "江南音",
+          "sourceRecordId": "weijin-jiangnan",
+          "sourceDialectName": "江南音",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区南北朝一条的「江南音」，「江南」在唐代仍是这一带的通称。",
+          "alternates": []
+        },
+        "yuan": {
+          "name": "江南音",
+          "sourceRecordId": "weijin-jiangnan",
+          "sourceDialectName": "江南音",
+          "derivation": "邻期",
+          "basis": "本期一条是行省级政区代理，没有方言名；取本地区南北朝一条的「江南音」，「江南」在元代仍是这一带的通称。",
+          "alternates": []
+        }
+      }
+    },
+    "jiangyou": {
+      "periods": {
+        "beisong": {
+          "name": "江西音",
+          "sourceRecordId": "suitang-yuzhang",
+          "sourceDialectName": "江西音",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区隋唐一条的「江西音」，「江西」在北宋已是路名。",
+          "alternates": []
+        },
+        "ming": {
+          "name": "江西音",
+          "sourceRecordId": "suitang-yuzhang",
+          "sourceDialectName": "江西音",
+          "derivation": "邻期",
+          "basis": "明代江西一条没有核到方言材料；取本地区隋唐一条的「江西音」，「江西」在明代是布政使司名。",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "傒语",
+          "sourceRecordId": "nanbei-jiangzhou",
+          "sourceDialectName": "傒语",
+          "derivation": "原词",
+          "basis": "《南史》卷四十七·列传第三十七《胡谐之传》径称「傒音」「傒語」：「以諧之家人語傒音不正，乃遣宮內四五人往諧之家教子女語……遂使宮人頓成傒語」，是原词。",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "江西音",
+          "sourceRecordId": "suitang-yuzhang",
+          "sourceDialectName": "江西音",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区隋唐一条的「江西音」，「江西」在南宋仍是路名。",
+          "alternates": []
+        },
+        "qing": {
+          "name": "江右乡音",
+          "sourceRecordId": "qing-jiangxi",
+          "sourceDialectName": "江右乡音",
+          "derivation": "归纳",
+          "basis": "李渔《闲情偶寄》「正音」：「惟八閩、江右二省…較他處為稍難」",
+          "alternates": []
+        },
+        "suitang": {
+          "name": "江西音",
+          "sourceRecordId": "suitang-yuzhang",
+          "sourceDialectName": "江西音",
+          "derivation": "原词",
+          "basis": "五代可洪《随函录》引「江西音」为方音标签",
+          "alternates": []
+        },
+        "yuan": {
+          "name": "江右方言",
+          "sourceRecordId": "yuan-jiangxi",
+          "sourceDialectName": "江右方言",
+          "derivation": "推断",
+          "basis": "「江右」是江西的雅称而非政区名，推断其汉语方言可称江右方言。",
+          "alternates": []
+        }
+      }
+    },
+    "jin": {
+      "periods": {
+        "beisong": {
+          "name": "晋绛方言",
+          "sourceRecordId": "beisong-hedong",
+          "sourceDialectName": "晋绛方言",
+          "derivation": "推断",
+          "basis": "储泰松 2004 北方片标签有「晋绛以北」，地当河东南部，据此推断",
+          "alternates": []
+        },
+        "ming": {
+          "name": "晋音",
+          "sourceRecordId": "qing-shanxi",
+          "sourceDialectName": "晋音",
+          "derivation": "邻期",
+          "basis": "明代山西一条是布政使司级政区代理，没有方言名；取本地区清代一条的「晋音」，「晋」在明代仍是这一带的通称。",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "晋赵方言",
+          "sourceRecordId": "nanbei-bingzhou",
+          "sourceDialectName": "晋赵方言",
+          "derivation": "归纳",
+          "basis": "扬雄《方言》以「晉趙之間」为一方言区",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "晋音",
+          "sourceRecordId": "qing-shanxi",
+          "sourceDialectName": "晋音",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区清代一条的「晋音」，「晋」在南宋仍是这一带的通称。",
+          "alternates": []
+        },
+        "qing": {
+          "name": "晋音",
+          "sourceRecordId": "qing-shanxi",
+          "sourceDialectName": "晋音",
+          "derivation": "原词",
+          "basis": "李渔《闲情偶寄》「正音」：「晉音無真文」",
+          "alternates": []
+        },
+        "suitang": {
+          "name": "晋音",
+          "sourceRecordId": "qing-shanxi",
+          "sourceDialectName": "晋音",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区清代一条的「晋音」，「晋」在唐代已是这一带的通称。",
+          "alternates": []
+        },
+        "yuan": {
+          "name": "晋音",
+          "sourceRecordId": "qing-shanxi",
+          "sourceDialectName": "晋音",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区清代一条的「晋音」，「晋」在元代仍是这一带的通称。",
+          "alternates": []
+        }
+      }
+    },
+    "ke": {
+      "periods": {
+        "qing": {
+          "name": "客话",
+          "sourceRecordId": "qing-kehua",
+          "sourceDialectName": "客话",
+          "derivation": "原词",
+          "basis": "《清稗类钞》「廣東有客話」条：五属及七县「均操客話」",
+          "alternates": []
+        }
+      }
     },
     "liao": {
-      "langName": "辽东方言",
-      "sourceRecordId": "yuan-liaoyang",
-      "sourceDialectName": "辽东方言",
-      "derivation": "推断",
-      "basis": "「辽东」是元人对本区域的习称，推断其汉语方言可称辽东方言。",
-      "alternates": []
+      "periods": {
+        "ming": {
+          "name": "辽东方言",
+          "sourceRecordId": "yuan-liaoyang",
+          "sourceDialectName": "辽东方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区元代一条的「辽东方言」，「辽东」在明代是都指挥使司名。",
+          "alternates": []
+        },
+        "qing": {
+          "name": "辽东方言",
+          "sourceRecordId": "yuan-liaoyang",
+          "sourceDialectName": "辽东方言",
+          "derivation": "邻期",
+          "basis": "清《清史稿》地理志只记建置沿革，没有方言名；取本地区元代一条的「辽东方言」，「辽东」在清代仍是这一带的通称。",
+          "alternates": []
+        },
+        "yuan": {
+          "name": "辽东方言",
+          "sourceRecordId": "yuan-liaoyang",
+          "sourceDialectName": "辽东方言",
+          "derivation": "推断",
+          "basis": "「辽东」是元人对本区域的习称，推断其汉语方言可称辽东方言。",
+          "alternates": []
+        }
+      }
+    },
+    "lingnan": {
+      "periods": {
+        "beisong": {
+          "name": "岭南方言",
+          "sourceRecordId": "beisong-guangnan",
+          "sourceDialectName": "岭南方言",
+          "derivation": "推断",
+          "basis": "北宋文献无广南路语音专名；广南即岭南，据地域称谓推断",
+          "alternates": []
+        },
+        "donghan": {
+          "name": "南越方言",
+          "sourceRecordId": "donghan-jiaozhou",
+          "sourceDialectName": "南越方言",
+          "derivation": "推断",
+          "basis": "《说文》《释名》无交州音注，据「南越」学界通称推断",
+          "alternates": []
+        },
+        "ming": {
+          "name": "岭南方言",
+          "sourceRecordId": "suitang-lingnan",
+          "sourceDialectName": "岭南方言",
+          "derivation": "邻期",
+          "basis": "明代广东一条是布政使司级政区代理，没有方言名；取本地区隋唐一条的「岭南方言」，「岭南」在明代仍是这一带的通称。",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "南越方言",
+          "sourceRecordId": "donghan-jiaozhou",
+          "sourceDialectName": "南越方言",
+          "derivation": "邻期",
+          "basis": "本期一条只记「南越謂之鹿角」，没有分区专名；取本地区东汉一条的「南越方言」，「南越」在南北朝仍是这一带的通称。",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "广中方言",
+          "sourceRecordId": "nansong-guangdong",
+          "sourceDialectName": "广中方言",
+          "derivation": "归纳",
+          "basis": "朱熹《朱子语类》以「广中人」与闽浙、洛中并举论四方声音",
+          "alternates": []
+        },
+        "qing": {
+          "name": "粤东音",
+          "sourceRecordId": "qing-guangxi-yue",
+          "sourceDialectName": "粤东音",
+          "derivation": "原词",
+          "basis": "《清稗类钞》「桂林正音」条：「自悟州以達龍州，言語皆粵東音」",
+          "alternates": [
+            "广州语",
+            "广州语（东莞）"
+          ]
+        },
+        "suitang": {
+          "name": "岭南方言",
+          "sourceRecordId": "suitang-lingnan",
+          "sourceDialectName": "岭南方言",
+          "derivation": "推断",
+          "basis": "唐代文献只以「岭南」称其地，无语音专名；据地域称谓推断",
+          "alternates": []
+        },
+        "weijin": {
+          "name": "南越方言",
+          "sourceRecordId": "donghan-jiaozhou",
+          "sourceDialectName": "南越方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区东汉一条的「南越方言」，「南越」在魏晋仍是这一带的通称。",
+          "alternates": []
+        },
+        "yuan": {
+          "name": "岭南方言",
+          "sourceRecordId": "suitang-lingnan",
+          "sourceDialectName": "岭南方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区隋唐一条的「岭南方言」，「岭南」在元代仍是这一带的通称。",
+          "alternates": []
+        }
+      }
+    },
+    "long": {
+      "periods": {
+        "beisong": {
+          "name": "秦陇方言",
+          "sourceRecordId": "nanbei-liang-qin",
+          "sourceDialectName": "秦陇方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区南北朝一条的「秦陇方言」，「秦陇」在北宋仍是这一带的通称。",
+          "alternates": []
+        },
+        "donghan": {
+          "name": "凉州方言",
+          "sourceRecordId": "donghan-liangzhou",
+          "sourceDialectName": "凉州方言",
+          "derivation": "归纳",
+          "basis": "《说文》卷三「凉州谓鬻为𩱸」，全书仅此一条以州名直接给出地域音注",
+          "alternates": []
+        },
+        "ming": {
+          "name": "河西方言",
+          "sourceRecordId": "yuan-gansu",
+          "sourceDialectName": "河西方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区元代一条的「河西方言」，「河西」在明代仍是这一带的通称。",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "秦陇方言",
+          "sourceRecordId": "nanbei-liang-qin",
+          "sourceDialectName": "秦陇方言",
+          "derivation": "归纳",
+          "basis": "陆法言《切韵》序以「秦隴」为一方言区",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "秦陇方言",
+          "sourceRecordId": "nanbei-liang-qin",
+          "sourceDialectName": "秦陇方言",
+          "derivation": "邻期",
+          "basis": "本期一条只记「西北」这个方位泛称，不是方言名；取本地区南北朝一条的「秦陇方言」，「秦陇」在南宋仍是这一带的通称。",
+          "alternates": []
+        },
+        "qing": {
+          "name": "河西方言",
+          "sourceRecordId": "yuan-gansu",
+          "sourceDialectName": "河西方言",
+          "derivation": "邻期",
+          "basis": "清《清史稿》地理志只记建置沿革，没有方言名；取本地区元代一条的「河西方言」，「河西」在清代仍是这一带的通称。",
+          "alternates": []
+        },
+        "suitang": {
+          "name": "陇右方言",
+          "sourceRecordId": "weijin-longyou",
+          "sourceDialectName": "陇右方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区魏晋一条的「陇右方言」，「陇右」在唐代是道名。",
+          "alternates": []
+        },
+        "weijin": {
+          "name": "陇右方言",
+          "sourceRecordId": "weijin-longyou",
+          "sourceDialectName": "陇右方言",
+          "derivation": "归纳",
+          "basis": "郭璞《方言注》以「今隴右人」称其方言",
+          "alternates": []
+        },
+        "xihan": {
+          "name": "秦陇方言",
+          "sourceRecordId": "han-liangzhou",
+          "sourceDialectName": "秦陇方言",
+          "derivation": "推断",
+          "basis": "凉州是刺史部名；《方言》卷六、卷八以「秦隴」为区，据此推断",
+          "alternates": []
+        },
+        "yuan": {
+          "name": "河西方言",
+          "sourceRecordId": "yuan-gansu",
+          "sourceDialectName": "河西方言",
+          "derivation": "推断",
+          "basis": "「河西」是元人对本区域的习称，推断其汉语方言可称河西方言。",
+          "alternates": []
+        }
+      }
+    },
+    "min": {
+      "periods": {
+        "beisong": {
+          "name": "闽音",
+          "sourceRecordId": "beisong-fujian",
+          "sourceDialectName": "闽音",
+          "derivation": "归纳",
+          "basis": "北宋吴处厚《青箱杂记》卷六「劉昌言下第詩」条：言者谓「昌言，閩人，語頗獠，恐奏對間陛下難會」——此为政敌贬称，非语音描述；学界通称「闽音」",
+          "alternates": []
+        },
+        "ming": {
+          "name": "闽音",
+          "sourceRecordId": "beisong-fujian",
+          "sourceDialectName": "闽音",
+          "derivation": "邻期",
+          "basis": "明代一条「闽粤方言（闽人）」兼指闽粤两地，一条是政区代理；取本地区北宋一条的「闽音」，「闽」在明代仍是这一带的通称。",
+          "alternates": [
+            "闽粤方言（闽人）"
+          ]
+        },
+        "nanbeichao": {
+          "name": "闽音",
+          "sourceRecordId": "beisong-fujian",
+          "sourceDialectName": "闽音",
+          "derivation": "邻期",
+          "basis": "本期一条只记晋安、建安两郡的建置沿革，没有方言名；取本地区北宋一条的「闽音」，「闽」在南北朝已是这一带的通称。",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "闽音",
+          "sourceRecordId": "song-min",
+          "sourceDialectName": "闽音",
+          "derivation": "原词",
+          "basis": "陆游《老学庵笔记》卷六「閩人訛『高』字，則謂『高』為『歌』，謂『勞』為『羅』」；卷八「陳師錫家享儀，謂冬至前一日為『冬住』……蓋閩音也」",
+          "alternates": []
+        },
+        "qing": {
+          "name": "八闽乡音",
+          "sourceRecordId": "qing-fujian",
+          "sourceDialectName": "八闽乡音",
+          "derivation": "归纳",
+          "basis": "李渔《闲情偶寄》「正音」：「惟八閩、江右二省…較他處為稍難」",
+          "alternates": []
+        },
+        "suitang": {
+          "name": "闽音",
+          "sourceRecordId": "beisong-fujian",
+          "sourceDialectName": "闽音",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区北宋一条的「闽音」，「闽」在唐代已是这一带的通称。",
+          "alternates": []
+        },
+        "yuan": {
+          "name": "闽海之音",
+          "sourceRecordId": "yuan-minhai",
+          "sourceDialectName": "闽海之音",
+          "derivation": "原词",
+          "basis": "周德清《中原音韵》正语作词起例径称「閩、海之音」（「不獨中原，盡使天下之人俱為閩、海之音，可乎？」）；《元史》卷六十二政区名「福建閩海道肅政廉訪司」可证「闽海」即福建道。",
+          "alternates": []
+        }
+      }
     },
     "north": {
-      "langName": "北语",
-      "sourceRecordId": "weijin-beitu",
-      "sourceDialectName": "北语",
-      "derivation": "原词",
-      "basis": "葛洪《抱朴子·讥惑》径称「北語」",
-      "alternates": []
+      "periods": {
+        "nanbeichao": {
+          "name": "北语",
+          "sourceRecordId": "weijin-beitu",
+          "sourceDialectName": "北语",
+          "derivation": "原词",
+          "basis": "葛洪《抱朴子·讥惑》径称「北語」",
+          "alternates": []
+        },
+        "nansong": {
+          "name": null,
+          "reason": "本期一条只记「北人」，是人群称不是语言名；「北语」一语本轮没有核到原文，不作本期的名字。沿用地域名。",
+          "alternates": []
+        }
+      }
+    },
+    "plain": {
+      "periods": {
+        "beisong": {
+          "name": "中州音",
+          "sourceRecordId": "beisong-jingxi",
+          "sourceDialectName": "中州音",
+          "derivation": "归纳",
+          "basis": "陆游称「中原惟洛阳语音最正」，学界称「中州音」",
+          "alternates": []
+        },
+        "donghan": {
+          "name": "豫方言",
+          "sourceRecordId": "donghan-yuzhou",
+          "sourceDialectName": "豫方言",
+          "derivation": "归纳",
+          "basis": "《释名》把「豫」与司、兖、冀并列为同一发音类型",
+          "alternates": [
+            "关东方言",
+            "韩郑方言"
+          ]
+        },
+        "ming": {
+          "name": "中州音",
+          "sourceRecordId": "suitang-zhongyuan",
+          "sourceDialectName": "中州音",
+          "derivation": "邻期",
+          "basis": "明代河南一条是布政使司级政区代理，没有方言名；取本地区隋唐一条的「中州音」，「中州」在明代仍是这一带的通称。",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "洛下音",
+          "sourceRecordId": "nanbei-luoxia",
+          "sourceDialectName": "洛下音",
+          "derivation": "归纳",
+          "basis": "颜之推以「洛下」与「金陵」并列为正音之准",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "中原方言",
+          "sourceRecordId": "nansong-zhongyuan",
+          "sourceDialectName": "中原方言",
+          "derivation": "归纳",
+          "basis": "陆游《老学庵笔记》卷六「中原惟洛陽得天地之中，語音最正，然謂『弦』為『玄』、謂『玄』為『弦』、謂『犬』為『遣』、謂『遣』為『犬』之類，亦自不少」——「語音最正」带士人主观色彩",
+          "alternates": [
+            "秦楚方言"
+          ]
+        },
+        "qing": {
+          "name": "河南言语",
+          "sourceRecordId": "qing-henan",
+          "sourceDialectName": "河南言语",
+          "derivation": "归纳",
+          "basis": "《清稗类钞》立「河南言語減縮」条",
+          "alternates": []
+        },
+        "suitang": {
+          "name": "中州音",
+          "sourceRecordId": "suitang-zhongyuan",
+          "sourceDialectName": "中州音",
+          "derivation": "归纳",
+          "basis": "澄观以「秦洛」为中华中夏之音，可洪称「中州人」",
+          "alternates": []
+        },
+        "weijin": {
+          "name": "洛下音",
+          "sourceRecordId": "nanbei-luoxia",
+          "sourceDialectName": "洛下音",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区南北朝一条的「洛下音」，「洛下」在魏晋已是洛阳的通称。",
+          "alternates": []
+        },
+        "xihan": {
+          "name": "中夏语",
+          "sourceRecordId": "han-zhongxia",
+          "sourceDialectName": "中夏语",
+          "derivation": "原词",
+          "basis": "《方言》卷十径称「中夏语」；学界十二区方案未单列中夏",
+          "alternates": [
+            "陈魏宋楚方言"
+          ]
+        },
+        "yuan": {
+          "name": "中原音",
+          "sourceRecordId": "yuan-henan",
+          "sourceDialectName": "中原音",
+          "derivation": "归纳",
+          "basis": "周德清自序称「欲正言语，必宗中原之音」",
+          "alternates": [
+            "中州音"
+          ]
+        }
+      }
+    },
+    "qilu": {
+      "periods": {
+        "beisong": {
+          "name": "齐鲁音",
+          "sourceRecordId": "beisong-jingdong",
+          "sourceDialectName": "齐鲁音",
+          "derivation": "归纳",
+          "basis": "沈括《补笔谈》记「此齐鲁人音也，至今齐谓注为咒」",
+          "alternates": []
+        },
+        "donghan": {
+          "name": "东齐方言",
+          "sourceRecordId": "donghan-qingzhou",
+          "sourceDialectName": "东齐方言",
+          "derivation": "归纳",
+          "basis": "《说文》三次以「東齊」标方音，卷三、卷八、卷十三",
+          "alternates": []
+        },
+        "ming": {
+          "name": "齐鲁方言",
+          "sourceRecordId": "ming-shandong",
+          "sourceDialectName": "齐鲁方言",
+          "derivation": "归纳",
+          "basis": "顾起元《客座赘语》卷一以「齊人」标方音差别",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "齐言",
+          "sourceRecordId": "weijin-shandong",
+          "sourceDialectName": "齐言",
+          "derivation": "原词",
+          "basis": "颜之推《音辞》径称「齊言」",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "齐鲁方言",
+          "sourceRecordId": "han-qilu",
+          "sourceDialectName": "齐鲁方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区西汉一条的「齐鲁方言」，「齐鲁」在南宋仍是这一带的通称。",
+          "alternates": []
+        },
+        "qing": {
+          "name": "齐鲁方言",
+          "sourceRecordId": "han-qilu",
+          "sourceDialectName": "齐鲁方言",
+          "derivation": "邻期",
+          "basis": "清《清稗类钞》山东一条没有可核的方言材料；取本地区西汉一条的「齐鲁方言」，「齐鲁」在清代仍是这一带的通称。",
+          "alternates": []
+        },
+        "suitang": {
+          "name": "齐鲁方言",
+          "sourceRecordId": "suitang-qi",
+          "sourceDialectName": "齐鲁方言",
+          "derivation": "归纳",
+          "basis": "慧琳《一切经音义》以「齐鲁」为地域方音标签",
+          "alternates": []
+        },
+        "weijin": {
+          "name": "东齐方言",
+          "sourceRecordId": "weijin-gujin-qingzhou",
+          "sourceDialectName": "东齐方言",
+          "derivation": "归纳",
+          "basis": "扬雄《方言》屡以「東齊海岱之間」为一方言区",
+          "alternates": [
+            "海岱方言"
+          ]
+        },
+        "xihan": {
+          "name": "齐鲁方言",
+          "sourceRecordId": "han-qilu",
+          "sourceDialectName": "齐鲁方言",
+          "derivation": "归纳",
+          "basis": "《方言》卷一「齊魯曰勗茲」；卷十一「齊魯之間謂之蚼蟓」",
+          "alternates": [
+            "东齐海岱方言"
+          ]
+        },
+        "yuan": {
+          "name": "齐鲁方言",
+          "sourceRecordId": "han-qilu",
+          "sourceDialectName": "齐鲁方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区西汉一条的「齐鲁方言」，「齐鲁」在元代仍是这一带的通称。",
+          "alternates": []
+        }
+      }
+    },
+    "qinjin": {
+      "periods": {
+        "weijin": {
+          "name": "秦晋方言",
+          "sourceRecordId": "weijin-luji-hedong-guannei",
+          "sourceDialectName": "秦晋方言",
+          "derivation": "归纳",
+          "basis": "扬雄《方言》以「秦晉之間」为一方言区",
+          "alternates": []
+        },
+        "xihan": {
+          "name": "秦晋语",
+          "sourceRecordId": "han-qinjin",
+          "sourceDialectName": "秦晋语",
+          "derivation": "原词",
+          "basis": "《方言》卷一径称「秦晉語也」；郭注「秦舊都，今扶風雍丘也。晉舊都，今太原晉陽也」定点",
+          "alternates": []
+        }
+      }
+    },
+    "qiong": {
+      "periods": {
+        "qing": {
+          "name": "琼语",
+          "sourceRecordId": "qing-qiongzhou",
+          "sourceDialectName": "琼语",
+          "derivation": "原词",
+          "basis": "屈大均《广东新语》：「琼语有数种」",
+          "alternates": []
+        }
+      }
+    },
+    "songlu": {
+      "periods": {
+        "weijin": {
+          "name": "宋卫方言",
+          "sourceRecordId": "weijin-gujin-yanzhou",
+          "sourceDialectName": "宋卫方言",
+          "derivation": "归纳",
+          "basis": "扬雄《方言》以「宋衞之間」为区，兖州即宋卫故地",
+          "alternates": [
+            "陈宋方言"
+          ]
+        },
+        "xihan": {
+          "name": "宋鲁语",
+          "sourceRecordId": "han-songlu",
+          "sourceDialectName": "宋鲁语",
+          "derivation": "原词",
+          "basis": "《方言》卷一直称「宋魯語也」",
+          "alternates": []
+        }
+      }
     },
     "south": {
-      "langName": null,
-      "reason": "唯一一条记录（song-nan）的 dialectName 为空：原文明说「南人」是人群称、非方言名。保留地域名。",
-      "alternates": []
+      "periods": {
+        "nansong": {
+          "name": null,
+          "reason": "本期一条只记「南人」，是人群称不是语言名。沿用地域名。",
+          "alternates": []
+        }
+      }
+    },
+    "wu": {
+      "periods": {
+        "beisong": {
+          "name": "吴音",
+          "sourceRecordId": "beisong-liangzhe",
+          "sourceDialectName": "吴音",
+          "derivation": "原词",
+          "basis": "沈括《梦溪笔谈·补笔谈》卷一·辩证「陸德明，吳人，多從吳音……如打字音丁梗反，罷字音部買反，皆吳音也」；另《梦溪笔谈》卷五（正编，非《补笔谈》）「今《虞美人操》盛行于江吳間」",
+          "alternates": []
+        },
+        "donghan": {
+          "name": "吴音",
+          "sourceRecordId": "donghan-yang-wu",
+          "sourceDialectName": "吴音",
+          "derivation": "归纳",
+          "basis": "《说文》以「吳」标方音的条目本次核到五条（卷三「聿」、卷四「眮」、卷五「餽」、卷九「𩴪」、卷十三「緍」）；《释名》卷七「江南所名短而廣安不傾危者也」可互证",
+          "alternates": []
+        },
+        "ming": {
+          "name": "吴人土音",
+          "sourceRecordId": "mingqing-wu",
+          "sourceDialectName": "吴人土音",
+          "derivation": "归纳",
+          "basis": "顾起元《客座赘语》卷一以「吳人」标方音差别",
+          "alternates": [
+            "杭音"
+          ]
+        },
+        "nanbeichao": {
+          "name": "吴音",
+          "sourceRecordId": "donghan-yang-wu",
+          "sourceDialectName": "吴音",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区东汉一条的「吴音」，「吴」在南北朝仍是这一带的通称。",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "吴音",
+          "sourceRecordId": "song-wu",
+          "sourceDialectName": "吴音",
+          "derivation": "原词",
+          "basis": "陆游《老学庵笔记》卷二「錢王名其居曰握髮殿，吳音『握』『惡』相亂，錢塘人遂謂其處曰：『此錢大王惡發殿也』」；卷六「吳人訛『魚』字，則一韻皆開口」",
+          "alternates": []
+        },
+        "qing": {
+          "name": "吴音",
+          "sourceRecordId": "qing-jiangsu",
+          "sourceDialectName": "吴音",
+          "derivation": "原词",
+          "basis": "《清稗类钞》「松江土音」条：「大率均為吳音而微別耳」",
+          "alternates": [
+            "武林乡音",
+            "越语"
+          ]
+        },
+        "suitang": {
+          "name": "吴音",
+          "sourceRecordId": "suitang-jiangnan",
+          "sourceDialectName": "吴音（江南音）",
+          "derivation": "去括注",
+          "basis": "慧琳《一切经音义》径称「吳音」（卷十二「打治」条「打吳音為頂今不取」、卷七十九「牛湩」条「吳音呼乳汁為湩今江南見行此音」、卷七「浮囊」条「下二皆吳楚之音也。今並不取」），玄应径称「江南」（卷六十四「關中名鑽江南名鐏」、卷七十一「山東言甲趺江南言跘跨」、卷四十四「今江北通謂伏卵為菢江南日蓲」、卷三十一「江南言櫼子林反」）；两者所指为同一区，故合为「吴音（江南音）」。须注意慧琳「吳音」有时专指陆法言《切韵》的反切音而非当时口语，本条在图上宜标「音义书所记音注」。",
+          "alternates": [
+            "吴语"
+          ]
+        },
+        "weijin": {
+          "name": "江东音",
+          "sourceRecordId": "weijin-jiangdong",
+          "sourceDialectName": "江东音",
+          "derivation": "原词",
+          "basis": "郭璞《方言注》径称「今江東音」",
+          "alternates": [
+            "吴扬方言"
+          ]
+        },
+        "xihan": {
+          "name": "丹阳会稽方言",
+          "sourceRecordId": "han-dongnandanyangkuaiji",
+          "sourceDialectName": "丹阳会稽方言",
+          "derivation": "归纳",
+          "basis": "《方言》卷九径称「東南丹陽會稽之間」，是《方言》里唯一直接用两个郡名连举的区名",
+          "alternates": [
+            "吴扬方言"
+          ]
+        },
+        "yuan": {
+          "name": "吴音",
+          "sourceRecordId": "yuan-wuren",
+          "sourceDialectName": "吴音",
+          "derivation": "归纳",
+          "basis": "虞集《中原音韵序》「吳人呼『饒』為『堯』，讀『武』為『姥』，說『如』近『魚』，切『珍』為『丁、心』之類，正音豈不誤哉！」四例音变；熊忠《古今韵会举要》凡例「吴音」原文本轮未核，不作依据。",
+          "alternates": []
+        }
+      }
+    },
+    "wuchu": {
+      "periods": {
+        "suitang": {
+          "name": "吴楚方言",
+          "sourceRecordId": "weijin-wuchu",
+          "sourceDialectName": "吴楚方言",
+          "derivation": "归纳",
+          "basis": "《切韵》序以「吴楚」为方音分区，称其音「时伤轻浅」",
+          "alternates": []
+        },
+        "xihan": {
+          "name": "荆扬方言",
+          "sourceRecordId": "han-jingyang",
+          "sourceDialectName": "荆扬方言",
+          "derivation": "归纳",
+          "basis": "《方言》卷二径称「荆扬之间」；卷十「荊揚之鄙」可互证",
+          "alternates": []
+        }
+      }
+    },
+    "xuhuai": {
+      "periods": {
+        "beisong": {
+          "name": "徐淮方言",
+          "sourceRecordId": null,
+          "sourceDialectName": null,
+          "derivation": "构造",
+          "basis": "本期没有记载；「徐淮」自宋起是这一带的通行地域称谓，取「徐淮方言」为构造名。",
+          "alternates": []
+        },
+        "donghan": {
+          "name": "东楚方言",
+          "sourceRecordId": "donghan-xu",
+          "sourceDialectName": "东楚方言",
+          "derivation": "归纳",
+          "basis": "《说文》卷十二、卷十三两次以「東楚」标方音",
+          "alternates": []
+        },
+        "ming": {
+          "name": "徐淮方言",
+          "sourceRecordId": null,
+          "sourceDialectName": null,
+          "derivation": "构造",
+          "basis": "明代三条只记徐州、淮安府、泗州的建置沿革，没有方言名；「徐淮」在明代仍是这一带的通行地域称谓，取「徐淮方言」为构造名。",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "青徐方言",
+          "sourceRecordId": "nanbei-qing-xu-yan",
+          "sourceDialectName": "青徐方言",
+          "derivation": "归纳",
+          "basis": "扬雄《方言》以「青徐之間」为一方言区",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "徐淮方言",
+          "sourceRecordId": null,
+          "sourceDialectName": null,
+          "derivation": "构造",
+          "basis": "本期没有记载；「徐淮」在南宋已是这一带的通行地域称谓，取「徐淮方言」为构造名。",
+          "alternates": []
+        },
+        "qing": {
+          "name": "徐淮方言",
+          "sourceRecordId": null,
+          "sourceDialectName": null,
+          "derivation": "构造",
+          "basis": "清《清史稿》地理志只记徐州府、海州、淮安府的建置沿革，没有方言名；「徐淮」在清代仍是这一带的通行地域称谓，取「徐淮方言」为构造名。",
+          "alternates": []
+        },
+        "suitang": {
+          "name": "青徐方言",
+          "sourceRecordId": "nanbei-qing-xu-yan",
+          "sourceDialectName": "青徐方言",
+          "derivation": "邻期",
+          "basis": "本期三条只记徐州、海州、泗州的建置沿革，没有方言名；取本地区南北朝一条的「青徐方言」，「青徐」在唐代仍通行。",
+          "alternates": []
+        },
+        "weijin": {
+          "name": "青徐方言",
+          "sourceRecordId": "nanbei-qing-xu-yan",
+          "sourceDialectName": "青徐方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区南北朝一条的「青徐方言」，「青徐」是《方言》的区名，魏晋仍通行。",
+          "alternates": []
+        },
+        "xihan": {
+          "name": "徐土邳圻方言",
+          "sourceRecordId": "han-xutusiqi",
+          "sourceDialectName": "徐土邳圻方言",
+          "derivation": "归纳",
+          "basis": "《方言》卷四径称「徐土邳圻之間」；郭注「今下邳也。圻，音祁」把「邳圻」定点到下邳县",
+          "alternates": []
+        },
+        "yuan": {
+          "name": "徐淮方言",
+          "sourceRecordId": null,
+          "sourceDialectName": null,
+          "derivation": "构造",
+          "basis": "本期没有记载；「徐淮」在元代仍是这一带的通行地域称谓，取「徐淮方言」为构造名。",
+          "alternates": []
+        }
+      }
+    },
+    "yan": {
+      "periods": {
+        "beisong": {
+          "name": "燕代方言",
+          "sourceRecordId": "donghan-bingyou",
+          "sourceDialectName": "燕代方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区东汉一条的「燕代方言」，「燕代」在北宋仍是这一带的通称。",
+          "alternates": []
+        },
+        "donghan": {
+          "name": "燕代方言",
+          "sourceRecordId": "donghan-bingyou",
+          "sourceDialectName": "燕代方言",
+          "derivation": "归纳",
+          "basis": "《说文》卷三「燕、代、東齊」并举；「燕代」为古籍常称",
+          "alternates": []
+        },
+        "ming": {
+          "name": "北京方言",
+          "sourceRecordId": null,
+          "sourceDialectName": null,
+          "derivation": "构造",
+          "basis": "明代北直隶一条是政区代理，没有方言名；「北京」自明永乐起是这一带的名称，取「北京方言」为构造名。",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "北燕朝鲜方言",
+          "sourceRecordId": "nanbei-youying",
+          "sourceDialectName": "北燕朝鲜方言",
+          "derivation": "归纳",
+          "basis": "扬雄《方言》以「北燕朝鮮之間」为一方言区",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "燕代方言",
+          "sourceRecordId": "donghan-bingyou",
+          "sourceDialectName": "燕代方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区东汉一条的「燕代方言」，「燕代」在南宋仍是这一带的通称。",
+          "alternates": []
+        },
+        "qing": {
+          "name": "京语",
+          "sourceRecordId": "qing-zhili",
+          "sourceDialectName": "京语",
+          "derivation": "原词",
+          "basis": "《清稗类钞》上海、苏州方言条以「京语」称北京话",
+          "alternates": []
+        },
+        "suitang": {
+          "name": "燕代方言",
+          "sourceRecordId": "donghan-bingyou",
+          "sourceDialectName": "燕代方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区东汉一条的「燕代方言」，「燕代」在唐代仍是这一带的通称。",
+          "alternates": []
+        },
+        "weijin": {
+          "name": "燕代方言",
+          "sourceRecordId": "weijin-luji-youzhou",
+          "sourceDialectName": "燕代方言",
+          "derivation": "归纳",
+          "basis": "扬雄《方言》以「燕代朝鮮洌水之間」为一方言区",
+          "alternates": [
+            "北燕方言"
+          ]
+        },
+        "xihan": {
+          "name": "燕齐方言",
+          "sourceRecordId": "han-qingyou",
+          "sourceDialectName": "燕齐方言",
+          "derivation": "推断",
+          "basis": "青、幽是刺史部名；《方言》屡以「燕齊之間」为区，地理相当，据此推断",
+          "alternates": []
+        },
+        "yuan": {
+          "name": "燕代方言",
+          "sourceRecordId": "donghan-bingyou",
+          "sourceDialectName": "燕代方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区东汉一条的「燕代方言」，「燕代」在元代仍是这一带的通称。",
+          "alternates": []
+        }
+      }
+    },
+    "yungui": {
+      "periods": {
+        "beisong": {
+          "name": "南中方言",
+          "sourceRecordId": "nanbei-ningzhou",
+          "sourceDialectName": "南中方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区南北朝一条的「南中方言」，「南中」在北宋仍指这一带。",
+          "alternates": []
+        },
+        "ming": {
+          "name": "滇黔方言",
+          "sourceRecordId": null,
+          "sourceDialectName": null,
+          "derivation": "构造",
+          "basis": "明代云贵一条是布政使司级政区代理，没有方言名；「滇」「黔」在明代仍是云南、贵州的通称，取「滇黔方言」为构造名。",
+          "alternates": []
+        },
+        "nanbeichao": {
+          "name": "南中方言",
+          "sourceRecordId": "nanbei-ningzhou",
+          "sourceDialectName": "南中方言",
+          "derivation": "推断",
+          "basis": "《华阳国志·南中志》「南人謂之『屯下』」；无分区专名，据地域通称推断",
+          "alternates": []
+        },
+        "nansong": {
+          "name": "南中方言",
+          "sourceRecordId": "nanbei-ningzhou",
+          "sourceDialectName": "南中方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区南北朝一条的「南中方言」，「南中」在南宋仍指这一带。",
+          "alternates": []
+        },
+        "qing": {
+          "name": "滇黔方言",
+          "sourceRecordId": null,
+          "sourceDialectName": null,
+          "derivation": "构造",
+          "basis": "清《清稗类钞》只记贵州一地的「黔音」，云南一条没有方言名；「滇」「黔」在清代仍是云南、贵州的通称，取「滇黔方言」为构造名。",
+          "alternates": [
+            "黔音"
+          ]
+        },
+        "suitang": {
+          "name": "南中方言",
+          "sourceRecordId": "nanbei-ningzhou",
+          "sourceDialectName": "南中方言",
+          "derivation": "邻期",
+          "basis": "本期一条作「蛮语」，是族称不是语言名；取本地区南北朝一条的「南中方言」，「南中」在唐代仍指这一带。",
+          "alternates": [
+            "蛮语"
+          ]
+        },
+        "yuan": {
+          "name": "南中方言",
+          "sourceRecordId": "nanbei-ningzhou",
+          "sourceDialectName": "南中方言",
+          "derivation": "邻期",
+          "basis": "本期没有记载；取本地区南北朝一条的「南中方言」，「南中」在元代仍指这一带。",
+          "alternates": []
+        }
+      }
     }
   }
 }

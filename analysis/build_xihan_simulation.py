@@ -152,7 +152,7 @@ def build():
                 if rid in catalog:
                     raise ValueError(f"重复编目 {rid}")
                 catalog[rid] = (track["id"], role)
-    display = rec.display_names(tracks["tracks"], catalog)
+    display = rec.period_names(tracks["tracks"], catalog)
 
     # ---- 郡国层：郡治 + 西汉城邑种子 ----
     junguo = junguo_data["jun"]
@@ -451,7 +451,10 @@ def build():
         cells = extents.get(area)
         if not cells:
             continue
-        name = display[area]["displayName"]
+        entry = display[area].get(PERIOD)
+        if entry is None:
+            raise ValueError(f"{area} 没有西汉的显示名裁决，见 data/area-language-names.json")
+        name = entry["displayName"]
         junguo_rows = []
         for jun_name, holders in sorted(claims.items()):
             if area not in holders:
@@ -469,7 +472,7 @@ def build():
             basis.append(f"按郡国边界与地形推算 {len(cells) - hard_count} 个县")
         kinds = Counter(reason[index] for index in cells)
         out_areas.append({
-            "id": area, "name": track["name"], **display[area], "color": track["color"],
+            "id": area, "name": track["name"], **entry, "color": track["color"],
             "units": len(cells), "shape": shape_index[area, PERIOD],
             "scope": f"西汉把{name}画成 {len(cells)} 个县。",
             "shortScope": f"范围 {len(cells)} 个县。",
