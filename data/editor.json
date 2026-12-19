@@ -1,1 +1,17 @@
-{"version":1,"edits":{}}
+{
+  "version": 1,
+  "edits": {
+    "quick:0": {
+      "hidden": true
+    },
+    "quick:1": {
+      "hidden": true
+    },
+    "quick:2": {
+      "hidden": true
+    },
+    "quick:3": {
+      "hidden": true
+    }
+  }
+}
