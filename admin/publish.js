@@ -121,8 +121,8 @@
       const login=await authorize();
       enter.textContent="正在载入管理后台…";
       await Promise.all(["data/atlas-data.js","data/dialect-atlas.js","data/historical-periods.js",
-        "data/historical-labels.js","editor-core.js","lexicon-search.js","admin/catalog.js",
-        "admin/editor.js?v=login1"].map(loadScript));
+        "data/historical-labels.js","editor-core.js?v=folio1","lexicon-search.js","admin/catalog.js",
+        "admin/editor.js?v=folio1"].map(loadScript));
       if (!credential || typeof window.startEditor!=="function") throw Error("请刷新页面后重新登录。");
       const workspace=$("workspace").content;
       unlocked=true;

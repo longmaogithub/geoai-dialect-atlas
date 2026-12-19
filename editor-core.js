@@ -15,9 +15,12 @@
     clearSearch:"search.clearLabel", placeReset:"search.placeResetLabel", exportCsv:"search.exportCsv.label",
     legendSelectAll:"map.selectAllLabel", legendInvertSelection:"map.invertSelectionLabel",
     showOnMap:"search.showOnMap", showUnlocated:"search.showUnlocated", feedback:"feedback.label",
-    showDistribution:"search.showDistribution", loadEarlier:"search.loadEarlier", loadMore:"search.loadMore"
+    showDistribution:"search.showDistribution", loadEarlier:"search.loadEarlier", loadMore:"search.loadMore",
+    navCompare:"方言变迁", navSearch:"查一个词", navSources:"资料来源",
+    largeLegend:"放大图例", focusMap:"专注看图", playEras:"播放年代", returnMap:"回到地图"
   };
   const labels = {
+    atlasEnglish:"Atlas of Chinese Dialects",
     modeSource:"文献原图", reconPoints:"城邑记载点", reconMoves:"迁徙路线", modelToggle:"语料点",
     modelHeading:"方言变迁", modelPointsTitle:"语料点", modelBlanksTitle:"待核实的地点",
     modelUnplacedTitle:"范围不明的记载", modelCommentariesTitle:"古人评音",

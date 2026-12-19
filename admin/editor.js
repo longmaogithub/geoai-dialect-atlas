@@ -338,15 +338,19 @@ window.startEditor = function(publishAtlas) {
     $("message").textContent="正在核对仓库版本…";
     try {
       const result=await publishAtlas(file(),published);
+      if (!dialog.isConnected) return;
       published=clone(edits); undo.length=redo.length=0;status();refresh(selected);
       $("state").textContent="已提交，等待 Pages 部署";
       $("message").textContent="已提交 "+result+"。部署完成后刷新公开地图。";
     } catch(error) {
-      $("message").textContent=error.message;
+      // A 401 removes the workspace before the rejected request settles.
+      if (dialog.isConnected) $("message").textContent=error.message;
     } finally {
-      dialog.oncancel=null;
-      dialog.querySelector("[data-close]").disabled=false;
-      $("send").disabled=!changed().length;
+      if (dialog.isConnected) {
+        dialog.oncancel=null;
+        dialog.querySelector("[data-close]").disabled=false;
+        $("send").disabled=!changed().length;
+      }
     }
   };
   async function init() {

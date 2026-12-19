@@ -6,8 +6,11 @@
     <meta name="description" content="中国方言地图：查一个词在各地怎么说，从什么时候开始这么说" />
     <title>中国方言地图</title>
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=editor1" />
-    <script defer src="editor-core.js"></script>
+    <link rel="stylesheet" href="styles.css?v=folio1" />
+    <link rel="preload" href="assets/atlas-song.woff" as="font" type="font/woff" crossorigin />
+    <link rel="icon" href="assets/seal.svg" />
+    <script defer src="atlas-ui.js"></script>
+    <script defer src="editor-core.js?v=folio1"></script>
     <script defer src="atlas-content.js"></script>
   </head>
   <body>
@@ -20,8 +23,23 @@
             <div class="atlas-map" id="atlasMap" role="application" aria-label="可缩放的中国方言地图"></div>
             <div class="map-empty-note" id="emptyPeriodNote" role="status" hidden></div>
 
+            <header class="masthead">
+              <div class="imprint">
+                <img src="assets/seal.svg" alt="" width="40" height="40" />
+                <div>
+                  <h1 class="brand-chip" data-copy="site.title">中国方言地图</h1>
+                  <small data-editor="atlasEnglish" lang="en">Atlas of Chinese Dialects</small>
+                </div>
+              </div>
+              <nav aria-label="图集目录">
+                <button type="button" id="navCompare" aria-controls="modelResults" hidden>方言变迁</button>
+                <button type="button" id="navSearch" aria-controls="lexicon">查一个词</button>
+                <button type="button" id="navSources" aria-controls="about">资料来源</button>
+              </nav>
+              <button type="button" id="focusMap" aria-pressed="false" title="专注看图">专注看图</button>
+            </header>
+
             <div class="hud hud-left">
-              <h1 class="brand-chip" data-copy="site.title">中国方言地图</h1>
               <form class="zoom-control" id="zoomControl" autocomplete="off" novalidate>
                 <label class="zoom-label" for="zoomTimes" data-copy="map.zoomLabel">放大</label>
                 <input id="zoomTimes" name="zoomTimes" type="number" min="1" max="100000" step="1"
@@ -43,6 +61,7 @@
                 <span data-copy="map.layersTitle">图层与图例</span>
                 <i class="layer-panel-caret" aria-hidden="true"></i>
               </button>
+              <button id="largeLegend" type="button" aria-pressed="false" aria-controls="layerPanelBody">放大图例</button>
               <div class="layer-panel-body" id="layerPanelBody">
                 <div class="custom-actions" id="panelActions"></div>
                 <div id="extraLegend"></div>
@@ -112,7 +131,10 @@
               <button id="backToResults" type="button" data-copy="search.backToResults">返回检索</button>
               <button id="exitResults" type="button" data-copy="search.exitResults">清除检索</button>
             </div>
-            <div class="timeline" id="timeline" aria-label="历史年代选择"></div>
+            <div class="chronology">
+              <button id="playEras" type="button" aria-pressed="false" title="播放年代">播放年代</button>
+              <div class="timeline" id="timeline" aria-label="历史年代选择"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -265,6 +287,7 @@
       </section>
     </main>
 
+    <button id="returnMap" type="button" aria-controls="atlas" hidden>回到地图</button>
     <footer>
       <span id="footerNote" data-copy="footer.note">中国方言地图</span>
       <span id="footerLinks"></span>
