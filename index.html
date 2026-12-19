@@ -42,10 +42,11 @@
               </button>
               <div class="layer-panel-body" id="layerPanelBody">
                 <section id="mapModePanel" hidden aria-label="地图内容">
-                  <div class="mode-switch" role="radiogroup" aria-label="地图内容">
-                    <button type="button" id="modeModel" role="radio" aria-checked="true">综合重建</button>
-                    <button type="button" id="modeSource" role="radio" aria-checked="false">文献原图</button>
-                  </div>
+                  <label class="mode-switch">
+                    <input type="checkbox" id="modeSource" class="mode-switch-input" role="switch" aria-checked="false">
+                    <span class="mode-switch-track" aria-hidden="true"></span>
+                    <span class="mode-switch-text">文献原图</span>
+                  </label>
                   <p class="compare-hint" id="modeHint" role="status">当前显示综合重建：按历代文献统一重建的方言区绘制。</p>
                 </section>
                 <section id="reconPanel" hidden aria-label="历史方言区">
@@ -63,6 +64,7 @@
                   </label>
                   <div id="reconReadout" aria-live="polite"></div>
                 </section>
+                <div class="layer-tree" id="reconLegend" hidden></div>
                 <section id="historyCompare" hidden aria-label="历史地图">
                   <div class="history-picker">
                     <select id="historyTrack" aria-label="选择地区"></select>

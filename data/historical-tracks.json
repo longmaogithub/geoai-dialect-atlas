@@ -17,7 +17,8 @@
         "reading": ["suitang-jiangnan","beisong-liangzhe"],
         "local": ["song-hang","ming-zhejiang","qing-hangzhou","qing-ningshao"],
         "people": ["song-zhe"],
-        "broad": ["weijin-gujin-yangzhou"]
+        "broad": ["weijin-gujin-yangzhou"],
+        "context": ["ming-zhenjiangfu","qing-changzhoufu","qing-zhenjiangfu"]
       }
     },
     {
@@ -46,7 +47,8 @@
       "id": "jianghuai", "name": "江淮", "color": "#ab7b24",
       "roles": {
         "area": ["han-huai","donghan-yang-huainan","weijin-huainan"],
-        "context": ["beisong-huainan","nansong-huainan","qing-anhui-dilizhi"],
+        "context": ["beisong-huainan","nansong-huainan","qing-anhui-dilizhi","suitang-yangzhou","suitang-chuzhou","ming-yangzhoufu","ming-huaianfu","qing-huaianfu","qing-tongzhou","qing-haimen","ming-sizhou-huainan"],
+        "local": ["qing-yangzhoufu"],
         "broad": ["qing-anhui"]
       }
     },
@@ -185,7 +187,7 @@
       "id": "xuhuai", "name": "徐淮", "color": "#a44f79",
       "roles": {
         "area": ["han-xutusiqi","donghan-xu"],
-        "context": ["nanbei-qing-xu-yan"]
+        "context": ["nanbei-qing-xu-yan","suitang-sizhou","suitang-haizhou","ming-huaianfu-huaibei","ming-xuzhou","qing-huaianfu-huaibei","qing-haizhou","qing-xuzhoufu","suitang-xuzhou","ming-sizhou-huaibei"]
       }
     },
     {
@@ -255,6 +257,11 @@
     {"record":"suitang-jiangnan","concept":"乳汁","form":"湩","source":"suitang-huilin-yinyi-79","scope":"慧琳所记吴音，兼述江南用法"},
     {"record":"beisong-liangzhe","concept":"打的反切","form":"丁梗反","source":"mengxi-bubitan","scope":"沈括论陆德明音注"},
     {"record":"beisong-kuizhou","concept":"句末语助","form":"些","source":"mengxi-3","scope":"夔峡，按仓库该条释文"},
-    {"record":"qing-jiangning","concept":"敲诈/讹诈","form":"敲釘錘兒","source":"qingbaileichao-046","scope":"江寧語"}
+    {"record":"qing-jiangning","concept":"敲诈/讹诈","form":"敲釘錘兒","source":"qingbaileichao-046","scope":"江寧語"},
+    {"record":"qing-yangzhoufu","concept":"妄语/胡说","form":"嚼咀","source":"qingbaileichao-046","scope":"揚州語"},
+    {"record":"qing-yangzhoufu","concept":"流氓","form":"青皮","source":"qingbaileichao-046","scope":"揚州"},
+    {"record":"qing-yangzhoufu","concept":"搭讪/应答","form":"答話說話","source":"qingbaileichao-046","scope":"揚州語"},
+    {"record":"qing-yangzhoufu","concept":"扳面孔/翻脸","form":"紅臉","source":"qingbaileichao-046","scope":"揚州人"},
+    {"record":"qing-yangzhoufu","concept":"丢脸/失体面","form":"丟醜","source":"qingbaileichao-046","scope":"揚州語"}
   ]
 }

@@ -4017,7 +4017,8 @@
     if (!map) return;
     // 扩展语料到达后重画调查点。检索视图里的定位标记属于检索结果，不动它。
     const openId = !searchView && focusedPoint ? focusedPoint.id : "";
-    if (!searchView) clearFocus();
+    // 没有定位标记时不必清：清焦点会顺带把地址栏里的选中项（记载、方言分区）一起抹掉。
+    if (!searchView && (focusedPoint || focusedItem)) clearFocus();
     points = buildPoints(payload);
     if (shell.classList.contains("basemap-failed")) scheduleDeclutter();
     pointsPayload = payload;
@@ -4877,6 +4878,35 @@
         selectFeature(id);
         item.onFocus();
         return true;
+      }
+    },
+    // 文献原图的记载卡片与条目写法：综合重建的气泡和图例直接复用这一套，不另造一份。
+    history: {
+      has: id => recordIndex.has(id),
+      record: id => (recordIndex.get(id) || {}).record || null,
+      // 气泡里的名字（方言区名优先）；mapName 是图例用的短标签。
+      name: id => {
+        const item = recordIndex.get(id);
+        return item ? recordDisplayName(item.record) : "";
+      },
+      mapName: id => {
+        const item = recordIndex.get(id);
+        return item ? mapRecordName(item.record) : "";
+      },
+      kind: id => (recordIndex.get(id) || {}).record?.kind || "",
+      kindLabel: key => groupLabel(key),
+      periodName: recordPeriodName,
+      periodIndex: id => (recordPeriodIndex.has(id) ? recordPeriodIndex.get(id) : -1),
+      note: id => {
+        const item = recordIndex.get(id);
+        return item ? sourcePeriodNote(item.record) : "";
+      },
+      modern: modernLink,
+      lineage: id => lineageChains.get(id) || [],
+      swatchClass: historySwatchClass,
+      card: (id, word) => {
+        const item = recordIndex.get(id);
+        return item ? historyContent(item.record, word) : null;
       }
     },
     dialect: {

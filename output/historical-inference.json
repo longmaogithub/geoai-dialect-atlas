@@ -29,13 +29,13 @@
   "source_script": "analysis/build_historical_modern_links.py",
   "reproduced_counts": {
    "A": 4,
-   "B": 80,
-   "C": 94
+   "B": 93,
+   "C": 102
   },
   "committed_counts": {
    "A": 4,
-   "B": 80,
-   "C": 94
+   "B": 93,
+   "C": 102
   },
   "expected_counts": {
    "A": 4,
@@ -445,6 +445,11 @@
      "admin_weijin-changsha-jun",
      "admin_nanbei-lingling-jun",
      "admin_suitang-jiangnan",
+     "admin_suitang-yangzhou",
+     "admin_suitang-chuzhou",
+     "admin_suitang-sizhou",
+     "admin_suitang-haizhou",
+     "admin_suitang-xuzhou",
      "admin_song-wu",
      "admin_song-hang",
      "admin_song-guangxi",
@@ -541,7 +546,23 @@
      "admin_qing-fujian",
      "admin_qing-tianjin",
      "admin_qing-guangxi-yue",
-     "admin_qing-jiangning"
+     "admin_qing-jiangning",
+     "admin_ming-yangzhoufu",
+     "admin_ming-huaianfu",
+     "admin_ming-huaianfu-huaibei",
+     "admin_ming-xuzhou",
+     "admin_qing-yangzhoufu",
+     "admin_qing-huaianfu",
+     "admin_qing-huaianfu-huaibei",
+     "admin_qing-haizhou",
+     "admin_qing-tongzhou",
+     "admin_qing-haimen",
+     "admin_qing-xuzhoufu",
+     "admin_ming-zhenjiangfu",
+     "admin_ming-sizhou-huaibei",
+     "admin_ming-sizhou-huainan",
+     "admin_qing-changzhoufu",
+     "admin_qing-zhenjiangfu"
     ]
    }
   },
@@ -3205,7 +3226,7 @@
     "feature_set_label": "加上所属历史政区（泄漏诊断）",
     "model": "logreg",
     "scheme": "spatial_8",
-    "n_features": 185,
+    "n_features": 206,
     "outer_fold_sizes": [
      374,
      239,
@@ -3258,14 +3279,14 @@
      ]
     ],
     "inner_oof_accuracy_predictable": [
-     0.5406,
-     0.6856,
-     0.7889,
+     0.5373,
+     0.6755,
+     0.7871,
      0.7168,
-     0.6396,
-     0.5883,
-     0.7425,
-     0.6435
+     0.6308,
+     0.6005,
+     0.7211,
+     0.6372
     ],
     "missing_classes_in_some_fold": [
      5,
@@ -3275,57 +3296,57 @@
      11
     ],
     "temperature_by_fold": [
-     2.3993,
-     2.1768,
-     1.7605,
-     1.9114,
-     2.1481,
-     2.1498,
-     2.0927,
-     1.9747
+     2.4145,
+     2.2213,
+     1.7486,
+     1.8827,
+     2.1439,
+     2.0833,
+     2.0803,
+     1.9398
     ],
     "platt_negative_slope_classes": [
      "江淮官话"
     ],
     "uncalibrated": {
-     "accuracy": 0.6175,
-     "balanced_accuracy": 0.35,
-     "macro_f1": 0.3198,
-     "brier": 0.6543,
-     "log_loss": 4.3243,
-     "ece_top_label": 0.2776,
+     "accuracy": 0.6183,
+     "balanced_accuracy": 0.3501,
+     "macro_f1": 0.32,
+     "brier": 0.6534,
+     "log_loss": 4.3109,
+     "ece_top_label": 0.2746,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.2566
+     "brier_skill": 0.2576
     },
     "temperature": {
-     "accuracy": 0.6175,
-     "balanced_accuracy": 0.35,
-     "macro_f1": 0.3198,
+     "accuracy": 0.6183,
+     "balanced_accuracy": 0.3501,
+     "macro_f1": 0.32,
      "brier": 0.5652,
-     "log_loss": 3.6051,
-     "ece_top_label": 0.1081,
+     "log_loss": 3.6045,
+     "ece_top_label": 0.1039,
      "brier_climatology": 0.8801,
      "brier_skill": 0.3578
     },
     "platt": {
-     "accuracy": 0.4545,
-     "balanced_accuracy": 0.2002,
-     "macro_f1": 0.1703,
-     "brier": 0.8313,
-     "log_loss": 9.3651,
-     "ece_top_label": 0.277,
+     "accuracy": 0.455,
+     "balanced_accuracy": 0.1997,
+     "macro_f1": 0.1696,
+     "brier": 0.8377,
+     "log_loss": 9.3798,
+     "ece_top_label": 0.2713,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.0555
+     "brier_skill": 0.0482
     },
     "isotonic": {
-     "accuracy": 0.4437,
-     "balanced_accuracy": 0.192,
-     "macro_f1": 0.1625,
-     "brier": 0.9076,
-     "log_loss": 9.3891,
-     "ece_top_label": 0.3497,
+     "accuracy": 0.4491,
+     "balanced_accuracy": 0.1936,
+     "macro_f1": 0.1644,
+     "brier": 0.9106,
+     "log_loss": 9.3234,
+     "ece_top_label": 0.3343,
      "brier_climatology": 0.8801,
-     "brier_skill": -0.0312
+     "brier_skill": -0.0346
     }
    },
    {
@@ -3333,7 +3354,7 @@
     "feature_set_label": "加上所属历史政区（泄漏诊断）",
     "model": "logreg",
     "scheme": "random_8",
-    "n_features": 185,
+    "n_features": 206,
     "outer_fold_sizes": [
      299,
      299,
@@ -3386,66 +3407,66 @@
      ]
     ],
     "inner_oof_accuracy_predictable": [
-     0.5459,
-     0.7073,
-     0.5312,
-     0.6934,
-     0.5258,
-     0.615,
-     0.7437,
-     0.73
+     0.5454,
+     0.7057,
+     0.5205,
+     0.6887,
+     0.5285,
+     0.6166,
+     0.7342,
+     0.7267
     ],
     "missing_classes_in_some_fold": [],
     "temperature_by_fold": [
-     2.3757,
-     1.9801,
-     2.4844,
-     2.0932,
-     2.434,
-     2.2943,
-     2.0833,
-     2.001
+     2.3575,
+     1.9696,
+     2.4873,
+     2.0805,
+     2.396,
+     2.267,
+     2.055,
+     1.9862
     ],
     "platt_negative_slope_classes": [],
     "uncalibrated": {
-     "accuracy": 0.9363,
-     "balanced_accuracy": 0.9005,
-     "macro_f1": 0.9059,
-     "brier": 0.1033,
-     "log_loss": 0.2261,
-     "ece_top_label": 0.0179,
+     "accuracy": 0.9355,
+     "balanced_accuracy": 0.8996,
+     "macro_f1": 0.9051,
+     "brier": 0.1048,
+     "log_loss": 0.2287,
+     "ece_top_label": 0.0162,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.8826
+     "brier_skill": 0.8809
     },
     "temperature": {
-     "accuracy": 0.9363,
-     "balanced_accuracy": 0.9005,
-     "macro_f1": 0.9059,
-     "brier": 0.1393,
-     "log_loss": 0.32,
-     "ece_top_label": 0.1324,
+     "accuracy": 0.9355,
+     "balanced_accuracy": 0.8996,
+     "macro_f1": 0.9051,
+     "brier": 0.1381,
+     "log_loss": 0.3168,
+     "ece_top_label": 0.1279,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.8417
+     "brier_skill": 0.8431
     },
     "platt": {
-     "accuracy": 0.8169,
-     "balanced_accuracy": 0.6178,
-     "macro_f1": 0.5896,
-     "brier": 0.2875,
-     "log_loss": 2.7985,
-     "ece_top_label": 0.0715,
+     "accuracy": 0.8173,
+     "balanced_accuracy": 0.6205,
+     "macro_f1": 0.5909,
+     "brier": 0.2853,
+     "log_loss": 2.798,
+     "ece_top_label": 0.0785,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.6733
+     "brier_skill": 0.6758
     },
     "isotonic": {
-     "accuracy": 0.8044,
-     "balanced_accuracy": 0.6115,
-     "macro_f1": 0.5817,
-     "brier": 0.3158,
-     "log_loss": 2.4695,
-     "ece_top_label": 0.0394,
+     "accuracy": 0.8048,
+     "balanced_accuracy": 0.6093,
+     "macro_f1": 0.5814,
+     "brier": 0.3125,
+     "log_loss": 2.4497,
+     "ece_top_label": 0.0438,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.6412
+     "brier_skill": 0.6449
     }
    },
    {
@@ -3453,7 +3474,7 @@
     "feature_set_label": "加上所属历史政区（泄漏诊断）",
     "model": "rf",
     "scheme": "spatial_8",
-    "n_features": 185,
+    "n_features": 206,
     "outer_fold_sizes": [
      374,
      239,
@@ -3506,14 +3527,14 @@
      ]
     ],
     "inner_oof_accuracy_predictable": [
-     0.6654,
-     0.6702,
-     0.7625,
-     0.6985,
-     0.6308,
-     0.7321,
-     0.6996,
-     0.6296
+     0.6626,
+     0.6537,
+     0.7573,
+     0.7071,
+     0.6327,
+     0.7229,
+     0.6949,
+     0.6256
     ],
     "missing_classes_in_some_fold": [
      5,
@@ -3523,57 +3544,57 @@
      11
     ],
     "temperature_by_fold": [
-     1.5116,
-     1.5382,
-     1.2184,
-     1.1352,
-     1.1215,
-     0.7703,
-     1.4733,
-     1.7414
+     1.2768,
+     1.3284,
+     1.1071,
+     1.1208,
+     1.0747,
+     0.7808,
+     1.2786,
+     1.4157
     ],
     "platt_negative_slope_classes": [
      "江淮官话"
     ],
     "uncalibrated": {
-     "accuracy": 0.6242,
+     "accuracy": 0.6246,
      "balanced_accuracy": 0.3459,
-     "macro_f1": 0.3186,
-     "brier": 0.536,
-     "log_loss": 4.0001,
-     "ece_top_label": 0.0901,
+     "macro_f1": 0.3174,
+     "brier": 0.5382,
+     "log_loss": 3.9299,
+     "ece_top_label": 0.1126,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.391
+     "brier_skill": 0.3885
     },
     "temperature": {
-     "accuracy": 0.6242,
+     "accuracy": 0.6246,
      "balanced_accuracy": 0.3459,
-     "macro_f1": 0.3186,
-     "brier": 0.5552,
-     "log_loss": 3.9949,
-     "ece_top_label": 0.149,
+     "macro_f1": 0.3174,
+     "brier": 0.5429,
+     "log_loss": 3.929,
+     "ece_top_label": 0.125,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.3692
+     "brier_skill": 0.3831
     },
     "platt": {
-     "accuracy": 0.4579,
-     "balanced_accuracy": 0.2052,
-     "macro_f1": 0.1665,
-     "brier": 0.8159,
-     "log_loss": 9.4743,
-     "ece_top_label": 0.2382,
+     "accuracy": 0.4608,
+     "balanced_accuracy": 0.2081,
+     "macro_f1": 0.1683,
+     "brier": 0.8072,
+     "log_loss": 9.4594,
+     "ece_top_label": 0.2345,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.073
+     "brier_skill": 0.0828
     },
     "isotonic": {
-     "accuracy": 0.46,
-     "balanced_accuracy": 0.206,
-     "macro_f1": 0.1632,
-     "brier": 0.839,
-     "log_loss": 9.3244,
-     "ece_top_label": 0.2729,
+     "accuracy": 0.4612,
+     "balanced_accuracy": 0.2083,
+     "macro_f1": 0.1698,
+     "brier": 0.8321,
+     "log_loss": 9.6208,
+     "ece_top_label": 0.2761,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.0467
+     "brier_skill": 0.0546
     }
    },
    {
@@ -3581,7 +3602,7 @@
     "feature_set_label": "加上所属历史政区（泄漏诊断）",
     "model": "rf",
     "scheme": "random_8",
-    "n_features": 185,
+    "n_features": 206,
     "outer_fold_sizes": [
      299,
      299,
@@ -3634,68 +3655,68 @@
      ]
     ],
     "inner_oof_accuracy_predictable": [
-     0.6198,
-     0.7301,
-     0.5189,
-     0.6982,
-     0.5695,
-     0.6672,
-     0.788,
-     0.7224
+     0.615,
+     0.7264,
+     0.544,
+     0.6998,
+     0.5727,
+     0.6651,
+     0.7797,
+     0.7073
     ],
     "missing_classes_in_some_fold": [],
     "temperature_by_fold": [
-     1.7944,
-     0.8803,
-     1.4038,
-     1.6435,
-     1.144,
-     2.0829,
-     1.4921,
-     1.6652
+     1.2203,
+     1.0932,
+     1.1392,
+     1.2228,
+     1.2087,
+     2.5977,
+     1.2493,
+     2.8761
     ],
     "platt_negative_slope_classes": [
      "江淮官话"
     ],
     "uncalibrated": {
-     "accuracy": 0.9564,
-     "balanced_accuracy": 0.9287,
-     "macro_f1": 0.9375,
-     "brier": 0.0764,
-     "log_loss": 0.1779,
-     "ece_top_label": 0.0477,
+     "accuracy": 0.9556,
+     "balanced_accuracy": 0.9273,
+     "macro_f1": 0.9355,
+     "brier": 0.0763,
+     "log_loss": 0.1772,
+     "ece_top_label": 0.0467,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.9132
+     "brier_skill": 0.9133
     },
     "temperature": {
-     "accuracy": 0.9564,
-     "balanced_accuracy": 0.9287,
-     "macro_f1": 0.9375,
-     "brier": 0.105,
-     "log_loss": 0.246,
-     "ece_top_label": 0.1112,
+     "accuracy": 0.9556,
+     "balanced_accuracy": 0.9273,
+     "macro_f1": 0.9355,
+     "brier": 0.1101,
+     "log_loss": 0.249,
+     "ece_top_label": 0.1103,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.8807
+     "brier_skill": 0.8749
     },
     "platt": {
-     "accuracy": 0.8291,
-     "balanced_accuracy": 0.6227,
-     "macro_f1": 0.5862,
-     "brier": 0.2691,
-     "log_loss": 2.6822,
-     "ece_top_label": 0.0481,
+     "accuracy": 0.8299,
+     "balanced_accuracy": 0.6269,
+     "macro_f1": 0.5921,
+     "brier": 0.2719,
+     "log_loss": 2.6882,
+     "ece_top_label": 0.0461,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.6942
+     "brier_skill": 0.6911
     },
     "isotonic": {
-     "accuracy": 0.8391,
-     "balanced_accuracy": 0.6467,
-     "macro_f1": 0.6048,
-     "brier": 0.2605,
-     "log_loss": 2.6832,
-     "ece_top_label": 0.0562,
+     "accuracy": 0.8383,
+     "balanced_accuracy": 0.6447,
+     "macro_f1": 0.6093,
+     "brier": 0.2613,
+     "log_loss": 2.6894,
+     "ece_top_label": 0.0554,
      "brier_climatology": 0.8801,
-     "brier_skill": 0.704
+     "brier_skill": 0.7031
     }
    }
   ]
@@ -4106,38 +4127,38 @@
  },
  "historical_regions": {
   "summary": {
-   "regions": 178,
+   "regions": 199,
    "no_model_footprint": 0,
-   "compared_regions": 178,
+   "compared_regions": 199,
    "compared_note": "下面所有一致性/分歧统计只算模型足迹非空的区域；足迹为空的区域模型没有开口，不计入一致或分歧。",
    "rule_levels": {
-    "B": 80,
-    "C": 94,
+    "B": 93,
+    "C": 102,
     "A": 4
    },
    "model_auto_levels": {
-    "C": 126,
-    "B": 52
+    "C": 146,
+    "B": 53
    },
-   "top_group_agree": 73,
-   "top_group_disagree": 105,
-   "auto_level_agree": 141,
-   "auto_level_disagree": 37,
-   "tvd_mean": 0.1274,
+   "top_group_agree": 88,
+   "top_group_disagree": 111,
+   "auto_level_agree": 150,
+   "auto_level_disagree": 49,
+   "tvd_mean": 0.1273,
    "tvd_median": 0.1003,
-   "tvd_p90": 0.2707,
+   "tvd_p90": 0.2695,
    "tvd_max": 0.4649,
    "no_evidence_top_group_changed": 3,
    "shape_footprint_top_group_changed": 0,
-   "tvd_equal_weight_vs_rule_mean": 0.0296,
-   "tvd_model_vs_equal_weight_mean": 0.1289,
-   "tvd_model_vs_equal_weight_median": 0.0997,
-   "equal_weight_top_group_same_as_model": 59,
-   "equal_weight_top_group_same_as_rule": 130,
-   "model_adds_little_over_equal_weight": 90,
+   "tvd_equal_weight_vs_rule_mean": 0.0293,
+   "tvd_model_vs_equal_weight_mean": 0.1297,
+   "tvd_model_vs_equal_weight_median": 0.1011,
+   "equal_weight_top_group_same_as_model": 74,
+   "equal_weight_top_group_same_as_rule": 151,
+   "model_adds_little_over_equal_weight": 98,
    "regions_with_rule_mass_on_unlearnable_groups": 27,
-   "rule_mass_on_unlearnable_groups_mean": 0.0158,
-   "landing_gate_pass": 18
+   "rule_mass_on_unlearnable_groups_mean": 0.0142,
+   "landing_gate_pass": 21
   },
   "aggregation": "足迹内每个现代县等权，取校准概率的均值；规则按归属记录条数加权，两者口径不同。注意：足迹里绝大部分县在训练集内（见 model.in_sample_share），所以这个均值接近「按县等权重算的今日构成」，不是独立证据；外推口径的估计见 divergence.tvd_group_oof。为此另设一个不建模的对照（equal_weight_baseline）：把同一批县按「县等权 + 多方言县存在性归一」直接数出来，再与规则比（divergence.tvd_equal_weight_vs_rule），并与模型比（divergence.tvd_model_vs_equal_weight）。模型与这个对照的距离很小，就说明分歧来自加权口径而不是模型学到了新东西。",
   "footprint_mismatch_vs_rule": [],
@@ -16334,6 +16355,703 @@
      "n_counties_ok": true,
      "adds_over_equal_weight": true,
      "oof_top_area_stable": false,
+     "not_c_level": true
+    }
+   },
+   {
+    "id": "suitang-yangzhou",
+    "name": "淮南道·扬州",
+    "original": "淮南道·揚州",
+    "era": {
+     "eraId": "weijin",
+     "eraName": "魏晋南北朝"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "C",
+     "show": false,
+     "label": "",
+     "note": "今跨江淮官话、吴语，无单一对应，不加注。",
+     "modern": "江淮官话",
+     "share": 0.72,
+     "today": [],
+     "units": 20,
+     "records": 25,
+     "auto_level": "C",
+     "modern_group": "吴语",
+     "top_groups": [
+      [
+       "官话",
+       0.72
+      ],
+      [
+       "吴语",
+       0.28
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.72
+      ],
+      [
+       "吴语",
+       0.28
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 20,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 0.9,
+     "top_area": "江淮官话",
+     "top_share": 0.6022,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.7470899289300428
+      ],
+      [
+       "吴语",
+       0.20192207069106308
+      ],
+      [
+       "闽语",
+       0.037393631666426265
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.602156927605763
+      ],
+      [
+       "吴语",
+       0.20192207069106308
+      ],
+      [
+       "中原官话",
+       0.07101763452384444
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.0781,
+     "tvd_group_no_evidence": 0.0815,
+     "tvd_group_oof": 0.28,
+     "tvd_equal_weight_vs_rule": 0.13,
+     "tvd_model_vs_equal_weight": 0.1029,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": true,
+     "auto_level_disagree": false,
+     "level_disagree": false
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       0.85
+      ],
+      [
+       "吴语",
+       0.15
+      ]
+     ],
+     "top_group": "吴语"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 18,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 20,
+      "top_area": "江淮官话",
+      "top_share": 0.6022,
+      "top_group": "官话",
+      "shape_group": "weijin-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 66,
+     "survey_points_in_footprint": 3
+    },
+    "reading": {
+     "rule_says": "规则（C 档）按归属记录条数统计，20 个现代单位、25 条记录，首位方言区「江淮官话」占 0.720，不加注。",
+     "model_says": "模型对足迹内 20 个现代县等权平均，首位方言区「江淮官话」概率 0.602，大区层面 官话 0.75、吴语 0.20、闽语 0.04。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「吴语」；模型与这个对照口径的距离 0.103，该对照与规则的距离 0.130。",
+     "verdict": "需要人工",
+     "reasons": [
+      "两边首位大区不同，且模型并不特别犹豫，属于实质分歧。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。"
+     ],
+     "evidence_needed": [
+      "足迹内已有 3 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。",
+      "需要在两个候选方言区的交界带补现代调查点，并核对区域多边形的手绘精度（政区代理示意）。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": false,
+     "not_c_level": false
+    }
+   },
+   {
+    "id": "suitang-chuzhou",
+    "name": "淮南道·楚州",
+    "original": "淮南道·楚州",
+    "era": {
+     "eraId": "weijin",
+     "eraName": "魏晋南北朝"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "B",
+     "show": true,
+     "label": "今多属江淮官话",
+     "note": "今多属江淮官话。",
+     "modern": "江淮官话",
+     "share": 1.0,
+     "today": [
+      "江淮官话"
+     ],
+     "units": 15,
+     "records": 15,
+     "auto_level": "B",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 15,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "江淮官话",
+     "top_share": 0.6435,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.8479300412038394
+      ],
+      [
+       "吴语",
+       0.0925780008262959
+      ],
+      [
+       "闽语",
+       0.035818344032085496
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.6434511025617969
+      ],
+      [
+       "吴语",
+       0.0925780008262959
+      ],
+      [
+       "中原官话",
+       0.0917380484397817
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.1521,
+     "tvd_group_no_evidence": 0.0567,
+     "tvd_group_oof": 0.1156,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.1521,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": true,
+     "level_disagree": true
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 15,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 15,
+      "top_area": "江淮官话",
+      "top_share": 0.6435,
+      "top_group": "官话",
+      "shape_group": "weijin-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 66,
+     "survey_points_in_footprint": 0
+    },
+    "reading": {
+     "rule_says": "规则（B 档）按归属记录条数统计，15 个现代单位、15 条记录，首位方言区「江淮官话」占 1.000，加注「今多属江淮官话」。",
+     "model_says": "模型对足迹内 15 个现代县等权平均，首位方言区「江淮官话」概率 0.643，大区层面 官话 0.85、吴语 0.09、闽语 0.04。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.152，该对照与规则的距离 0.000。",
+     "verdict": "规则更可能（仅口径差异）",
+     "reasons": [
+      "两边首位大区相同，分歧只来自加权口径：规则按归属记录条数计数（官话有 8 个方言区，一个县常登记多条官话记录，会被系统性放大），模型按县等权并对多方言县做存在性归一。地图上显示的「今多属」应继续以规则为准。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内没有任何有受控词例记录的现代调查点，需要先补县级方言调查或方言志才能定今日构成。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": false,
+     "not_c_level": true
+    }
+   },
+   {
+    "id": "suitang-sizhou",
+    "name": "河南道·泗州",
+    "original": "河南道·泗州",
+    "era": {
+     "eraId": "weijin",
+     "eraName": "魏晋南北朝"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "C",
+     "show": false,
+     "label": "",
+     "note": "今跨中原官话、江淮官话，无单一对应，不加注。",
+     "modern": "中原官话",
+     "share": 0.625,
+     "today": [],
+     "units": 8,
+     "records": 8,
+     "auto_level": "C",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "中原官话",
+       0.625
+      ],
+      [
+       "江淮官话",
+       0.375
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 8,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "中原官话",
+     "top_share": 0.4738,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.909013306652182
+      ],
+      [
+       "吴语",
+       0.05255934911564129
+      ],
+      [
+       "闽语",
+       0.019325188816862505
+      ]
+     ],
+     "top_areas": [
+      [
+       "中原官话",
+       0.4738058030071956
+      ],
+      [
+       "江淮官话",
+       0.34914901583335767
+      ],
+      [
+       "冀鲁官话",
+       0.07376540775651734
+      ]
+     ],
+     "area_weighted_top_area": "中原官话"
+    },
+    "divergence": {
+     "tvd_group": 0.091,
+     "tvd_group_no_evidence": 0.0737,
+     "tvd_group_oof": 0.1117,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.091,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": false,
+     "level_disagree": false
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 8,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 8,
+      "top_area": "中原官话",
+      "top_share": 0.4738,
+      "top_group": "官话",
+      "shape_group": "weijin-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 66,
+     "survey_points_in_footprint": 3
+    },
+    "reading": {
+     "rule_says": "规则（C 档）按归属记录条数统计，8 个现代单位、8 条记录，首位方言区「中原官话」占 0.625，不加注。",
+     "model_says": "模型对足迹内 8 个现代县等权平均，首位方言区「中原官话」概率 0.474，大区层面 官话 0.91、吴语 0.05、闽语 0.02。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.091，该对照与规则的距离 0.000。",
+     "verdict": "规则更可能（仅口径差异）",
+     "reasons": [
+      "两边首位大区相同，分歧只来自加权口径：规则按归属记录条数计数（官话有 8 个方言区，一个县常登记多条官话记录，会被系统性放大），模型按县等权并对多方言县做存在性归一。地图上显示的「今多属」应继续以规则为准。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内已有 3 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": false,
+     "oof_top_area_stable": true,
+     "not_c_level": false
+    }
+   },
+   {
+    "id": "suitang-haizhou",
+    "name": "河南道·海州",
+    "original": "河南道·海州",
+    "era": {
+     "eraId": "weijin",
+     "eraName": "魏晋南北朝"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "C",
+     "show": false,
+     "label": "",
+     "note": "今跨江淮官话、中原官话，无单一对应，不加注。",
+     "modern": "江淮官话",
+     "share": 0.714,
+     "today": [],
+     "units": 7,
+     "records": 7,
+     "auto_level": "C",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.7142857142857143
+      ],
+      [
+       "中原官话",
+       0.2857142857142857
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 7,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "江淮官话",
+     "top_share": 0.5327,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.9338438438994617
+      ],
+      [
+       "吴语",
+       0.0486117275247951
+      ],
+      [
+       "闽语",
+       0.017499272847843222
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.5326811971990095
+      ],
+      [
+       "中原官话",
+       0.26619933895108516
+      ],
+      [
+       "冀鲁官话",
+       0.09224618589438384
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.0662,
+     "tvd_group_no_evidence": 0.0013,
+     "tvd_group_oof": 0.0643,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.0662,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": false,
+     "level_disagree": false
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 7,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 7,
+      "top_area": "江淮官话",
+      "top_share": 0.5327,
+      "top_group": "官话",
+      "shape_group": "weijin-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 66,
+     "survey_points_in_footprint": 0
+    },
+    "reading": {
+     "rule_says": "规则（C 档）按归属记录条数统计，7 个现代单位、7 条记录，首位方言区「江淮官话」占 0.714，不加注。",
+     "model_says": "模型对足迹内 7 个现代县等权平均，首位方言区「江淮官话」概率 0.533，大区层面 官话 0.93、吴语 0.05、闽语 0.02。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.066，该对照与规则的距离 0.000。",
+     "verdict": "规则更可能（仅口径差异）",
+     "reasons": [
+      "两边首位大区相同，分歧只来自加权口径：规则按归属记录条数计数（官话有 8 个方言区，一个县常登记多条官话记录，会被系统性放大），模型按县等权并对多方言县做存在性归一。地图上显示的「今多属」应继续以规则为准。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内没有任何有受控词例记录的现代调查点，需要先补县级方言调查或方言志才能定今日构成。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": false,
+     "oof_top_area_stable": false,
+     "not_c_level": false
+    }
+   },
+   {
+    "id": "suitang-xuzhou",
+    "name": "河南道·徐州",
+    "original": "河南道·徐州",
+    "era": {
+     "eraId": "weijin",
+     "eraName": "魏晋南北朝"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "B",
+     "show": true,
+     "label": "今多属中原官话",
+     "note": "今多属中原官话。",
+     "modern": "中原官话",
+     "share": 1.0,
+     "today": [
+      "中原官话"
+     ],
+     "units": 7,
+     "records": 7,
+     "auto_level": "B",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "中原官话",
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 7,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "中原官话",
+     "top_share": 0.7454,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.8495500200718717
+      ],
+      [
+       "闽语",
+       0.06340066615907435
+      ],
+      [
+       "晋语",
+       0.023425328175926425
+      ]
+     ],
+     "top_areas": [
+      [
+       "中原官话",
+       0.7454233986241267
+      ],
+      [
+       "闽语",
+       0.06340066615907435
+      ],
+      [
+       "冀鲁官话",
+       0.05574722798790971
+      ]
+     ],
+     "area_weighted_top_area": "中原官话"
+    },
+    "divergence": {
+     "tvd_group": 0.1504,
+     "tvd_group_no_evidence": 0.0779,
+     "tvd_group_oof": 0.1027,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.1504,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": true,
+     "level_disagree": true
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 7,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 7,
+      "top_area": "中原官话",
+      "top_share": 0.7454,
+      "top_group": "官话",
+      "shape_group": "weijin-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 66,
+     "survey_points_in_footprint": 4
+    },
+    "reading": {
+     "rule_says": "规则（B 档）按归属记录条数统计，7 个现代单位、7 条记录，首位方言区「中原官话」占 1.000，加注「今多属中原官话」。",
+     "model_says": "模型对足迹内 7 个现代县等权平均，首位方言区「中原官话」概率 0.745，大区层面 官话 0.85、闽语 0.06、晋语 0.02。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.150，该对照与规则的距离 0.000。",
+     "verdict": "规则更可能（仅口径差异）",
+     "reasons": [
+      "两边首位大区相同，分歧只来自加权口径：规则按归属记录条数计数（官话有 8 个方言区，一个县常登记多条官话记录，会被系统性放大），模型按县等权并对多方言县做存在性归一。地图上显示的「今多属」应继续以规则为准。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内已有 4 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": true,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": true,
      "not_c_level": true
     }
    },
@@ -31070,6 +31788,2257 @@
      "oof_top_area_stable": false,
      "not_c_level": false
     }
+   },
+   {
+    "id": "ming-yangzhoufu",
+    "name": "南直隶·扬州府",
+    "original": "南直隸·揚州府",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "C",
+     "show": false,
+     "label": "",
+     "note": "今跨江淮官话、吴语，无单一对应，不加注。",
+     "modern": "江淮官话",
+     "share": 0.72,
+     "today": [],
+     "units": 20,
+     "records": 25,
+     "auto_level": "C",
+     "modern_group": "吴语",
+     "top_groups": [
+      [
+       "官话",
+       0.72
+      ],
+      [
+       "吴语",
+       0.28
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.72
+      ],
+      [
+       "吴语",
+       0.28
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 20,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 0.9,
+     "top_area": "江淮官话",
+     "top_share": 0.6025,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.7569453710637859
+      ],
+      [
+       "吴语",
+       0.19621909314358388
+      ],
+      [
+       "闽语",
+       0.03739363798603197
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.6025273475774252
+      ],
+      [
+       "吴语",
+       0.19621909314358388
+      ],
+      [
+       "中原官话",
+       0.07899673882532779
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.0838,
+     "tvd_group_no_evidence": 0.0901,
+     "tvd_group_oof": 0.28,
+     "tvd_equal_weight_vs_rule": 0.13,
+     "tvd_model_vs_equal_weight": 0.0931,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": true,
+     "auto_level_disagree": false,
+     "level_disagree": false
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       0.85
+      ],
+      [
+       "吴语",
+       0.15
+      ]
+     ],
+     "top_group": "吴语"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 18,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 20,
+      "top_area": "江淮官话",
+      "top_share": 0.6025,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 2
+    },
+    "reading": {
+     "rule_says": "规则（C 档）按归属记录条数统计，20 个现代单位、25 条记录，首位方言区「江淮官话」占 0.720，不加注。",
+     "model_says": "模型对足迹内 20 个现代县等权平均，首位方言区「江淮官话」概率 0.603，大区层面 官话 0.76、吴语 0.20、闽语 0.04。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「吴语」；模型与这个对照口径的距离 0.093，该对照与规则的距离 0.130。",
+     "verdict": "规则更可能（模型没有新信息）",
+     "reasons": [
+      "模型分布与「不用模型、只把同一批县等权重算」的对照口径几乎重合（距离 0.093），说明这条分歧是加权口径造成的，不是模型学到了新东西。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。"
+     ],
+     "evidence_needed": [
+      "足迹内已有 2 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。",
+      "需要在两个候选方言区的交界带补现代调查点，并核对区域多边形的手绘精度（政区代理示意）。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": false,
+     "oof_top_area_stable": false,
+     "not_c_level": false
+    }
+   },
+   {
+    "id": "ming-huaianfu",
+    "name": "南直隶·淮安府（淮南）",
+    "original": "南直隸·淮安府（淮南）",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "B",
+     "show": true,
+     "label": "今多属江淮官话",
+     "note": "今多属江淮官话。",
+     "modern": "江淮官话",
+     "share": 1.0,
+     "today": [
+      "江淮官话"
+     ],
+     "units": 12,
+     "records": 12,
+     "auto_level": "B",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 12,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "江淮官话",
+     "top_share": 0.6477,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.8323190560835987
+      ],
+      [
+       "吴语",
+       0.10328607621969305
+      ],
+      [
+       "闽语",
+       0.034814463626655516
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.647652037116251
+      ],
+      [
+       "吴语",
+       0.10328607621969305
+      ],
+      [
+       "中原官话",
+       0.07838104591771923
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.1677,
+     "tvd_group_no_evidence": 0.0704,
+     "tvd_group_oof": 0.0944,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.1677,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": true,
+     "level_disagree": true
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 12,
+     "oof_top_area": "胶辽官话",
+     "shape_footprint": {
+      "n_counties": 12,
+      "top_area": "江淮官话",
+      "top_share": 0.6477,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 0
+    },
+    "reading": {
+     "rule_says": "规则（B 档）按归属记录条数统计，12 个现代单位、12 条记录，首位方言区「江淮官话」占 1.000，加注「今多属江淮官话」。",
+     "model_says": "模型对足迹内 12 个现代县等权平均，首位方言区「江淮官话」概率 0.648，大区层面 官话 0.83、吴语 0.10、闽语 0.03。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.168，该对照与规则的距离 0.000。",
+     "verdict": "规则更可能（仅口径差异）",
+     "reasons": [
+      "两边首位大区相同，分歧只来自加权口径：规则按归属记录条数计数（官话有 8 个方言区，一个县常登记多条官话记录，会被系统性放大），模型按县等权并对多方言县做存在性归一。地图上显示的「今多属」应继续以规则为准。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内没有任何有受控词例记录的现代调查点，需要先补县级方言调查或方言志才能定今日构成。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": false,
+     "not_c_level": true
+    }
+   },
+   {
+    "id": "ming-huaianfu-huaibei",
+    "name": "南直隶·淮安府（淮北）",
+    "original": "南直隸·淮安府（淮北）",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "C",
+     "show": false,
+     "label": "",
+     "note": "今跨中原官话、江淮官话，无单一对应，不加注。",
+     "modern": "中原官话",
+     "share": 0.5,
+     "today": [],
+     "units": 14,
+     "records": 14,
+     "auto_level": "C",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "中原官话",
+       0.5
+      ],
+      [
+       "江淮官话",
+       0.5
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 14,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "江淮官话",
+     "top_share": 0.4267,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.9213335445037774
+      ],
+      [
+       "吴语",
+       0.05433927002581202
+      ],
+      [
+       "闽语",
+       0.013392135327992941
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.42666392397823544
+      ],
+      [
+       "中原官话",
+       0.38441469162025205
+      ],
+      [
+       "冀鲁官话",
+       0.08187428838820887
+      ]
+     ],
+     "area_weighted_top_area": "中原官话"
+    },
+    "divergence": {
+     "tvd_group": 0.0787,
+     "tvd_group_no_evidence": 0.0427,
+     "tvd_group_oof": 0.0845,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.0787,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": false,
+     "level_disagree": false
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 14,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 14,
+      "top_area": "江淮官话",
+      "top_share": 0.4267,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 3
+    },
+    "reading": {
+     "rule_says": "规则（C 档）按归属记录条数统计，14 个现代单位、14 条记录，首位方言区「中原官话」占 0.500，不加注。",
+     "model_says": "模型对足迹内 14 个现代县等权平均，首位方言区「江淮官话」概率 0.427，大区层面 官话 0.92、吴语 0.05、闽语 0.01。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.079，该对照与规则的距离 0.000。",
+     "verdict": "规则更可能（仅口径差异）",
+     "reasons": [
+      "两边首位大区相同，分歧只来自加权口径：规则按归属记录条数计数（官话有 8 个方言区，一个县常登记多条官话记录，会被系统性放大），模型按县等权并对多方言县做存在性归一。地图上显示的「今多属」应继续以规则为准。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内已有 3 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": false,
+     "oof_top_area_stable": false,
+     "not_c_level": false
+    }
+   },
+   {
+    "id": "ming-xuzhou",
+    "name": "南直隶·徐州（直隶州）",
+    "original": "南直隸·徐州（直隸州）",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "B",
+     "show": true,
+     "label": "今多属中原官话",
+     "note": "今多属中原官话。",
+     "modern": "中原官话",
+     "share": 1.0,
+     "today": [
+      "中原官话"
+     ],
+     "units": 7,
+     "records": 7,
+     "auto_level": "B",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "中原官话",
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 7,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "中原官话",
+     "top_share": 0.7454,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.8495500200718717
+      ],
+      [
+       "闽语",
+       0.06340066615907435
+      ],
+      [
+       "晋语",
+       0.023425328175926425
+      ]
+     ],
+     "top_areas": [
+      [
+       "中原官话",
+       0.7454233986241267
+      ],
+      [
+       "闽语",
+       0.06340066615907435
+      ],
+      [
+       "冀鲁官话",
+       0.05574722798790971
+      ]
+     ],
+     "area_weighted_top_area": "中原官话"
+    },
+    "divergence": {
+     "tvd_group": 0.1504,
+     "tvd_group_no_evidence": 0.0779,
+     "tvd_group_oof": 0.1027,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.1504,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": true,
+     "level_disagree": true
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 7,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 7,
+      "top_area": "中原官话",
+      "top_share": 0.7454,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 4
+    },
+    "reading": {
+     "rule_says": "规则（B 档）按归属记录条数统计，7 个现代单位、7 条记录，首位方言区「中原官话」占 1.000，加注「今多属中原官话」。",
+     "model_says": "模型对足迹内 7 个现代县等权平均，首位方言区「中原官话」概率 0.745，大区层面 官话 0.85、闽语 0.06、晋语 0.02。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.150，该对照与规则的距离 0.000。",
+     "verdict": "规则更可能（仅口径差异）",
+     "reasons": [
+      "两边首位大区相同，分歧只来自加权口径：规则按归属记录条数计数（官话有 8 个方言区，一个县常登记多条官话记录，会被系统性放大），模型按县等权并对多方言县做存在性归一。地图上显示的「今多属」应继续以规则为准。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内已有 4 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": true,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": true,
+     "not_c_level": true
+    }
+   },
+   {
+    "id": "qing-yangzhoufu",
+    "name": "江苏·扬州府",
+    "original": "江蘇·揚州府",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "B",
+     "show": true,
+     "label": "今多属江淮官话",
+     "note": "今多属江淮官话。",
+     "modern": "江淮官话",
+     "share": 1.0,
+     "today": [
+      "江淮官话"
+     ],
+     "units": 13,
+     "records": 13,
+     "auto_level": "B",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 13,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "江淮官话",
+     "top_share": 0.7162,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.8593770284234291
+      ],
+      [
+       "吴语",
+       0.10834177056355551
+      ],
+      [
+       "闽语",
+       0.022326837497663635
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.7161601735293447
+      ],
+      [
+       "吴语",
+       0.10834177056355551
+      ],
+      [
+       "中原官话",
+       0.0875583068683581
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.1406,
+     "tvd_group_no_evidence": 0.1012,
+     "tvd_group_oof": 0.1824,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.1406,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": true,
+     "level_disagree": true
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 13,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 13,
+      "top_area": "江淮官话",
+      "top_share": 0.7162,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 1
+    },
+    "reading": {
+     "rule_says": "规则（B 档）按归属记录条数统计，13 个现代单位、13 条记录，首位方言区「江淮官话」占 1.000，加注「今多属江淮官话」。",
+     "model_says": "模型对足迹内 13 个现代县等权平均，首位方言区「江淮官话」概率 0.716，大区层面 官话 0.86、吴语 0.11、闽语 0.02。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.141，该对照与规则的距离 0.000。",
+     "verdict": "规则更可能（仅口径差异）",
+     "reasons": [
+      "两边首位大区相同，分歧只来自加权口径：规则按归属记录条数计数（官话有 8 个方言区，一个县常登记多条官话记录，会被系统性放大），模型按县等权并对多方言县做存在性归一。地图上显示的「今多属」应继续以规则为准。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内已有 1 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": false,
+     "not_c_level": true
+    }
+   },
+   {
+    "id": "qing-huaianfu",
+    "name": "江苏·淮安府（淮南）",
+    "original": "江蘇·淮安府（淮南）",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "B",
+     "show": true,
+     "label": "今多属江淮官话",
+     "note": "今多属江淮官话。",
+     "modern": "江淮官话",
+     "share": 1.0,
+     "today": [
+      "江淮官话"
+     ],
+     "units": 12,
+     "records": 12,
+     "auto_level": "B",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 12,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "江淮官话",
+     "top_share": 0.6477,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.8323190560835987
+      ],
+      [
+       "吴语",
+       0.10328607621969305
+      ],
+      [
+       "闽语",
+       0.034814463626655516
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.647652037116251
+      ],
+      [
+       "吴语",
+       0.10328607621969305
+      ],
+      [
+       "中原官话",
+       0.07838104591771923
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.1677,
+     "tvd_group_no_evidence": 0.0704,
+     "tvd_group_oof": 0.0944,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.1677,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": true,
+     "level_disagree": true
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 12,
+     "oof_top_area": "胶辽官话",
+     "shape_footprint": {
+      "n_counties": 12,
+      "top_area": "江淮官话",
+      "top_share": 0.6477,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 0
+    },
+    "reading": {
+     "rule_says": "规则（B 档）按归属记录条数统计，12 个现代单位、12 条记录，首位方言区「江淮官话」占 1.000，加注「今多属江淮官话」。",
+     "model_says": "模型对足迹内 12 个现代县等权平均，首位方言区「江淮官话」概率 0.648，大区层面 官话 0.83、吴语 0.10、闽语 0.03。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.168，该对照与规则的距离 0.000。",
+     "verdict": "规则更可能（仅口径差异）",
+     "reasons": [
+      "两边首位大区相同，分歧只来自加权口径：规则按归属记录条数计数（官话有 8 个方言区，一个县常登记多条官话记录，会被系统性放大），模型按县等权并对多方言县做存在性归一。地图上显示的「今多属」应继续以规则为准。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内没有任何有受控词例记录的现代调查点，需要先补县级方言调查或方言志才能定今日构成。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": false,
+     "not_c_level": true
+    }
+   },
+   {
+    "id": "qing-huaianfu-huaibei",
+    "name": "江苏·淮安府（淮北）",
+    "original": "江蘇·淮安府（淮北）",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "B",
+     "show": true,
+     "label": "今多属江淮官话",
+     "note": "今多属江淮官话。",
+     "modern": "江淮官话",
+     "share": 1.0,
+     "today": [
+      "江淮官话"
+     ],
+     "units": 2,
+     "records": 2,
+     "auto_level": "B",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 2,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "江淮官话",
+     "top_share": 0.7247,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.9627287080048667
+      ],
+      [
+       "吴语",
+       0.03720915370930676
+      ],
+      [
+       "客家话",
+       8.876897975219547e-06
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.7246520495700637
+      ],
+      [
+       "中原官话",
+       0.20082312023562007
+      ],
+      [
+       "冀鲁官话",
+       0.03720915370930676
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.0373,
+     "tvd_group_no_evidence": 0.0016,
+     "tvd_group_oof": 0.1331,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.0373,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": true,
+     "level_disagree": true
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 2,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 2,
+      "top_area": "江淮官话",
+      "top_share": 0.7247,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 0
+    },
+    "reading": {
+     "rule_says": "规则（B 档）按归属记录条数统计，2 个现代单位、2 条记录，首位方言区「江淮官话」占 1.000，加注「今多属江淮官话」。",
+     "model_says": "模型对足迹内 2 个现代县等权平均，首位方言区「江淮官话」概率 0.725，大区层面 官话 0.96、吴语 0.04、客家话 0.00。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.037，该对照与规则的距离 0.000。",
+     "verdict": "需要人工",
+     "reasons": [
+      "规则只命中 2 个现代单位，样本太少，首位占比对个别县非常敏感。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内没有任何有受控词例记录的现代调查点，需要先补县级方言调查或方言志才能定今日构成。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": false,
+     "adds_over_equal_weight": false,
+     "oof_top_area_stable": false,
+     "not_c_level": true
+    }
+   },
+   {
+    "id": "qing-haizhou",
+    "name": "江苏·海州直隶州",
+    "original": "江蘇·海州直隸州",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "C",
+     "show": false,
+     "label": "",
+     "note": "今跨江淮官话、中原官话，无单一对应，不加注。",
+     "modern": "江淮官话",
+     "share": 0.714,
+     "today": [],
+     "units": 7,
+     "records": 7,
+     "auto_level": "C",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.7142857142857143
+      ],
+      [
+       "中原官话",
+       0.2857142857142857
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 7,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "江淮官话",
+     "top_share": 0.5327,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.9338438438994617
+      ],
+      [
+       "吴语",
+       0.0486117275247951
+      ],
+      [
+       "闽语",
+       0.017499272847843222
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.5326811971990095
+      ],
+      [
+       "中原官话",
+       0.26619933895108516
+      ],
+      [
+       "冀鲁官话",
+       0.09224618589438384
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.0662,
+     "tvd_group_no_evidence": 0.0013,
+     "tvd_group_oof": 0.0643,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.0662,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": false,
+     "level_disagree": false
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 7,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 7,
+      "top_area": "江淮官话",
+      "top_share": 0.5327,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 0
+    },
+    "reading": {
+     "rule_says": "规则（C 档）按归属记录条数统计，7 个现代单位、7 条记录，首位方言区「江淮官话」占 0.714，不加注。",
+     "model_says": "模型对足迹内 7 个现代县等权平均，首位方言区「江淮官话」概率 0.533，大区层面 官话 0.93、吴语 0.05、闽语 0.02。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.066，该对照与规则的距离 0.000。",
+     "verdict": "规则更可能（仅口径差异）",
+     "reasons": [
+      "两边首位大区相同，分歧只来自加权口径：规则按归属记录条数计数（官话有 8 个方言区，一个县常登记多条官话记录，会被系统性放大），模型按县等权并对多方言县做存在性归一。地图上显示的「今多属」应继续以规则为准。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内没有任何有受控词例记录的现代调查点，需要先补县级方言调查或方言志才能定今日构成。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": false,
+     "oof_top_area_stable": false,
+     "not_c_level": false
+    }
+   },
+   {
+    "id": "qing-tongzhou",
+    "name": "江苏·通州直隶州",
+    "original": "江蘇·通州直隸州",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "C",
+     "show": false,
+     "label": "",
+     "note": "今跨江淮官话、吴语，无单一对应，不加注。",
+     "modern": "江淮官话",
+     "share": 0.625,
+     "today": [],
+     "units": 5,
+     "records": 8,
+     "auto_level": "C",
+     "modern_group": "吴语",
+     "top_groups": [
+      [
+       "官话",
+       0.625
+      ],
+      [
+       "吴语",
+       0.375
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.625
+      ],
+      [
+       "吴语",
+       0.375
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 5,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 0.6,
+     "top_area": "江淮官话",
+     "top_share": 0.4494,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.6351438382407198
+      ],
+      [
+       "吴语",
+       0.27527043679396046
+      ],
+      [
+       "闽语",
+       0.07771687390538293
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.44938980377243876
+      ],
+      [
+       "吴语",
+       0.27527043679396046
+      ],
+      [
+       "闽语",
+       0.07771687390538293
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.0997,
+     "tvd_group_no_evidence": 0.0513,
+     "tvd_group_oof": 0.375,
+     "tvd_equal_weight_vs_rule": 0.175,
+     "tvd_model_vs_equal_weight": 0.1649,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": true,
+     "auto_level_disagree": false,
+     "level_disagree": false
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       0.8
+      ],
+      [
+       "吴语",
+       0.2
+      ]
+     ],
+     "top_group": "吴语"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 3,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 5,
+      "top_area": "江淮官话",
+      "top_share": 0.4494,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 1
+    },
+    "reading": {
+     "rule_says": "规则（C 档）按归属记录条数统计，5 个现代单位、8 条记录，首位方言区「江淮官话」占 0.625，不加注。",
+     "model_says": "模型对足迹内 5 个现代县等权平均，首位方言区「江淮官话」概率 0.449，大区层面 官话 0.64、吴语 0.28、闽语 0.08。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「吴语」；模型与这个对照口径的距离 0.165，该对照与规则的距离 0.175。",
+     "verdict": "两边都不够",
+     "reasons": [
+      "模型首位概率只有 0.45，说明这片地方在历史可得的特征下本来就说不清是哪一个方言区；规则若因此加注，理由不充分。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。"
+     ],
+     "evidence_needed": [
+      "足迹内已有 1 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。",
+      "需要在两个候选方言区的交界带补现代调查点，并核对区域多边形的手绘精度（政区代理示意）。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": false,
+     "not_c_level": false
+    }
+   },
+   {
+    "id": "qing-haimen",
+    "name": "江苏·海门直隶厅",
+    "original": "江蘇·海門直隸廳",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "B",
+     "show": true,
+     "label": "今多属吴语",
+     "note": "今多属吴语。",
+     "modern": "吴语",
+     "share": 1.0,
+     "today": [
+      "吴语"
+     ],
+     "units": 2,
+     "records": 4,
+     "auto_level": "B",
+     "modern_group": "吴语",
+     "top_groups": [
+      [
+       "吴语",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "吴语",
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 2,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "吴语",
+     "top_share": 0.5698,
+     "top_group": "吴语",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "吴语",
+       0.5697933307878263
+      ],
+      [
+       "官话",
+       0.3956434302837694
+      ],
+      [
+       "闽语",
+       0.03451975136204876
+      ]
+     ],
+     "top_areas": [
+      [
+       "吴语",
+       0.5697933307878263
+      ],
+      [
+       "江淮官话",
+       0.2467578384024144
+      ],
+      [
+       "中原官话",
+       0.08005865729686594
+      ]
+     ],
+     "area_weighted_top_area": "吴语"
+    },
+    "divergence": {
+     "tvd_group": 0.4302,
+     "tvd_group_no_evidence": 0.5559,
+     "tvd_group_oof": 1.0,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.4302,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": true,
+     "level_disagree": true
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "吴语",
+       1.0
+      ]
+     ],
+     "top_group": "吴语"
+    },
+    "robustness": {
+     "no_evidence_top_group": "吴语",
+     "oof_cover": 2,
+     "oof_top_area": "胶辽官话",
+     "shape_footprint": {
+      "n_counties": 2,
+      "top_area": "吴语",
+      "top_share": 0.5698,
+      "top_group": "吴语",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 0
+    },
+    "reading": {
+     "rule_says": "规则（B 档）按归属记录条数统计，2 个现代单位、4 条记录，首位方言区「吴语」占 1.000，加注「今多属吴语」。",
+     "model_says": "模型对足迹内 2 个现代县等权平均，首位方言区「吴语」概率 0.570，大区层面 吴语 0.57、官话 0.40、闽语 0.03。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「吴语」；模型与这个对照口径的距离 0.430，该对照与规则的距离 0.000。",
+     "verdict": "需要人工",
+     "reasons": [
+      "规则只命中 2 个现代单位，样本太少，首位占比对个别县非常敏感。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内没有任何有受控词例记录的现代调查点，需要先补县级方言调查或方言志才能定今日构成。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": false,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": false,
+     "not_c_level": true
+    }
+   },
+   {
+    "id": "qing-xuzhoufu",
+    "name": "江苏·徐州府",
+    "original": "江蘇·徐州府",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "B",
+     "show": true,
+     "label": "今多属中原官话",
+     "note": "今多属中原官话。",
+     "modern": "中原官话",
+     "share": 1.0,
+     "today": [
+      "中原官话"
+     ],
+     "units": 12,
+     "records": 12,
+     "auto_level": "B",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "中原官话",
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 12,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "中原官话",
+     "top_share": 0.6946,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.8652629533541684
+      ],
+      [
+       "闽语",
+       0.042398491164547386
+      ],
+      [
+       "吴语",
+       0.033800087347384065
+      ]
+     ],
+     "top_areas": [
+      [
+       "中原官话",
+       0.6945606549936315
+      ],
+      [
+       "江淮官话",
+       0.08950618993680619
+      ],
+      [
+       "冀鲁官话",
+       0.06802741872258264
+      ]
+     ],
+     "area_weighted_top_area": "中原官话"
+    },
+    "divergence": {
+     "tvd_group": 0.1347,
+     "tvd_group_no_evidence": 0.0942,
+     "tvd_group_oof": 0.0988,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.1347,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": true,
+     "level_disagree": true
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 12,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 12,
+      "top_area": "中原官话",
+      "top_share": 0.6946,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 7
+    },
+    "reading": {
+     "rule_says": "规则（B 档）按归属记录条数统计，12 个现代单位、12 条记录，首位方言区「中原官话」占 1.000，加注「今多属中原官话」。",
+     "model_says": "模型对足迹内 12 个现代县等权平均，首位方言区「中原官话」概率 0.695，大区层面 官话 0.87、闽语 0.04、吴语 0.03。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.135，该对照与规则的距离 0.000。",
+     "verdict": "规则更可能（仅口径差异）",
+     "reasons": [
+      "两边首位大区相同，分歧只来自加权口径：规则按归属记录条数计数（官话有 8 个方言区，一个县常登记多条官话记录，会被系统性放大），模型按县等权并对多方言县做存在性归一。地图上显示的「今多属」应继续以规则为准。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内已有 7 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": true,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": true,
+     "not_c_level": true
+    }
+   },
+   {
+    "id": "ming-zhenjiangfu",
+    "name": "南直隶·镇江府",
+    "original": "南直隸·鎮江府",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "B",
+     "show": true,
+     "label": "今多属江淮官话、吴语",
+     "note": "今多属江淮官话、吴语。",
+     "modern": "江淮官话",
+     "share": 0.857,
+     "today": [
+      "江淮官话",
+      "吴语"
+     ],
+     "units": 6,
+     "records": 7,
+     "auto_level": "C",
+     "modern_group": "吴语",
+     "top_groups": [
+      [
+       "官话",
+       0.8571428571428571
+      ],
+      [
+       "吴语",
+       0.14285714285714285
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.8571428571428571
+      ],
+      [
+       "吴语",
+       0.14285714285714285
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 6,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 0.8333,
+     "top_area": "江淮官话",
+     "top_share": 0.6818,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.781494823723128
+      ],
+      [
+       "吴语",
+       0.20629401602441563
+      ],
+      [
+       "闽语",
+       0.012159809822794914
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.6818052919142233
+      ],
+      [
+       "吴语",
+       0.20629401602441563
+      ],
+      [
+       "中原官话",
+       0.0776414960473271
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.0756,
+     "tvd_group_no_evidence": 0.1462,
+     "tvd_group_oof": 0.287,
+     "tvd_equal_weight_vs_rule": 0.0595,
+     "tvd_model_vs_equal_weight": 0.1352,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": true,
+     "auto_level_disagree": false,
+     "level_disagree": true
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       0.9166666666666666
+      ],
+      [
+       "吴语",
+       0.08333333333333333
+      ]
+     ],
+     "top_group": "吴语"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 5,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 6,
+      "top_area": "江淮官话",
+      "top_share": 0.6818,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 3
+    },
+    "reading": {
+     "rule_says": "规则（B 档）按归属记录条数统计，6 个现代单位、7 条记录，首位方言区「江淮官话」占 0.857，加注「今多属江淮官话、吴语」。",
+     "model_says": "模型对足迹内 6 个现代县等权平均，首位方言区「江淮官话」概率 0.682，大区层面 官话 0.78、吴语 0.21、闽语 0.01。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「吴语」；模型与这个对照口径的距离 0.135，该对照与规则的距离 0.059。",
+     "verdict": "需要人工",
+     "reasons": [
+      "两边首位大区不同，且模型并不特别犹豫，属于实质分歧。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。"
+     ],
+     "evidence_needed": [
+      "足迹内已有 3 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。",
+      "需要在两个候选方言区的交界带补现代调查点，并核对区域多边形的手绘精度（政区代理示意）。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": false,
+     "not_c_level": true
+    }
+   },
+   {
+    "id": "ming-sizhou-huaibei",
+    "name": "南直隶·泗州（淮北）",
+    "original": "南直隸·泗州（淮北）",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "B",
+     "show": true,
+     "label": "今多属江淮官话",
+     "note": "今多属江淮官话。",
+     "modern": "江淮官话",
+     "share": 1.0,
+     "today": [
+      "江淮官话"
+     ],
+     "units": 1,
+     "records": 1,
+     "auto_level": "B",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 1,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "江淮官话",
+     "top_share": 0.5487,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.9103437374608042
+      ],
+      [
+       "闽语",
+       0.08960652587790145
+      ],
+      [
+       "吴语",
+       7.105237327785125e-06
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.5486655713646311
+      ],
+      [
+       "中原官话",
+       0.27203611403163264
+      ],
+      [
+       "冀鲁官话",
+       0.08960652587790145
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.0897,
+     "tvd_group_no_evidence": 0.0017,
+     "tvd_group_oof": 0.1604,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.0897,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": true,
+     "level_disagree": true
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 1,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 1,
+      "top_area": "江淮官话",
+      "top_share": 0.5487,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 0
+    },
+    "reading": {
+     "rule_says": "规则（B 档）按归属记录条数统计，1 个现代单位、1 条记录，首位方言区「江淮官话」占 1.000，加注「今多属江淮官话」。",
+     "model_says": "模型对足迹内 1 个现代县等权平均，首位方言区「江淮官话」概率 0.549，大区层面 官话 0.91、闽语 0.09、吴语 0.00。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.090，该对照与规则的距离 0.000。",
+     "verdict": "需要人工",
+     "reasons": [
+      "规则只命中 1 个现代单位，样本太少，首位占比对个别县非常敏感。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内没有任何有受控词例记录的现代调查点，需要先补县级方言调查或方言志才能定今日构成。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": false,
+     "adds_over_equal_weight": false,
+     "oof_top_area_stable": false,
+     "not_c_level": true
+    }
+   },
+   {
+    "id": "ming-sizhou-huainan",
+    "name": "南直隶·泗州（淮南）",
+    "original": "南直隸·泗州（淮南）",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "B",
+     "show": true,
+     "label": "今多属江淮官话",
+     "note": "今多属江淮官话。",
+     "modern": "江淮官话",
+     "share": 1.0,
+     "today": [
+      "江淮官话"
+     ],
+     "units": 1,
+     "records": 1,
+     "auto_level": "B",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 1,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 1.0,
+     "top_area": "江淮官话",
+     "top_share": 0.405,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.8128106076417518
+      ],
+      [
+       "闽语",
+       0.11948373633935426
+      ],
+      [
+       "吴语",
+       0.06767345952521174
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.40500384569586595
+      ],
+      [
+       "中原官话",
+       0.19064918994685562
+      ],
+      [
+       "闽语",
+       0.11948373633935426
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.1872,
+     "tvd_group_no_evidence": 0.0016,
+     "tvd_group_oof": 0.2198,
+     "tvd_equal_weight_vs_rule": 0.0,
+     "tvd_model_vs_equal_weight": 0.1872,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": false,
+     "auto_level_disagree": true,
+     "level_disagree": true
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       1.0
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 1,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 1,
+      "top_area": "江淮官话",
+      "top_share": 0.405,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 0
+    },
+    "reading": {
+     "rule_says": "规则（B 档）按归属记录条数统计，1 个现代单位、1 条记录，首位方言区「江淮官话」占 1.000，加注「今多属江淮官话」。",
+     "model_says": "模型对足迹内 1 个现代县等权平均，首位方言区「江淮官话」概率 0.405，大区层面 官话 0.81、闽语 0.12、吴语 0.07。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.187，该对照与规则的距离 0.000。",
+     "verdict": "需要人工",
+     "reasons": [
+      "规则只命中 1 个现代单位，样本太少，首位占比对个别县非常敏感。",
+      "去掉历史证据点特征后分歧大小明显变化，说明这条结论对「文献覆盖密度」这一特征敏感，稳健性差。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。",
+      "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内没有任何有受控词例记录的现代调查点，需要先补县级方言调查或方言志才能定今日构成。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": false,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": false,
+     "not_c_level": true
+    }
+   },
+   {
+    "id": "qing-changzhoufu",
+    "name": "江苏·常州府",
+    "original": "江蘇·常州府",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "B",
+     "show": true,
+     "label": "今多属吴语",
+     "note": "今多属吴语；另有江淮官话。",
+     "modern": "吴语",
+     "share": 0.944,
+     "today": [
+      "吴语"
+     ],
+     "units": 12,
+     "records": 18,
+     "auto_level": "C",
+     "modern_group": "官话",
+     "top_groups": [
+      [
+       "吴语",
+       0.9444444444444444
+      ],
+      [
+       "官话",
+       0.05555555555555555
+      ]
+     ],
+     "top_areas": [
+      [
+       "吴语",
+       0.9444444444444444
+      ],
+      [
+       "江淮官话",
+       0.05555555555555555
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 12,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 0.9167,
+     "top_area": "吴语",
+     "top_share": 0.77,
+     "top_group": "吴语",
+     "auto_level": "B",
+     "top_groups": [
+      [
+       "吴语",
+       0.7699919392467965
+      ],
+      [
+       "官话",
+       0.19320332777925925
+      ],
+      [
+       "闽语",
+       0.023804443074833703
+      ]
+     ],
+     "top_areas": [
+      [
+       "吴语",
+       0.7699919392467965
+      ],
+      [
+       "江淮官话",
+       0.11300529716388062
+      ],
+      [
+       "中原官话",
+       0.0697085026934374
+      ]
+     ],
+     "area_weighted_top_area": "吴语"
+    },
+    "divergence": {
+     "tvd_group": 0.1745,
+     "tvd_group_no_evidence": 0.2625,
+     "tvd_group_oof": 0.9444,
+     "tvd_equal_weight_vs_rule": 0.0139,
+     "tvd_model_vs_equal_weight": 0.1883,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": true,
+     "auto_level_disagree": true,
+     "level_disagree": false
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "吴语",
+       0.9583333333333334
+      ],
+      [
+       "官话",
+       0.041666666666666664
+      ]
+     ],
+     "top_group": "官话"
+    },
+    "robustness": {
+     "no_evidence_top_group": "吴语",
+     "oof_cover": 11,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 12,
+      "top_area": "吴语",
+      "top_share": 0.77,
+      "top_group": "吴语",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 0
+    },
+    "reading": {
+     "rule_says": "规则（B 档）按归属记录条数统计，12 个现代单位、18 条记录，首位方言区「吴语」占 0.944，加注「今多属吴语」。",
+     "model_says": "模型对足迹内 12 个现代县等权平均，首位方言区「吴语」概率 0.770，大区层面 吴语 0.77、官话 0.19、闽语 0.02。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「官话」；模型与这个对照口径的距离 0.188，该对照与规则的距离 0.014。",
+     "verdict": "模型更可能",
+     "reasons": [
+      "规则首位是官话下面的方言区，而官话有 8 个方言区，记录条数加权会把它放大；模型按县等权后首位落到非官话大区。这类分歧多半是加权口径造成的，不是模型发现了新证据。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。",
+      "足迹里 92% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+     ],
+     "evidence_needed": [
+      "足迹内没有任何有受控词例记录的现代调查点，需要先补县级方言调查或方言志才能定今日构成。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。",
+      "需要在两个候选方言区的交界带补现代调查点，并核对区域多边形的手绘精度（政区代理示意）。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": true,
+     "oof_top_area_stable": false,
+     "not_c_level": true
+    }
+   },
+   {
+    "id": "qing-zhenjiangfu",
+    "name": "江苏·镇江府",
+    "original": "江蘇·鎮江府",
+    "era": {
+     "eraId": "mingqing",
+     "eraName": "明清"
+    },
+    "precision": "政区代理示意",
+    "from_county_list": true,
+    "covered_no_geometry": [],
+    "rule": {
+     "level": "C",
+     "show": false,
+     "label": "",
+     "note": "今跨江淮官话、吴语，无单一对应，不加注。",
+     "modern": "江淮官话",
+     "share": 0.75,
+     "today": [],
+     "units": 7,
+     "records": 8,
+     "auto_level": "C",
+     "modern_group": "吴语",
+     "top_groups": [
+      [
+       "官话",
+       0.75
+      ],
+      [
+       "吴语",
+       0.25
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.75
+      ],
+      [
+       "吴语",
+       0.25
+      ]
+     ]
+    },
+    "model": {
+     "n_counties": 7,
+     "has_footprint": true,
+     "coverage_of_rule_units": 1.0,
+     "in_sample_share": 0.8571,
+     "top_area": "江淮官话",
+     "top_share": 0.6185,
+     "top_group": "官话",
+     "auto_level": "C",
+     "top_groups": [
+      [
+       "官话",
+       0.7125349493704753
+      ],
+      [
+       "吴语",
+       0.24639803092207443
+      ],
+      [
+       "闽语",
+       0.01899531206182186
+      ]
+     ],
+     "top_areas": [
+      [
+       "江淮官话",
+       0.6185087419496508
+      ],
+      [
+       "吴语",
+       0.24639803092207443
+      ],
+      [
+       "中原官话",
+       0.07512247168284945
+      ]
+     ],
+     "area_weighted_top_area": "江淮官话"
+    },
+    "divergence": {
+     "tvd_group": 0.0411,
+     "tvd_group_no_evidence": 0.0685,
+     "tvd_group_oof": 0.32,
+     "tvd_equal_weight_vs_rule": 0.0357,
+     "tvd_model_vs_equal_weight": 0.0732,
+     "rule_mass_on_unlearnable_groups": 0.0,
+     "unlearnable_groups_in_rule": [],
+     "top_group_disagree": true,
+     "auto_level_disagree": false,
+     "level_disagree": false
+    },
+    "equal_weight_baseline": {
+     "top_groups": [
+      [
+       "官话",
+       0.7857142857142857
+      ],
+      [
+       "吴语",
+       0.21428571428571427
+      ]
+     ],
+     "top_group": "吴语"
+    },
+    "robustness": {
+     "no_evidence_top_group": "官话",
+     "oof_cover": 6,
+     "oof_top_area": "中原官话",
+     "shape_footprint": {
+      "n_counties": 7,
+      "top_area": "江淮官话",
+      "top_share": 0.6185,
+      "top_group": "官话",
+      "shape_group": "mingqing-countylist"
+     }
+    },
+    "evidence": {
+     "own_evidence_points": 0,
+     "era_evidence_points": 171,
+     "survey_points_in_footprint": 3
+    },
+    "reading": {
+     "rule_says": "规则（C 档）按归属记录条数统计，7 个现代单位、8 条记录，首位方言区「江淮官话」占 0.750，不加注。",
+     "model_says": "模型对足迹内 7 个现代县等权平均，首位方言区「江淮官话」概率 0.619，大区层面 官话 0.71、吴语 0.25、闽语 0.02。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「吴语」；模型与这个对照口径的距离 0.073，该对照与规则的距离 0.036。",
+     "verdict": "规则更可能（模型没有新信息）",
+     "reasons": [
+      "模型分布与「不用模型、只把同一批县等权重算」的对照口径几乎重合（距离 0.073），说明这条分歧是加权口径造成的，不是模型学到了新东西。",
+      "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。"
+     ],
+     "evidence_needed": [
+      "足迹内已有 3 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
+      "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。",
+      "需要在两个候选方言区的交界带补现代调查点，并核对区域多边形的手绘精度（政区代理示意）。"
+     ]
+    },
+    "landing_gate": {
+     "pass": false,
+     "n_counties_ok": true,
+     "adds_over_equal_weight": false,
+     "oof_top_area_stable": false,
+     "not_c_level": false
+    }
    }
   ]
  },
@@ -31375,6 +34344,143 @@
    "landing_gate": {
     "pass": false,
     "n_counties_ok": true,
+    "adds_over_equal_weight": true,
+    "oof_top_area_stable": false,
+    "not_c_level": true
+   }
+  },
+  {
+   "id": "qing-haimen",
+   "name": "江苏·海门直隶厅",
+   "original": "江蘇·海門直隸廳",
+   "era": {
+    "eraId": "mingqing",
+    "eraName": "明清"
+   },
+   "precision": "政区代理示意",
+   "from_county_list": true,
+   "covered_no_geometry": [],
+   "rule": {
+    "level": "B",
+    "show": true,
+    "label": "今多属吴语",
+    "note": "今多属吴语。",
+    "modern": "吴语",
+    "share": 1.0,
+    "today": [
+     "吴语"
+    ],
+    "units": 2,
+    "records": 4,
+    "auto_level": "B",
+    "modern_group": "吴语",
+    "top_groups": [
+     [
+      "吴语",
+      1.0
+     ]
+    ],
+    "top_areas": [
+     [
+      "吴语",
+      1.0
+     ]
+    ]
+   },
+   "model": {
+    "n_counties": 2,
+    "has_footprint": true,
+    "coverage_of_rule_units": 1.0,
+    "in_sample_share": 1.0,
+    "top_area": "吴语",
+    "top_share": 0.5698,
+    "top_group": "吴语",
+    "auto_level": "C",
+    "top_groups": [
+     [
+      "吴语",
+      0.5697933307878263
+     ],
+     [
+      "官话",
+      0.3956434302837694
+     ],
+     [
+      "闽语",
+      0.03451975136204876
+     ]
+    ],
+    "top_areas": [
+     [
+      "吴语",
+      0.5697933307878263
+     ],
+     [
+      "江淮官话",
+      0.2467578384024144
+     ],
+     [
+      "中原官话",
+      0.08005865729686594
+     ]
+    ],
+    "area_weighted_top_area": "吴语"
+   },
+   "divergence": {
+    "tvd_group": 0.4302,
+    "tvd_group_no_evidence": 0.5559,
+    "tvd_group_oof": 1.0,
+    "tvd_equal_weight_vs_rule": 0.0,
+    "tvd_model_vs_equal_weight": 0.4302,
+    "rule_mass_on_unlearnable_groups": 0.0,
+    "unlearnable_groups_in_rule": [],
+    "top_group_disagree": false,
+    "auto_level_disagree": true,
+    "level_disagree": true
+   },
+   "equal_weight_baseline": {
+    "top_groups": [
+     [
+      "吴语",
+      1.0
+     ]
+    ],
+    "top_group": "吴语"
+   },
+   "robustness": {
+    "no_evidence_top_group": "吴语",
+    "oof_cover": 2,
+    "oof_top_area": "胶辽官话",
+    "shape_footprint": {
+     "n_counties": 2,
+     "top_area": "吴语",
+     "top_share": 0.5698,
+     "top_group": "吴语",
+     "shape_group": "mingqing-countylist"
+    }
+   },
+   "evidence": {
+    "own_evidence_points": 0,
+    "era_evidence_points": 171,
+    "survey_points_in_footprint": 0
+   },
+   "reading": {
+    "rule_says": "规则（B 档）按归属记录条数统计，2 个现代单位、4 条记录，首位方言区「吴语」占 1.000，加注「今多属吴语」。",
+    "model_says": "模型对足迹内 2 个现代县等权平均，首位方言区「吴语」概率 0.570，大区层面 吴语 0.57、官话 0.40、闽语 0.03。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「吴语」；模型与这个对照口径的距离 0.430，该对照与规则的距离 0.000。",
+    "verdict": "需要人工",
+    "reasons": [
+     "规则只命中 2 个现代单位，样本太少，首位占比对个别县非常敏感。",
+     "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。",
+     "足迹里 100% 的县在训练集内，模型这一条估计接近样本内重述，外推口径见 divergence.tvd_group_oof。"
+    ],
+    "evidence_needed": [
+     "足迹内没有任何有受控词例记录的现代调查点，需要先补县级方言调查或方言志才能定今日构成。",
+     "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。"
+    ]
+   },
+   "landing_gate": {
+    "pass": false,
+    "n_counties_ok": false,
     "adds_over_equal_weight": true,
     "oof_top_area_stable": false,
     "not_c_level": true
@@ -34111,175 +37217,13 @@
     "oof_top_area_stable": true,
     "not_c_level": false
    }
-  },
-  {
-   "id": "donghan-jiaozhou",
-   "name": "交州",
-   "original": "交州",
-   "era": {
-    "eraId": "han",
-    "eraName": "汉代"
-   },
-   "precision": "政区代理示意",
-   "from_county_list": true,
-   "covered_no_geometry": [],
-   "rule": {
-    "level": "C",
-    "show": false,
-    "label": "",
-    "note": "今跨粤语、客家话、西南官话，无单一对应，不加注。",
-    "modern": "粤语",
-    "share": 0.386,
-    "today": [],
-    "units": 199,
-    "records": 420,
-    "auto_level": "C",
-    "modern_group": "平话和土话",
-    "top_groups": [
-     [
-      "粤语",
-      0.38571428571428573
-     ],
-     [
-      "客家话",
-      0.23095238095238096
-     ],
-     [
-      "平话和土话",
-      0.1357142857142857
-     ]
-    ],
-    "top_areas": [
-     [
-      "粤语",
-      0.38571428571428573
-     ],
-     [
-      "客家话",
-      0.23095238095238096
-     ],
-     [
-      "西南官话",
-      0.12380952380952381
-     ]
-    ]
-   },
-   "model": {
-    "n_counties": 199,
-    "has_footprint": true,
-    "coverage_of_rule_units": 1.0,
-    "in_sample_share": 0.4925,
-    "top_area": "粤语",
-    "top_share": 0.3145,
-    "top_group": "粤语",
-    "auto_level": "C",
-    "top_groups": [
-     [
-      "粤语",
-      0.3144763474153857
-     ],
-     [
-      "官话",
-      0.23412016478035746
-     ],
-     [
-      "客家话",
-      0.16857839242665934
-     ]
-    ],
-    "top_areas": [
-     [
-      "粤语",
-      0.3144763474153857
-     ],
-     [
-      "客家话",
-      0.16857839242665934
-     ],
-     [
-      "闽语",
-      0.13278897454831487
-     ]
-    ],
-    "area_weighted_top_area": "粤语"
-   },
-   "divergence": {
-    "tvd_group": 0.2693,
-    "tvd_group_no_evidence": 0.2305,
-    "tvd_group_oof": 0.7762,
-    "tvd_equal_weight_vs_rule": 0.1151,
-    "tvd_model_vs_equal_weight": 0.3022,
-    "rule_mass_on_unlearnable_groups": 0.1357,
-    "unlearnable_groups_in_rule": [
-     "平话和土话"
-    ],
-    "top_group_disagree": true,
-    "auto_level_disagree": false,
-    "level_disagree": false
-   },
-   "equal_weight_baseline": {
-    "top_groups": [
-     [
-      "粤语",
-      0.42830820770519235
-     ],
-     [
-      "客家话",
-      0.2673366834170856
-     ],
-     [
-      "闽语",
-      0.1360971524288107
-     ]
-    ],
-    "top_group": "湘语"
-   },
-   "robustness": {
-    "no_evidence_top_group": "粤语",
-    "oof_cover": 98,
-    "oof_top_area": "西南官话",
-    "shape_footprint": {
-     "n_counties": 199,
-     "top_area": "粤语",
-     "top_share": 0.3145,
-     "top_group": "粤语",
-     "shape_group": "han-countylist"
-    }
-   },
-   "evidence": {
-    "own_evidence_points": 0,
-    "era_evidence_points": 110,
-    "survey_points_in_footprint": 33
-   },
-   "reading": {
-    "rule_says": "规则（C 档）按归属记录条数统计，199 个现代单位、420 条记录，首位方言区「粤语」占 0.386，不加注。",
-    "model_says": "模型对足迹内 199 个现代县等权平均，首位方言区「粤语」概率 0.315，大区层面 粤语 0.31、官话 0.23、客家话 0.17。不用模型、只把同一批县按等权+存在性归一重算，首位大区是「湘语」；模型与这个对照口径的距离 0.302，该对照与规则的距离 0.115。",
-    "verdict": "两边都不够",
-    "reasons": [
-     "模型首位概率只有 0.31，说明这片地方在历史可得的特征下本来就说不清是哪一个方言区；规则若因此加注，理由不充分。",
-     "规则有 0.14 的记录落在模型学不到的大区（平话和土话）上，模型在这些大区上概率恒为 0，这部分分歧是结构性缺口，不是模型判断。",
-     "空间分块折外预测与全量模型的首位方言区不同，说明这块地方离开训练样本就外推不稳。"
-    ],
-    "evidence_needed": [
-     "足迹内已有 33 个有受控词例记录的现代调查点，可先核对它们的大区归属。",
-     "该区域自身没有历史文献词例点（historical-lexicon-points.json 里 historyId 对不上），需要该时期的原始文献词例才能讨论承袭。",
-     "需要在两个候选方言区的交界带补现代调查点，并核对区域多边形的手绘精度（政区代理示意）。"
-    ]
-   },
-   "landing_gate": {
-    "pass": false,
-    "n_counties_ok": true,
-    "adds_over_equal_weight": true,
-    "oof_top_area_stable": false,
-    "not_c_level": false
-   }
   }
  ],
  "divergence_ranking_note": "只对模型足迹非空的区域排序；足迹为空的区域（模型没有开口，不构成分歧）单列在 no_model_footprint_regions。",
  "no_model_footprint_regions": [],
  "landing_plan": {
   "note": "只写方案，本次不改任何文件；下面每一条都指向具体文件与具体位置。",
-  "recommendation": "可以只做实验性落地：178 个可比较区域中有 18 个通过「足迹 ≥5 县 / 模型比等权对照多出信息 / 折外首位稳定 / 非 C 档」四道门槛，另有 90 个区域模型相对不建模的等权对照没有带来新信息。建议只在通过门槛的区域弹窗里追加一行「模型概率（实验）」，地图标签与「今多属」原文一律不动；未通过的区域仍只显示规则结果。",
+  "recommendation": "可以只做实验性落地：199 个可比较区域中有 21 个通过「足迹 ≥5 县 / 模型比等权对照多出信息 / 折外首位稳定 / 非 C 档」四道门槛，另有 98 个区域模型相对不建模的等权对照没有带来新信息。建议只在通过门槛的区域弹窗里追加一行「模型概率（实验）」，地图标签与「今多属」原文一律不动；未通过的区域仍只显示规则结果。",
   "new_file": "data/historical-modern-probs.js（window.HISTORICAL_MODERN_PROBS = {meta:{...}, regions:{id:{...}}}）。每个 region 只放：top（[{area, p}] 前 3 个方言区）、topGroup、nCounties、tvdVsRule、tvdVsEqualWeight、verdict、uncoveredGroups（模型恒为 0 的大区，界面必须标注）。生成方式：给本脚本加一个 --write-links 分支，只写这一个新文件，不碰 data/historical-modern-links.js。",
   "index_html": "在 data/historical-modern-links.js 之后加一行 <script src=\"data/historical-modern-probs.js\"></script>。",
   "map_js": "改 map.js 的 modernLink()（约 269 行）与 inspectHistory()（约 2459 行）：保持「今多属」原文与 map-label-modern 标签一字不动，只在弹窗 dl 里追加一行「模型概率（实验）」，并在 modernLink 返回值里多带一个 probs 字段。地图标签不改，避免撑宽区域名。",

@@ -5,9 +5,9 @@
 本文件把模型产物里已经拍板的结论逐条钉住：
 
   - 11 个年代全部 0 区 0 边；
-  - 标点 37／留白 68／不上图 162／评音 50；
+  - 标点 47／留白 58／不上图 173／评音 50；
   - 跨期同地同键 0 对，94 个地点全部「暂时无法判断」；
-  - 缺载 979 格一律「未知」，推断值 0 条，近现代记录 0、观察 0；
+  - 缺载 969 格一律「未知」，推断值 0 条，近现代记录 0、观察 0；
   - 评音逐条保留原文范围，吴楚／吴／两浙路／蜀／梁益不可互换、不可合并；
   - 主题 affectsVerdict 为 false。
 """
@@ -81,12 +81,12 @@ class DialectUiTestCase(unittest.TestCase):
     # ---------- 每期条数 ----------
 
     def test_period_counts(self):
-        """11 个年代；标点 47／留白 58／不上图 172／评音 50。"""
+        """11 个年代；标点 47／留白 58／不上图 173／评音 50。"""
         periods = self.model["periods"]
         self.assertEqual(len(periods), 11)
         self.assertEqual(sum(len(p["points"]) for p in periods), 47)
         self.assertEqual(sum(len(p["blanks"]) for p in periods), 58)
-        self.assertEqual(sum(len(p["unplaced"]) for p in periods), 172)
+        self.assertEqual(sum(len(p["unplaced"]) for p in periods), 173)
         self.assertEqual(sum(len(p["commentaries"]) for p in periods), 50)
 
     def test_counts_match_model_stats(self):

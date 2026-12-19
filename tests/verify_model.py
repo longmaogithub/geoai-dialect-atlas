@@ -290,7 +290,9 @@ def missing_reconstruction(browser, base):
         set_period(page, "qing")
         assert page.evaluate("() => window.atlasReconstruction.mode") == "source"
         assert "加载失败" in page.locator("#modeHint").inner_text()
-        assert page.locator("#modeModel").is_disabled()
+        # 只有一个开关：重建数据没到时它只能停在文献原图这一侧，不能再切回去。
+        assert page.locator("#modeSource").is_disabled()
+        assert page.locator("#modeSource").is_checked()
         assert page.locator("#atlasMap .reconstruction-area").count() == 0
         assert page.locator("#atlasMap .history-area:visible").count() > 0
         assert not log["pageerrors"], log

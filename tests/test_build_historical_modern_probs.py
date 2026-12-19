@@ -23,7 +23,7 @@ sys.path.insert(0, str(REPO / "analysis"))
 import build_historical_modern_probs as builder  # noqa: E402
 
 TOP_KEYS = {"version", "generatedBy", "source", "note", "uncovered", "records"}
-REGION_COUNT = 178
+REGION_COUNT = 199
 
 
 def run_main(argv):
@@ -65,7 +65,7 @@ class HistoricalModernProbsTestCase(unittest.TestCase):
         self.assertTrue(self.committed.rstrip().endswith(";"))
 
     def test_records_complete_and_all_regions(self):
-        """178 条记录齐全，键顺序照 data/atlas-data.js，且都是 kind=region。"""
+        """199 条记录齐全，键顺序照 data/atlas-data.js，且都是 kind=region。"""
         self.assertEqual(len(self.order), REGION_COUNT)
         self.assertEqual(len(self.payload["records"]), REGION_COUNT)
         self.assertEqual(list(self.payload["records"]), self.order)

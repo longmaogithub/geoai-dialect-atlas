@@ -171,7 +171,12 @@
     const instance = atlas();
     if (!instance) return;
     if (parsed.kind === "history") {
-      if (!instance.focusHistory(parsed.id)) selection = { kind: "", id: "" };
+      // 综合重建接管主图时气泡开在综合重建里；文献原图模式下才开原图的气泡。
+      const recon = window.atlasReconstruction;
+      const ok = recon && recon.focusRecord && recon.ownsMap()
+        ? recon.focusRecord(parsed.id)
+        : instance.focusHistory(parsed.id);
+      if (!ok) selection = { kind: "", id: "" };
       return;
     }
     if (parsed.kind === "dialect") {
@@ -255,6 +260,27 @@
     schedule();
   }
 
+  // 切「文献原图」开关：选中的那条记载在新模式里重新打开，两种模式看到的是同一条。
+  // 读者已经动过地图就不抢视野；重新打开后把视野摆回切换前的位置。
+  function onMode() {
+    if (restoring || userMoved || selection.kind !== "history" || !selection.id) return;
+    const instance = atlas();
+    const instanceMap = map();
+    const times = instance ? instance.times : 0;
+    const view = instance && instanceMap
+      ? {
+        hasCenter: true,
+        lat: instanceMap.getCenter().lat,
+        lon: instanceMap.getCenter().lng,
+        hasTimes: Number.isFinite(times) && times > 0,
+        times
+      }
+      : null;
+    applySelection(selection.kind + ":" + selection.id, view);
+    if (view) applyView(view);
+    schedule();
+  }
+
   function bind() {
     const instanceMap = map();
     if (!instanceMap) return false;
@@ -263,6 +289,7 @@
     document.addEventListener("atlas-era", schedule);
     document.addEventListener("atlas-period", schedule);
     document.addEventListener("atlas-select", onSelect);
+    document.addEventListener("atlas-mode", onMode);
     const host = document.getElementById("atlasMap");
     if (host) {
       ["pointerdown", "wheel", "keydown", "touchstart"].forEach(type => {
