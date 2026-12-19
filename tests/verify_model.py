@@ -187,22 +187,29 @@ def exercise(browser, base, width):
         assert "暂时无法判断" in verdict, verdict[:200]
         assert "益州" in verdict and "蜀语" in verdict
 
-        # 8. 切换年代时追踪名、色系、选中状态、地图视野都不变。
+        # 8. 切换年代时追踪名、色系、选中状态、地图视野都不变；主题名跟着年代走。
         page.select_option("#historyTrack", "wu")
         page.wait_for_timeout(420)
         assert "两浙路" in page.locator("#modelThemeBody").inner_text()
         before = page.evaluate(TRACK_STATE)
-        assert before["track"] == "wu" and before["themeName"] == "吴语", before
+        assert before["track"] == "wu", before
+        assert before["themeName"] == RECON_AREA["wu"]["periods"]["qing"]["displayName"], before
         assert before["color"] and before["themeColor"] == before["color"], before
         assert "吴地" in before["labels"], before
         for period_id in ("xihan", "beisong", "nansong", "qing"):
             set_period(page, period_id)
             after = page.evaluate(TRACK_STATE)
-            assert after == before, (period_id, after, before)
+            for key in ("track", "color", "labels", "view", "themeColor"):
+                assert after[key] == before[key], (period_id, key, after[key], before[key])
+            row = RECON_AREA["wu"]["periods"].get(period_id)
+            want = row["displayName"] if row else RECON_AREA["wu"]["name"]
+            assert after["themeName"] == want, (period_id, after["themeName"], want)
         set_period(page, "modern")
         after = page.evaluate(TRACK_STATE)
-        for key in ("track", "view", "themeName", "themeColor"):
+        for key in ("track", "view", "themeColor"):
             assert after[key] == before[key], (key, after[key], before[key])
+        # 近现代没有任何地区的记载：这一期没有名字可给，退回地域名。
+        assert after["themeName"] == RECON_AREA["wu"]["name"], after
 
         # 9. 只列所选两期有记载的地点，清代与近现代可查逐字原行。
         page.select_option("#modelCompareA", "donghan")

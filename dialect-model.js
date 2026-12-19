@@ -332,7 +332,7 @@
     panel.hidden = !info && !theme;
     if (panel.hidden) return;
     const name = el("strong", "model-theme-name",
-      info ? (info.area.displayName || info.area.name) : theme.name);
+      info ? info.name : theme.name);
     const color = info ? info.area.color : byId("historyReadout")?.style.getPropertyValue("--topic-color");
     if (color) name.style.setProperty("--topic-color", color);
     const grid = el("div", "model-two-col");
@@ -441,9 +441,14 @@
     const reconApi = recon();
     const areaId = reconApi ? reconApi.area : "";
     if (reconApi && reconApi.ready && areaId) {
-      const name = reconApi.areaName(areaId);
-      line(records, name, reconApi.changeText(areaId, a.id, b.id) ||
-        `${reconApi.periodName(a.id)}与${reconApi.periodName(b.id)}的记载里都没有${name}。`);
+      // 两期各用各的名字：同一个名字只写一次，不同就两个都写。
+      const leftName = reconApi.areaName(areaId, a.id);
+      const rightName = reconApi.areaName(areaId, b.id);
+      const label = leftName === rightName ? leftName : `${leftName}／${rightName}`;
+      const fallback = leftName === rightName
+        ? `${reconApi.periodName(a.id)}与${reconApi.periodName(b.id)}的记载里都没有${leftName}。`
+        : `${reconApi.periodName(a.id)}与${reconApi.periodName(b.id)}的记载里都没有可定位的范围。`;
+      line(records, label, reconApi.changeText(areaId, a.id, b.id) || fallback);
     } else if (reconApi && reconApi.ready) {
       line(records, "", "在图例里选择地区，这里会写它两个年代记载的差别。");
     }

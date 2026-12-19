@@ -8,11 +8,11 @@
 python analysis/build_dialect_reconstruction.py            # 重建 data/dialect-reconstruction.json
 python analysis/build_dialect_reconstruction.py --check    # 断言产物与脚本一致
 python analysis/build_dialect_reconstruction.py --audit    # 逐地区列出各期单元数与依据构成
-python analysis/check_area_language_names.py               # 断言显示名逐字取自该地区记录的方言名
-python -m unittest tests.test_dialect_reconstruction tests.test_area_language_names   # 16 + 5 项回归测试
+python analysis/check_area_language_names.py               # 断言每个年代槽位的显示名都能追溯到一条记录
+python -m unittest tests.test_dialect_reconstruction tests.test_area_language_names   # 16 + 6 项回归测试
 ```
 
-脚本只读六份数据：`feature-evidence.json`（证据表）、`historical-tracks.json`（地区编目）、`historical-region-counties.json`（释地单元清单）、`historical-periods.js`（11 个年代）、`county-geometry.json`（县级单元）、`area-language-names.json`（显示名裁决）。不读旧图多边形，不读现代方言归属，不读跨期投票轮廓。显示名只作显示，不进任何估计。
+脚本只读六份数据：`feature-evidence.json`（证据表）、`historical-tracks.json`（地区编目）、`historical-region-counties.json`（释地单元清单）、`historical-periods.js`（11 个年代）、`county-geometry.json`（县级单元）、`area-language-names.json`（按年代给的显示名裁决）。不读旧图多边形，不读现代方言归属，不读跨期投票轮廓。显示名只作显示，不进任何估计。
 
 ## 参数
 
@@ -30,8 +30,8 @@ python -m unittest tests.test_dialect_reconstruction tests.test_area_language_na
 
 `data/dialect-reconstruction.json`：
 
-- `areas[]`：`name`（编目地域名）、`displayName`（界面显示名）、`langName`（语言名，没有可核语言名时为 `null`）、`langNameSource`（取名记录）、`langNameFrom`（该记录的方言名）、`langNameDerivation`（原词／归纳／推断／去括注）、`langNameBasis`（该记录的命名依据，逐字）、`otherNames`（该地区记录里的其他方言名）、`nameNote`（沿用地域名的原因）。显示名的裁决与逐条依据见 [历史方言区的命名依据](historical-dialect-names.md) 第六节。
-- `areas[].periods[年代]`：`shape`（轮廓序号，无范围时为 `null`）、`recorded`（本期有没有可定位的记载）、`units`、`documented`、`statement`、`proxy`、`inferred`、`records[]`（记录 id、原称、材料类型、有没有语言内容）、`names[]`。
+- `areas[]`：`name`（编目地域名）、`color`。地区级不带名字：名字按年代给，见下一条。
+- `areas[].periods[年代]`：`displayName`（这一期的界面显示名）、`langName`（这一期的语言名，没有可核语言名时为 `null`）、`langNameSource`（取名记录）、`langNameFrom`（该记录的方言名）、`langNameDerivation`（原词／归纳／推断／去括注／邻期／构造）、`langNameBasis`（取名依据，记录型条目逐字取自该记录）、`otherNames`（这一期该地区其他记录的方言名）、`nameNote`（沿用地域名的原因），另有 `shape`（轮廓序号，无范围时为 `null`）、`recorded`（本期有没有可定位的记载）、`units`、`documented`、`statement`、`proxy`、`inferred`、`records[]`（记录 id、原称、材料类型、有没有语言内容）、`names[]`。显示名的裁决与逐条依据见 [历史方言区的命名依据](historical-dialect-names.md) 第六节。
 - `shapes[]`：相同单元集合只存一份几何；`units` 是单元数，`point` 是标注点。
 - `points[]`：城邑记载点，含年代、地点、经纬度、单元、特征类型、义项、词形、出处；`coveredBy` 是结果反查出来的「本期范围覆盖该点的地区」，只作核对，不参与估计。
 - `changes[]`：相邻两期的记载差异，`kind` 为 `gap`、`scope`、`same`。
