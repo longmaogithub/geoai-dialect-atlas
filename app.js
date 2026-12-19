@@ -4,7 +4,7 @@ let currentSearchResults = [];
 let renderedCount = 0;
 let firstResult = 0;
 let distribution = null;
-let copyQuickWords = [];
+let copyQuickWords = null;
 /* 调查地行政区划（data/place-admin.json）与「省 → 市 → 区县」三级联动的树。 */
 let placeAdmin = null;
 let placeTree = null;
@@ -34,7 +34,7 @@ function escapeHtml(value) {
 
 function renderQuickWords(words) {
   const quickWords = document.getElementById("quickWords");
-  if (!quickWords || !Array.isArray(words) || !words.length) return;
+  if (!quickWords || !Array.isArray(words)) return;
   quickWords.replaceChildren();
   words.forEach(word => {
     const button = document.createElement("button");
@@ -55,7 +55,7 @@ function renderSiteCopy() {
   if (!copy) return;
   const about = document.getElementById("aboutParagraphs");
   const paragraphs = copy.about && Array.isArray(copy.about.paragraphs) ? copy.about.paragraphs : [];
-  if (about && paragraphs.length) {
+  if (about && Array.isArray(copy.about?.paragraphs)) {
     about.replaceChildren(...paragraphs.map(text => {
       const p = document.createElement("p");
       p.textContent = text;
@@ -81,7 +81,7 @@ function renderSiteCopy() {
   }
   const links = document.getElementById("footerLinks");
   const footerLinks = copy.footer && Array.isArray(copy.footer.links) ? copy.footer.links : [];
-  if (links && footerLinks.length) {
+  if (links && Array.isArray(copy.footer?.links)) {
     links.replaceChildren(...footerLinks.map(item => {
       const link = document.createElement("a");
       link.href = item.href;
@@ -92,7 +92,7 @@ function renderSiteCopy() {
     }));
   }
   const quick = copy.search && Array.isArray(copy.search.quickWords) ? copy.search.quickWords : [];
-  if (quick.length) {
+  if (Array.isArray(copy.search?.quickWords)) {
     copyQuickWords = quick;
     renderQuickWords(quick);
   }
@@ -176,7 +176,7 @@ function populateSearchFilters(places, sources) {
     addOption(sourceFilter, ids[0], label);
     sourceOptionGroups.set(ids[0], ids);
   }
-  renderQuickWords(copyQuickWords.length ? copyQuickWords : lexiconIndex.examples);
+  renderQuickWords(copyQuickWords ?? lexiconIndex.examples);
   renderPlaceCascade(places, sources);
   renderBranchOptions();
 }
@@ -917,7 +917,7 @@ function createRecordCard(record, query) {
   if (!record.written && record.form) {
     lines.push(`<p class="record-variant">${escapeHtml(copyText("search.record.glyphLabel", "字形描述："))}${escapeHtml(record.form)}</p>`);
   }
-  const page = record.page ? fill(copyText("search.record.pageLabel", "，第 {page} 页"), { page: escapeHtml(record.page) }) : "";
+  const page = record.page ? escapeHtml(fill(copyText("search.record.pageLabel", "，第 {page} 页"), { page: record.page })) : "";
   let source;
   if (record.ext) {
     const locator = locatorDisplay(record);
@@ -955,7 +955,8 @@ function createRecordCard(record, query) {
   mapButton.type = "button";
   mapButton.textContent = record.unlocated ? copyText("search.showUnlocated", "查看待考名录") : copyText("search.showOnMap", "在地图中查看");
   mapButton.addEventListener("click", () => focusSearchRecord(record));
-  if (!unmapped || record.unlocated) actions.appendChild(mapButton);
+  const control = record.unlocated ? "showUnlocated" : "showOnMap";
+  if ((!unmapped || record.unlocated) && !window.atlasEdits?.["button:"+control]?.hidden) actions.appendChild(mapButton);
   card.addEventListener("click", event => {
     if (event.target.closest("a,button") || window.getSelection()?.toString()) return;
     if (!unmapped || record.unlocated) focusSearchRecord(record);
@@ -979,7 +980,7 @@ function createRecordCard(record, query) {
   }
   // 纠错入口放在卡片最末，只是一个小字链接，不挤占主要信息。
   const report = feedbackLink(record);
-  if (report) actions.appendChild(report);
+  if (report && !window.atlasEdits?.["button:feedback"]?.hidden) actions.appendChild(report);
   return card;
 }
 

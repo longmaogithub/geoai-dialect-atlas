@@ -1414,3 +1414,86 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .recon-names { margin: 0 0 8px; }
 .recon-names summary { cursor: pointer; font-size: 13px; color: var(--muted); }
 .recon-names p { margin: 4px 0 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+
+/* Map controls and reading surface */
+:root { --green: #17685e; --ink: #163834; --muted: #546d68; --line: #193e361f; --paper: #f4f5ef; }
+.brand-chip {
+  display: flex; align-items: center; gap: 10px; padding: 10px 15px;
+  background: #103e38; border-radius: 12px; font-size: 19px; letter-spacing: .08em;
+  box-shadow: 0 4px 14px #143f3221;
+}
+.brand-chip::before, .layer-panel-toggle::before {
+  content: ""; width: 21px; height: 21px; flex: none; background: currentColor;
+  mask: url("assets/atlas-mark.svg") center / contain no-repeat;
+}
+.brand-chip::before { color: #ebcc8d; }
+.zoom-control, .layer-panel {
+  border-color: #214c4124; background: rgb(255 255 252 / 97%);
+  box-shadow: 0 2px 6px #123b3110, 0 10px 28px #1b403322;
+}
+.layer-panel {
+  width: clamp(340px, 28vw, 408px);
+  max-height: min(78dvh, calc(100% - var(--bar-h) - 28px));
+  border-radius: 16px; overflow: hidden;
+}
+.layer-panel-toggle {
+  justify-content: flex-start; padding: 15px 18px; font-size: 16px;
+  background: #f2f7f3; border-radius: 0; border-bottom: 1px solid var(--line);
+}
+.layer-panel-toggle::before { color: var(--green); }
+.layer-panel-caret { margin-left: auto; margin-right: 3px; }
+.layer-panel-body {
+  padding: 8px 17px 16px; scrollbar-width: thin; scrollbar-color: #b5ccc2 transparent;
+  overscroll-behavior: contain;
+}
+.layer-panel .layer-group { font-size: 13px; line-height: 1.55; }
+.layer-panel .layer-group[data-level="1"] {
+  font-size: 14px; border-top: 1px solid var(--line); padding-top: 10px; margin: 10px 0 6px;
+}
+.layer-panel .layer-name { font-size: 14px; min-height: 31px; }
+.layer-panel .layer-name-text, .layer-panel .layer-group-name { white-space: normal; overflow-wrap: anywhere; }
+.layer-panel .layer-name:hover, .layer-group-button:hover { background: #e8f3ef; }
+.layer-check, .layer-group-check { width: 16px; height: 16px; }
+.layer-panel-hint { margin: 3px 0 10px; font-size: 13px; }
+.map-shell.panel-collapsed .layer-panel { width: auto; }
+.map-bottom { background: #103d37f5; box-shadow: 0 -3px 16px #0a38331a; }
+.timeline { padding: 11px 14px 13px; }
+.timeline button { border-color: transparent; border-radius: 9px; }
+.timeline button.active { background: #f5dcaa; border-color: #f4d295; }
+.timeline button span { font-size: 11px; }
+.lexicon-section { background: #e7eee9; }
+.model-section, .about-section { background: #f8f8f3; }
+.search-controls { background: #133f3a; }
+.editor-hidden, .custom-actions:empty, #extraLegend:empty { display: none !important; }
+.custom-actions { display: flex; flex-wrap: wrap; gap: 6px; max-width: min(400px,100%); }
+.custom-actions button {
+  border-radius: 8px; font-size: 13px; color: #165449; padding: 8px 12px; cursor: pointer;
+  background: #fff; border: 1px solid #bed2c9; overflow-wrap: anywhere;
+}
+.custom-actions button:hover { background: #e4f2ea; }
+#extraLegend > div, #extraLegend button {
+  display: flex; align-items: center; gap: 9px; text-align: left; font-size: 14px;
+  padding: 6px 0; background: transparent; color: inherit; border: none; overflow-wrap: anywhere;
+}
+#extraLegend button { cursor: pointer; }
+#extraLegend input { accent-color: var(--green); }
+#extraLegend small, .leaflet-popup-content article > span small { display: block; color: var(--muted); }
+#extraLegend i { display: block; width: 15px; height: 15px; flex: none; border-radius: 3px; }
+#extraLegend .symbol-circle, #extraLegend .symbol-point { border-radius: 50%; }
+#extraLegend .symbol-line { height: 3px; }
+@media (min-width:721px) and (max-width:900px) {
+  .layer-panel { width: 318px; }
+  .hud-left { max-width: calc(100% - 360px); }
+}
+@media (max-width:720px) {
+  .brand-chip { padding: 7px 11px; font-size: 16px; }
+  .brand-chip::before { width: 18px; height: 18px; }
+  .layer-panel {
+    width: auto; top: calc(var(--hud-h, 110px) + 20px);
+    max-height: clamp(112px, calc(50% - var(--hud-h, 110px) - 42px), 34dvh);
+  }
+  .layer-panel-toggle { padding: 11px 14px; font-size: 15px; }
+  .layer-panel-body { padding: 6px 13px 12px; }
+  .timeline { padding: 6px 9px 9px; }
+  .map-shell.panel-collapsed .layer-panel-toggle { padding: 9px 12px; }
+}

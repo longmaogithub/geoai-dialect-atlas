@@ -522,7 +522,7 @@
 
   /* ---------- 图例：本年代 → 类型 → 地区 → 记载 ---------- */
 
-  const POINT_LABEL = "城邑记载点";
+  const POINT_LABEL = window.atlasEdits["label:reconPoints"]?.text || "城邑记载点";
   // 读者展开过哪些节点：重画图例时照旧展开。本年代这一层默认展开。
   const openNodes = new Set(["current"]);
 
@@ -649,12 +649,17 @@
 
   // 一组记载按类型分节点：条目写法与文献原图一致，点名字开这条记载自己的卡片。
   // 这些记载在综合重建里不再另画一层，读者要看内容就点名字。
+  function listed(id) {
+    const kind = api()?.history?.kind(id);
+    return window.atlasEdits["history:"+id]?.legend !== false &&
+      window.atlasEdits["layer:history-"+kind]?.legend !== false;
+  }
   function kindNodes(ids, level, keyPrefix, kinds) {
     const atlas = api();
     if (!atlas || !atlas.history) return [];
     const nodes = [];
     for (const kind of kinds || KIND_ORDER) {
-      const members = ids.filter(id => atlas.history.kind(id) === kind);
+      const members = ids.filter(id => atlas.history.kind(id) === kind && listed(id));
       if (!members.length) continue;
       const items = members.map(id => legendItem(
         id, recordName(id), recordNote(id), lineageTag(id), atlas.history.swatchClass(kind), "",
@@ -680,9 +685,11 @@
     // 方言区：每个地区一个节点，下面是它在综合重建里挂着的记载。
     const areaNodes = [];
     for (const area of data.areas) {
+      if (window.atlasEdits["area:"+area.id]?.legend === false ||
+          window.atlasEdits["layer:history-region"]?.legend === false) continue;
       const info = describe(area.id, pid);
       if (!info) continue;
-      const records = info.records || [];
+      const records = (info.records || []).filter(item=>listed(item.id));
       if (!info.drawn && !records.length) continue;
       const items = records.map(item => legendItem(
         item.id, recordName(item.id), recordNote(item.id), lineageTag(item.id), "", area.color,
@@ -712,7 +719,7 @@
       }
     }
 
-    const pending = data.unplaced.filter(item => item.period === pid);
+    const pending = data.unplaced.filter(item => item.period === pid && listed(item.id));
     if (pending.length) {
       // 「范围待考」这个说法取自数据里的 reason，界面不另造。
       const label = pending[0].reason || copyText("map.legendGroups.unlocated", "待考");
@@ -756,8 +763,8 @@
       return "西汉分区数据加载失败，正在显示综合重建。";
     }
     return state.mode === "model"
-      ? "当前显示综合重建：按历代文献统一重建的方言区绘制。"
-      : "当前显示文献原图：按文献记载的方言区绘制。";
+      ? window.atlasEdits["label:modelHint"]?.text || "当前显示综合重建：按历代文献统一重建的方言区绘制。"
+      : window.atlasEdits["label:sourceHint"]?.text || "当前显示文献原图：按文献记载的方言区绘制。";
   }
 
   function syncModeButtons() {
@@ -901,7 +908,7 @@
     if (known.size && payload.periods.some(item => !known.has(item.id))) {
       throw new Error("综合重建数据与年代表不匹配");
     }
-    data = payload;
+    data = window.EditorCore.reconstruction(payload, window.atlasEdits);
     areas.clear();
     periods.clear();
     data.areas.forEach(area => areas.set(area.id, area));
@@ -919,7 +926,7 @@
     if (known.size && payload.areas.some(item => !known.has(item.id))) {
       throw new Error("西汉分区数据与地区表不匹配");
     }
-    sim = payload;
+    sim = window.EditorCore.reconstruction(payload, window.atlasEdits, true);
     state.simReady = true;
     state.simError = "";
   }
@@ -934,11 +941,13 @@
     const locateButton = byId("reconLocate");
     if (locateButton) locateButton.addEventListener("click", locate);
     const pointsBox = byId("reconPoints");
+    if (pointsBox) state.points = pointsBox.checked;
     if (pointsBox) pointsBox.addEventListener("change", () => {
       state.points = pointsBox.checked;
       render();
     });
     const movesBox = byId("reconMoves");
+    if (movesBox) state.moves = movesBox.checked;
     if (movesBox) movesBox.addEventListener("change", () => {
       state.moves = movesBox.checked;
       render();

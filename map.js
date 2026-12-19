@@ -88,7 +88,7 @@
     ]
   };
 
-  let copy = COPY_FALLBACK;
+  let copy = window.initialAtlasCopy || COPY_FALLBACK;
   let copyPromise = null;
   // 文案换过一轮之后，靠文案建出来的 DOM 缓存要作废。
   let copyVersion = 0;
@@ -239,12 +239,8 @@
   const HISTORY_CLUSTER_CELL = 46;
 
   // Okabe-Ito 与 Paul Tol 的色盲友好色，按大区固定分配，图例与地图共用同一份。
-  const DIALECT_COLORS = {
-    mandarin: "#E69F00", jin: "#8C510A", wu: "#0072B2", hui: "#56B4E9",
-    gan: "#009E73", xiang: "#CC79A7", min: "#F0E442", yue: "#D55E00",
-    hakka: "#117733", ping: "#882255", danzhou: "#332288", xianghua: "#44AA99",
-    junhua: "#999933", changliu: "#DDCC77", danjia: "#88CCEE", mai: "#AA4499"
-  };
+  const DIALECT_COLORS = window.EditorCore.palette;
+  const edits = window.atlasEdits || {};
 
   // 县级图层上「并列多个方言」的单位一律用这个中性色，不按多数票分给任何一方。
   const NEUTRAL_UNIT_COLOR = "#b8b0a1";
@@ -724,7 +720,7 @@
   }
 
   function dialectColor(id, fallback) {
-    return DIALECT_COLORS[id] || fallback || "#8c8375";
+    return edits["node:g:"+id]?.color || DIALECT_COLORS[id] || fallback || "#8c8375";
   }
 
   /* ---------- 底图状态 ---------- */
@@ -1198,7 +1194,7 @@
         keyboard: false,
         icon: L.divIcon({ className: "range-label-anchor", html: "", iconSize: [0, 0] })
       });
-      anchor.bindTooltip(properties.name, {
+      anchor.bindTooltip(el("span", "", properties.name), {
         permanent: true, direction: "center", className: "region-label dialect-range-label", pane: "labelsPane"
       });
       dialectRangeAnchors.push(anchor);
@@ -1436,7 +1432,7 @@
             const unit = dialectIndex.units.get(feature.properties.unitId);
             if (!unit) return;
             layer.bindTooltip(
-              `${unit.name}，${unit.groupNames.join("、")}${unit.precision === "地级" ? "（地级汇总）" : ""}`,
+              el("span", "", `${unit.name}，${unit.groupNames.join("、")}${unit.precision === "地级" ? "（地级汇总）" : ""}`),
               { sticky: true, className: "county-tooltip" }
             );
             layer.on("click", () => selectDialectUnit(unit.id));
@@ -1925,6 +1921,11 @@
 
   function addFeature(def) {
     const item = { visible: true, layers: [], group: "era", list: "legendPoints", ...def };
+    const defaults = edits["layer:"+item.kind];
+    if (defaults?.checked === false ||
+        (item.id.startsWith("dialect:") && edits["node:g:"+item.id.slice(8)]?.checked === false) ||
+        (item.id.startsWith("history:") && edits[item.id]?.checked === false)) item.visible = false;
+    if (item.kind === "search-results" && defaults?.label) item.label = defaults.label + " " + item.label;
     item.layers.forEach(({ layer, parent }) => {
       if (parent && !parent.hasLayer(layer)) parent.addLayer(layer);
     });
@@ -2249,6 +2250,7 @@
       const button = el("button", "layer-tool", copyText(key, fallback));
       button.type = "button";
       button.id = id;
+      if (edits["button:"+id]?.hidden) button.classList.add("editor-hidden");
       button.dataset.copy = key;
       button.dataset.copyAria = key;
       button.setAttribute("aria-label", button.textContent);
@@ -2358,12 +2360,12 @@
     const groups = new Map();
     atlas.nodes.filter(node => node.level === "group").forEach(group => {
       const scoped = BRANCH_COLOR_GROUPS.has(group.groupId);
-      const areas = (group.childIds || []).map(id => index.nodes.get(id)).filter(Boolean)
+      const areas = (group.childIds || []).filter(id => edits["node:"+id]?.legend !== false).map(id => index.nodes.get(id)).filter(Boolean)
         .map(area => ({
           area,
           branches: scoped
             ? (area.childIds || []).map(id => index.nodes.get(id)).filter(Boolean)
-                .filter(branch => !BRANCH_PLACEHOLDERS.has(branch.id))
+                .filter(branch => !BRANCH_PLACEHOLDERS.has(branch.id) && edits["node:"+branch.id]?.legend !== false)
             : []
         }))
         // 子级全空的节点不显示。
@@ -2406,6 +2408,9 @@
       return;
     }
 
+    if (edits["layer:dialect-range"]?.label) {
+      legendDialects.append(el("strong","editor-layer-title",copyLayer("dialect-range").label));
+    }
     const toggle = el("div", "dialect-branch-toggle");
     const box = el("input", "dialect-branch-check");
     box.type = "checkbox";
@@ -2474,7 +2479,11 @@
       unlocatedNote.textContent = "";
     }
     const buckets = { legendCounty: [], legend: [], legendTree: [], legendPoints: [], legendBase: [] };
-    features.forEach(item => buckets[item.list] ? buckets[item.list].push(item) : buckets.legendPoints.push(item));
+    features.forEach(item => {
+      const id = item.id.startsWith("dialect:") ? "node:g:"+item.id.slice(8) : item.id;
+      if (edits[id]?.legend === false || edits["layer:"+item.kind]?.legend === false) return;
+      (buckets[item.list] || buckets.legendPoints).push(item);
+    });
     const fillFlat = (node, list) => {
       if (!node) return;
       list.forEach(item => node.append(buildLayerItem(item)));
@@ -2741,6 +2750,7 @@
         meta.append(el("dt", "", "词例"), citation);
       }
     }
+    if (edits["history:"+record.id]?.note) row("补充说明", edits["history:"+record.id].note);
     if (record.direction) row("方向", record.direction);
     const refs = el("dd");
     record.sources.forEach(key => {
@@ -2923,6 +2933,7 @@
 
   function historyColor(record) {
     if (record.kind !== "region") return "";
+    if (edits["history:"+record.id]?.color) return edits["history:"+record.id].color;
     const index = regionColorIndex.get(record.id) || 0;
     return HISTORY_COLORS[index % HISTORY_COLORS.length];
   }
@@ -3430,6 +3441,13 @@
     const list = payload && Array.isArray(payload.points) ? payload.points : [];
     list.forEach(point => {
       if (!validLexiconPoint(point)) return;
+      const patch = edits["word:"+point.id];
+      if (patch?.hidden) return;
+      window.EditorCore.pick(point,patch,"form concept quote note scope ipa page");
+      const source = edits["source:"+point.sourceId];
+      if (source?.name) point.source = source.name;
+      if (source?.url) point.sourceUrl = source.url;
+      if (source?.locator) point.locator = source.locator;
       lexiconPoints.push(point);
       if (!lexiconByPeriod.has(point.periodId)) lexiconByPeriod.set(point.periodId, []);
       lexiconByPeriod.get(point.periodId).push(point);
@@ -3789,6 +3807,7 @@
       const button = el("button");
       button.type = "button";
       button.dataset.period = period.id;
+      if (period.summary) button.title = period.summary;
       button.dataset.gap = period.gap ? "true" : "false";
       button.setAttribute("aria-pressed", "false");
       button.append(el("strong", "", period.name), el("span", "", period.years));
@@ -4099,7 +4118,7 @@
       radius: 7,
       className: "evidence-dot is-current"
     });
-    marker.bindTooltip(point.name, {
+    marker.bindTooltip(el("span", "", point.name), {
       permanent: true, direction: "right", offset: [10 + dx, dy], className: "point-label", pane: "labelsPane"
     });
     marker.bindPopup(() => popupContent(point), {
@@ -4608,7 +4627,7 @@
   function renderPin(point) {
     layers.pin.clearLayers();
     const pin = L.circleMarker([point.lat, point.lon], { pane: "pinPane", radius: 12, className: "search-pin", interactive: false });
-    pin.bindTooltip(`${point.name}：${focusedItem.form || "有音无字"}`, {
+    pin.bindTooltip(el("span", "", `${point.name}：${focusedItem.form || "有音无字"}`), {
       permanent: true,
       direction: searchView ? "bottom" : "top",
       offset: [0, searchView ? 14 : -14],
@@ -4793,6 +4812,7 @@
     if (reset) reset.textContent = searchView ? copyText("map.allLabel", "全部") : copyText("map.resetLabel", "复位");
     const exitSearch = document.getElementById("exitSearch");
     if (exitSearch) exitSearch.title = copyText("map.exitSearchHint", exitSearch.title);
+    if (copy.site?.tagline) document.querySelector('meta[name="description"]').content = copy.site.tagline;
     document.title = copyText("site.title", document.title);
   }
 

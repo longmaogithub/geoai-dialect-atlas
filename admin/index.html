@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'self'">
+  <base href="../">
+  <title>内容管理 | 中国方言地图</title>
+  <link rel="stylesheet" href="admin/editor.css">
+</head>
+<body>
+  <aside>
+    <div class="brand"><img alt="" src="assets/atlas-mark.svg"><div>中国方言地图<small>内容管理</small></div></div>
+    <nav id="nav" aria-label="管理栏目"></nav>
+    <a class="home" href="./" target="_blank" rel="noopener">访问公开地图 ↗</a>
+  </aside>
+  <main>
+    <header>
+      <span id="state" role="status">正在载入资料…</span>
+      <button id="undo" disabled>撤销</button>
+      <button id="redo" disabled>重做</button>
+      <button id="preview" disabled>预览地图</button>
+      <button class="primary" id="publish" disabled>发布更改</button>
+    </header>
+    <section>
+      <div class="title"><h1 id="heading">图层与图例</h1><button id="add" class="primary" hidden></button></div>
+      <div id="tabs"></div>
+      <div id="error" role="alert" hidden></div>
+      <div id="work">
+        <div class="list">
+          <div class="filter">
+            <input id="query" type="search" placeholder="搜索名称或内容" aria-label="搜索当前栏目">
+            <select id="scope" hidden aria-label="筛选分类"></select>
+          </div>
+          <div id="rows" aria-label="条目列表"></div>
+          <div class="paging"><span id="total"></span><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div>
+        </div>
+        <div id="detail"></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="stage"><div class="stagebar"><b>草稿预览</b><span>访客看到的是已发布版本</span><button data-close>返回编辑</button></div><iframe title="地图预览" id="frame"></iframe></dialog>
+  <dialog id="publishBox">
+    <h2>发布到公开地图</h2>
+    <p id="diff"></p>
+    <p>将修改写入 <b>longmaogithub/geoai-dialect-atlas</b> 的 main 分支。GitHub Pages 部署完成后，访客即可看到更新。</p>
+    <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建 GitHub 细粒度令牌 ↗</a>，选择该仓库，授予 Contents 读写权限。令牌在本次提交时使用，页面不保存。</p>
+    <label>GitHub 访问令牌<input id="token" type="password" autocomplete="off" spellcheck="false"></label>
+    <p id="message" role="status"></p>
+    <div class="actions"><button data-close>关闭</button><button class="primary" id="send">确认发布</button></div>
+  </dialog>
+  <div role="status" hidden id="toast"></div>
+  <script src="data/atlas-data.js"></script>
+  <script src="data/dialect-atlas.js"></script>
+  <script src="data/historical-periods.js"></script>
+  <script src="data/historical-labels.js"></script>
+  <script src="editor-core.js"></script>
+  <script src="lexicon-search.js"></script>
+  <script src="admin/catalog.js"></script>
+  <script src="admin/publish.js"></script>
+  <script src="admin/editor.js"></script>
+</body>
+</html>
