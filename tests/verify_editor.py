@@ -14,16 +14,27 @@ API = "https://api.github.com/repos/longmaogithub/geoai-dialect-atlas/contents/d
 def run():
     original = (ROOT / "data/editor.json").read_bytes()
     remote = [original]
-    puts, errors = [], []
+    puts, errors, assets = [], [], []
+    revoked = [False]
 
     def intercept(route):
         req = route.request
-        if req.url.split("?")[0] == API:
+        if req.url.startswith("https://api.github.com/"):
             headers = {"Access-Control-Allow-Origin": "https://longmaogithub.github.io",
                        "Access-Control-Allow-Headers": "authorization, content-type",
                        "Access-Control-Allow-Methods": "GET, PUT, OPTIONS"}
             if req.method == "OPTIONS":
                 return route.fulfill(status=204, headers=headers)
+            auth = req.headers.get("authorization")
+            if revoked[0] or auth not in ("Bearer fixture-only", "Bearer readonly"):
+                return route.fulfill(status=401, headers=headers, json={})
+            if req.url == "https://api.github.com/user":
+                return route.fulfill(headers=headers, json={"id":123,"login":"editor"})
+            if req.url == API.split("/contents/")[0]+"/collaborators/editor/permission":
+                role="read" if auth=="Bearer readonly" else "admin"
+                return route.fulfill(headers=headers, json={"permission":role,"user":{"id":123}})
+            assert req.url.split("?")[0] == API
+            assert auth=="Bearer fixture-only"
             if req.method == "GET":
                 return route.fulfill(headers=headers,json={"sha":"version-1","content":base64.b64encode(remote[0]).decode()})
             assert req.method == "PUT"
@@ -34,6 +45,7 @@ def run():
         if not req.url.startswith(SITE):
             return route.abort()
         path = unquote(urlsplit(req.url).path).split("/geoai-dialect-atlas/",1)[1]
+        assets.append(path)
         file = ROOT / path
         if file.is_dir():
             file = file / "index.html"
@@ -55,9 +67,34 @@ def run():
             page.get_by_role("button",name=title,exact=True).click()
         def field(k):
             return page.locator('#detail [name="'+k+'"]')
-        page.locator("#nav button").first.wait_for()
+        def locked():
+            page.locator("#token:enabled").wait_for()
+            assert page.locator("#nav, #detail, #publish").count()==0
+            assert page.locator("#token").input_value()==""
+            assert not page.evaluate("JSON.stringify([localStorage,sessionStorage]).includes('fixture-only')")
+        def login():
+            page.locator("#token").fill("fixture-only")
+            click("登录")
+            page.locator("#nav button").first.wait_for()
+            assert page.locator("#token").count()==0
+        locked()
+        page.set_viewport_size({"width":390,"height":844})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#token").fill("bad")
+        click("登录")
+        page.get_by_text("令牌无效或已过期",exact=False).wait_for()
+        locked()
+        page.locator("#token").fill("readonly")
+        click("登录")
+        page.get_by_text("没有此仓库的写权限",exact=False).wait_for()
+        locked()
+        assert not any(x.startswith("data/") or x=="admin/editor.js" for x in assets), assets
+        page.set_viewport_size({"width":1366,"height":800})
+        login()
         field("label").fill("分区校对")
         page.reload()
+        locked()
+        login()
         assert field("label").input_value()=="分区校对"
         click("方言区名称")
         field("xihan").fill("西汉校对")
@@ -117,19 +154,29 @@ def run():
         click("草稿与发布")
         click("发布更改")
         remote[0]=b'{"version":1,"edits":{"copy:site.title":{"text":"other"}}}'
-        page.locator("#token").fill("fixture-only")
+        assert page.locator("#token").count()==0
         click("确认发布")
         page.locator("#message").filter(has_text="仓库内容已更新").wait_for()
         assert not puts
         remote[0]=original
-        page.locator("#token").fill("fixture-only")
+        assert page.locator("#token").count()==0
         click("确认发布")
         page.locator("#message").filter(has_text="1234567").wait_for()
         assert len(puts)==1 and puts[0]["edits"]["copy:site.title"]["text"]=="校对地图"
         assert not page.evaluate("JSON.stringify(localStorage).includes('fixture-only')")
+        click("关闭")
+        click("退出登录")
+        locked()
+        login()
+        field("label").fill("过期验证")
+        click("发布更改")
+        revoked[0]=True
+        click("确认发布")
+        locked()
+        assert len(puts)==1
         assert not errors, errors
         browser.close()
-        print("PASS editor, mobile layout, preview, corpus, controls, version conflict and simulated publish")
+        print("PASS login gate, invalid credentials, read-only account, refresh, logout, revocation, editor, mobile layout, preview, corpus, controls, version conflict and simulated publish")
 
 
 if __name__=="__main__":

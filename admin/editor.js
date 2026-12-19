@@ -1,4 +1,4 @@
-(() => {
+window.startEditor = function(publishAtlas) {
   "use strict";
   const $ = id => document.getElementById(id);
   const C = window.EditorCore, key = C.storageKey;
@@ -330,18 +330,14 @@
     $("send").disabled=false;
     $("publishBox").showModal();
   };
-  $("publishBox").onclose=()=>{$("token").value="";};
   $("send").onclick=async()=>{
-    const token=$("token").value.trim();
-    $("token").value="";
-    if (!token) { $("message").textContent="请填写令牌"; return; }
     const dialog = $("publishBox");
     dialog.oncancel=e=>e.preventDefault();
     dialog.querySelector("[data-close]").disabled=true;
     $("send").disabled=true;
     $("message").textContent="正在核对仓库版本…";
     try {
-      const result=await window.publishAtlas(token,file(),published);
+      const result=await publishAtlas(file(),published);
       published=clone(edits); undo.length=redo.length=0;status();refresh(selected);
       $("state").textContent="已提交，等待 Pages 部署";
       $("message").textContent="已提交 "+result+"。部署完成后刷新公开地图。";
@@ -382,4 +378,4 @@
     $("error").hidden=false;$("error").textContent=e.message;
     console.error(e);
   });
-})();
+};

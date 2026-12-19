@@ -8,9 +8,28 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'self'">
   <base href="../">
   <title>内容管理 | 中国方言地图</title>
-  <link rel="stylesheet" href="admin/editor.css">
+  <link rel="stylesheet" href="admin/editor.css?v=login1">
 </head>
-<body>
+<body class="locked">
+  <main id="gate">
+    <form id="login" autocomplete="off">
+      <div class="gate-brand"><img src="assets/atlas-mark.svg" alt="">中国方言地图</div>
+      <h1>登录管理后台</h1>
+      <p>请使用具有本仓库写权限的 GitHub 账号登录。</p>
+      <label for="token">GitHub 访问令牌</label>
+      <input id="token" type="password" placeholder="粘贴访问令牌" required autocomplete="off" spellcheck="false" autocapitalize="none">
+      <p id="loginMessage" role="status" aria-live="polite"></p>
+      <button id="enter" class="primary" type="submit" disabled>登录</button>
+      <details>
+        <summary>如何获取令牌？</summary>
+        <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建 GitHub 细粒度令牌 ↗</a>，选择 longmaogithub 的 geoai-dialect-atlas 仓库，授予 Contents 读写权限。</p>
+        <p>令牌在当前页面有效，刷新或退出后需要重新登录。</p>
+      </details>
+      <noscript>请启用 JavaScript 后重新打开登录页。</noscript>
+    </form>
+    <a href="./">返回公开地图</a>
+  </main>
+  <template id="workspace">
   <aside>
     <div class="brand"><img alt="" src="assets/atlas-mark.svg"><div>中国方言地图<small>内容管理</small></div></div>
     <nav id="nav" aria-label="管理栏目"></nav>
@@ -23,6 +42,7 @@
       <button id="redo" disabled>重做</button>
       <button id="preview" disabled>预览地图</button>
       <button class="primary" id="publish" disabled>发布更改</button>
+      <button id="logout" type="button">退出登录</button>
     </header>
     <section>
       <div class="title"><h1 id="heading">图层与图例</h1><button id="add" class="primary" hidden></button></div>
@@ -46,20 +66,11 @@
     <h2>发布到公开地图</h2>
     <p id="diff"></p>
     <p>将修改写入 <b>longmaogithub/geoai-dialect-atlas</b> 的 main 分支。GitHub Pages 部署完成后，访客即可看到更新。</p>
-    <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建 GitHub 细粒度令牌 ↗</a>，选择该仓库，授予 Contents 读写权限。令牌在本次提交时使用，页面不保存。</p>
-    <label>GitHub 访问令牌<input id="token" type="password" autocomplete="off" spellcheck="false"></label>
     <p id="message" role="status"></p>
     <div class="actions"><button data-close>关闭</button><button class="primary" id="send">确认发布</button></div>
   </dialog>
   <div role="status" hidden id="toast"></div>
-  <script src="data/atlas-data.js"></script>
-  <script src="data/dialect-atlas.js"></script>
-  <script src="data/historical-periods.js"></script>
-  <script src="data/historical-labels.js"></script>
-  <script src="editor-core.js"></script>
-  <script src="lexicon-search.js"></script>
-  <script src="admin/catalog.js"></script>
-  <script src="admin/publish.js"></script>
-  <script src="admin/editor.js"></script>
+  </template>
+  <script src="admin/publish.js?v=login1"></script>
 </body>
 </html>

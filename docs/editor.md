@@ -4,9 +4,9 @@
 
 ## 第一次使用
 
-编辑和预览可以直接开始。公开发布需要仓库写权限。在 [GitHub 创建细粒度访问令牌](https://github.com/settings/personal-access-tokens/new)，将资源所有者选为 longmaogithub，仓库只选 geoai-dialect-atlas，赋予 Contents 读写权限，设置有效期。
+打开后台后先用 GitHub 访问令牌登录。登录时核对令牌对应的 GitHub 身份和该账号的仓库写权限。在 [GitHub 创建细粒度访问令牌](https://github.com/settings/personal-access-tokens/new)，将资源所有者选为 longmaogithub，仓库只选 geoai-dialect-atlas，赋予 Contents 读写权限，设置有效期。
 
-在正式后台点击「发布更改」，核对仓库名称和网址后输入令牌。每次发布时填写，页面不保存令牌。令牌请放在自己的密码管理器中。公开仓库的内容和提交历史所有人都能阅读，请避免填写个人隐私、密钥和未获公开许可的材料。
+确认地址为 https://longmaogithub.github.io/geoai-dialect-atlas/admin/ 后输入令牌。验证通过后才加载管理界面、本机草稿和语料库。同一页面发布时沿用登录令牌，点击「确认发布」即可。令牌保留在当前页面内存中，刷新、重新打开、退出登录后均须重新输入。点击「退出登录」会保留本机草稿。令牌请放在自己的密码管理器中。公开仓库的内容和提交历史所有人都能阅读，请避免填写个人隐私、密钥和未获公开许可的材料。
 
 ## 编辑与检查
 
@@ -30,7 +30,7 @@
 
 ## 维护范围
 
-- 后台由本仓库的 HTML、CSS 和 JavaScript 实现。页面公开可读，本机试编不影响其他访客，写权限由 GitHub 校验。正式发布入口绑定上述 Pages 域名与路径。
+- 后台由本仓库的 HTML、CSS 和 JavaScript 实现。登录页和静态资源公开托管，前台地图和已公开数据可直接访问。登录检查账号的仓库角色，提交时由 GitHub 再校验令牌对目标仓库的 Contents 写权限。即使账号是管理员，只读令牌也无法发布。登录和发布绑定上述 Pages 域名与路径。
 - 网站按原始编号合并编辑内容。移除原始词条会从公开检索和对应的文献词例点中隐藏该记录，研究底表保留。新增历史语料可用于检索和按原文献地点定位，研究模型和独立生成的证据点清单需另行复算。
 - 方言区边界、模型算法与新交互功能由仓库代码维护。改名和改色不会改变时空推断。后台整份编辑文件上限为 1,000,000 字节。大批量重新采集语料时请从原始数据构建流程导入。
-- 本地运行 `python -m http.server 8000`，打开 `http://localhost:8000/admin/`。在安装 Playwright 和 Chromium 后运行 `python tests/verify_editor.py`，全部请求由测试拦截，包含发布成功和版本冲突两种情形。
+- 本地副本禁止输入真实令牌。在安装 Playwright 和 Chromium 后运行 `python tests/verify_editor.py`，全部请求由测试拦截，覆盖入口验证、退出、刷新、令牌过期、草稿预览、发布成功和版本冲突。

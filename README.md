@@ -6,7 +6,7 @@
 
 ## 内容管理
 
-[打开地图后台](https://longmaogithub.github.io/geoai-dialect-atlas/admin/) 后可以直接编辑本机草稿。点「预览地图」查看效果，进入「草稿与发布」逐项核对差异。点击「发布更改」并用 GitHub 授予本仓库写权限的令牌确认提交。详见[后台使用说明](docs/editor.md)。
+[打开地图后台](https://longmaogithub.github.io/geoai-dialect-atlas/admin/) ，使用有本仓库写权限的 GitHub 账号令牌登录后编辑草稿。点「预览地图」查看效果，进入「草稿与发布」逐项核对差异。点击「发布更改」并确认提交，当前页面会沿用登录令牌。详见[后台使用说明](docs/editor.md)。
 
 ## 能做什么
 
