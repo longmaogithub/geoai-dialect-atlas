@@ -26,6 +26,7 @@ from pathlib import Path
 
 import shapely
 import period_mobility as mobility
+import period_routes as routes
 from shapely.geometry import MultiPolygon, Polygon
 from shapely.ops import unary_union
 
@@ -365,6 +366,7 @@ def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
             return "broad"
         return "none"
 
+    kernels = routes.kernels(model, adjacency)
     local = mobility.exposures(model, periods, records, observations)
     # 每个地区只对「全期有过正面证据」的单元建链，其余留白。
     extents: dict[tuple[str, str], set[int]] = {}
@@ -389,7 +391,11 @@ def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
         for position, period in enumerate(period_ids):
             cells = set()
             if span and span[0] <= position <= span[1]:
-                cells = {index for index, values in posteriors.items() if values[position] >= posterior_min}
+                scores = {i: values[position] for i, values in posteriors.items()}
+                if period in kernels:
+                    fixed = documented.get((area, period), set()) | statement.get((area, period), set())
+                    scores = routes.smooth(scores, fixed, kernels[period], routes.BLEND[period])
+                cells = {index for index, score in scores.items() if score >= posterior_min}
             kept: set[int] = set()
             dropped = 0
             for block in components(cells, adjacency):
@@ -537,8 +543,10 @@ def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
         "purpose": "跨朝代统一的时空重建：历代记载覆盖的地区",
         "inputs": ["data/feature-evidence.json", "data/historical-tracks.json",
                    "data/historical-region-counties.json", "data/historical-periods.js",
-                   "data/county-geometry.json", "data/area-language-names.json"],
-        "params": {"migration": {"decayKm": mobility.DECAY_KM, "maxKm": mobility.MAX_KM,
+                   "data/county-geometry.json", "data/area-language-names.json", "data/period-edges.json"],
+        "params": {"neighbourhood": {"blend": routes.BLEND, "steps": routes.STEPS,
+                                    "scaleKm": routes.SCALE_KM, "routes": routes.BY_PERIOD},
+                   "migration": {"decayKm": mobility.DECAY_KM, "maxKm": mobility.MAX_KM,
                                  "shockYears": mobility.SHOCK_YEARS},
                    "likelihood": LIKELIHOOD, "tauYears": tau, "posteriorMin": posterior_min,
                    "minComponentUnits": MIN_COMPONENT_UNITS, "snapKm": SNAP_KM},

@@ -50,12 +50,10 @@ from pathlib import Path
 
 import numpy as np
 import shapely
-from shapely.geometry import LineString, Point
-from shapely.strtree import STRtree
 
 import build_dialect_reconstruction as rec
 import build_historical_region_shapes as geo
-import geoai_terrain as terrain
+import period_routes as routes
 from build_historical_continuity import load_json
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -68,7 +66,7 @@ DOMAIN_CAP_KM = 260.0     # 县到所属郡国最近种子的直线距离上限�
 TIER_OFFSET_KM = {"strong": 0.0, "medium": 35.0, "weak": 90.0}
 WEAK_CAP_KM = 200.0       # 弱主张的县到本区主核心（硬清单 ∪ 强 / 中郡国种子）的直线距离上限
 RIVER_PENALTY = 1.5       # 邻接边跨河：代价 ×(1+1.5)
-RANGE_PENALTY = 2.5       # 邻接边穿山：代价 ×(1+2.5)
+RANGE_PENALTY = .85       # 按山地覆盖比例加权，褒斜道衰减
 MIN_COMPONENT_UNITS = 3
 HOLE_MAX_UNITS = 8        # 被已归属的县包围的空白小块上限，超过就成片留白
 TIER_NAMES = {"strong": "强", "medium": "中", "weak": "弱"}
@@ -101,26 +99,18 @@ def dijkstra(sources, adjacency, cost):
 
 def build_edges(model, adjacency):
     """邻接边的地形加权代价，以及每条边跨河 / 穿山与否。"""
-    land = terrain.load_terrain()
-    if land is None:
-        raise SystemExit("地形缓存不可用（output/geoai-cache/naturalearth-china.json），无法复现模拟结果")
-    river_tree = STRtree([shapely.from_geojson(json.dumps(item["geometry"])) for item in land["rivers"]])
-    range_tree = STRtree([shapely.from_geojson(json.dumps(item["geometry"])) for item in land["ranges"]])
+    features = routes.load(model)
     centroids_km = [unit.geom_km.centroid for unit in model.units]
-    centroids_deg = [geo.unproject(Point(c.x, c.y), model.proj) for c in centroids_km]
-    cost: dict[tuple[int, int], float] = {}
-    flag: dict[tuple[int, int], tuple[bool, bool]] = {}
+    cost, flag = {}, {}
     for left, neighbours in adjacency.items():
         for right in neighbours:
-            if right < left:
+            if right <= left:
                 continue
-            base = centroids_km[left].distance(centroids_km[right])
-            segment = LineString([centroids_deg[left], centroids_deg[right]])
-            river = len(river_tree.query(segment, predicate="intersects")) > 0
-            mountain = len(range_tree.query(segment, predicate="intersects")) > 0
-            value = base * (1.0 + RIVER_PENALTY * river + RANGE_PENALTY * mountain)
-            cost[left, right] = cost[right, left] = value
-            flag[left, right] = flag[right, left] = (river, mountain)
+            f, m = features.get((left, right), (0, 0))
+            factor, river, _ = routes.edge(f, m, PERIOD, RIVER_PENALTY, RANGE_PENALTY)
+            distance = centroids_km[left].distance(centroids_km[right])
+            cost[left, right] = cost[right, left] = factor * distance
+            flag[left, right] = flag[right, left] = (river, m > 0)
     return cost, flag, centroids_km
 
 
@@ -474,7 +464,7 @@ def build():
         out_areas.append({
             "id": area, "name": track["name"], **entry, "color": track["color"],
             "units": len(cells), "shape": shape_index[area, PERIOD],
-            "scope": f"西汉把{name}画成 {len(cells)} 个县。",
+            "scope": f"西汉{name}的分布范围覆盖 {len(cells)} 个县。",
             "shortScope": f"范围 {len(cells)} 个县。",
             "basis": basis,
             "names": sorted({row["name"] for row in area_rows.get(area, [])}),
@@ -509,10 +499,11 @@ def build():
                    "data/historical-region-counties.json", "data/feature-evidence.json",
                    "data/county-geometry.json", "data/area-language-names.json",
                    "data/dialect-reconstruction.json（只取西汉城邑记载点的坐标，不取它的分区）",
-                   "output/geoai-cache/naturalearth-china.json（地形缓存，不进仓库）"],
+                   "data/period-edges.json"],
         "pointCoverage": point_coverage,
         "params": {"domainCapKm": DOMAIN_CAP_KM, "tierOffsetKm": TIER_OFFSET_KM, "weakCapKm": WEAK_CAP_KM,
-                   "riverPenalty": RIVER_PENALTY, "rangePenalty": RANGE_PENALTY,
+                   "fordFactor": routes.FERRY_FACTOR, "alongRiverFactor": routes.WATERWAY,
+                   "roadFactor": routes.ROUTE, "riverPenalty": RIVER_PENALTY, "rangePenalty": RANGE_PENALTY,
                    "minComponentUnits": MIN_COMPONENT_UNITS, "holeMaxUnits": HOLE_MAX_UNITS,
                    "blankProvinces": sorted(blank_provinces)},
         "tiers": TIER_NAMES,
