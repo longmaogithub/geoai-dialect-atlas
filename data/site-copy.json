@@ -17,7 +17,7 @@
     "exitSearchLabel": "退出检索",
     "exitSearchHint": "按 Esc 也可以退出",
     "layersTitle": "图层与图例",
-    "layersHint": "勾选显示，点名称定位",
+    "layersHint": "勾选图层，点名称定位",
     "collapseLabel": "收起",
     "expandLabel": "展开",
     "selectAllLabel": "全选",
@@ -134,7 +134,7 @@
   ],
   "search": {
     "title": "查一个词",
-    "intro": "输入一个概念或说法，可以查它在哪些地方这样说，也可以查它在古代怎样称呼。每条记录都写明出处。",
+    "intro": "查各地的称呼和读音，点“在地图中查看”定位词条。",
     "placeholder": "例如：茄子、落苏、番薯",
     "quickWords": [
       "茄子",
@@ -143,7 +143,7 @@
       "波罗盖"
     ],
     "queryLabel": "搜索概念、称谓或地区",
-    "queryHint": "支持汉字、全拼、拼音首字母和音标，例如：茄子、qiezi、qz、tʰu。",
+    "queryHint": "可用汉字、拼音、首字母或音标检索。",
     "clearLabel": "清除",
     "comboNoMatch": "没有匹配的选项",
     "eraLabel": "时代",
@@ -160,7 +160,7 @@
     "provinceAllLabel": "全部省份",
     "cityLabel": "城市",
     "countyLabel": "区县",
-    "placeResetLabel": "全部调查地",
+    "placeResetLabel": "重置地区",
     "placeUnknownAdmin": "未注明行政区划",
     "sourceLabel": "来源",
     "sourceAllLabel": "全部来源",
@@ -168,8 +168,8 @@
     "countLabel": "条记录",
     "allTitle": "全部词语记录",
     "resultTitle": "“{query}”的记录",
-    "metaLine": "{concepts} 个概念，已显示 {shown} 条，每页 {page} 条",
-    "characterHint": "另有 {count} 条字音记录，按汉字检索可见。",
+    "metaLine": "涵盖 {concepts} 个概念，已显示 {shown} 条。",
+    "characterHint": "输入汉字可查 {count} 条字音记录。",
     "emptyText": "换一个概念、称谓或地区继续查找",
     "loadError": "词语数据载入失败，请确认 data/lexicon-records.json 可以读取",
     "loadMore": "加载更多（剩余 {count} 条）",
@@ -179,9 +179,9 @@
     "showDistribution": "查看全部分布",
     "resultBarQuery": "检索",
     "allEras": "全部时代",
-    "backToResults": "返回检索",
-    "exitResults": "清除检索",
-    "resultCounts": "{total} 条 · {points} 条来自调查点 · {regions} 条来自文献 · {unmapped} 条位置待考",
+    "backToResults": "返回词条",
+    "exitResults": "清除条件",
+    "resultCounts": "共 {total} 条，调查 {points} 条，文献 {regions} 条，待考 {unmapped} 条",
     "provenancePrefix": "共 {records} 条记录（现代调查 {survey} 条，历史文献 {historical} 条）。",
     "provenanceExt": "另有近现代补充语料 {records} 条、{places} 个调查点，已并入检索与地图。",
     "placeOption": "{name}（{province}）",
@@ -249,14 +249,7 @@
   "about": {
     "title": "关于这张地图",
     "paragraphs": [
-      "同一个词，各地有各地的说法；同一个说法，古代和今天的叫法也不一样。这张地图把这些记录按地点画在地图上、按年代排开，可以直接看出哪些地方用同一种说法、哪些年代有记载。",
-      "这样做的用处，是把古书里的称呼和今天词表里的说法对照着看：某个说法在某个朝代出现在某个地区，今天还是不是这些地方在用。每条记录都写明出处，可以点开核对原文。",
-      "地图下方的时间轴有 11 个年代，从西汉排到近现代，点哪个年代，画面就换成那个年代的内容。右上角的图例决定画什么：勾选就显示，点名称就跳到那个位置。左上角的框可以直接填放大倍数，1 倍是全国视图，也可以用加减号一步步放大。",
-      "地图上的图形有四种。色块是文献里提到的地域，圆点是能定位到具体城址的地点，线条是人群接触的地带，箭头是人群迁徙的方向。还有少数只知道名字、位置还说不准的条目，只保留原称和出处。",
-      "近现代这一期画的是方言分区和调查点：分区来自公开的示意图，调查点来自两部词表和后来补充的语料。放大到县级之后，地图改按县显示各地方言的归属；勾选图例里的「按方言片着色」，同一方言片的县会用同一种颜色。",
-      "每个年代默认只画这个年代自己的记录。以前的年代留下的记录收在图例的「以往各年代」里，默认不画，勾上以后用灰色叠在当前画面上，方便前后对照。",
-      "地图下面可以查词。输入一个概念或说法，比如「茄子」，就能看到各地怎么说、古代怎么称呼；还可以按时代、方言类别、省市县和来源筛选。汉字、拼音、拼音首字母和音标都能搜。",
-      "底图是高德地图，显示的是现代地名和道路，所以看历史年代时，地名还是今天的。资料里的经纬度按通用的 WGS84 标准保存，显示时统一换算成高德用的坐标。"
+      "从西汉到近现代，沿着时间轴看汉语方言的分布与变迁。查一个词，还能对照各地的叫法、读音和出处。"
     ],
     "sourcesTitle": "资料来源"
   },

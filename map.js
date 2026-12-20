@@ -2495,7 +2495,7 @@
     renderDialectTree(buckets.legend);
     renderHistoryTree(buckets.legendTree);
     comparison?.syncLegend();
-    if (isModernEra() && atlas) {
+    if (!searchView && isModernEra() && atlas) {
       const countyOnly = atlas.meta.legend.filter(item => !item.hasRange);
       if (countyOnly.length) {
         legendNote.hidden = false;
@@ -2817,11 +2817,7 @@
       });
       location = site ? record.coordinates : L.latLngBounds(flat).getCenter();
     }
-    const width = Math.min(306, viewport.clientWidth - 72);
-    historyPopup = L.popup({
-      minWidth: width, maxWidth: width, maxHeight: Math.max(115, viewport.clientHeight - inset - below - 24),
-      autoPanPaddingTopLeft: [12, inset], autoPanPaddingBottomRight: [12, below], offset: [0, -6]
-    }).setLatLng(location).setContent(content).openOn(map);
+    historyPopup = L.popup({...popupLayout(), offset: [0, -6]}).setLatLng(location).setContent(content).openOn(map);
     // 上面 setView / fitBounds 已经触发过一次 zoomend：那一次聚合时气泡还没开，
     // 这条记录可能已经被并进聚合圆。气泡开出来之后再对一次账，把它放回图上。
     updateHistorySiteClusters();
@@ -3532,6 +3528,14 @@
     return card;
   }
 
+  function addResultPicker(card, selector, count) {
+    const picker = el("label", "result-picker");
+    picker.append(el("span", "", "同地词条（" + count + "）"), selector);
+    const title = card.querySelector("h4");
+    if (title) title.after(picker);
+    else card.prepend(picker);
+  }
+
   function openLexiconPopup(group, marker, index) {
     if (!map) return;
     if (lexiconPopup && map.hasLayer(lexiconPopup)) lexiconPopup.remove();
@@ -3544,15 +3548,9 @@
         selector.add(new Option(label, String(position), false, position === index));
       });
       selector.onchange = () => openLexiconPopup(group, marker, Number(selector.value));
-      card.prepend(selector);
+      addResultPicker(card, selector, group.length);
     }
-    const inset = topInset();
-    const below = bottomInset();
-    const width = Math.min(306, viewport.clientWidth - 72);
-    lexiconPopup = L.popup({
-      minWidth: width, maxWidth: width, maxHeight: Math.max(115, viewport.clientHeight - inset - below - 24),
-      autoPanPaddingTopLeft: [12, inset], autoPanPaddingBottomRight: [12, below], offset: [0, -9]
-    }).setLatLng(marker.getLatLng()).setContent(card).openOn(map);
+    lexiconPopup = L.popup({...popupLayout(), offset: [0, -9]}).setLatLng(marker.getLatLng()).setContent(card).openOn(map);
     notifySelection("lexicon", group[Math.max(0, Math.min(index, group.length - 1))].id);
   }
 
@@ -4102,11 +4100,26 @@
     shell.style.setProperty("--hud-h", hudHeight + "px");
   }
 
+  // 气泡的可用空间按实际控件计算。右侧给图例留位，底部给地图署名和地名留位。
+  function popupLayout(pin = false) {
+    const top = topInset(true);
+    const bottom = bottomInset() + (pin ? 64 : 35);
+    const panel = shell.querySelector(".layer-panel");
+    const right = viewport.clientWidth >= 960 && panel?.offsetWidth && !shell.classList.contains("reading-map")
+      ? viewport.getBoundingClientRect().right - panel.getBoundingClientRect().left + 12 : 12;
+    const width = Math.min(326, viewport.clientWidth - 74);
+    return {
+      minWidth: width, maxWidth: width,
+      maxHeight: Math.max(100, viewport.clientHeight - top - bottom - 74),
+      autoPanPaddingTopLeft: [12, top], autoPanPaddingBottomRight: [right, bottom]
+    };
+  }
+
   function openPopup(point) {
     if (!map) return;
     if (pointsVisible && isModernEra() && !layers.points.hasLayer(point.marker)) layers.points.addLayer(point.marker);
     const popup = point.marker.getPopup();
-    if (popup) popup.options.autoPanPaddingTopLeft = L.point(26, topInset());
+    if (popup) Object.assign(popup.options, popupLayout());
     point.marker.openPopup();
     notifySelection("point", point.id);
   }
@@ -4364,6 +4377,7 @@
   /* ---------- 一次检索的全部调查点与文献区域 ---------- */
 
   let searchView = null;
+  let restoreLegend = false;
   let originalView = null;
 
   function resultForm(record) {
@@ -4466,6 +4480,8 @@
     map.invalidateSize({animate: false, pan: false});
     if (!distribution) {
       searchView = null;
+      if (restoreLegend) setPanelOpen(true);
+      restoreLegend = false;
       layers.regions.addTo(map);
       layers.context.addTo(map);
       layers.historyClusters.addTo(map);
@@ -4555,11 +4571,17 @@
     const link = sourceLink(record.sourceUrl);
     if (link) citation.append(link);
     const actions = el("div", "popup-actions");
-    const button = el("button", "", "改查" + record.placeName + "的全部词条");
+    const button = el("button", "", "查看" + record.placeName + "的全部词条");
     button.type = "button";
     button.onclick = () => searchPlace({id: record.placeId});
     actions.append(button);
-    root.append(list, citation, el("small", "", record.originalId), actions);
+    root.append(list, citation);
+    if (record.originalId) {
+      const details = el("details", "record-reference");
+      details.append(el("summary", "", "原始记录编号"), el("small", "", record.originalId));
+      root.append(details);
+    }
+    root.append(actions);
     return root;
   }
 
@@ -4573,7 +4595,13 @@
       layer.bringToFront();
     }
     selectFeature(`result:${key}`);
-    const inset = topInset();
+    // Keep the location and the place name clear of the open legend on small screens.
+    if (viewport.clientWidth < 1180 && layerPanelToggle.getClientRects().length &&
+        !shell.classList.contains("reading-map") && !layerPanelBody.hidden) {
+      setPanelOpen(false);
+      restoreLegend = true;
+    }
+    const inset = topInset(true);
     const below = bottomInset();
     if (locate && layer) {
       if (region) map.fitBounds(layer.getBounds(), {
@@ -4600,14 +4628,16 @@
         const concept = row.concept.length > 16 ? row.concept.slice(0, 16) + "…" : row.concept;
         selector.add(new Option(`${resultForm(row)}，${concept}，${source}`, row.id, false, row === record));
       }
-      selector.onchange = () => inspectResult(group, records[selector.selectedIndex], false, anchor);
-      card.prepend(selector);
+      selector.onchange = () => {
+        inspectResult(group, records[selector.selectedIndex], false, anchor);
+        viewport.querySelector(".result-popup .result-choices")?.focus({preventScroll:true});
+      };
+      addResultPicker(card, selector, records.length);
     }
-    const width = Math.min(306, viewport.clientWidth - 72);
-    const popup = L.popup({
-      minWidth: width, maxWidth: width, maxHeight: Math.max(115, viewport.clientHeight - inset - below - 24),
-      autoPanPaddingTopLeft: [12, inset], autoPanPaddingBottomRight: [12, below], offset: [0, -9]
-    }).setLatLng(anchor).setContent(card).openOn(map);
+    const popup = L.popup({...popupLayout(!region), offset: [0, -9]}).setLatLng(anchor).setContent(card).openOn(map);
+    card.querySelector(".record-reference")?.addEventListener("toggle", () => {
+      if (map.hasLayer(popup)) popup.update();
+    });
     popup.on("remove", () => {
       clearFocus();
       if (label) label.hidden = false;
@@ -4725,6 +4755,7 @@
       exitSearchView();
     });
     layerPanelToggle.addEventListener("click", () => {
+      restoreLegend = false;
       setPanelOpen(layerPanelToggle.getAttribute("aria-expanded") !== "true");
     });
     window.addEventListener("resize", syncInsets);
@@ -4867,6 +4898,7 @@
     },
     setPeriod,
     setEra,
+    popupLayout,
     focusRecord,
     focusHistory,
     focusPoint,

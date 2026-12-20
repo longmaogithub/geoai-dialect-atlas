@@ -109,7 +109,7 @@
     const leaflet = L();
     if (!atlas || !atlas.map || !leaflet) return;
     closePopup();
-    popup = leaflet.popup({ maxWidth: 320, minWidth: 250, className: "recon-popup-shell" })
+    popup = leaflet.popup({ ...atlas.popupLayout(), className: "recon-popup-shell" })
       .setLatLng(latlng).setContent(content);
     popup.openOn(atlas.map);
   }
@@ -763,8 +763,8 @@
       return "西汉分区数据加载失败，正在显示综合重建。";
     }
     return state.mode === "model"
-      ? window.atlasEdits["label:modelHint"]?.text || "当前显示综合重建：按历代文献统一重建的方言区绘制。"
-      : window.atlasEdits["label:sourceHint"]?.text || "当前显示文献原图：按文献记载的方言区绘制。";
+      ? window.atlasEdits["label:modelHint"]?.text || "当前显示综合重建，汇集历代文献中的方言分区。"
+      : window.atlasEdits["label:sourceHint"]?.text || "当前显示文献原图，可逐条查看当期记载。";
   }
 
   function syncModeButtons() {
@@ -785,7 +785,7 @@
     const pid = periodId();
     const info = describe(state.area, pid);
     if (!info) {
-      readout.append(el("p", "compare-hint", `${periodName(pid)}有 ${drawnCount(pid)} 个地区画得出范围。`));
+      readout.append(el("p", "compare-hint", `${periodName(pid)}地图标出了 ${drawnCount(pid)} 个地区。`));
       return;
     }
     readout.append(el("p", "recon-head", info.head));

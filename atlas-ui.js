@@ -61,6 +61,7 @@
     timer = null;
     player.setAttribute("aria-pressed","false");
     player.title = player.textContent;
+    player.setAttribute("aria-label", player.title);
   }
   function step() {
     const list = periods();
@@ -73,6 +74,7 @@
     if (timer || !window.atlasMap) return stop();
     player.setAttribute("aria-pressed","true");
     player.title = "暂停播放";
+    player.setAttribute("aria-label", player.title);
     timer = setInterval(step, 4000);
     step();
   });
@@ -100,7 +102,10 @@
     const list = periods();
     timeline.style.setProperty("--position", (detail.index+.5)*100/list.length + "%");
     timeline.style.setProperty("--count", list.length);
-    if (!timer) player.title = player.textContent;
+    if (!timer) {
+      player.title = player.textContent;
+      player.setAttribute("aria-label", player.title);
+    }
     focus.title = focus.textContent;
   });
 })();

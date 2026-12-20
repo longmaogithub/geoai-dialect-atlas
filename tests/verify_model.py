@@ -117,7 +117,7 @@ def exercise(browser, base, width):
         conclusion = page.locator("#modelConclusion").inner_text()
         drawn = sum(1 for area in RECON["areas"]
                     if (area["periods"].get("qing") or {}).get("shape") is not None)
-        assert f"{RECON_NAME['qing']}有 {drawn} 个地区画得出范围" in conclusion, conclusion
+        assert f"{RECON_NAME['qing']}地图标出了 {drawn} 个地区" in conclusion, conclusion
         page.locator("#modelArchive summary").click()
 
         # 4. 点击详情：地点、年代、特征键、材料数与来源、原文摘录。

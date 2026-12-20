@@ -22,7 +22,7 @@ RECON = json.loads((REPO / "data" / "dialect-reconstruction.json").read_text(enc
 SIM_AREAS = {area["id"]: area for area in SIM["areas"]}
 SIM_IDS = set(SIM_AREAS)
 XIHAN_POINTS = [point for point in RECON["points"] if point["period"] == "xihan"]
-MODEL_HINT = "当前显示综合重建：按历代文献统一重建的方言区绘制。"
+MODEL_HINT = "当前显示综合重建，汇集历代文献中的方言分区。"
 SHOTS = REPO / "output" / "xihan-preview"
 
 
@@ -112,8 +112,8 @@ def exercise(browser, base, width):
         assert page.locator("#reconSimWrap").count() == 0
         assert page.locator("#reconSimNote").count() == 0
         assert page.locator("#modeHint").inner_text() == MODEL_HINT
-        assert f"{len(SIM['areas'])} 个地区画得出范围" in page.locator("#reconReadout").inner_text()
-        assert f"{len(SIM['areas'])} 个地区画得出范围" in page.locator("#modelConclusion").inner_text()
+        assert f"地图标出了 {len(SIM['areas'])} 个地区" in page.locator("#reconReadout").inner_text()
+        assert f"地图标出了 {len(SIM['areas'])} 个地区" in page.locator("#modelConclusion").inner_text()
         for selector in ("#reconPanel", "#modeHint", "#reconReadout", "#modelConclusion"):
             assert "模拟" not in page.locator(selector).inner_text(), selector
 

@@ -107,8 +107,13 @@ function renderSiteCopy() {
 
 function focusSearchRecord(record) {
   selectSearchRecord(record);
-  if (window.atlasMap && window.atlasMap.focusRecord(record)) return;
-  document.getElementById("atlas").scrollIntoView({ behavior: "smooth", block: "start" });
+  window.atlasMap?.focusRecord(record);
+  // Move focus out of the results before scrolling, including after a successful pin.
+  const atlas = document.getElementById("atlas");
+  atlas.focus({preventScroll: true});
+  atlas.scrollIntoView({
+    block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+  });
 }
 
 function selectSearchRecord(record) {
@@ -247,8 +252,8 @@ function renderPlaceCities() {
   clearSelectOptions(select);
   select.disabled = !cities;
   if (cities) for (const city of sortByName(cities.keys())) select.append(new Option(city, city));
-  // 追加选项会让浏览器选中第一项，这里再清一次，保持「没选就是没选」。
-  select.selectedIndex = -1;
+  // 空值保留上一级的检索范围，允许从具体地点退回全省。
+  select.prepend(new Option(cities ? "全部城市" : "先选省份", "", true, true));
 }
 
 /* 同一座城市里出现同名调查地（不同调查来源各记一个点）时，用来源出版年份区分，
@@ -269,6 +274,7 @@ function renderPlaceCounties() {
   const counties = province && city ? (placeTree.get(province) || new Map()).get(city) : null;
   clearSelectOptions(select);
   select.disabled = !counties;
+  select.append(new Option(counties ? "全部区县" : "先选城市", "", true, true));
   if (!counties) return;
   const times = new Map();
   for (const list of counties.values()) {
@@ -281,7 +287,6 @@ function renderPlaceCounties() {
     for (const place of places) group.append(new Option(placeOptionLabel(place, times.get(place.name) > 1), place.id));
     select.append(group);
   }
-  select.selectedIndex = -1;
 }
 
 /* 选中调查地：仍然写 #placeFilter 并派发 change，取值语义和后台逻辑都不变。
@@ -376,15 +381,15 @@ function renderPlaceCascade(places, sources) {
     if (label) label.classList.remove("sr-only");
     return;
   }
-  placeTree = buildPlaceTree(places);
-  cascade.hidden = false;
-  renderPlaceProvinces();
-  syncPlaceCascade();
-  // 扩展语料晚到时不要把读者刚选好的省、市清掉：没有选中调查地就沿用原来的选择。
+  // 刷新调查点之前记住范围，避免扩展语料到达时清掉省市筛选。
   const provinceSelect = document.getElementById("provinceFilter");
   const citySelect = document.getElementById("cityFilter");
   const province = provinceSelect ? provinceSelect.value : "";
   const city = citySelect ? citySelect.value : "";
+  placeTree = buildPlaceTree(places);
+  cascade.hidden = false;
+  renderPlaceProvinces();
+  syncPlaceCascade();
   if (!placeFilter.value && placeTree.has(province)) {
     provinceSelect.value = province;
     renderPlaceCities();
@@ -602,6 +607,12 @@ function openCombo(combo) {
   filterCombos.forEach(other => { if (other !== combo) closeCombo(other); });
   combo.open = true;
   combo.popup.hidden = false;
+  const bounds = combo.trigger.getBoundingClientRect();
+  const workspace = combo.wrap.closest(".lexicon-workspace").getBoundingClientRect();
+  const roomBelow = Math.min(innerHeight, workspace.bottom) - bounds.bottom;
+  const roomAbove = bounds.top - Math.max(0, workspace.top);
+  combo.popup.classList.toggle("above", roomBelow < 300 && roomAbove > roomBelow);
+  combo.list.style.maxHeight = Math.min(220, Math.max(92, Math.max(roomAbove, roomBelow) - 80)) + "px";
   combo.trigger.setAttribute("aria-expanded", "true");
   combo.search.value = "";
   renderComboOptions(combo);
@@ -679,6 +690,11 @@ function buildFilterCombo(select) {
   search.type = "text";
   search.className = "filter-combo-search";
   search.autocomplete = "off";
+  search.placeholder = "搜索" + (labelText || "选项");
+  search.setAttribute("role", "combobox");
+  search.setAttribute("aria-expanded", "true");
+  search.setAttribute("aria-controls", select.id + "ComboList");
+  search.setAttribute("aria-autocomplete", "list");
   search.setAttribute("aria-label", `搜索${labelText || "选项"}`);
   const list = document.createElement("div");
   list.className = "filter-combo-list";
@@ -705,9 +721,14 @@ function buildFilterCombo(select) {
       closeCombo(combo);
     }
   });
+  wrap.addEventListener("focusout", event => {
+    if (event.relatedTarget && !wrap.contains(event.relatedTarget)) closeCombo(combo);
+  });
   search.addEventListener("input", () => renderComboOptions(combo));
   search.addEventListener("keydown", event => {
+    if (event.isComposing) return;
     if (event.key === "Escape") {
+      event.stopPropagation();
       event.preventDefault();
       closeCombo(combo, true);
     } else if (event.key === "ArrowDown") {
@@ -1014,7 +1035,7 @@ function updateSearchStatus() {
   const shown = firstResult ? `${firstResult + 1}–${renderedCount}` : String(renderedCount);
   const ext = lexiconIndex.meta && lexiconIndex.meta.ext;
   const hiddenCharacters = ext && ext.characters ? Math.max(0, ext.characters - summary.characters) : 0;
-  const hint = hiddenCharacters
+  const hint = hiddenCharacters && !distribution
     ? " " + fill(copyText("search.characterHint", "另有 {count} 条字音记录，按汉字检索可见。"), { count: hiddenCharacters })
     : "";
   document.getElementById("searchMeta").textContent = total
@@ -1047,6 +1068,7 @@ function renderSearchResults() {
   currentSearchResults = LexiconSearch.search(lexiconIndex, { query, era, placeId, placeIds, sourceId: sourceFilter, branch, sub, ...region });
   resetSearchPage(0);
   const active = Boolean(query || era || group || branch || sub || placeId || placeIds || sourceId);
+  document.getElementById("placeReset").disabled = !document.getElementById("provinceFilter").value;
   distribution = active ? LexiconSearch.distribution(currentSearchResults, window.ATLAS_DATA?.eras || []) : null;
   document.getElementById("resultLink").hidden = !active;
   if (active) {
@@ -1194,6 +1216,15 @@ document.getElementById("clearSearch").addEventListener("click", () => {
   syncPlaceCascade();
   renderBranchOptions();
   renderSearchResults();
+});
+function jumpToMatches() {
+  const title = document.getElementById("searchTitle");
+  title.focus({preventScroll:true});
+  title.scrollIntoView({block:"start", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+}
+document.getElementById("jumpMatches").addEventListener("click", jumpToMatches);
+document.getElementById("wordSearch").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.isComposing) jumpToMatches();
 });
 document.getElementById("loadMore").addEventListener("click", () => appendSearchResults());
 document.getElementById("loadEarlier").addEventListener("click", () => appendSearchResults(true));

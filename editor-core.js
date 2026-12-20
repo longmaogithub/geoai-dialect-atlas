@@ -20,13 +20,15 @@
     largeLegend:"放大图例", focusMap:"专注看图", playEras:"播放年代", returnMap:"回到地图"
   };
   const labels = {
+    compareHeading:"年代比较", currentEra:"地图年代", otherEra:"对照年代",
+    soundHeading:"同地字音对照", soundLocation:"调查地", soundType:"比较项目",
     atlasEnglish:"Atlas of Chinese Dialects",
     modeSource:"文献原图", reconPoints:"城邑记载点", reconMoves:"迁徙路线", modelToggle:"语料点",
     modelHeading:"方言变迁", modelPointsTitle:"语料点", modelBlanksTitle:"待核实的地点",
     modelUnplacedTitle:"范围不明的记载", modelCommentariesTitle:"古人评音",
-    compareWords:"比较历代说法", archiveWords:"查历代读音和说法",
-    modelHint:"当前显示综合重建：按历代文献统一重建的方言区绘制。",
-    sourceHint:"当前显示文献原图：按文献记载的方言区绘制。"
+    compareWords:"比较历代说法", archiveWords:"历代读音与说法",
+    modelHint:"当前显示综合重建，汇集历代文献中的方言分区。",
+    sourceHint:"当前显示文献原图，可逐条查看当期记载。"
   };
   const storageKey = "dialect-editor-v1:" + new URL(".", document.baseURI).pathname;
   const validURL = value => {

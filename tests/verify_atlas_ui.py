@@ -33,6 +33,16 @@ def exercise(browser, base, width, height):
     panel.wait_for(state="visible")
     page.click("#playEras")
     assert page.locator("#timeline .active").get_attribute("data-period") == "xihan"
+    # The two bars must be centred independently of the text line box.
+    assert page.locator("#playEras").evaluate("""button => {
+        const icon = getComputedStyle(button, '::before');
+        const offset = new DOMMatrix(icon.transform);
+        const centred = (start, delta, size, box) =>
+            Math.abs(parseFloat(start) + delta + parseFloat(size) / 2 - box / 2) < 0.6;
+        return icon.borderLeftWidth === icon.borderRightWidth && parseFloat(icon.borderLeftWidth) > 0 &&
+            centred(icon.left, offset.e, icon.width, button.clientWidth) &&
+            centred(icon.top, offset.f, icon.height, button.clientHeight);
+    }""")
     page.wait_for_selector("#timeline button:nth-child(2).active", timeout=8000)
     page.click("#playEras")
     assert page.locator("#playEras").get_attribute("aria-pressed") == "false"
@@ -50,6 +60,39 @@ def exercise(browser, base, width, height):
             assert page.locator("#wordSearch:focus").count()
         page.click("#returnMap")
         page.wait_for_function("scrollY < 2")
+    # Follow a real result through the same button readers use, without scrolling the page in the test.
+    assert page.locator("#cityFilter").evaluate("s => s.disabled && s.selectedOptions[0].text === '先选省份'")
+    assert page.locator("#countyFilter").evaluate("s => s.disabled && s.selectedOptions[0].text === '先选城市'")
+    assert page.evaluate("""() => {
+        const controls = ['#cityFilter','#countyFilter','.filter-combo-trigger[aria-disabled=true]'];
+        return new Set(controls.map(q => getComputedStyle(document.querySelector(q)).backgroundColor)).size === 1;
+    }""")
+    page.fill("#wordSearch", "他的")
+    page.select_option("#dialectFilter", "粤语")
+    if width <= 720:
+        page.click("#jumpMatches")
+        page.wait_for_function("document.querySelector('#searchTitle').getBoundingClientRect().top < 70")
+    card = page.locator(".record-card").filter(has_text="广州").first
+    card.get_by_role("button", name="在地图中查看").click()
+    page.wait_for_function("scrollY < 1 && document.querySelector('.result-popup')")
+    page.wait_for_function("""() => {
+        const box = q => document.querySelector(q).getBoundingClientRect();
+        return box('.leaflet-popup').top >= box('.hud-left').bottom &&
+            box('.search-pin-label').bottom < box('.leaflet-control-attribution').top &&
+            box('.search-pin-label').bottom < box('#resultBar').top;
+    }""", timeout=6000)
+    assert "佢嘅" in page.locator(".result-popup").inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click("#backToResults")
+    assert card.get_attribute("aria-current") == "true"
+    page.click("#clearSearch")
+    page.select_option("#modelCompareA", "modern")
+    page.select_option("#modelCompareB", "qing")
+    page.click(".sound-filter")
+    assert page.locator("#soundRows tr:visible").count() == page.locator("#soundRows .sound-difference").count()
+    page.click(".sound-filter")
+    assert page.locator("#soundRows tr[hidden]").count() == 0
+    assert page.locator("#footerLinks a").first.bounding_box()["x"] < width / 4
     assert not log["pageerrors"], log
     context.close()
     print("PASS", width, height)

@@ -6,17 +6,17 @@
     <meta name="description" content="中国方言地图：查一个词在各地怎么说，从什么时候开始这么说" />
     <title>中国方言地图</title>
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=folio1" />
+    <link rel="stylesheet" href="styles.css?v=reading" />
     <link rel="preload" href="assets/atlas-song.woff" as="font" type="font/woff" crossorigin />
     <link rel="icon" href="assets/seal.svg" />
-    <script defer src="atlas-ui.js"></script>
-    <script defer src="editor-core.js?v=folio1"></script>
-    <script defer src="atlas-content.js"></script>
+    <script defer src="atlas-ui.js?v=reading"></script>
+    <script defer src="editor-core.js?v=reading"></script>
+    <script defer src="atlas-content.js?v=reading"></script>
   </head>
   <body>
     <main>
       <!-- 地图占满整个视口，控件都叠在地图上 -->
-      <section class="map-stage" id="atlas">
+      <section class="map-stage" id="atlas" tabindex="-1" aria-label="方言地图">
         <div class="map-shell" id="mapShell">
           <div class="map-viewport" id="mapViewport">
             <div id="geoBase" aria-hidden="true"></div>
@@ -71,7 +71,7 @@
                     <span class="mode-switch-track" aria-hidden="true"></span>
                     <span class="mode-switch-text"><span data-editor="modeSource">文献原图</span></span>
                   </label>
-                  <p class="compare-hint" id="modeHint" role="status">当前显示综合重建：按历代文献统一重建的方言区绘制。</p>
+                  <p class="compare-hint" id="modeHint" role="status">当前显示综合重建，汇集历代文献中的方言分区。</p>
                 </section>
                 <section id="reconPanel" hidden aria-label="历史方言区">
                   <div class="history-picker">
@@ -96,7 +96,7 @@
                   </div>
                   <div id="historyReadout" aria-live="polite"></div>
                 </section>
-                <p class="layer-panel-hint" data-copy="map.layersHint">勾选显示，点名称定位</p>
+                <p class="layer-panel-hint" data-copy="map.layersHint">勾选图层，点名称定位</p>
                 <ul class="layer-list" id="legendCounty"></ul>
                 <ul class="layer-list" id="legendPoints"></ul>
                 <div id="modelTools" hidden>
@@ -119,7 +119,6 @@
 
             <aside class="layer-detail" id="historyList" aria-label="文献详情" hidden></aside>
             <div class="basemap-status" id="basemapStatus" role="status" aria-live="polite" hidden></div>
-            <button type="button" class="exit-search" id="exitSearch" data-copy="map.exitSearchLabel" title="按 Esc 也可以退出">退出检索</button>
             <span id="zoomState" class="sr-only" aria-live="polite"></span>
             <span id="precisionText" class="sr-only"></span>
           </div>
@@ -128,11 +127,11 @@
             <div id="resultBar" hidden>
               <div aria-live="polite"><strong id="resultQuery"></strong><span id="resultCounts"></span></div>
               <button id="allResultEras" type="button" data-copy="search.allEras">全部时代</button>
-              <button id="backToResults" type="button" data-copy="search.backToResults">返回检索</button>
-              <button id="exitResults" type="button" data-copy="search.exitResults">清除检索</button>
+              <button id="backToResults" type="button" data-copy="search.backToResults">返回词条</button>
+              <button type="button" class="exit-search" id="exitSearch" data-copy="map.exitSearchLabel" title="按 Esc 也可以退出">退出检索</button>
             </div>
             <div class="chronology">
-              <button id="playEras" type="button" aria-pressed="false" title="播放年代">播放年代</button>
+              <button id="playEras" type="button" aria-label="播放年代" aria-pressed="false" title="播放年代">播放年代</button>
               <div class="timeline" id="timeline" aria-label="历史年代选择"></div>
             </div>
           </div>
@@ -144,24 +143,23 @@
           <h2 id="modelHeading">方言变迁</h2>
           <p id="modelConclusion" aria-live="polite"></p>
         </div>
-        <section class="model-theme" id="modelTheme" aria-label="地区" hidden>
-          <div id="modelThemeBody"></div>
-        </section>
         <section class="model-compare" id="modelCompare" aria-label="年代比较">
           <div class="model-compare-pickers">
-            <label for="modelCompareA">年代</label>
-            <select id="modelCompareA" aria-label="年代"></select>
-            <label for="modelCompareB">比较年代</label>
-            <select id="modelCompareB" aria-label="比较年代"></select>
+            <h3 data-editor="compareHeading">年代比较</h3>
+            <label><span data-editor="currentEra">地图年代</span><select id="modelCompareA"></select></label>
+            <label><span data-editor="otherEra">对照年代</span><select id="modelCompareB"></select></label>
           </div>
           <div class="model-compare-grid" id="modelCompareGrid" aria-live="polite"></div>
+          <section class="model-theme" id="modelTheme" aria-label="地区" hidden>
+            <div id="modelThemeBody"></div>
+          </section>
           <section id="soundPanel" aria-label="同地字音对照" hidden>
             <div class="model-compare-pickers">
-              <label for="soundPlace">字音对照</label>
-              <select id="soundPlace"></select>
-              <select id="soundGroup" aria-label="比较哪一组读音"></select>
+              <h3 data-editor="soundHeading">同地字音对照</h3>
+              <label><span data-editor="soundLocation">调查地</span><select id="soundPlace"></select></label>
+              <label><span data-editor="soundType">比较项目</span><select id="soundGroup"></select></label>
             </div>
-            <div id="soundDetails"></div>
+            <div id="soundDetails" aria-live="polite"></div>
           </section>
         </section>
         <details class="model-feature" id="modelArchive">
@@ -186,7 +184,7 @@
           </div>
         </details>
         <details class="model-feature" id="modelFeature">
-          <summary><span data-editor="archiveWords">查历代读音和说法</span></summary>
+          <summary><span data-editor="archiveWords">历代读音与说法</span></summary>
           <div class="model-compare-pickers">
             <label for="modelFeatureKey">比较内容</label>
             <select id="modelFeatureKey"></select>
@@ -198,7 +196,7 @@
       <section class="lexicon-section" id="lexicon" aria-labelledby="lexiconHeading">
         <div class="lexicon-heading">
           <h2 id="lexiconHeading" data-copy="search.title">查一个词</h2>
-          <p data-copy="search.intro">输入一个概念或说法，可以查它在哪些地方这样说，也可以查它在古代怎样称呼。每条记录都写明出处。</p>
+          <p data-copy="search.intro">查各地的称呼和读音，点“在地图中查看”定位词条。</p>
         </div>
 
         <details id="historyWords" hidden>
@@ -218,24 +216,32 @@
               <input id="wordSearch" type="search" data-copy-placeholder="search.placeholder" placeholder="例如：茄子、落苏、番薯" autocomplete="off" />
               <button id="clearSearch" type="button" data-copy="search.clearLabel">清除</button>
             </div>
-            <p class="search-hint" data-copy="search.queryHint">支持汉字、全拼、拼音首字母和音标，例如：茄子、qiezi、qz、tʰu。</p>
+            <p class="search-hint" data-copy="search.queryHint">可用汉字、拼音、首字母或音标检索。</p>
             <div class="quick-words" id="quickWords" aria-label="常用词语"></div>
-            <label for="eraFilter" data-copy="search.eraLabel">时代</label>
-            <select id="eraFilter"><option value="" data-copy="search.eraAllLabel">全部时代</option></select>
-            <label for="dialectFilter" data-copy="search.dialectLabel">方言类别</label>
-            <select id="dialectFilter"><option value="" data-copy="search.dialectAllLabel">全部</option></select>
-            <label for="branchFilter" data-copy="search.branchLabel">方言片</label>
-            <select id="branchFilter"><option value="" data-copy="search.branchAllLabel">全部方言片</option></select>
-            <label for="subFilter" data-copy="search.subLabel">小片</label>
-            <select id="subFilter"><option value="" data-copy="search.subAllLabel">全部小片</option></select>
+            <div class="filter-row">
+              <label for="eraFilter" data-copy="search.eraLabel">时代</label>
+              <select id="eraFilter"><option value="" data-copy="search.eraAllLabel">全部时代</option></select>
+              <label for="dialectFilter" data-copy="search.dialectLabel">方言类别</label>
+              <select id="dialectFilter"><option value="" data-copy="search.dialectAllLabel">全部</option></select>
+            </div>
+            <div class="filter-row">
+              <label for="branchFilter" data-copy="search.branchLabel">方言片</label>
+              <select id="branchFilter"><option value="" data-copy="search.branchAllLabel">全部方言片</option></select>
+              <label for="subFilter" data-copy="search.subLabel">小片</label>
+              <select id="subFilter"><option value="" data-copy="search.subAllLabel">全部小片</option></select>
+            </div>
             <div class="place-cascade" id="placeCascade">
-              <label for="provinceFilter" data-copy="search.provinceLabel">省份</label>
-              <select id="provinceFilter"><option value="" data-copy="search.provinceAllLabel">全部省份</option></select>
-              <label for="cityFilter" data-copy="search.cityLabel">城市</label>
-              <select id="cityFilter" disabled></select>
-              <label for="countyFilter" data-copy="search.countyLabel">区县</label>
-              <select id="countyFilter" disabled></select>
-              <button type="button" id="placeReset" data-copy="search.placeResetLabel">全部调查地</button>
+              <div class="filter-row">
+                <label for="provinceFilter" data-copy="search.provinceLabel">省份</label>
+                <select id="provinceFilter"><option value="" data-copy="search.provinceAllLabel">全部省份</option></select>
+                <label for="cityFilter" data-copy="search.cityLabel">城市</label>
+                <select id="cityFilter" disabled><option value="">先选省份</option></select>
+              </div>
+              <div class="filter-row county-row">
+                <label for="countyFilter" data-copy="search.countyLabel">区县</label>
+                <select id="countyFilter" disabled><option value="">先选城市</option></select>
+                <button type="button" id="placeReset" data-copy="search.placeResetLabel">重置地区</button>
+              </div>
             </div>
             <!-- 全量调查地下拉留给脚本与后台逻辑，界面上由上面的三级联动取代；行政区划读不到时再显示出来。 -->
             <label class="sr-only" id="placeFilterLabel" for="placeFilter" data-copy="search.placeLabel">调查地</label>
@@ -247,13 +253,14 @@
               <option value="liu2007">刘俐李等《现代汉语方言核心词·特征词集》（2007）</option>
             </select>
             <div class="search-stat">
+              <button id="jumpMatches" type="button" aria-controls="searchResults">查看结果</button>
               <strong id="searchCount">0</strong>
               <span data-copy="search.countLabel">条记录</span>
             </div>
           </aside>
           <div class="search-results-wrap">
             <div class="search-results-head">
-              <h3 id="searchTitle" data-copy="search.allTitle">全部词语记录</h3>
+              <h3 tabindex="-1" id="searchTitle" data-copy="search.allTitle">全部词语记录</h3>
               <div class="search-results-tools">
                 <span id="searchMeta" aria-live="polite"></span>
                 <button type="button" id="exportCsv" hidden></button>
@@ -261,6 +268,7 @@
             </div>
             <div id="resultLink" hidden>
               <span id="resultSummary"></span>
+                <button id="exitResults" type="button" data-copy="search.exitResults">清除条件</button>
               <button type="button" id="showDistribution" data-copy="search.showDistribution">查看全部分布</button>
             </div>
             <div class="search-results" id="searchResults">
@@ -289,8 +297,8 @@
 
     <button id="returnMap" type="button" aria-controls="atlas" hidden>回到地图</button>
     <footer>
-      <span id="footerNote" data-copy="footer.note">中国方言地图</span>
       <span id="footerLinks"></span>
+      <span id="footerNote" data-copy="footer.note">中国方言地图</span>
     </footer>
 
     <script src="vendor/leaflet/leaflet.js"></script>
@@ -306,10 +314,10 @@
     <template id="atlasScripts">
     <script src="lexicon-search.js?v=editor1"></script>
     <script src="amap-base.js?v=editor1"></script>
-    <script src="dialect-reconstruction.js?v=editor1"></script>
+    <script src="dialect-reconstruction.js?v=reading"></script>
     <script src="historical-comparison.js?v=compare3"></script>
-    <script src="map.js?v=editor1"></script>
-    <script src="app.js?v=editor1"></script>
+    <script src="map.js?v=reading"></script>
+    <script src="app.js?v=reading"></script>
     <script data-last src="deeplink.js?v=editor1"></script>
     </template>
     <script>document.addEventListener("DOMContentLoaded", () => window.startAtlas(), {once:true});</script>

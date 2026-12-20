@@ -127,7 +127,7 @@
   function openPopup(marker, point, period) {
     const atlas = api();
     if (!atlas || !atlas.map || !window.L) return;
-    popup = window.L.popup({ className: "model-popup-shell", maxWidth: 320, minWidth: 250 })
+    popup = window.L.popup({ className: "model-popup-shell", ...atlas.popupLayout() })
       .setLatLng(marker.getLatLng())
       .setContent(buildPopup(point, period));
     popup.openOn(atlas.map);
@@ -227,15 +227,15 @@
         const row = area.periods[pid];
         return row && row.shape !== null && row.shape !== undefined;
       }).length;
-      node.textContent = `${api.periodName(pid)}有 ${count} 个地区画得出范围。在图例里选择地区，可以看它的记载和变化。`;
+      node.textContent = `${api.periodName(pid)}地图标出了 ${count} 个地区。选择对照年代，比较文献记录和读音。`;
       return;
     }
     const period = periodData();
     if (!period) return;
     const tables = soundTables(period.id);
-    node.textContent = "地图当前显示" + period.name +
-      (period.id === "modern" ? "" : " · 古籍语料点 " + period.points.length + " 处") +
-      (tables.length ? " · 字音表 " + tables.length + " 份" : "");
+    node.textContent = period.id === "modern"
+      ? "选两个年代，对照各地的文献记载。" + (tables.length ? "选清代和近现代，还能逐字比较读音。" : "")
+      : period.name + "收录了 " + period.points.length + " 处古籍语料点。请选择另一个年代进行比较。";
   }
 
   // 记载一行：原称、材料类型、有没有语言内容、出处。
@@ -256,7 +256,7 @@
   function renderPeriod() {
     const period = periodData();
     if (!period) return;
-    byId("modelArchiveTitle").textContent = "查看" + periodLabel(period.id) + "资料";
+    byId("modelArchiveTitle").textContent = periodLabel(period.id) + "文献与调查资料";
     const points = byId("modelPointsList");
     points.replaceChildren();
     if (!pointsIn(period).length) points.append(el("p", "model-empty", "这个年代暂无可定位的语料。"));
@@ -306,10 +306,10 @@
     byId("modelCommentariesTitle").textContent = `古人评音（${period.commentaries.length} 条）`;
   }
 
-  function column(title) {
+  function column(title, heading = title) {
     const node = el("section", "model-col");
     node.dataset.modelColumn = title;
-    node.append(el("h4", "", title));
+    node.append(el("h4", "", heading));
     return node;
   }
 
@@ -336,8 +336,8 @@
     const color = info ? info.area.color : byId("historyReadout")?.style.getPropertyValue("--topic-color");
     if (color) name.style.setProperty("--topic-color", color);
     const grid = el("div", "model-two-col");
-    const cover = column("记载指向哪里");
-    const verdict = column("语言有没有变");
+    const cover = column("记载指向哪里", "文献所指地域");
+    const verdict = column("语言有没有变", "各时期的语言特征");
     if (info) {
       line(cover, "", info.scope);
       if (info.drawn) line(cover, "依据", info.basis.length ? info.basis.join("、") + "。" : "全部按前后证据推测。");
@@ -372,10 +372,10 @@
       }
     }
     if (!theme) {
-      line(verdict, "", "对照资料还没有载入，暂时看不出语言有没有变。");
+      line(verdict, "", "该地区的语言对照资料待补充。");
     } else {
       if (!theme.crossPeriodSharedKeyPairs) {
-        line(verdict, "", "古籍里还找不到同一地点、两个年代都记下的同一种说法或读音。");
+        line(verdict, "", "同地同词的跨期记录待补充。");
       }
       if (theme.themeId === "bashu") {
         line(verdict, "东汉到魏晋", "益州的辖境比记载蜀语的地点广。蜀语的范围有没有缩小，暂时无法判断。");
@@ -430,9 +430,9 @@
       return;
     }
     const [a, b] = model.periods.filter(p => p.id === source || p.id === target);
-    const records = column("记载");
-    const speech = column("语言");
-    const pending = column("待确认");
+    const records = column("记载", "文献与地点");
+    const speech = column("语言", "读音与词汇");
+    const pending = column("待确认", "资料范围");
     const inPeriod = (p, id) => p.attested.includes(id) || p.recordOnly.includes(id);
     const places = model.places.filter(p => inPeriod(p, a.id) || inPeriod(p, b.id));
     const both = places.filter(p => inPeriod(p, a.id) && inPeriod(p, b.id));
@@ -449,8 +449,6 @@
         ? `${reconApi.periodName(a.id)}与${reconApi.periodName(b.id)}的记载里都没有${leftName}。`
         : `${reconApi.periodName(a.id)}与${reconApi.periodName(b.id)}的记载里都没有可定位的范围。`;
       line(records, label, reconApi.changeText(areaId, a.id, b.id) || fallback);
-    } else if (reconApi && reconApi.ready) {
-      line(records, "", "在图例里选择地区，这里会写它两个年代记载的差别。");
     }
 
     const describe = (title, subset) => {
@@ -463,9 +461,9 @@
     if (b.id === "modern") {
       describe(periodLabel(a.id) + "有记载", places);
     } else {
-      describe("只有" + periodLabel(a.id) + "有记载", places.filter(p => !inPeriod(p, b.id)));
-      describe("只有" + periodLabel(b.id) + "有记载", places.filter(p => !inPeriod(p, a.id)));
-      describe("两个年代都有记载", both);
+      describe(periodLabel(a.id) + "独有记载", places.filter(p => !inPeriod(p, b.id)));
+      describe(periodLabel(b.id) + "独有记载", places.filter(p => !inPeriod(p, a.id)));
+      describe("两期均有记载", both);
     }
     const pairs = (sounds?.pairs || []).filter(p =>
       sounds.tables[p.left].period === a.id && sounds.tables[p.right].period === b.id);
@@ -473,7 +471,7 @@
     const only = tables.filter(t => !pairs.some(p => p.place === t.place));
     for (const period of [a, b]) {
       const count = soundTables(period.id).length;
-      if (count) line(records, periodLabel(period.id) + "有字音表", count + " 份");
+      if (count) line(records, periodLabel(period.id) + "字音表", count + " 份");
     }
     for (const group of matched) {
       line(speech, group.place, group.independentKeys + " 项可比，" + group.same + " 项相同。");
@@ -485,7 +483,7 @@
       const different = groups.reduce((sum, g) => sum + g.different, 0);
       line(speech, pairs.map(p => p.place).join("、"), "可逐字对照。");
       line(speech, "", "对照 " + total + " 组读音，" + different + " 组的声母或韵尾不同。");
-      line(pending, "", "调查点和记音方式也可能造成差异。");
+      line(pending, "比较项目", "声母和韵尾。点击下表音标可查看原始记录。");
       const place = byId("soundPlace");
       const selected = preferred || place.value;
       place.replaceChildren(...pairs.map(p => new Option(p.place, p.place)));
@@ -493,15 +491,17 @@
       byId("soundPanel").hidden = false;
       fillSounds();
     } else if (!matched.length && (sounds || b.id !== "modern")) {
-      line(speech, "", "缺少同一地点、同一读音或说法的两个年代记录。");
-      line(pending, "", "两个年代记载范围不同，方言区是否变化仍待确认。");
+      line(speech, "", "这两个年代缺少同一地点的同词或同字记录。");
+      line(pending, "文献覆盖", a.name + " " + places.filter(p => inPeriod(p, a.id)).length +
+        " 处，" + b.name + " " + places.filter(p => inPeriod(p, b.id)).length + " 处。");
     }
-    if (only.length) line(pending, "只有一个年代有字音表", only.map(t => t.place).join("、"));
-    if (both.length > matched.length) line(pending, "同地记载", "有些同地记载的内容无法逐项对照。");
+    if (only.length) line(pending, "单期字音表", only.map(t => t.place).join("、"));
+    if (both.length && !pairs.length) line(pending, "两期共有地点", both.length + " 处");
     if (!sounds && [a.id, b.id].some(id => id === "qing" || id === "modern")) {
       line(pending, "", "字音表未加载，本次仅列古籍。");
       if (speech.childElementCount === 1) line(speech, "", "暂无可用的对照资料。");
     }
+    if (pending.childElementCount === 1) line(pending, "", "点开下方资料，可查阅各地记载和出处。");
     grid.append(records, speech, pending);
   }
 
@@ -528,7 +528,15 @@
     body.replaceChildren();
     const total = group.matches.length;
     const count = total + " 个字中，" + (total - group.different) + " 个相同，" + group.different + " 个不同";
-    body.append(el("strong", "", group.name + " · " + count));
+    const summary = el("div", "sound-summary");
+    summary.append(el("strong", "", count));
+    const filter = el("button", "sound-filter", "只看差异");
+    filter.type = "button";
+    filter.disabled = !group.different;
+    filter.setAttribute("aria-pressed", "false");
+    filter.setAttribute("aria-controls", "soundRows");
+    summary.append(filter);
+    body.append(summary);
     if (left.note) line(body, "", left.note);
     const table = el("table", "sound-table");
     const heading = table.createTHead().insertRow();
@@ -555,8 +563,15 @@
     }
     const viewport = el("div", "sound-scroll");
     viewport.append(table);
+    rows.id = "soundRows";
+    filter.onclick = () => {
+      const showDiff = filter.getAttribute("aria-pressed") !== "true";
+      filter.setAttribute("aria-pressed", String(showDiff));
+      for (const row of rows.rows) row.hidden = showDiff && !row.classList.contains("sound-difference");
+      viewport.scrollTop = 0;
+    };
     body.append(viewport);
-    line(body, "", "点音标查看原行。数字是原表调号，本次不比较声调。");
+    line(body, "", "音标后的数字表示原表调号。表中按所选声母或韵尾比较读音。");
     for (const source of [left, right]) {
       const p = el("p", "model-line");
       p.append(el("strong", "", source.year || "近现代"), link(source.url, source.source));
