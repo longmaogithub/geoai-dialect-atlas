@@ -112,6 +112,8 @@ def check_county_autoload(browser, base):
 
     zoom_to(page, LOCAL_ZOOM)
     page.wait_for_function("() => window.atlasMap.dialect.state.countyStatus === 'loading'")
+    assert page.locator("#countyLoading").is_visible()
+    assert page.locator("#legendCounty").get_attribute("aria-busy") == "true"
     assert requested and requested[0].endswith("data/county-geometry.json"), requested
     # 边界画出来之前示意范围必须留着，否则地图上一块方言边界都没有。
     assert not is_local(page), "县级边界还没画出来就收起了示意范围"
@@ -121,6 +123,8 @@ def check_county_autoload(browser, base):
     held[0].fulfill(status=200, content_type="application/json", body=COUNTY_BODY)
     page.wait_for_function("() => window.atlasMap.dialect.state.countyStatus === 'ready'", timeout=30000)
     state = dialect_state(page)
+    assert page.locator("#countyLoading").is_hidden()
+    assert page.locator("#legendCounty").get_attribute("aria-busy") == "false"
     assert state["countyFeatures"] > 0, state
     assert is_local(page), "县级边界画出来后没有切到县级尺度"
     assert range_shapes(page) == 0, "切到县级尺度后示意范围应当收起"
@@ -142,6 +146,7 @@ def check_county_failure(browser, base):
     page.wait_for_function("() => window.atlasMap.dialect.state.countyStatus === 'error'")
     state = dialect_state(page)
     assert state["countyError"], state
+    assert page.locator("#countyLoading").is_hidden()
     assert not is_local(page), "县级边界载入失败却仍把示意范围收了起来"
     assert range_shapes(page) > 0, "载入失败后示意范围应当继续显示"
     assert not county_pane_shown(page)
@@ -171,11 +176,39 @@ def check_legend_focus(browser, base):
     assert box_area(box) < home_area * 0.25, (box_area(box), home_area)
     assert contains(box, range_bounds("min")), (box, range_bounds("min"))
 
-    # 官话的范围本来就接近全国：拟合后仍要比全国视图紧，并且整个分区都在视野里。
-    state, box = focus("mandarin")
+    # 八区分别拟合源表中各自的县市范围。
+    state, box = focus("mandarin:江淮官话")
+    bounds = next(item["bounds"] for item in ATLAS["nodes"] if item["id"] == "a:mandarin:江淮官话")
     assert state["zoom"] > home["zoom"], (state, home)
     assert box_area(box) < home_area, (box_area(box), home_area)
-    assert contains(box, range_bounds("mandarin")), (box, range_bounds("mandarin"))
+    assert contains(box, dict(zip(("west", "south", "east", "north"), bounds))), (box, bounds)
+    assert dialect_state(page)["selectedNodeId"] == "a:mandarin:江淮官话"
+    assert page.locator("#legend .county-only").count() == 6
+    for key in ("danzhou", "xianghua"):
+        focus(key)
+        page.wait_for_function("window.atlasMap.dialect.state.countyStatus === 'ready'", timeout=30000)
+        assert is_local(page) and dialect_state(page)["selectedNodeId"] == "g:" + key
+        page.locator(f'[data-layer-id="dialect:{key}"] .layer-check').uncheck()
+        assert not dialect_state(page)["selectedNodeId"]
+    page.click('#timeline [data-period="qing"]')
+    page.wait_for_selector("#reconLegend .recon-region")
+    assert "武林乡音" not in page.locator("#reconLegend").text_content()
+    assert "吴语" in page.locator("#reconLegend .recon-region .layer-name").all_text_contents()
+    wu = page.locator('#reconLegend [data-layer-id="recon:area:wu"]')
+    wu.locator(".layer-check").uncheck()
+    assert not wu.locator(".layer-check").is_checked()
+    wu.locator(".layer-name").click()
+    assert wu.locator(".layer-check").is_checked()
+    assert "吴音" in page.locator(".recon-popup .recon-original").inner_text()
+    page.click(".mode-switch")
+    assert page.locator("#reconLegend").is_hidden()
+    assert page.locator("#legendTree").is_visible()
+    assert "武林乡音" in page.locator("#legendTree").text_content()
+    page.click(".mode-switch")
+    page.click('#timeline [data-period="ming"]')
+    page.locator('[data-layer-id="recon:area:plain"] .layer-name').click()
+    detail = page.locator(".recon-popup").inner_text()
+    assert "中原方言" in detail and "中州音" in detail and "今多属中原官话" in detail, detail
 
     assert not log["pageerrors"], log
     context.close()

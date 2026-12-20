@@ -193,7 +193,7 @@ def exercise(browser, base, width):
         assert "两浙路" in page.locator("#modelThemeBody").inner_text()
         before = page.evaluate(TRACK_STATE)
         assert before["track"] == "wu", before
-        assert before["themeName"] == RECON_AREA["wu"]["periods"]["qing"]["displayName"], before
+        assert before["themeName"] == "吴语", before
         assert before["color"] and before["themeColor"] == before["color"], before
         assert "吴地" in before["labels"], before
         for period_id in ("xihan", "beisong", "nansong", "qing"):
@@ -202,7 +202,7 @@ def exercise(browser, base, width):
             for key in ("track", "color", "labels", "view", "themeColor"):
                 assert after[key] == before[key], (period_id, key, after[key], before[key])
             row = RECON_AREA["wu"]["periods"].get(period_id)
-            want = row["displayName"] if row else RECON_AREA["wu"]["name"]
+            want = row["displayName"] if period_id == "xihan" else "吴语"
             assert after["themeName"] == want, (period_id, after["themeName"], want)
         set_period(page, "modern")
         after = page.evaluate(TRACK_STATE)

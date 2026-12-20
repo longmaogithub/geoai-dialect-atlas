@@ -251,7 +251,13 @@ for group in DIALECT_ATLAS["nodes"]:
             continue
         branches = [b for b in area.get("childIds", []) if b not in BRANCH_PLACEHOLDERS]
         areas[area_id] = branches if group["groupId"] in BRANCH_GROUPS else []
-    EXPECTED_TREE[group["id"]] = areas
+    if group["id"] == "g:mandarin":
+        for area, branches in areas.items():
+            EXPECTED_TREE[area] = {area: branches}
+    elif any(e["id"] == group["groupId"] and e["hasRange"] for e in DIALECT_ATLAS["meta"]["legend"]):
+        EXPECTED_TREE[group["id"]] = areas
+    else:
+        EXPECTED_TREE[group["id"]] = {}
 
 
 # 图例里的方言树：大区（沿用图层条目）→ 方言区 → 方言片，外加「按方言片着色」开关。
@@ -265,10 +271,11 @@ BRANCH_STATE = """() => {
         .map(node => ({
             group: node.dataset.node || '',
             layerId: (node.querySelector('.layer-item') || { dataset: {} }).dataset.layerId || '',
-            areas: [...node.querySelectorAll(':scope > .dialect-node-body > .dialect-area')].map(area => ({
+            areas: (node.dataset.node.startsWith("a:mandarin:") ? [node] :
+                [...node.querySelectorAll(':scope > .dialect-node-body > .dialect-area')]).map(area => ({
                 area: area.dataset.node || '',
                 name: (area.querySelector('.dialect-node-name') || {}).textContent || '',
-                leaf: area.querySelector('.dialect-node-head').classList.contains('is-leaf'),
+                leaf: !!area.querySelector('.dialect-node-head.is-leaf'),
                 branches: [...area.querySelectorAll('.branch-item')].map(li => ({
                     id: li.dataset.branchId || '',
                     name: (li.querySelector('.branch-text') || {}).textContent || '',
@@ -374,19 +381,19 @@ def test_branch_tree(browser, base, state, marks, report):
     got = {group["group"]: {area["area"]: [b["id"] for b in area["branches"]]
                             for area in group["areas"]}
            for group in tree["groups"]}
-    want = {gid: areas for gid, areas in EXPECTED_TREE.items() if gid in got}
-    report.check("桌面：图例是三级树（大区 → 方言区 → 方言片），节点与源表一致",
-                 got == want and len(got) == 10,
+    want = EXPECTED_TREE
+    report.check("桌面：官话八区与其他方言同级，六种县级方言和所有方言片与源表一致",
+                 got == want and len(got) == 23 and "g:mandarin" not in got,
                  f"{len(got)} 个大区，" + "、".join(f"{gid}:{len(areas)}区" for gid, areas in sorted(got.items())))
-    scoped = sorted(gid.split(":", 1)[1] for gid, areas in got.items() if any(areas.values()))
+    scoped = sorted({gid.split(":")[1] for gid, areas in got.items() if any(areas.values())})
     report.check("桌面：只有官话与晋语展开到方言片",
                  scoped == sorted(BRANCH_GROUPS),
                  "、".join(scoped))
     others_leaf = all(area["leaf"] for group in tree["groups"]
-                      if group["group"].split(":", 1)[1] not in BRANCH_GROUPS
+                      if group["group"].split(":")[1] not in BRANCH_GROUPS
                       for area in group["areas"])
     report.check("桌面：其余大区只到大区 + 方言区两级，方言区是叶子", others_leaf,
-                 f"{sum(len(g['areas']) for g in tree['groups'] if g['group'].split(':', 1)[1] not in BRANCH_GROUPS)} 个方言区")
+                 f"{sum(len(g['areas']) for g in tree['groups'] if g['group'].split(':')[1] not in BRANCH_GROUPS)} 个方言区")
 
     branches = flatten_branches(tree)
     ids = [b["id"] for b in branches]
@@ -394,7 +401,7 @@ def test_branch_tree(browser, base, state, marks, report):
                  not any(pid in ids for pid in BRANCH_PLACEHOLDERS),
                  f"{len(ids)} 个片，占位片 {[p for p in BRANCH_PLACEHOLDERS if p in ids] or '都不在'}")
     report.check("桌面：片条目不是图层条目，不参与全选与反选",
-                 not any(b["isLayerItem"] for b in branches) and tree["layerItems"] == 10,
+                 not any(b["isLayerItem"] for b in branches) and tree["layerItems"] == len(EXPECTED_TREE),
                  f"片 {len(branches)} 条，图层条目 {tree['layerItems']} 条")
 
     # 图例只写片名：证据等级、全域归属数、吻合率与不着色原因一律不上屏。
@@ -459,7 +466,7 @@ def test_branch_tree(browser, base, state, marks, report):
                  f"{len(on_map) - len([u for u in AMBIGUOUS_UNITS if u in on_map])} 个单一归属县")
 
     # 点片条目：选中该片、切到县级尺度、图层的选中态清空。
-    page.locator('.dialect-area[data-node="a:mandarin:西南官话"] .layer-node-caret').first.click()
+    assert page.locator('.dialect-tree > [data-node="a:mandarin:西南官话"] .layer-node-caret').first.get_attribute("aria-expanded") == "true"
     page.wait_for_timeout(200)
     page.locator('.branch-item[data-branch-id="b:mandarin:西南官话:云南片"] .branch-name').first.click()
     page.wait_for_timeout(900)

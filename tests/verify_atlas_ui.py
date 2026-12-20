@@ -29,7 +29,13 @@ def exercise(browser, base, width, height):
         assert page.locator("#largeLegend").get_attribute("aria-pressed") == "false"
     page.click("#focusMap")
     panel.wait_for(state="hidden")
+    for selector in (".masthead nav", ".imprint", ".map-bottom", "#basemapTools", ".hud-left"):
+        assert page.locator(selector).is_hidden(), selector
+    assert page.locator("#focusMap").is_visible()
+    for selector in (".masthead", "#focusMap"):
+        assert page.locator(selector).evaluate("el => getComputedStyle(el).backgroundColor") == "rgba(0, 0, 0, 0)"
     page.keyboard.press("Escape")
+    assert page.locator("#timeline").is_visible()
     panel.wait_for(state="visible")
     page.click("#playEras")
     assert page.locator("#timeline .active").get_attribute("data-period") == "xihan"

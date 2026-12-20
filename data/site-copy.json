@@ -73,7 +73,7 @@
     "rangeProxyNote": "范围按当时政区示意",
     "branchColorLabel": "按方言片着色",
     "branchColorHint": "放大到县后可用",
-    "branchTreeNote": "官话八区和晋语可细看方言片",
+    "branchTreeNote": "官话八区按县市记录合并示意。放大后可查看官话和晋语的方言片。",
     "branchEvidence": "{grade} {clean}个县全域属于此片 此片{rate}属于所属方言大类范围",
     "branchNoCleanCounty": "没有全域属于此片的县，地图上不着色",
     "branchGradeHigh": "证据充足",

@@ -39,10 +39,37 @@
   }
   largeLegend.addEventListener("click", () => sizeLegend(largeLegend.getAttribute("aria-pressed") !== "true"));
   byId("layerPanelToggle").addEventListener("click", () => sizeLegend(false));
+  // 选择地图目标后先让出视野，再由目标的点击处理程序计算定位范围。
+  byId("layerPanel").addEventListener("click", event => {
+    if (largeLegend.getAttribute("aria-pressed") === "true" &&
+        event.target.closest(".layer-name,.dialect-node-name,.branch-name,#reconLocate,#locateTrack")) {
+      sizeLegend(false);
+      const body = byId("layerPanelBody");
+      const target = event.target.closest("button");
+      const id = target.closest("[data-layer-id]")?.dataset.layerId;
+      requestAnimationFrame(() => {
+        const row = target.isConnected ? target :
+          id && body.querySelector('[data-layer-id="' + CSS.escape(id) + '"]');
+        if (!row?.getClientRects().length) return;
+        const item = row.getBoundingClientRect();
+        const frame = body.getBoundingClientRect();
+        if (item.top < frame.top || item.bottom > frame.bottom) {
+          body.scrollTop += (item.top + item.bottom - frame.top - frame.bottom) / 2;
+        }
+      });
+    }
+  }, true);
 
   function toggleFocus() {
     const active = shell.classList.toggle("reading-map");
     focus.setAttribute("aria-pressed", String(active));
+    focus.title = active ? "退出专注看图（Esc）" : focus.textContent;
+    if (active) {
+      stop();
+      sizeLegend(false);
+      window.atlasMap?.map?.closePopup();
+      byId("historyList").hidden = true;
+    }
     window.dispatchEvent(new Event("resize"));
   }
   focus.addEventListener("click", toggleFocus);
@@ -106,6 +133,6 @@
       player.title = player.textContent;
       player.setAttribute("aria-label", player.title);
     }
-    focus.title = focus.textContent;
+    if (!shell.classList.contains("reading-map")) focus.title = focus.textContent;
   });
 })();

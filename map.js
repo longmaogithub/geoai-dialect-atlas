@@ -207,6 +207,16 @@
   ];
   const GROUP_ZH = { Mandarin: "官话", Wu: "吴语", Yue: "粤语", Min: "闽语", Hakka: "客家话", Xiang: "湘语", Gan: "赣语" };
   const atlas = window.DIALECT_ATLAS || null;
+  const mandarinRanges = window.ATLAS_MANDARIN_RANGES || [];
+  const splitMandarin = mandarinRanges.length === 8;
+  const rangeNodeId = id => (id.startsWith("mandarin:") ? "a:" : "g:") + id;
+  const rangeKey = node => {
+    if (!node) return "";
+    if (!splitMandarin || node.groupId !== "mandarin" || node.level === "group") return node.groupId;
+    return node.id.split(":").slice(1, 3).join(":");
+  };
+  const ranges = (atlas?.ranges.features || []).flatMap(feature =>
+    splitMandarin && feature.properties.id === "mandarin" ? mandarinRanges : [feature]);
   const MODERN_ERA = "近现代";
   const DIALECT_LOCAL_ZOOM = 7;
   // 点图例聚焦某个方言时允许放大到的级别。上限写死 5 时，闽语这类范围较大的分区
@@ -720,7 +730,7 @@
   }
 
   function dialectColor(id, fallback) {
-    return edits["node:g:"+id]?.color || DIALECT_COLORS[id] || fallback || "#8c8375";
+    return edits["node:"+rangeNodeId(id)]?.color || DIALECT_COLORS[id] || fallback || "#8c8375";
   }
 
   /* ---------- 底图状态 ---------- */
@@ -864,7 +874,11 @@
   function renderCountyNote() {
     const note = document.getElementById("countyNote");
     if (!note) return;
-    const text = countyLoadError && isModernEra()
+    const loading = document.getElementById("countyLoading");
+    const busy = Boolean(countyLoadPromise && !countyLayer && !countyLoadError && countyEnabled && isModernEra() && map.getZoom() >= DIALECT_LOCAL_ZOOM);
+    loading.hidden = !busy;
+    legendCounty.setAttribute("aria-busy", String(busy));
+    const text = countyLoadError && isModernEra() && countyEnabled
       ? copyText("map.countyLoadFailed", "县级边界载入失败，先按示意范围显示；点「县级行政区分布」可以重试")
       : "";
     if (text === countyNoteText) return;
@@ -896,7 +910,10 @@
       else if (isModernEra()) dialectScale = "range";
       setCountyVisible(local);
       renderCountyNote();
-      if (local !== wasLocal) updateDialectRangeStyles();
+      if (local !== wasLocal) {
+        updateDialectRangeStyles();
+        if (local) updateCountyStyles();
+      }
     }
     // 开关的可用性跟着 dialectScale 走；键没变就直接返回，缩放动画的每一帧不会碰 DOM。
     syncBranchToggle();
@@ -959,11 +976,14 @@
     // unitBranches：单位 → 它唯一的 (大区, 区, 片) 三元组对应的片 id；
     // 三元组不唯一（同一大区里并列多个片）时留空，地图上按中性色处理，绝不按多数票分片。
     const unitBranches = new Map();
+    const unitRanges = new Map();
     // branchClean：每个片的「干净县」数 —— 县级精度、边界可匹配、且 (大区, 区, 片) 唯一。
     const branchClean = new Map();
     atlas.units.forEach(unit => {
       const ids = new Set();
       const keys = new Set();
+      unitRanges.set(unit.id, [...new Set(unit.records.map(record =>
+        splitMandarin && record.group === "mandarin" ? "mandarin:" + record.area : record.group))]);
       unit.records.forEach(record => {
         ids.add(`g:${record.group}`);
         ids.add(`a:${record.group}:${record.area}`);
@@ -988,10 +1008,11 @@
       nodes,
       units,
       nodeUnits,
+      unitRanges,
       unitBranches,
       branchClean,
       branchColors: buildBranchColors(nodes),
-      colors: new Map(atlas.meta.legend.map(item => [item.id, dialectColor(item.id, item.color)]))
+      colors: new Map([...atlas.meta.legend, ...mandarinRanges.map(f => f.properties)].map(item => [item.id, dialectColor(item.id, item.color)]))
     };
     return dialectIndex;
   }
@@ -1061,6 +1082,13 @@
       (group.childIds || []).forEach(areaId => {
         const area = nodes.get(areaId);
         if (!area) return;
+        if (splitMandarin && group.groupId === "mandarin") {
+          const key = rangeKey(area);
+          const color = dialectColor(key, mandarinRanges.find(f => f.properties.id === key)?.properties.color);
+          const branches = area.childIds.filter(id => nodes.has(id) && !BRANCH_PLACEHOLDERS.has(id));
+          branches.forEach((id, i) => colors.set(id, branchShade(color, i, branches.length)));
+          return;
+        }
         (area.childIds || []).forEach(branchId => {
           if (!nodes.has(branchId) || BRANCH_PLACEHOLDERS.has(branchId)) return;
           ids.push(branchId);
@@ -1127,13 +1155,13 @@
   function updateDialectRangeStyles() {
     if (!dialectRangeLayers.size) return;
     const node = currentDialectNode();
-    const owner = node && node.rangeOwnerId;
-    dialectRangeLayers.forEach((layer, group) => {
-      const element = layer.getElement && layer.getElement();
-      if (!element) return;
-      element.classList.toggle("is-selected", owner === `g:${group}`);
-      element.classList.toggle("is-dimmed", Boolean(node && owner !== `g:${group}`));
-    });
+    const owner = rangeKey(node);
+    dialectRangeLayers.forEach((layer, group) => layer.eachLayer(path => {
+      const element = path.getElement?.();
+      const active = owner === group || (owner === "mandarin" && group.startsWith("mandarin:"));
+      element?.classList.toggle("is-selected", active);
+      element?.classList.toggle("is-dimmed", Boolean(node && !active));
+    }));
   }
 
   // 样式没变就不重画。countyLayer.setStyle 会对 2957 个要素逐个走一遍 Canvas 的
@@ -1141,7 +1169,8 @@
   let countyStyleSignature = "";
 
   function countyStyleKey() {
-    return `${selectedDialectNodeId}|${selectedDialectUnitId}|${branchColoring}|${dialectScale}`;
+    const hidden = [...hiddenFeatures].filter(id => id.startsWith("dialect:")).sort().join(",");
+    return `${selectedDialectNodeId}|${selectedDialectUnitId}|${branchColoring}|${dialectScale}|${hidden}`;
   }
 
   function updateCountyStyles() {
@@ -1175,7 +1204,7 @@
   function renderDialectRanges() {
     if (!map || !atlas) return;
     clearDialectRanges();
-    atlas.ranges.features.forEach(feature => {
+    ranges.forEach(feature => {
       const properties = feature.properties;
       const color = dialectColor(properties.id, properties.color);
       const layer = L.geoJSON(feature, {
@@ -1184,7 +1213,7 @@
         interactive: true,
         style: { color, fillColor: color, weight: 1.6, fillOpacity: 0.24 }
       });
-      layer.on("click", () => selectDialectNode(`g:${properties.id}`, { fit: false }));
+      layer.on("click", () => selectDialectNode(rangeNodeId(properties.id), { fit: false }));
       layer.on("add", updateDialectRangeStyles);
       dialectRangeLayers.set(properties.id, layer);
       // 标签锚在资料给出的标注点，而不是 GeoJSON 外接框中心；不显示任何点符号。
@@ -1198,7 +1227,7 @@
         permanent: true, direction: "center", className: "region-label dialect-range-label", pane: "labelsPane"
       });
       dialectRangeAnchors.push(anchor);
-      dialectRangeLabels.push({ layer: anchor, latlng: L.latLng(properties.labelLat, properties.labelLon), base: [0, 0] });
+      dialectRangeLabels.push({ rangeId: properties.id, layer: anchor, latlng: L.latLng(properties.labelLat, properties.labelLon), base: [0, 0] });
       const id = `dialect:${properties.id}`;
       addFeature({
         id,
@@ -1212,18 +1241,45 @@
         onFocus: () => {
           if (hiddenFeatures.has(id)) setFeatureVisible(id, true);
           markDialectNode("");
-          selectDialectNode(`g:${properties.id}`, { fit: true, scale: "range" });
+          selectDialectNode(rangeNodeId(properties.id), { fit: true, scale: "range" });
         }
       });
     });
+    for (const entry of atlas.meta.legend.filter(item => !item.hasRange)) {
+      const node = dialectIndex.nodes.get("g:" + entry.id);
+      if (!node) continue;
+      const id = "dialect:" + entry.id;
+      const count = nodeCountyUnits(node).length;
+      addFeature({
+        id, kind:"dialect-range", group:"era", list:"legend", label:node.name,
+        swatchColor:dialectColor(entry.id, entry.color), extraClass:"legend-item county-only",
+        labelNote:"县级分布", hint:"查看 " + count + " 个有记录的区县",
+        onFocus:() => {
+          if (hiddenFeatures.has(id)) setFeatureVisible(id,true);
+          if (!countyEnabled) setFeatureVisible("county",true);
+          markDialectNode("");
+          selectDialectNode(node.id,{fit:true,scale:"county"});
+        }
+      });
+    }
     syncLabelSets();
     applyFeatureVisibility();
     updateDialectRangeStyles();
   }
 
   function unitColor(unit) {
-    if (!unit || unit.multiGroup || unit.groupIds.length !== 1) return NEUTRAL_UNIT_COLOR;
-    const groupColor = dialectIndex.colors.get(unit.groupIds[0]) || NEUTRAL_UNIT_COLOR;
+    if (!unit) return NEUTRAL_UNIT_COLOR;
+    const selected = currentDialectNode();
+    if (selected && !atlas.meta.legend.find(item => item.id === selected.groupId)?.hasRange &&
+        unit.groupIds.includes(selected.groupId) && !hiddenFeatures.has("dialect:" + selected.groupId))
+      return dialectIndex.colors.get(selected.groupId);
+    const keys = dialectIndex.unitRanges.get(unit.id);
+    if (keys.length > 1) {
+      const visible = keys.filter(key => !hiddenFeatures.has("dialect:" + key));
+      return visible.length === 1 ? dialectIndex.colors.get(visible[0]) : NEUTRAL_UNIT_COLOR;
+    }
+    if (!keys.length) return NEUTRAL_UNIT_COLOR;
+    const groupColor = dialectIndex.colors.get(keys[0]) || NEUTRAL_UNIT_COLOR;
     // 片级颜色只在县级尺度（zoom >= DIALECT_LOCAL_ZOOM）且开关打开时生效。
     if (!branchColoring || dialectScale !== "county") return groupColor;
     // 范围之外的大区保持按大区取色。
@@ -1251,6 +1307,8 @@
   function countyStyle(feature) {
     const unit = dialectIndex && dialectIndex.units.get(feature.properties.unitId);
     if (!unit) return { opacity: 0, fillOpacity: 0 };
+    if (dialectIndex.unitRanges.get(unit.id).every(id => hiddenFeatures.has("dialect:" + id)))
+      return {opacity:0, fillOpacity:0, stroke:false, fill:false, interactive:false};
     const ctx = countyStyleContext;
     const node = ctx ? ctx.node : currentDialectNode();
     const member = node ? dialectIndex.nodeUnits.get(node.id)?.has(unit.id) ?? false : true;
@@ -1263,12 +1321,17 @@
       fillOpacity = 0.035;
       opacity = 0.2;
     }
+    if (member && node && node.level === "group" && !node.rangeOwnerId) {
+      fillOpacity = 0.76;
+      opacity = 1;
+    }
     if (isSelected) {
       fillOpacity = 0.55;
       opacity = 1;
     }
     return {
       pane: "countiesPane",
+      stroke:true, fill:true, interactive:true,
       color: isSelected ? "#172b28" : ambiguous ? "#776d5f" : "#fffaf0",
       weight: isSelected ? 2.6 : isCity ? 1.2 : 0.7,
       opacity,
@@ -1317,9 +1380,16 @@
 
   function fitBoundsInCountyScale(bounds, maxZoom) {
     if (!map || !bounds) return;
-    const center = L.latLngBounds(bounds).getCenter();
-    const zoom = Math.max(DIALECT_LOCAL_ZOOM, Math.min(maxZoom, map.getBoundsZoom(bounds)));
-    map.setView(center, zoom, { animate: false });
+    const paddingTopLeft = L.point(18, topInset(true) + 10);
+    const paddingBottomRight = L.point(18, bottomInset() + 10);
+    const zoom = map.getBoundsZoom(bounds, false, paddingTopLeft.add(paddingBottomRight));
+    if (zoom >= DIALECT_LOCAL_ZOOM) {
+      map.fitBounds(bounds, { paddingTopLeft, paddingBottomRight, maxZoom, animate:false });
+    } else {
+      const center = map.project(L.latLngBounds(bounds).getCenter(), DIALECT_LOCAL_ZOOM);
+      const offset = paddingBottomRight.subtract(paddingTopLeft).divideBy(2);
+      map.setView(map.unproject(center.add(offset), DIALECT_LOCAL_ZOOM), DIALECT_LOCAL_ZOOM, {animate:false});
+    }
   }
 
   function nodeCountyUnits(node) {
@@ -1331,10 +1401,10 @@
   function fitDialectNode(node, scale) {
     if (!map || !node) return;
     if (scale === "range" && node.rangeOwnerId) {
-      const owner = dialectIndex.nodes.get(node.rangeOwnerId);
+      const owner = dialectIndex.nodes.get(rangeNodeId(rangeKey(node)));
       if (owner && owner.bounds) {
         map.fitBounds([[owner.bounds[1], owner.bounds[0]], [owner.bounds[3], owner.bounds[2]]], {
-          paddingTopLeft: [30, topInset() + 10], paddingBottomRight: [30, bottomInset() + 10],
+          paddingTopLeft: [30, topInset(true) + 10], paddingBottomRight: [30, bottomInset() + 10],
           maxZoom: DIALECT_FOCUS_MAX_ZOOM, animate: false
         });
         return;
@@ -1354,6 +1424,7 @@
     updateDialectRangeStyles();
     updateCountyStyles();
     if (options.fit) fitDialectNode(node, options.scale || dialectScale);
+    if (isModernEra() && dialectScale === "range") declutterLabels();
     applyLevel();
     notifySelection("dialect", node.id);
     return true;
@@ -1432,7 +1503,7 @@
             const unit = dialectIndex.units.get(feature.properties.unitId);
             if (!unit) return;
             layer.bindTooltip(
-              el("span", "", `${unit.name}，${unit.groupNames.join("、")}${unit.precision === "地级" ? "（地级汇总）" : ""}`),
+              el("span", "", `${unit.name}，${dialectIndex.unitRanges.get(unit.id).map(id => dialectIndex.nodes.get(rangeNodeId(id))?.name || id).join("、")}${unit.precision === "地级" ? "（地级汇总）" : ""}`),
               { sticky: true, className: "county-tooltip" }
             );
             layer.on("click", () => selectDialectUnit(unit.id));
@@ -1456,8 +1527,10 @@
       })
       .finally(() => {
         countyLoadPromise = null;
+        renderCountyNote();
         updateCountyStyles();
       });
+    renderCountyNote();
   }
 
   function retryCountyLayer() {
@@ -1787,6 +1860,13 @@
     const nation = shell.dataset.level === "nation";
     if (nation || searchView) {
       const labels = regionLabels.concat(contextLabels);
+      // 全国视图里优先保留选中区和大区的名称。只允许小幅移动，避免跨区错标。
+      if (isModernEra() && !searchView) {
+        const selected = rangeKey(currentDialectNode());
+        const priority = item => item.rangeId === selected ? 0 :
+          ["mandarin:东北官话", "mandarin:西南官话", "mandarin:中原官话", "mandarin:兰银官话", "wu", "yue"].includes(item.rangeId) ? 1 : 2;
+        labels.sort((a,b) => priority(a) - priority(b));
+      }
       // 先把要参与避让的标签尺寸一次量完再统一排：量一个、写一个 transform、下一个再量，
       // 浏览器每次都要把整棵文档重排一遍。尺寸跟文字走，不随缩放变化，量过就缓存。
       labels.forEach(item => {
@@ -1821,7 +1901,8 @@
         const shift = item.entry && item.entry.dotShift ? item.entry.dotShift : [0, 0];
         const baseX = item.base[0] + shift[0];
         const baseY = item.base[1] + shift[1];
-        for (const candidate of searchView ? offsets : candidates) {
+        const nearby = item.rangeId && map.getSize().x < 760 ? [[0,0], [0,-6], [0,6]] : candidates;
+        for (const candidate of searchView ? offsets : nearby) {
           const left = anchor.x + baseX + candidate[0] - width / 2;
           const top = anchor.y + baseY + candidate[1] - height / 2;
           const clash = placed.some(other =>
@@ -1923,7 +2004,7 @@
     const item = { visible: true, layers: [], group: "era", list: "legendPoints", ...def };
     const defaults = edits["layer:"+item.kind];
     if (defaults?.checked === false ||
-        (item.id.startsWith("dialect:") && edits["node:g:"+item.id.slice(8)]?.checked === false) ||
+        (item.id.startsWith("dialect:") && edits["node:"+rangeNodeId(item.id.slice(8))]?.checked === false) ||
         (item.id.startsWith("history:") && edits[item.id]?.checked === false)) item.visible = false;
     if (item.kind === "search-results" && defaults?.label) item.label = defaults.label + " " + item.label;
     item.layers.forEach(({ layer, parent }) => {
@@ -1958,6 +2039,15 @@
       });
     }
     if (typeof item.onVisibility === "function") item.onVisibility(visible);
+    if (item.kind === "dialect-range") {
+      if (!visible && id === "dialect:" + rangeKey(currentDialectNode())) {
+        selectedDialectNodeId = "";
+        markDialectNode("");
+        selectFeature("");
+        updateDialectRangeStyles();
+      }
+      if (!visibilityBatch) updateCountyStyles();
+    }
     // 单条改动之后，副标题的「全选 / 半选 / 全不选」要跟着重算。
     if (!visibilityBatch) syncGroupRows();
   }
@@ -2108,7 +2198,10 @@
     entry.collapsed = collapsed;
     if (entry.body) entry.body.hidden = collapsed;
     const caret = entry.row.querySelector(".layer-node-caret");
-    if (caret) caret.setAttribute("aria-expanded", String(!collapsed));
+    if (caret) {
+      caret.setAttribute("aria-expanded", String(!collapsed));
+      caret.setAttribute("aria-label", (collapsed ? "展开" : "收起") + "：" + entry.label);
+    }
     entry.row.classList.toggle("is-collapsed", collapsed);
   }
 
@@ -2213,6 +2306,7 @@
     applyHistoryVisibility();
     syncGroupRows();
     syncSelectionTools();
+    updateCountyStyles();
     return changed;
   }
 
@@ -2282,6 +2376,9 @@
   function focusDialectNode(id, options) {
     // 点方言节点时清掉图层的选中态：两套高亮同时亮着会让人以为选中了两个东西。
     selectFeature("");
+    const key = "dialect:" + rangeKey(dialectIndex.nodes.get(id));
+    if (hiddenFeatures.has(key)) setFeatureVisible(key, true);
+    if (!countyEnabled && options.scale === "county") setFeatureVisible("county", true);
     markDialectNode(id);
     return selectDialectNode(id, options);
   }
@@ -2295,6 +2392,7 @@
     const setCollapsed = collapsed => {
       body.hidden = collapsed;
       caret.setAttribute("aria-expanded", String(!collapsed));
+      caret.setAttribute("aria-label", (collapsed ? "展开" : "收起") + "：" + node.name);
       head.classList.toggle("is-collapsed", collapsed);
     };
     caret.addEventListener("click", () => setCollapsed(!body.hidden));
@@ -2371,6 +2469,16 @@
         // 子级全空的节点不显示。
         .filter(entry => !scoped || entry.branches.length);
       if (!areas.length) return;
+      if (splitMandarin && group.groupId === "mandarin") {
+        for (const {area, branches} of areas) {
+          const body = el("div", "dialect-node-body");
+          const list = el("ul", "branch-list");
+          branches.forEach(branch => list.append(buildBranchItem(branch, index)));
+          body.append(list);
+          groups.set(rangeKey(area), {body, folds:[], scoped:true});
+        }
+        return;
+      }
       const body = el("div", "dialect-node-body");
       const folds = [];
       areas.forEach(entry => {
@@ -2434,10 +2542,14 @@
     legendDialects.append(tree);
     const cachedGroups = dialectAreaBodies(index);
 
-    atlas.nodes.filter(node => node.level === "group").forEach(group => {
-      const item = byGroup.get(group.groupId);
+    const topNodes = atlas.nodes.filter(node => node.level === "group").flatMap(group =>
+      splitMandarin && group.groupId === "mandarin"
+        ? mandarinRanges.map(f => index.nodes.get(rangeNodeId(f.properties.id))) : [group]);
+    topNodes.forEach(group => {
+      const key = rangeKey(group);
+      const item = byGroup.get(key);
       if (!item) return;
-      const cached = cachedGroups.get(group.groupId);
+      const cached = item.extraClass?.includes("county-only") ? null : cachedGroups.get(key);
       const wrap = el("div", "dialect-node");
       wrap.dataset.node = group.id;
       const list = el("ul", "layer-list dialect-group-list");
@@ -2460,7 +2572,7 @@
 
     legendDialects.append(
       el("p", "layer-note dialect-tree-note",
-        copyText("map.branchTreeNote", "只有官话八区与晋语细分到方言片；其余大区只列到大区与方言区。"))
+        copyText("map.branchTreeNote", "官话八区按县市记录合并示意。放大后可查看官话和晋语的方言片。"))
     );
     syncBranchToggle();
   }
@@ -2480,7 +2592,7 @@
     }
     const buckets = { legendCounty: [], legend: [], legendTree: [], legendPoints: [], legendBase: [] };
     features.forEach(item => {
-      const id = item.id.startsWith("dialect:") ? "node:g:"+item.id.slice(8) : item.id;
+      const id = item.id.startsWith("dialect:") ? "node:"+rangeNodeId(item.id.slice(8)) : item.id;
       if (edits[id]?.legend === false || edits["layer:"+item.kind]?.legend === false) return;
       (buckets[item.list] || buckets.legendPoints).push(item);
     });
@@ -4071,6 +4183,7 @@
     if (!viewport) return 26;
     const top = viewport.getBoundingClientRect().top;
     // 手机上图例横跨地图，打开地名详情时给它留出空间。
+    if (shell.classList.contains("reading-map")) return 20;
     const controls = [".hud-left"];
     if (includeLegend && window.matchMedia("(max-width: 720px)").matches) controls.push(".layer-panel");
     const bottom = controls
@@ -4084,7 +4197,7 @@
   function bottomInset() {
     if (!viewport) return 42;
     const bar = shell.querySelector(".map-bottom");
-    if (!bar) return 42;
+    if (!bar || !bar.getClientRects().length) return 32;
     const top = viewport.getBoundingClientRect().top;
     const height = viewport.clientHeight - (bar.getBoundingClientRect().top - top);
     return Math.max(42, Math.min(Math.round(height + 10), Math.round(viewport.clientHeight * 0.5)));
@@ -4475,6 +4588,7 @@
     contextLabels = [];
     document.getElementById("resultBar").hidden = !distribution;
     shell.classList.toggle("show-results", Boolean(distribution));
+    if (distribution) document.getElementById("countyLoading").hidden = true;
     document.getElementById("resetMap").textContent = distribution
       ? copyText("map.allLabel", "全部") : copyText("map.resetLabel", "复位");
     map.invalidateSize({animate: false, pan: false});

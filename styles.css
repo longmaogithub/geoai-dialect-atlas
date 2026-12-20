@@ -347,7 +347,16 @@ button { font: inherit; }
 /* ---------- 地图要素 ---------- */
 
 .region-shape { fill-opacity: 0.24; stroke-opacity: 0.9; stroke-width: 2; stroke-dasharray: 6 4; transition: fill-opacity 0.25s ease; }
-.region-shape.dialect-range { cursor: pointer; }
+.region-shape.dialect-range { cursor: pointer; stroke-width: 1.25; stroke-dasharray: 4 3; }
+.map-shell .leaflet-tooltip.dialect-range-label {
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.35;
+  padding: 2px 4px;
+  color: #203943;
+  letter-spacing: .04em;
+  text-shadow: 0 1px 3px #fffdf7, 0 0 4px #fffdf7, 0 0 6px #fffdf7;
+}
+.recon-popup .recon-original { color: var(--muted, #52646d); font-size: 13px; margin: 2px 0; }
 .region-shape.is-selected { fill-opacity: 0.36; stroke-width: 2.8; }
 .region-shape.is-dimmed { fill-opacity: 0.07; stroke-opacity: 0.28; }
 .region-shape.is-hover { fill-opacity: 0.42; stroke-width: 3; }
@@ -2221,3 +2230,71 @@ footer {align-items:center}
   .result-popup .popup-actions button {padding-block:7px}
   .leaflet-popup-content .record-reference summary {padding:0}
 }
+
+/* 专注模式保留底图署名和退出入口。 */
+.reading-map :is(.imprint,.masthead nav,.map-bottom,.hud-left,.layer-panel,#basemapTools,.leaflet-control-scale) {
+  display:none
+}
+.reading-map .masthead {
+  inset:var(--gutter) var(--gutter) auto auto;width:auto;height:auto;
+  padding:0;border:0;background:transparent;backdrop-filter:none;box-shadow:none
+}
+.reading-map #focusMap {
+  padding:10px;min-height:44px;min-width:44px;max-width:none;justify-content:center;
+  background:transparent;border:none;color:var(--navy);text-shadow:0 0 3px white,0 0 6px white;
+  filter:drop-shadow(0 0 2px white)
+}
+.reading-map #focusMap::before {background-size:7px 7px;transform:rotate(180deg)}
+.reading-map #focusMap:hover {color:var(--coral)}
+.reading-map #countyLoading {display:none}
+
+/* 重建区、文献组和现代分区共用图例行。 */
+.layer-panel :is(.legend-item,.layer-group,.recon-check,.layer-item) {min-height:35px;align-items:center}
+.layer-panel .legend-item .layer-name-text,.layer-panel .layer-group .layer-group-name {
+  font:650 15px/1.5 var(--song);letter-spacing:.035em;color:inherit
+}
+.layer-panel .legend-item .legend-swatch {
+  width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px #0001
+}
+.layer-panel .layer-group-label {flex:1;gap:10px;align-items:center}
+.layer-panel .layer-group .layer-node-caret {order:3;margin-left:0}
+.layer-panel .layer-group::after {order:2;flex:none;min-width:26px}
+.layer-panel .layer-group-label::before,.layer-panel .layer-group-button::before {
+  content:"";width:14px;height:14px;border-radius:50%;background:#718fa5;flex:none
+}
+.layer-panel .layer-group-label::before {order:1}
+.layer-panel .layer-group-label .layer-group-name {order:2}
+.layer-panel .layer-group .layer-group-button {
+  display:flex;align-items:center;gap:10px;flex:1;color:var(--ink);text-decoration:none
+}
+.layer-panel .layer-group[data-group$="site"] {--legend-kind:#b35539}
+.layer-panel .layer-group[data-group$="region"] {--legend-kind:#48847b}
+.layer-panel .layer-group[data-group$="migration"] {--legend-kind:#b08541}
+.layer-panel .layer-group[data-group$="contact"] {--legend-kind:#78578b}
+.layer-panel .layer-group[data-group$="unlocated"] {--legend-kind:#9c9890}
+.layer-panel :is(.layer-group-button,.layer-group-label)::before {background:var(--legend-kind,#718fa5)}
+.layer-panel .layer-group .layer-group-check {margin-right:2px}
+.layer-panel .layer-group[data-level="3"] .layer-group-name {font-family:inherit;font-size:14px;font-weight:500}
+#reconLegend .layer-tools {display:flex;align-items:center;padding-top:6px;margin-bottom:4px}
+#reconLegend .layer-panel-hint {margin-right:auto}
+#reconLegend>.layer-list {border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
+#reconLegend .layer-node-body {padding-left:10px}
+#mapModePanel {border-bottom:1px solid var(--line);padding-bottom:10px}
+#reconPanel,#historyCompare {padding-bottom:9px;border-bottom:1px solid var(--line)}
+.layer-panel .county-only .layer-name {width:100%}
+.layer-panel .county-only .layer-name-text {display:flex;align-items:center;flex:1;justify-content:space-between}
+.layer-panel .county-only .legend-modern-link {
+  margin:0;padding:2px 7px;border-radius:5px;background:var(--wash);color:var(--muted);
+  font:400 12px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:0
+}
+#countyLoading {
+  position:absolute;z-index:38;bottom:calc(var(--bar-h,96px) + 36px);left:50%;transform:translateX(-50%);
+  display:flex;gap:10px;align-items:center;width:max-content;max-width:92%;pointer-events:none;
+  padding:10px 14px;color:var(--ink);background:var(--card);border:1px solid var(--edge);
+  border-radius:var(--radius);font-size:13px;line-height:1.5;box-shadow:var(--shadow)
+}
+#countyLoading[hidden] {display:none}
+#countyLoading span {flex:none;width:16px;height:16px;border:2px solid #cedbdc;border-top-color:var(--green);
+  border-radius:50%;animation:county-wait .85s linear infinite}
+@keyframes county-wait {to{transform:rotate(360deg)}}
+#countyNote {color:var(--coral)}

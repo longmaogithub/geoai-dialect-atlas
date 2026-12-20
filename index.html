@@ -6,12 +6,12 @@
     <meta name="description" content="中国方言地图：查一个词在各地怎么说，从什么时候开始这么说" />
     <title>中国方言地图</title>
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="styles.css?v=reading" />
+    <link rel="stylesheet" href="styles.css?v=legend" />
     <link rel="preload" href="assets/atlas-song.woff" as="font" type="font/woff" crossorigin />
     <link rel="icon" href="assets/seal.svg" />
-    <script defer src="atlas-ui.js?v=reading"></script>
-    <script defer src="editor-core.js?v=reading"></script>
-    <script defer src="atlas-content.js?v=reading"></script>
+    <script defer src="atlas-ui.js?v=legend"></script>
+    <script defer src="editor-core.js?v=legend"></script>
+    <script defer src="atlas-content.js?v=legend"></script>
   </head>
   <body>
     <main>
@@ -98,6 +98,7 @@
                 </section>
                 <p class="layer-panel-hint" data-copy="map.layersHint">勾选图层，点名称定位</p>
                 <ul class="layer-list" id="legendCounty"></ul>
+                <p class="layer-note" id="countyNote" role="status" hidden></p>
                 <ul class="layer-list" id="legendPoints"></ul>
                 <div id="modelTools" hidden>
                   <div id="modelLayer">
@@ -112,11 +113,13 @@
                 <div class="layer-tree" id="legendTree" hidden></div>
                 <p class="layer-note" id="legendNote"></p>
                 <p class="layer-note" id="unlocatedNote" hidden></p>
-                <p class="layer-note" id="countyNote" hidden></p>
                 <ul class="layer-list" id="legendBase"></ul>
               </div>
             </aside>
 
+            <div id="countyLoading" role="status" aria-live="polite" hidden>
+              <span aria-hidden="true"></span>正在加载县级边界，首次打开需要一点时间
+            </div>
             <aside class="layer-detail" id="historyList" aria-label="文献详情" hidden></aside>
             <div class="basemap-status" id="basemapStatus" role="status" aria-live="polite" hidden></div>
             <span id="zoomState" class="sr-only" aria-live="polite"></span>
@@ -306,6 +309,7 @@
     <script src="data/historical-modern-links.js"></script>
     <script src="data/historical-modern-probs.js"></script>
     <script src="data/dialect-atlas.js"></script>
+    <script src="data/mandarin-ranges.js?v=legend"></script>
     <script src="data/pinyin-index.js"></script>
     <script src="data/historical-years.js"></script>
     <script src="data/historical-periods.js"></script>
@@ -314,10 +318,10 @@
     <template id="atlasScripts">
     <script src="lexicon-search.js?v=editor1"></script>
     <script src="amap-base.js?v=editor1"></script>
-    <script src="dialect-reconstruction.js?v=reading"></script>
+    <script src="dialect-reconstruction.js?v=legend"></script>
     <script src="historical-comparison.js?v=compare3"></script>
-    <script src="map.js?v=reading"></script>
-    <script src="app.js?v=reading"></script>
+    <script src="map.js?v=legend"></script>
+    <script src="app.js?v=legend"></script>
     <script data-last src="deeplink.js?v=editor1"></script>
     </template>
     <script>document.addEventListener("DOMContentLoaded", () => window.startAtlas(), {once:true});</script>

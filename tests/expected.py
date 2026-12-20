@@ -57,6 +57,13 @@ def dialect_atlas() -> dict:
     return load_js_object("dialect-atlas.js")
 
 
+def overview_count(atlas):
+    areas = load_js_object("mandarin-ranges.js")
+    assert {f["properties"]["name"] for f in areas} == {
+        n["name"] for n in atlas["nodes"] if n["level"] == "area" and n["groupId"] == "mandarin"}
+    return sum(f["properties"]["id"] != "mandarin" for f in atlas["ranges"]["features"]) + len(areas)
+
+
 def pinyin_index():
     """页面在 index.html 里引入 data/pinyin-index.js 时才启用拼音与近音检索。"""
     html_path = REPO / "index.html"
@@ -627,7 +634,7 @@ def era_expectations() -> list:
             "sites": sum(1 for record in sites if record.get("coordinates")),
             "migrations": sum(1 for record in records if record.get("kind") == "migration" and record.get("coordinates")),
             "belts": sum(1 for record in records if record.get("kind") == "contact" and record.get("coordinates")),
-            "dialectRanges": len(atlas["ranges"]["features"]) if not records else 0,
+            "dialectRanges": overview_count(atlas) if not records else 0,
         })
     return rows
 
@@ -695,7 +702,7 @@ def period_expectations() -> list:
             "sites": sum(1 for record in drawn if record["kind"] == "site"),
             "belts": sum(1 for record in drawn if record["kind"] == "contact"),
             "migrations": sum(1 for record in drawn if record["kind"] == "migration"),
-            "dialectRanges": len(atlas["ranges"]["features"]) if modern else 0,
+            "dialectRanges": overview_count(atlas) if modern else 0,
         })
     return rows
 

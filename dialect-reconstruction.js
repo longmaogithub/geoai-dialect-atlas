@@ -51,12 +51,37 @@
   const periodId = () => (api() ? api().periodId : "") || "";
   const isHistorical = () => Boolean(periodId()) && periodId() !== "modern" && !inSearchView();
   const periodName = id => (periods.get(id) || {}).display || (periods.get(id) || {}).name || id;
-  // 显示名：每个年代各有一个名字，有可核语言名就用语言名，否则沿用地域名。
-  // 命名依据留在数据里，界面不写。西汉分区整份数据只有一个年代，名字直接带在地区上。
+  // 重建图按地域统一简称。分段只控制图签，不用于推断形成时间或改变原始分区。
+  // 古代行政区、文献音系和现代方言区并非一一对应，文献原图沿用资料名。
+  const stableNames = {
+    bashu: {蜀音:"蜀语", 梁益方言:"蜀语"},
+    wu: {吴音:"吴语", 吴人土音:"吴语"},
+    jianghuai: {淮南方言:"江淮方言", 淮音:"江淮方言"},
+    jiangyou: {江西音:"江右方言", 江右乡音:"江右方言"},
+    jianghan: {楚郢方言:"荆楚方言", 楚方言:"荆楚方言", "楚音（湖北）":"荆楚方言"},
+    huxiang: {南楚音:"南楚方言", "楚音（湖南）":"湖湘方言"},
+    min: {闽海之音:"闽音"},
+    lingnan: {广中方言:"岭南方言"},
+    guan: {秦陇方言:"秦音"},
+    jin: {晋绛方言:"晋音"},
+    qilu: {齐鲁音:"齐鲁方言"},
+    hebei: {河北音:"河北方言", 河朔音:"河北方言"},
+    plain: {中原音:"中原方言", 中州音:"中原方言", 河南言语:"中原方言"}
+  };
+  const lateNames = {
+    jiangnan:"南京方言", yan:"北京方言", min:"闽语", ke:"客家话",
+    chao:"潮州话", qiong:"海南话", huizhou:"徽州方言"
+  };
   const displayName = (area, pid) => {
     if (!area) return "";
     const row = pid && area.periods ? area.periods[pid] : null;
-    if (row && row.displayName) return row.displayName;
+    if (row?.displayName) {
+      if (window.atlasEdits["area:"+area.id]?.[pid]) return row.displayName;
+      if (pid === "qing" && area.id === "lingnan") return "粤语";
+      if (["ming","qing"].includes(pid) && lateNames[area.id]) return lateNames[area.id];
+      if (area.id === "wu" && ["donghan","weijin","nanbeichao"].includes(pid)) return "吴地方言";
+      return stableNames[area.id]?.[row.displayName] || row.displayName;
+    }
     return area.displayName || area.name || "";
   };
   const areaName = (id, pid) => {
@@ -399,7 +424,17 @@
     const box = el("div", "recon-popup");
     box.append(el("p", "popup-kind", info.period));
     box.append(el("h4", "", info.name));
+    const original = info.row?.displayName;
+    if (original && original !== info.name) box.append(el("p", "recon-original", "原分区名　" + original));
     box.append(el("p", "recon-scope", info.shortScope));
+    // 对照的是记载所指的地点，不能据此给整个历史分区判定谱系。
+    if (pid === "ming" || pid === "qing") {
+      const links = info.records.map(record => api()?.history?.modern(record.id));
+      const unique = new Set(links.map(link => link?.label));
+      if (unique.size === 1 && links[0]?.today.length && !links[0].today.includes(info.name)) {
+        box.append(el("p", "recon-original", "记载地" + links[0].label));
+      }
+    }
     const own = recordBlocks(info.records || [], focus);
     if (own.length) {
       box.append(section(copyText("map.legendGroups.current", "本年代"), own.length, own));
@@ -470,7 +505,7 @@
           return { area, shape: drawn ? data.shapes[row.shape] : null };
         });
     for (const { area, shape } of items) {
-      if (!shape || !shape.coordinates) continue;
+      if (!shape || !shape.coordinates || excluded.has(area.id)) continue;
       const muted = Boolean(state.area) && state.area !== area.id;
       const polygon = leaflet.polygon(shape.coordinates, {
         pane: "regionsPane",
@@ -523,8 +558,24 @@
   /* ---------- 图例：本年代 → 类型 → 地区 → 记载 ---------- */
 
   const POINT_LABEL = window.atlasEdits["label:reconPoints"]?.text || "城邑记载点";
-  // 读者展开过哪些节点：重画图例时照旧展开。本年代这一层默认展开。
-  const openNodes = new Set(["current"]);
+  // 重画图例时保留用户展开的节点。
+  const openNodes = new Set();
+  const excluded = new Set();
+  let legendPeriod = "";
+
+  function redrawLegend() {
+    const body = byId("layerPanelBody");
+    const scroll = body.scrollTop;
+    const active = document.activeElement;
+    const key = active?.closest("[data-layer-id]")?.dataset.layerId;
+    const checked = active?.type === "checkbox";
+    byId("reconArea").value = state.area;
+    byId("historyTrack").value = state.area;
+    render();
+    if (key) byId("reconLegend").querySelector('[data-layer-id="' + CSS.escape(key) + '"] ' +
+      (checked ? "input" : "button"))?.focus({preventScroll:true});
+    body.scrollTop = scroll;
+  }
 
   function recordName(id) {
     const atlas = api();
@@ -551,25 +602,24 @@
     if (count !== null && count !== undefined) row.dataset.count = String(count);
     const caret = el("button", "layer-node-caret");
     caret.type = "button";
-    caret.setAttribute("aria-label", copyText("map.collapseLabel", "收起") + "：" + label);
-    const collapsed = !openNodes.has(key);
-    caret.setAttribute("aria-expanded", String(!collapsed));
-    caret.addEventListener("click", () => {
+    const name = el("button", "layer-group-name layer-group-button", label);
+    name.type = "button";
+    const sync = () => {
+      const open = openNodes.has(key);
+      for (const button of [caret,name]) button.setAttribute("aria-expanded",String(open));
+      caret.setAttribute("aria-label",(open ? "收起" : "展开")+"："+label);
+      body.hidden = !open;
+      row.classList.toggle("is-collapsed", !open);
+    };
+    const toggle = () => {
       if (openNodes.has(key)) openNodes.delete(key);
       else openNodes.add(key);
-      renderLegend();
-    });
-    let name;
-    if (onName) {
-      name = el("button", "layer-group-name layer-group-button", label);
-      name.type = "button";
-      name.addEventListener("click", onName);
-    } else {
-      name = el("span", "layer-group-name", label);
-    }
-    row.append(caret, name);
-    body.hidden = collapsed;
-    row.classList.toggle("is-collapsed", collapsed);
+      sync();
+    };
+    caret.onclick = toggle;
+    name.onclick = onName || toggle;
+    row.append(name,caret);
+    sync();
     return row;
   }
 
@@ -640,8 +690,8 @@
     return openRecord(id, recordLatLng(id) || atlas.map.getCenter(), word);
   }
 
-  // 图例的类型顺序与文献原图一致：方言区、城址、接触带、迁徙方向、待考。
-  const KIND_ORDER = ["region", "site", "contact", "migration", "unlocated"];
+  // 分区以外的记载沿用原图的类型顺序。
+  const KIND_ORDER = ["site", "contact", "migration", "unlocated"];
 
   function kindLabel(kind) {
     return copyText(`map.legendGroups.${kind}`, kind);
@@ -682,25 +732,51 @@
     const pid = periodId();
     const groups = [];
 
-    // 方言区：每个地区一个节点，下面是它在综合重建里挂着的记载。
-    const areaNodes = [];
-    for (const area of data.areas) {
-      if (window.atlasEdits["area:"+area.id]?.legend === false ||
-          window.atlasEdits["layer:history-region"]?.legend === false) continue;
-      const info = describe(area.id, pid);
-      if (!info) continue;
-      const records = (info.records || []).filter(item=>listed(item.id));
-      if (!info.drawn && !records.length) continue;
-      const items = records.map(item => legendItem(
-        item.id, recordName(item.id), recordNote(item.id), lineageTag(item.id), "", area.color,
-        () => openArea(area.id, pid, anchorOf(area.id, pid), {recordId: item.id})
-      ));
-      const children = items.length ? [legendList(items)] : [];
-      areaNodes.push(legendNode(`area:${area.id}`, info.name, records.length || null, 3, children,
-        () => openArea(area.id, pid, anchorOf(area.id, pid), null)));
-    }
-    if (areaNodes.length) {
-      groups.push(legendNode("region", copyText("map.legendGroups.region", "方言区"), areaNodes.length, 2, areaNodes));
+    // 综合重建只列本期实际绘制的分区。文献原称与证据在气泡及原图中查阅。
+    const rows = (simCovers(pid) ? sim : data).areas.filter(area =>
+      window.atlasEdits["area:"+area.id]?.legend !== false &&
+      window.atlasEdits["layer:history-region"]?.legend !== false && describe(area.id, pid)?.drawn);
+    if (rows.length) {
+      const tools = el("div","layer-tools");
+      tools.append(el("span","layer-panel-hint","勾选图层，点名称定位"));
+      for (const [key, title] of [["selectAllLabel","全选"],["invertSelectionLabel","反选"]]) {
+        const button = el("button","layer-tool",copyText("map."+key,title));
+        button.type = "button";
+        button.addEventListener("click", () => {
+          for (const area of rows) {
+            if (key === "selectAllLabel" || excluded.has(area.id)) excluded.delete(area.id);
+            else excluded.add(area.id);
+          }
+          if (excluded.has(state.area)) state.area = "";
+          redrawLegend();
+        });
+        tools.append(button);
+      }
+      const list = legendList(rows.map(area => {
+        const info = describe(area.id,pid);
+        const li = legendItem("area:"+area.id, info.name, "", "", "", area.color, () => {
+          excluded.delete(area.id);
+          if (state.area !== area.id) select(area.id);
+          else redrawLegend();
+          locate();
+          openArea(area.id,pid,anchorOf(area.id,pid),null);
+        });
+        li.className = "layer-item legend-item recon-region";
+        li.classList.toggle("is-selected", state.area === area.id);
+        const box = el("input","layer-check");
+        box.type = "checkbox";
+        box.checked = !excluded.has(area.id);
+        box.setAttribute("aria-label","显示"+info.name);
+        box.onchange = () => {
+          if (box.checked) excluded.delete(area.id);
+          else excluded.add(area.id);
+          if (excluded.has(state.area)) state.area = "";
+          redrawLegend();
+        };
+        li.prepend(box);
+        return li;
+      }));
+      host.append(tools,list);
     }
 
     // 其余记载按类型分组，顺序与文献原图一致：城址、接触带、迁徙方向、待考。
@@ -719,18 +795,6 @@
       }
     }
 
-    const pending = data.unplaced.filter(item => item.period === pid && listed(item.id));
-    if (pending.length) {
-      // 「范围待考」这个说法取自数据里的 reason，界面不另造。
-      const label = pending[0].reason || copyText("map.legendGroups.unlocated", "待考");
-      const items = pending.map(item => legendItem(
-        item.id, recordName(item.id) || item.name,
-        data.roles[item.role] ? `（${data.roles[item.role]}）` : "", "", "history-unlocated", "",
-        () => openArea(item.area, pid, anchorOf(item.area, pid), null)
-      ));
-      groups.push(legendNode("unlocated", label, items.length, 2, [legendList(items)]));
-    }
-
     // 以往各年代：此前各年代的记载按年代分节，每节再按类型分组；默认收起。
     const earlierNodes = [];
     for (const period of earlierPeriods(pid)) {
@@ -740,18 +804,12 @@
       }
     }
 
-    if (!groups.length && !earlierNodes.length) {
-      host.hidden = true;
-      return;
-    }
-    if (groups.length) {
-      host.append(legendNode("current", copyText("map.legendGroups.current", "本年代"), groups.length, 1, groups));
-    }
+    host.append(...groups);
     if (earlierNodes.length) {
       host.append(legendNode("earlier", copyText("map.legendGroups.earlier", "以往各年代"),
         earlierNodes.length, 1, earlierNodes));
     }
-    host.hidden = false;
+    host.hidden = !host.childElementCount;
   }
 
   /* ---------- 图例面板 ---------- */
@@ -834,6 +892,7 @@
 
   function select(areaId) {
     const next = areas.has(areaId) ? areaId : "";
+    if (next) excluded.delete(next);
     if (next === state.area) return;
     state.area = next;
     const own = byId("reconArea");
@@ -857,6 +916,11 @@
   function render() {
     const atlas = api();
     const historical = isHistorical();
+    if (periodId() !== legendPeriod) {
+      legendPeriod = periodId();
+      excluded.clear();
+      openNodes.clear();
+    }
     const modelOn = state.mode === "model" && !state.error;
     // 只有重建真的接管主图时才切样式：近现代仍按调查资料画，图例树照旧。
     const owned = historical && modelOn;
