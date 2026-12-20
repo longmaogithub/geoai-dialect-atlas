@@ -19,7 +19,7 @@ def verify(browser, base, width):
             assert page.evaluate(CLICK_PATH, f'#atlasMap .reconstruction-area[data-area="{k}"]')
             popup = page.locator(".recon-popup-shell .recon-popup").last
             text = popup.text_content()
-            assert str(rows[k]["units"]) in text, text
+            assert "重建范围" not in text and "原分区名" not in text, text
             for label in ("跨期推算", "当期记载", "跨期估计", "当期语言记载"):
                 assert label not in text
             page.evaluate("() => window.atlasMap.map.closePopup()")

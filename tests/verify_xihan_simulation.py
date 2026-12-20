@@ -1,7 +1,7 @@
 """西汉分区上屏验收。
 
 覆盖：西汉在综合重建模式下默认画这套分区、画法与文案和其他分区完全一样（实线、没有开关与说明、
-弹窗只写年代／名称／范围）、城邑记载点按这套范围说明落点、切到文献原图不受影响、
+弹窗只写年代／名称／文献关联）、城邑记载点按这套范围说明落点、切到文献原图不受影响、
 换年代只影响当期、分区数据缺失时明说仍在显示综合重建。
 顺带把预览图写到 output/xihan-preview/。
 """
@@ -108,7 +108,7 @@ def exercise(browser, base, width):
         state = counts(page)
         assert set(state["ids"]) == SIM_IDS and len(state["ids"]) == len(SIM["areas"]) == 14, state
         assert state["dashed"] == 0, state
-        assert state["points"] == len(XIHAN_POINTS), state
+        assert state["points"] == len({(p["lat"], p["lon"]) for p in XIHAN_POINTS}), state
         assert page.locator("#reconSimWrap").count() == 0
         assert page.locator("#reconSimNote").count() == 0
         assert page.locator("#modeHint").inner_text() == MODEL_HINT
@@ -129,13 +129,13 @@ def exercise(browser, base, width):
         assert area["basis"][0] in theme, theme[:200]
         assert "模拟" not in theme, theme[:200]
 
-        # 3. 点击分区：弹窗只写年代、名称、范围，不写理由，也不写「模拟」。
+        # 3. 点击分区：弹窗只写年代、名称、文献关联，不写理由，也不写「模拟」。
         assert page.evaluate(CLICK_PATH, "#atlasMap .reconstruction-area")
         popup = page.locator(".leaflet-popup-content .recon-popup")
         popup.wait_for()
         text = popup.inner_text()
         assert "西汉" in text and area["displayName"] in text, text
-        assert area["shortScope"] in text, text
+        assert "查看文献原图" in text and "范围" not in text, text
         for word in ("模拟", "依据", "理由", "因为", "根据", "推算", "推测"):
             assert word not in text, (word, text)
         page.evaluate("() => window.atlasMap.map.closePopup()")
@@ -149,7 +149,7 @@ def exercise(browser, base, width):
         popup.wait_for()
         text = popup.inner_text()
         assert point["place"] in text and "城邑记载点" in text, text
-        assert "落在" in text and SIM_AREAS[covered[0]]["displayName"] in text, text
+        assert "方言区" in text and SIM_AREAS[covered[0]]["displayName"] in text, text
         assert "模拟" not in text, text
         page.evaluate("() => window.atlasMap.map.closePopup()")
 

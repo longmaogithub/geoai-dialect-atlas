@@ -234,8 +234,8 @@
   // 只有低级别才叠在一起，所以判定一律按当前级别的像素算，数据坐标不动。
   // 圆点半径 7 px（描边后约 9 px）：圆心相距不足 HISTORY_DOT_OVERLAP_PX 就算重叠，
   // 错开之后任意两个圆心至少隔 HISTORY_DOT_MIN_GAP_PX，放大到自然分开时位移归零。
-  const HISTORY_DOT_OVERLAP_PX = 16;
-  const HISTORY_DOT_MIN_GAP_PX = 18;
+  const HISTORY_DOT_OVERLAP_PX = 23;
+  const HISTORY_DOT_MIN_GAP_PX = 24;
   // 重合的一组没有方向可借时，取固定的右上方向（与调查点的 COINCIDENT_SHIFT 同向）。
   const HISTORY_DOT_FALLBACK_ANGLE = -Math.PI / 4;
   // 历史城址的低级别聚合：做法与调查点的 updatePointLayers 相同（按整数级别投影、投进
@@ -662,105 +662,6 @@
   let countyEnabled = true;
   // 「按方言片着色」开关：默认关闭，保持按大区着色的默认观感。
   let branchColoring = false;
-  let contactOn = false;
-  let contactData = null;
-  let contactLoading = null;
-  let contactError = false;
-  let contactPopup = null;
-
-  function syncContact() {
-    const control = document.getElementById("legendContact");
-    if (!control) return;
-    const note = document.getElementById("contactNote");
-    control.checked = contactOn;
-    control.parentElement.classList.toggle("is-on", contactOn);
-    note.hidden = !contactOn && !contactError;
-    note.textContent = contactError ? "加载失败，再次勾选可重试" :
-      !contactData ? "正在载入方言交界资料…" :
-      "深青色为县内并存，琥珀色为邻县交界。点选县域可查看详情。";
-  }
-
-  function closeContact() {
-    if (contactPopup) contactPopup.remove();
-    contactPopup = null;
-  }
-
-  async function setContact(on) {
-    if (on && branchColoring) setBranchColoring(false);
-    contactOn = on;
-    contactError = false;
-    closeContact();
-    if (on && isModernEra()) {
-      if (!countyEnabled) setFeatureVisible("county", true);
-      if (map.getZoom() < DIALECT_LOCAL_ZOOM) map.setZoom(DIALECT_LOCAL_ZOOM, { animate: false });
-      ensureCountyLayer(true);
-      applyLevel();
-    }
-    syncContact();
-    if (on && !contactData) {
-      if (!contactLoading) {
-        contactLoading = fetch("data/modern-contact.json").then(r => {
-          if (!r.ok) throw new Error("contact");
-          return r.json();
-        }).then(d => {
-          if (!d.counties || !Array.isArray(d.pairs)) throw new Error("contact");
-          contactData = d;
-        }).catch(() => {
-          contactError = contactOn;
-          contactOn = false;
-        }).finally(() => { contactLoading = null; });
-      }
-      await contactLoading;
-    }
-    syncContact();
-    updateCountyStyles();
-  }
-
-  function contactControl() {
-    const block = el("div", "dialect-branch-toggle contact-control");
-    const check = el("input", "dialect-branch-check");
-    check.type = "checkbox";
-    check.id = "legendContact";
-    const label = el("label", "dialect-branch-label", "查看方言交界");
-    label.htmlFor = check.id;
-    const note = el("p", "contact-note");
-    note.id = "contactNote";
-    note.setAttribute("role","status");
-    check.setAttribute("aria-describedby", note.id);
-    check.addEventListener("change", () => setContact(check.checked));
-    block.append(check,label,note);
-    return block;
-  }
-
-  function showContact(unit, latlng) {
-    if (!contactOn || !contactData || !isModernEra() || unit.geoLevel !== "district") return;
-    const [kind, others, ref] = contactData.counties[unit.id] || [0, [], null];
-    const card = el("div","recon-popup contact-card");
-    const local = [...new Set(unit.records.map(r => r.group === "mandarin" ? r.area : r.groupName))];
-    card.append(el("p","popup-kind",["县域方言","邻县交界","县内并存"][kind]),
-      el("h4","",unit.name), el("p","recon-scope",local.join("、")));
-    if (others.length) card.append(el("p","recon-note","相邻县另有" + others.join("、") + "。"));
-    const pair = ref === null ? null : contactData.pairs[ref];
-    if (pair) {
-      const [a,b,n,d,shared,ipa,source] = pair;
-      const body = el("div","contact-survey");
-      body.append(el("strong","",a + "与" + b + "的调查对比"),
-        el("p","", "共同调查 " + n + " 个词目，其中 " + d + " 项用词有别。"));
-      if (ipa !== null) body.append(el("p","", "在 " + shared + " 项同形词中，音标串的平均编辑距离为 " + ipa + "%。"));
-      const cite = source === "beida1964" ? "北京大学《汉语方言词汇》1964 年版" : "刘俐李等，2007 年方言词表";
-      body.append(el("p","",cite));
-      const explain = el("details","recon-section");
-      explain.append(el("summary","recon-section-summary","怎样选取调查点"),
-        el("p","recon-note","从县域中心 " + contactData.radiusKm +
-        " 千米内优先选择距离近、出自同一本词表的两处调查点。将一个音标串改成另一个所需的最少增删和替换次数，除以较长串的长度，得到两地的记音差异。"));
-      body.append(explain);
-      explain.addEventListener("toggle", () => contactPopup?.update());
-      card.append(body);
-    }
-    closeContact();
-    contactPopup = L.popup({...popupLayout(), className:"recon-popup-shell"})
-      .setLatLng(latlng).setContent(card).openOn(map);
-  }
   let branchToggleBox = null;
   let branchToggleWrap = null;
   let branchToggleKey = "";
@@ -926,6 +827,15 @@
     layers.points = L.layerGroup().addTo(map);
     // 文献词例调查点单独一组、单独一个面板：只在历史年代上图，不碰近现代调查点的既有逻辑。
     layers.lexicon = L.layerGroup();
+    // 连续换卡时保持图例收起，关闭最后一张才还原进入前的状态。
+    map.on("popupclose", () => {
+      if (!restorePopupPanel) return;
+      requestAnimationFrame(() => {
+        if (!restorePopupPanel || map._popup?.isOpen()) return;
+        restorePopupPanel = false;
+        if (!searchView && !shell.classList.contains("reading-map")) setPanelOpen(true);
+      });
+    });
     // 历史城址的聚合圆：和城址圆点同在 pointsPane，但单独一组，
     // 增量对账时不必碰 context 组里的接触带和迁徙线。
     layers.historyClusters = L.layerGroup().addTo(map);
@@ -998,7 +908,6 @@
     const wanted = countyEnabled && isModernEra() && zoom >= DIALECT_LOCAL_ZOOM;
     if (wanted && !countyLayer) ensureCountyLayer();
     const local = wanted && Boolean(countyLayer);
-    if (!wanted && contactOn) setContact(false);
     const signature = `${zoom}|${level.id}|${wanted}|${local}|${countyLoadError}|${isModernEra()}`;
     if (signature !== levelSignature) {
       levelSignature = signature;
@@ -1247,7 +1156,6 @@
     // 全国视图下看不见的两千多个县每一格滚轮仍然全额重投影。隐藏时真正摘掉，
     // 显示时再挂回来（挂回那一格的一次性投影可以接受）。
     if (!countyLayer) return;
-    if (!visible) closeContact();
     const attached = map.hasLayer(countyLayer);
     if (visible && !attached) countyLayer.addTo(map);
     else if (!visible && attached) map.removeLayer(countyLayer);
@@ -1271,7 +1179,7 @@
 
   function countyStyleKey() {
     const hidden = [...hiddenFeatures].filter(id => id.startsWith("dialect:")).sort().join(",");
-    return `${contactOn && Boolean(contactData)}|${selectedDialectNodeId}|${selectedDialectUnitId}|${branchColoring}|${dialectScale}|${hidden}`;
+    return `${selectedDialectNodeId}|${selectedDialectUnitId}|${branchColoring}|${dialectScale}|${hidden}`;
   }
 
   function updateCountyStyles() {
@@ -1416,8 +1324,6 @@
     const isSelected = selectedDialectUnitId === unit.id;
     const isCity = unit.precision === "地级";
     const ambiguous = unitAmbiguous(unit);
-    const contact = contactOn && contactData && !isCity;
-    const band = contact ? contactData.counties[unit.id]?.[0] || 0 : 0;
     let fillOpacity = isCity ? 0.06 : 0.5;
     let opacity = isCity ? 0.9 : 0.78;
     if (!member) {
@@ -1438,8 +1344,8 @@
       color: isSelected ? "#172b28" : ambiguous ? "#776d5f" : "#fffaf0",
       weight: isSelected ? 2.6 : isCity ? 1.2 : 0.7,
       opacity,
-      fillColor: contact ? ["#D5E2DE", "#D68C37", "#11786F"][band] : unitColor(unit),
-      fillOpacity: contact && member ? (isSelected ? .88 : band ? .72 : .26) : fillOpacity,
+      fillColor: unitColor(unit),
+      fillOpacity,
       dashArray: null,
       lineCap: "round",
       lineJoin: "round"
@@ -1450,7 +1356,6 @@
   // （解析虚线 + 请求重画），不调用 _project，投影仍按 cacheCountyProjection 的缓存键复用，
   // 所以不重建县级图层、不重新投影、也不新增任何几何。
   function setBranchColoring(on) {
-    if (on && contactOn) setContact(false);
     branchColoring = Boolean(on);
     if (branchToggleBox) branchToggleBox.checked = branchColoring;
     if (branchToggleWrap) branchToggleWrap.classList.toggle("is-on", branchColoring);
@@ -1610,11 +1515,7 @@
               el("span", "", `${unit.name}，${dialectIndex.unitRanges.get(unit.id).map(id => dialectIndex.nodes.get(rangeNodeId(id))?.name || id).join("、")}${unit.precision === "地级" ? "（地级汇总）" : ""}`),
               { sticky: true, className: "county-tooltip" }
             );
-            layer.on("click", e => {
-              selectDialectUnit(unit.id);
-              if (contactOn) layer.closeTooltip();
-              showContact(unit,e.latlng);
-            });
+            layer.on("click", () => selectDialectUnit(unit.id));
             layer.on("mouseover", () => {
               layer.setStyle({ weight: unit.precision === "地级" ? 2 : 1.7, opacity: 1 });
             });
@@ -2643,8 +2544,7 @@
     );
     branchToggleBox = box;
     branchToggleWrap = toggle;
-    legendDialects.append(toggle, contactControl());
-    syncContact();
+    legendDialects.append(toggle);
 
     const byGroup = new Map(items.map(item => [item.id.replace(/^dialect:/, ""), item]));
     const tree = el("div", "dialect-tree");
@@ -2888,71 +2788,131 @@
       const button = el("button", "history-lineage-link", text);
       button.type = "button";
       button.dataset.history = id;
-      button.addEventListener("click", () => focusHistory(id));
+      button.addEventListener("click", () => showSource(id));
       value.append(button);
     });
     meta.append(el("dt", "history-lineage-label", copyText("map.lineageLabel", "承袭")), value);
   }
 
-  // 「承袭关系」一行：只列上屏的强、中两档边，每条边一行。
-  // 前身 = 这条记录承袭自的更早记录；后继 = 承袭它的更晚记录。名字可点，跳到那条记录自己的年代。
-  function appendContinuityRow(meta, record) {
-    const edges = continuityEdges.get(record.id);
-    if (!edges || !edges.length) return;
-    const ordered = edges.slice().sort((left, right) => {
-      if (left.role !== right.role) return left.role === "predecessor" ? -1 : 1;
-      return (recordPeriodIndex.get(left.other) ?? 0) - (recordPeriodIndex.get(right.other) ?? 0);
+  function popupButton(title, activate, className = "card-link") {
+    const button = el("button", className, title);
+    button.type = "button";
+    button.addEventListener("click", activate);
+    return button;
+  }
+
+  // 原图和重建共用记录编号。跨年代跳转总是打开原条目，避免拿地区简称当作谱系。
+  function showSource(id, word) {
+    if (!recordIndex.has(id)) return;
+    if (searchView) exitSearchView();
+    notifySelection("", "");
+    const recon = window.atlasReconstruction;
+    if (recon?.mode === "model") recon.setMode("source");
+    focusHistory(id, word);
+  }
+
+  function recordCaption(id) {
+    const record = recordIndex.get(id)?.record;
+    return record ? mapRecordName(record) : "";
+  }
+
+  function appendRelations(meta, ids) {
+    const groups = new Map(), related = new Map();
+    for (const id of new Set(ids)) {
+      const modern = modernLink(id);
+      if (modern) {
+        const label = modern.today.join("、") || modern.label.replace(/^今多属/, "");
+        if (!groups.has(label)) groups.set(label, {level:modern.level, names:new Set()});
+        groups.get(label).names.add(recordCaption(id));
+      }
+      for (const edge of continuityEdges.get(id) || []) {
+        if (edge.grade === "C") continue;
+        const key = edge.role + ":" + edge.other;
+        if (!related.has(key) || edge.grade === "A") related.set(key, edge);
+      }
+    }
+    if (groups.size) {
+      const value = el("dd", "history-modern-link history-modern-link--" +
+        (groups.size === 1 ? groups.values().next().value.level : "b"));
+      for (const [label, group] of groups) {
+        if (groups.size === 1) value.textContent = label;
+        else {
+          const line = el("div", "modern-part");
+          line.append(el("span", "", [...group.names].join("、")), el("b", "", label));
+          value.append(line);
+        }
+      }
+      meta.append(el("dt", "history-modern-link-label", copyText("map.modernLinkLabel", "今多属")), value);
+    }
+    appendContinuityRow(meta, related);
+  }
+
+  function appendContinuityRow(meta, related) {
+    const ordered = [...related.values()].sort((a,b) => {
+      if (a.role !== b.role) return a.role === "predecessor" ? -1 : 1;
+      return recordPeriodIndex.get(a.other) - recordPeriodIndex.get(b.other);
     });
-    const value = el("dd");
-    ordered.forEach(edge => {
-      const entry = recordIndex.get(edge.other);
-      if (!entry) return;
+    if (!ordered.length) return;
+    const value = el("dd", "relation-list");
+    for (const edge of ordered) {
       const line = el("div", "history-lineage");
-      line.append(el("span", "history-lineage-arrow", edge.role === "predecessor"
+      const role = edge.role === "predecessor"
         ? copyText("map.continuityPredecessorLabel", "前身")
-        : copyText("map.continuitySuccessorLabel", "后继")));
-      const button = el("button", "history-lineage-link",
-        `${recordDisplayName(entry.record)}（${recordPeriodName(edge.other) || ""}）`);
-      button.type = "button";
+        : copyText("map.continuitySuccessorLabel", "后继");
+      const button = popupButton(recordPeriodName(edge.other) + "  " + recordCaption(edge.other),
+        () => showSource(edge.other), "history-lineage-link");
       button.dataset.history = edge.other;
-      button.addEventListener("click", () => focusHistory(edge.other));
-      line.append(button);
-      line.append(el("strong", "history-lineage-current", continuityGradeText(edge.grade)));
+      const grade = el("span", "relation-grade", edge.grade === "A" ? "较强" : "中等");
+      grade.title = continuityGradeText(edge.grade);
+      grade.setAttribute("aria-label", grade.title);
+      line.append(el("span", "history-lineage-arrow", role), button, grade);
       value.append(line);
+    }
+    meta.append(el("dt", "history-lineage-label", copyText("map.continuityLabel", "承袭关系")), value);
+  }
+
+  function metadataDetails(title, content) {
+    const details = el("details", "history-details");
+    details.append(el("summary", "", title), content);
+    details.addEventListener("toggle", () => {
+      if (details.isConnected) map?._popup?.update();
     });
-    if (!value.childElementCount) return;
-    const heading = comparison?.active ? "原图关联" : copyText("map.continuityLabel", "承袭关系");
-    meta.append(el("dt", "history-lineage-label", heading), value);
+    return details;
   }
 
   function historyContent(record, word) {
-    // 气泡写记录自己所属的时期：累积模式下当前时期可能已经走到后面去了。
-    const era = data.eras[eraIndexOfRecord(record)];
     const card = el("article", "point-popup history-card");
     card.dataset.kind = "historical";
     card.dataset.history = record.id;
     card.dataset.geometry = record.kind;
-    // 检索结果已有完整引文和来源。保留检索卡片，地图点选才用短标题。
-    const brief = (!word || word.record) && comparison?.summary(record);
-    const title = brief ? [recordPeriodName(record.id), brief.name].join(" · ")
-      : [word?.era || era.name, record.date, HISTORY_KIND[record.kind]].join("，");
-    card.append(el("p", "popup-kind", title));
-    // 标题优先写方言区名；范围按当时政区示意的记录另起一行写明。
-    card.append(el("h4", "", brief ? brief.text : recordDisplayName(record)));
-    if (word) card.append(el("strong", "", [word.concept, word.form].filter(Boolean).join("，")));
+    const brief = !word && record.kind === "region" && comparison?.summary(record);
+    const kind = record.kind === "region" ? "文献原图" : HISTORY_KIND[record.kind];
+    const stamp = recordPeriodName(record.id) || word?.era || record.date;
+    const period = ["元", "明", "清"].includes(stamp) ? stamp + "代" : stamp;
+    const name = recordDisplayName(record);
+    card.append(el("p", "popup-kind", [period, kind].filter(Boolean).join("　")), el("h4", "", name));
+    if (brief?.text && brief.text !== name) card.append(el("p", "card-lead", brief.text));
+    if (word) card.append(el("strong", "card-lead", [word.concept, word.form].filter(Boolean).join("　")));
+    const primary = el("dl", "popup-meta");
     const meta = el("dl", "popup-meta");
-    const row = (key, value) => meta.append(el("dt", "", key), el("dd", "", value));
-    row("原称", record.original);
-    // 范围按当时政区示意的记录不写「精度」行；范围怎么取的不在弹窗里解释。
-    if (!isProxyRecord(record)) row("精度", record.precision);
-    // 「今多属」只写今日构成，不带任何说明句。
-    const modern = modernLink(record.id);
-    if (modern) {
-      const value = el("dd", `history-modern-link history-modern-link--${modern.level}`);
-      value.textContent = modern.today.join("、");
-      meta.append(el("dt", "history-modern-link-label", copyText("map.modernLinkLabel", "今多属")), value);
+    const row = (key, value, parent = meta) => {
+      if (value) parent.append(el("dt", "", key), el("dd", "", value));
+    };
+    if (word?.scope) row("所指", word.scope, primary);
+    if (word?.quote) row("原文", word.quote, primary);
+    if (word?.sourceUrl) {
+      const link = sourceLink(word.sourceUrl);
+      if (link) {
+        link.textContent = [word.sourceName, word.locator].filter(Boolean).join(" ") || "查看出处";
+        const citation = el("dd");
+        citation.append(link);
+        primary.append(el("dt", "", "词例"), citation);
+      }
     }
-    // 「模型概率」只跟在「今多属」后面，只写数值。
+    if (record.direction) row("方向", record.direction, primary);
+    if (record.original !== name || brief) row("原称", record.original);
+    if (!isProxyRecord(record)) row("精度", record.precision);
+    appendRelations(primary, [record.id]);
     const prob = modernProb(record.id);
     if (prob) {
       const value = el("dd", "history-modern-link");
@@ -2960,49 +2920,26 @@
         .map(item => item[0] + " " + (item[1] * 100).toFixed(1) + "%").join("、");
       meta.append(el("dt", "history-modern-link-label", copyText("map.modernProbLabel", "模型概率")), value);
     }
-    if (word?.scope) row("所指", word.scope);
-    if (word?.quote) row("原文", word.quote);
-    if (word?.sourceUrl && word.locator) {
-      const link = sourceLink(word.sourceUrl);
-      if (link) {
-        link.textContent = word.sourceName + word.locator;
-        const citation = el("dd");
-        citation.append(link);
-        meta.append(el("dt", "", "词例"), citation);
-      }
-    }
-    if (edits["history:"+record.id]?.note) row("补充说明", edits["history:"+record.id].note);
-    if (record.direction) row("方向", record.direction);
+    row("补充说明", edits["history:"+record.id]?.note, primary);
     const refs = el("dd");
-    record.sources.forEach(key => {
-      const [name, url] = data.sources[key];
-      const link = sourceLink(url);
-      link.textContent = name;
-      refs.append(link);
-    });
-    meta.append(el("dt", "", "来源"), refs);
-    // 来源年代：这条记录是哪一年代的证据，读者从哪一期打开都写得明明白白。
-    const source = sourcePeriodNote(record);
-    if (source) meta.append(el("dt", "history-source-period-label", ""), el("dd", "history-source-period", source));
-    // 承袭链只写文字，不画祖先几何（相邻阶段多边形重叠 16–100%，画出来会糊成一片）。
-    appendLineageRow(meta, record);
-    // 「承袭关系」是另一套口径（跨时期延续），单独一行，不动上面的承袭链。
-    appendContinuityRow(meta, record);
-    // 只有画不上图的记录写一句状态；能上图的不写任何说明。
-    const note = record.coordinates ? null : el("p", "popup-note", "地点待考");
-    if (brief) {
-      if (word?.date) card.append(el("p", "history-date", word.date));
-      const details = el("details", "history-details");
-      details.append(el("summary", "", "地名和出处"), meta);
-      if (note) details.append(note);
-      details.addEventListener("toggle", () => {
-        if (historyPopup?.isOpen() && card.isConnected) historyPopup.update();
-      });
-      card.append(details);
-    } else {
-      card.append(meta);
-      if (note) card.append(note);
+    for (const key of record.sources || []) {
+      const [label, url] = data.sources[key] || [];
+      const link = url && sourceLink(url);
+      if (link) {
+        link.textContent = label;
+        refs.append(link);
+      } else if (label) refs.append(el("span", "", label));
     }
+    if (refs.childElementCount) meta.append(el("dt", "", "来源"), refs);
+    if (record.date && record.date !== period) row("年代", record.date);
+    appendLineageRow(meta, record);
+    if (primary.childElementCount) card.append(primary);
+    if (!record.coordinates) card.append(el("p", "popup-note", "地点待考"));
+    if (meta.childElementCount) {
+      if (primary.childElementCount || brief) card.append(metadataDetails("地名和出处", meta));
+      else card.append(meta);
+    }
+    if (!searchView) window.atlasReconstruction?.appendLinks(card, record.id, word);
     return card;
   }
 
@@ -3038,7 +2975,9 @@
       });
       location = site ? record.coordinates : L.latLngBounds(flat).getCenter();
     }
-    historyPopup = L.popup({...popupLayout(), offset: [0, -6]}).setLatLng(location).setContent(content).openOn(map);
+    const marker = site && historyEntries.get(record.id)?.main;
+    historyPopup = L.popup({...popupLayout(), offset: [0, -9]}).setLatLng(dotAnchor(marker) || location).setContent(content).openOn(map);
+    historyPopup.dotMarker = marker;
     // 上面 setView / fitBounds 已经触发过一次 zoomend：那一次聚合时气泡还没开，
     // 这条记录可能已经被并进聚合圆。气泡开出来之后再对一次账，把它放回图上。
     updateHistorySiteClusters();
@@ -3303,7 +3242,7 @@
   // 「以往各年代」的旧证据默认不勾，所以默认只剩本年代自己的证据；近现代同理，不再一刀切。
   function applyHistoryVisibility() {
     if (!map || !historyMounted) return;
-    // 综合重建接管主图时，文献原图整层让位；迁徙路线只在读者单独勾选时才留。
+    // 两版共用城址，综合重建另绘分区，迁徙路线由读者单独勾选。
     const reconstruction = window.atlasReconstruction;
     const owned = Boolean(reconstruction && reconstruction.ownsMap());
     const moves = owned && reconstruction.showMoves();
@@ -3313,7 +3252,8 @@
       const featureId = `history:${entry.id}`;
       const item = features.get(featureId);
       const wanted = Boolean(item) && item.visible !== false && !hiddenFeatures.has(featureId);
-      const shown = owned ? (moves && entry.record.kind === "migration" && wanted) : wanted;
+      const shown = wanted && (!owned || (entry.record.kind === "site" && !item.inherited)
+        || (moves && entry.record.kind === "migration"));
       const inherited = Boolean(item && item.inherited);
       const wasShown = entry.shown;
       const wasTipShown = entry.tipShown;
@@ -3482,6 +3422,7 @@
     const moved = Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01;
     const previous = entry.dotShift || [0, 0];
     entry.dotShift = moved ? [dx, dy] : null;
+    entry.main.screenShift = entry.dotShift;
     const node = entry.main && entry.main.getElement && entry.main.getElement();
     if (node) {
       node.classList.toggle("point-offset", moved);
@@ -3504,7 +3445,14 @@
     if (tipNode && visibility) tipNode.style.visibility = visibility;
   }
 
-  // 按当前级别重算全部历史城址点的屏幕位移。
+  function dotAnchor(marker) {
+    if (!marker || !map) return null;
+    const at = marker.getLatLng();
+    if (!marker.screenShift) return at;
+    return map.layerPointToLatLng(map.latLngToLayerPoint(at).add(marker.screenShift));
+  }
+
+  // 城址、词例、城邑记载点共用同一个屏幕避让过程。地理坐标始终保留原值。
   function layoutHistorySiteDots() {
     if (!map || !historyMounted) return;
     const zoom = map.getZoom();
@@ -3520,6 +3468,17 @@
       const point = map.project(main.getLatLng(), zoom);
       dots.push({ entry, x: point.x, y: point.y, dx: 0, dy: 0, overlapped: false });
     });
+    const add = (main, id) => {
+      if (!map.hasLayer(main)) return;
+      const point = map.project(main.getLatLng(), zoom);
+      const entry = {id, main, dotShift: main.screenShift};
+      dots.push({entry, x:point.x, y:point.y, dx:0, dy:0, overlapped:false});
+    };
+    if (!searchView && !isModernEra()) {
+      layers.lexicon?.eachLayer(marker => add(marker, "lex:" + marker.getElement()?.dataset.lexicon));
+      window.atlasReconstruction?.eachDot(add);
+      layers.historyClusters?.eachLayer(marker => add(marker, "group:" + L.stamp(marker)));
+    }
     const total = dots.length;
     if (total > 1) {
       // 并查集：互相重叠的点归成一组，组内每个点都要拿到互不相同的位移。
@@ -3619,6 +3578,11 @@
       }
     }
     dots.forEach(dot => applyHistoryDotShift(dot.entry, dot.dx, dot.dy));
+    const active = map._popup;
+    if (active?.dotMarker && map.hasLayer(active.dotMarker)) {
+      const anchor = dotAnchor(active.dotMarker);
+      if (!active.getLatLng().equals(anchor)) active.setLatLng(anchor);
+    }
   }
 
   const HISTORY_ORDER = { region: 0, site: 1, contact: 2, migration: 3, unlocated: 4 };
@@ -3721,18 +3685,19 @@
     card.dataset.kind = "historical";
     card.dataset.lexicon = point.id;
     card.dataset.coordinateKind = point.coordinateKind === "region" ? "region" : "site";
-    card.append(el("p", "popup-kind", [point.periodName, HISTORY_KIND[point.recordKind] || "", point.passageDate]
-      .filter(Boolean).join("，")));
+    card.append(el("p", "popup-kind", [point.periodName, "文献词例"].filter(Boolean).join("　")));
     card.append(el("h4", "", point.placeName || point.recordName || ""));
     if (point.concept || point.form) {
-      card.append(el("strong", "", [point.concept, point.form].filter(Boolean).join("，")));
+      card.append(el("strong", "card-lead", [point.concept, point.form].filter(Boolean).join("　")));
     }
     const meta = el("dl", "popup-meta");
     const row = (key, value) => meta.append(el("dt", "", key), el("dd", "", value));
+    const facts = el("dl", "popup-meta");
+    if (point.quote) facts.append(el("dt", "", "原文"), el("dd", "", point.quote));
     if (point.placeUpstream) row("原称", point.placeUpstream);
     if (point.precision) row("精度", point.precision);
     if (point.scope) row("所指", point.scope);
-    if (point.quote) row("原文", point.quote);
+    if (point.passageDate) row("成书", point.passageDate);
     if (point.note) row("注", point.note);
     const citation = el("dd");
     const link = sourceLink(point.sourceUrl);
@@ -3742,10 +3707,10 @@
     } else {
       citation.textContent = (point.source || "") + (point.locator || "");
     }
-    meta.append(el("dt", "", "词例"), citation);
+    facts.append(el("dt", "", "出处"), citation);
     row("年代", lexiconPeriodText(point));
     row("坐标", `${lexiconCoordinateText(point)}：${formatCoord(point.coordinates[0], point.coordinates[1])}`);
-    card.append(meta);
+    card.append(facts, metadataDetails("地名和出处", meta));
     return card;
   }
 
@@ -3760,7 +3725,11 @@
   function openLexiconPopup(group, marker, index) {
     if (!map) return;
     if (lexiconPopup && map.hasLayer(lexiconPopup)) lexiconPopup.remove();
-    const card = lexiconContent(group[Math.max(0, Math.min(index, group.length - 1))]);
+    const selected = group[Math.max(0, Math.min(index, group.length - 1))];
+    const card = lexiconContent(selected);
+    if (recordIndex.has(selected.historyId)) {
+      card.append(popupButton("查看文献原图", () => showSource(selected.historyId)));
+    }
     if (group.length > 1) {
       const selector = el("select", "result-choices");
       selector.setAttribute("aria-label", `同处 ${group.length} 条词例，选择词形和出处`);
@@ -3771,13 +3740,13 @@
       selector.onchange = () => openLexiconPopup(group, marker, Number(selector.value));
       addResultPicker(card, selector, group.length);
     }
-    lexiconPopup = L.popup({...popupLayout(), offset: [0, -9]}).setLatLng(marker.getLatLng()).setContent(card).openOn(map);
+    lexiconPopup = L.popup({...popupLayout(), offset: [0, -9]}).setLatLng(dotAnchor(marker)).setContent(card).openOn(map);
+    lexiconPopup.dotMarker = marker;
     notifySelection("lexicon", group[Math.max(0, Math.min(index, group.length - 1))].id);
   }
 
   function createLexiconMarker(group) {
     const [first] = group;
-    const region = first.coordinateKind === "region";
     const marker = L.circleMarker(first.coordinates, {
       pane: "lexiconPane",
       radius: Math.min(9, 5 + Math.log2(group.length)),
@@ -3787,8 +3756,7 @@
       opacity: 1,
       fillColor: "#fffaf0",
       fillOpacity: 0.92,
-      // 区域代表点用虚线描边：一眼看得出它只是面内的一点，不是词例的实际位置。
-      dashArray: region ? "4 3" : null
+      dashArray: null
     });
     const tip = group.length > 1
       ? `${first.placeName || first.recordName}：${group.length} 条词例`
@@ -3822,10 +3790,12 @@
     const visible = points.length > 0 && lexiconVisible && !hiddenFeatures.has(LEXICON_FEATURE_ID);
     if (!visible) {
       layers.lexicon.remove();
+      layoutHistorySiteDots();
       return;
     }
     groupLexiconPoints(points).forEach(group => layers.lexicon.addLayer(createLexiconMarker(group)));
     layers.lexicon.addTo(map);
+    layoutHistorySiteDots();
   }
 
   function addLexiconFeature(period) {
@@ -4015,6 +3985,9 @@
     if (!item) return false;
     const index = periodIndexOfRecord(id);
     if (index >= 0 && currentPeriod !== index) setPeriod(index);
+    const featureId = "history:" + id;
+    if (features.get(featureId)?.visible === false) setFeatureVisible(featureId, true);
+    selectFeature(featureId);
     inspectHistory(item.record, null, word);
     return true;
   }
@@ -4323,7 +4296,13 @@
   }
 
   // 气泡的可用空间按实际控件计算。右侧给图例留位，底部给地图署名和地名留位。
+  let restorePopupPanel = false;
+
   function popupLayout(pin = false) {
+    if (viewport.clientWidth <= 720 && !layerPanelBody.hidden && !shell.classList.contains("reading-map")) {
+      setPanelOpen(false);
+      restorePopupPanel = true;
+    }
     const top = topInset(true);
     const bottom = bottomInset() + (pin ? 64 : 35);
     const panel = shell.querySelector(".layer-panel");
@@ -4331,7 +4310,7 @@
       ? viewport.getBoundingClientRect().right - panel.getBoundingClientRect().left + 12 : 12;
     const width = Math.min(326, viewport.clientWidth - 74);
     return {
-      minWidth: width, maxWidth: width,
+      minWidth: width, maxWidth: width, closeButton: true,
       maxHeight: Math.max(100, viewport.clientHeight - top - bottom - 74),
       autoPanPaddingTopLeft: [12, top], autoPanPaddingBottomRight: [right, bottom]
     };
@@ -4528,7 +4507,7 @@
     root.dataset.kind = point.kind;
     root.dataset.placeId = point.id;
     root.dataset.placeIds = point.placeIds.join(" ");
-    root.append(el("p", "popup-kind", "现代调查点"));
+    root.append(el("p", "popup-kind", ["近现代调查点", point.region || point.group].filter(Boolean).join("　")));
     root.append(el("h4", "", point.name));
     const meta = el("dl", "popup-meta");
     const row = (label, text, link) => {
@@ -4548,8 +4527,7 @@
       row(source.declaredOnly ? "字表出处" : "来源", source.name + period + published, sourceLink(source.url));
     });
     row("坐标", [formatCoord(point.lat, point.lon), "WGS84", point.precision].filter(Boolean).join("，"));
-    root.append(meta);
-
+    const details = metadataDetails("调查资料与出处", meta);
     const list = el("ul", "popup-records");
     const shown = new Set();
     const addItem = (item, className) => {
@@ -4584,11 +4562,11 @@
     }
 
     const actions = el("div", "popup-actions");
-    const button = el("button", "", `在词语检索中查看${point.name}`);
+    const button = el("button", "", `查看${point.name}的全部词条`);
     button.type = "button";
     button.addEventListener("click", () => searchPlace(point));
     actions.append(button);
-    root.append(actions);
+    root.append(details, actions);
     return root;
   }
 
@@ -4769,7 +4747,7 @@
   function surveyResultContent(record) {
     const root = el("div", "point-popup");
     root.dataset.kind = "survey";
-    root.append(el("p", "popup-kind", [record.era, record.region || record.group, record.precision].join("，")));
+    root.append(el("p", "popup-kind", [record.era, record.region || record.group].filter(Boolean).join("　")));
     root.append(el("h4", "", record.placeName));
     const list = el("ul", "popup-records");
     const entry = el("li", "is-focus");
@@ -4799,9 +4777,11 @@
     button.onclick = () => searchPlace({id: record.placeId});
     actions.append(button);
     root.append(list, citation);
-    if (record.originalId) {
+    if (record.originalId || record.precision) {
       const details = el("details", "record-reference");
-      details.append(el("summary", "", "原始记录编号"), el("small", "", record.originalId));
+      details.append(el("summary", "", "记录详情"));
+      if (record.precision) details.append(el("p", "", "定位精度　" + record.precision));
+      if (record.originalId) details.append(el("small", "", "原始记录编号　" + record.originalId));
       root.append(details);
     }
     root.append(actions);
@@ -4841,6 +4821,7 @@
     const anchor = region ? location || layer.getCenter() : layer.getLatLng();
     const card = region ? historyContent(region, record) : surveyResultContent(record);
     card.classList.add("result-popup");
+    if (region) card.append(popupButton("退出检索，查看文献原图", () => showSource(region.id, record)));
     card.dataset.recordId = record.id;
     if (records.length > 1) {
       const selector = el("select", "result-choices");
@@ -4979,6 +4960,7 @@
     });
     layerPanelToggle.addEventListener("click", () => {
       restoreLegend = false;
+      restorePopupPanel = false;
       setPanelOpen(layerPanelToggle.getAttribute("aria-expanded") !== "true");
     });
     window.addEventListener("resize", syncInsets);
@@ -5177,6 +5159,9 @@
         return item ? sourcePeriodNote(item.record) : "";
       },
       modern: modernLink,
+      appendRelations, showSource, popupButton, addResultPicker,
+      dotAnchor,
+      siteMarker: id => historyEntries.get(id)?.main,
       lineage: id => lineageChains.get(id) || [],
       swatchClass: historySwatchClass,
       card: (id, word) => {

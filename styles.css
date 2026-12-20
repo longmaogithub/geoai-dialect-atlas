@@ -1071,7 +1071,7 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 /* ---------- 气泡：来源年代与承袭链 ---------- */
 
 .history-source-period-label:empty { color: transparent; }
-.history-source-period { color: var(--muted); font-size: 11px; }
+.history-source-period { color: var(--ink); }
 .history-lineage { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px; margin: 0; font-size: 11px; line-height: 1.6; }
 .history-lineage-arrow { color: var(--muted); }
 .history-lineage-current { color: var(--ink); font-weight: 700; }
@@ -1339,28 +1339,6 @@ footer span { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   letter-spacing: inherit; text-align: left; cursor: pointer;
 }
 .layer-group-button:hover, .layer-group-button:focus-visible { color: var(--ink); text-decoration: underline; }
-/* 气泡里的折叠块：记载、词例、待考、以往各年代。 */
-.recon-section { margin: 6px 0 0; border-top: 1px solid var(--line); padding-top: 5px; }
-.recon-section.is-nested { border-top: 0; padding-top: 0; margin-top: 4px; }
-.recon-section > summary, .recon-record > summary, .recon-words > summary {
-  cursor: pointer; font-size: 13px; color: var(--green);
-}
-.recon-section-summary { display: flex; align-items: baseline; gap: 6px; }
-.recon-count { color: var(--muted); font-size: 11px; }
-.recon-record { margin: 4px 0 0 8px; }
-.recon-record-summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
-.recon-record-name { color: var(--ink); font-weight: 700; }
-.recon-record-role { color: var(--muted); font-size: 11px; }
-.recon-record-reason { color: var(--muted); font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; }
-.recon-record .history-card { margin: 4px 0 0; }
-.recon-record .history-card .popup-kind, .recon-record .history-card h4 { display: none; }
-.recon-words { margin: 4px 0 0 16px; }
-.recon-word { margin: 3px 0 0; font-size: 12px; }
-.recon-word-form { color: var(--ink); }
-.recon-word-scope { margin-left: 6px; color: var(--muted); }
-.recon-word a { margin-left: 6px; color: #205e5a; }
-.recon-word.is-current .recon-word-form { font-weight: 700; }
-.history-lineage-name { color: var(--ink); }
 .recon-head { margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--ink); }
 .region-shape.reconstruction-area { cursor: pointer; }
 .recon-popup { width: min(280px, 70vw); max-height: min(340px, 46vh); overflow: auto; font-size: 14px; line-height: 1.65; }
@@ -2299,22 +2277,101 @@ footer {align-items:center}
 @keyframes county-wait {to{transform:rotate(360deg)}}
 #countyNote {color:var(--coral)}
 
-/* 近现代县级交界沿用分区面板的纸色、字级和间距。 */
-.contact-control .contact-note {
-  grid-column: 1 / -1;
-  margin: 3px 0 0;
-  color: var(--ink);
-  font-size: 13px;
-  line-height: 1.6;
+/* 地图详情。标题、资料、跳转共享一个滚动容器。 */
+.atlas-map .leaflet-popup-content-wrapper {border-radius:16px;border:1px solid #172e401f}
+.atlas-map .leaflet-popup-content {margin:18px 19px 17px;line-height:1.6;color:var(--ink)}
+.atlas-map .leaflet-popup-content :is(.point-popup,.recon-popup,.model-popup) {
+  width:auto;max-height:none;overflow:visible;line-height:1.6;font-size:14px
 }
-.contact-survey {
-  border-top: 1px solid var(--line);
-  padding-top: 10px;
-  margin-top: 12px;
-  color: var(--ink);
-  font-size: 14px;
-  line-height: 1.6;
+.atlas-map .leaflet-popup-content .popup-kind,.layer-detail .popup-kind {
+  display:flex;align-items:center;gap:8px;margin:0 28px 4px 0;font-size:12px;
+  font-weight:600;letter-spacing:.06em;color:var(--coral);line-height:1.6
 }
-.leaflet-popup-content .contact-survey p {margin: 5px 0}
-.contact-survey strong {font-weight: 650}
-.contact-survey .recon-section {margin-top: 10px}
+.atlas-map .popup-kind::before,.layer-detail .popup-kind::before {
+  content:"";flex:none;width:3px;height:12px;background:currentColor;border-radius:2px
+}
+.atlas-map .leaflet-popup-content h4 {margin:0 22px 12px 0;font:650 22px/1.4 var(--song)}
+.atlas-map .leaflet-popup-content :is(.card-lead,.popup-records li.is-focus) {
+  display:block;margin:0 0 12px;padding:9px 12px;background:#f7f3e9;
+  border:0;border-radius:8px;color:var(--ink);font-size:15px;line-height:1.6;font-weight:500
+}
+.atlas-map .leaflet-popup-content .popup-records li.is-focus {display:flex;margin-bottom:4px}
+.card-lead .sense-label {margin-right:14px;color:var(--muted);font-size:14px}
+.card-lead strong {font-size:17px;font-weight:600}
+.atlas-map .leaflet-popup-content .popup-meta,.layer-detail .popup-meta {
+  display:grid;grid-template-columns:4.1em minmax(0,1fr);gap:9px 12px;
+  margin:0;font-size:14px;line-height:1.6;align-items:baseline
+}
+.popup-meta dd {min-width:0;overflow-wrap:anywhere}
+.popup-meta dd.history-modern-link {color:var(--ink);font-weight:600}
+.modern-part+.modern-part {margin-top:6px}
+.modern-part span {display:block;color:var(--muted);font-size:12px;font-weight:400}
+.modern-part b {font-weight:600}
+.relation-list {display:grid;gap:6px}
+.relation-list .history-lineage {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:baseline;
+  font-size:13px;line-height:1.65
+}
+.relation-grade {font-size:12px;color:var(--muted);padding:0 4px;border-radius:4px;background:var(--wash)}
+.atlas-map .history-lineage-link,.area-links button.card-link {
+  text-align:left;line-height:1.6;padding:0;background:transparent;color:var(--green);
+  border:0;font:inherit;font-weight:600;white-space:normal;overflow-wrap:anywhere;cursor:pointer
+}
+.atlas-map .history-lineage-link:hover,.area-links button.card-link:hover {
+  color:var(--coral);text-decoration:underline;text-underline-offset:3px
+}
+.area-links {display:flex;gap:2px 12px;flex-wrap:wrap}
+.atlas-map .leaflet-popup-content :is(.record-reference,.history-details) {
+  padding:0;margin:10px 0 0;border-top:1px solid var(--line);font-size:13px
+}
+.atlas-map .leaflet-popup-content details>summary {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--green);
+  cursor:pointer;padding:9px 0 2px;line-height:1.6;font-weight:550;width:100%;list-style:none
+}
+.atlas-map details>summary::-webkit-details-marker {display:none}
+.atlas-map details>summary::after {
+  content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg);margin:0 5px 3px
+}
+.atlas-map details[open]>summary::after {transform:rotate(225deg);margin-top:5px}
+.atlas-map .leaflet-popup-content details .popup-meta {margin-top:9px;font-size:13px;gap:7px 10px}
+.atlas-map .leaflet-popup-content .source-caption {color:var(--muted);font-size:13px;margin:0}
+.atlas-map .card-nav {
+  display:flex;align-items:center;gap:9px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)
+}
+.atlas-map :is(.card-link,.popup-actions button,.model-row) {
+  padding:8px 11px;min-height:36px;font:inherit;font-size:13px;font-weight:600;line-height:1.45;
+  border-radius:8px;cursor:pointer;background:var(--wash);color:var(--green);border:0
+}
+.card-nav .card-link {flex:1}
+.source-nav .card-link {flex:none}
+.source-name {flex:1;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.atlas-map .leaflet-popup-content .popup-actions button {background:var(--green);color:#fff;font-size:14px}
+.atlas-map .leaflet-popup-content :is(.card-nav .card-link,.popup-actions button,.model-row):hover,
+.atlas-map .leaflet-popup-content article>.card-link:hover {background:var(--ink);color:white}
+.atlas-map .leaflet-popup-content article>.card-link {margin-top:12px;width:100%}
+.atlas-map .leaflet-popup-content .result-picker {margin:0 0 12px}
+.atlas-map .leaflet-popup-content select.result-choices {
+  appearance:none;box-sizing:border-box;min-width:0;width:100%;height:37px;padding:0 28px 0 10px;
+  font:inherit;font-size:14px;color:var(--ink);border:1px solid var(--edge);border-radius:8px;
+  background:linear-gradient(45deg,transparent 50%,var(--green) 50%) right 15px center/5px 5px no-repeat,
+    linear-gradient(135deg,var(--green) 50%,transparent 50%) right 10px center/5px 5px no-repeat var(--card);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer
+}
+.atlas-map .leaflet-popup-content :is(button,summary,select.result-choices,a):focus-visible {
+  outline:2px solid var(--green);outline-offset:2px
+}
+.atlas-map .leaflet-popup-content :is(.popup-records,.result-source,.popup-more) {margin:8px 0}
+.atlas-map .leaflet-popup-content .popup-records {padding:0;border:0}
+.atlas-map .leaflet-popup-content .popup-records li {padding:5px 0}
+.atlas-map .leaflet-popup-content .popup-actions {margin:12px 0 0}
+.atlas-map .evidence-dot.point-historical {stroke-dasharray:none}
+.atlas-map .evidence-dot.reconstruction-point {fill:#236979;stroke:#fffefb;stroke-width:2;fill-opacity:1}
+.atlas-map .reconstruction-point:is(:hover,:focus-visible) {stroke:#19394a;stroke-width:3}
+@media (max-width:720px) {
+  .atlas-map .leaflet-popup-content {margin:14px 15px}
+  .atlas-map .leaflet-popup-content .popup-meta {font-size:13px;gap:8px 9px}
+  .relation-list .history-lineage {gap:5px}
+  .atlas-map .card-nav {gap:7px}
+  .atlas-map .card-nav .card-link {padding-inline:9px;min-height:38px}
+}

@@ -117,6 +117,7 @@
     labels.length = 0;
     if (shapes) shapes.clearLayers();
     if (markers) markers.clearLayers();
+    dots.clear();
     closePopup();
     // 这张图归综合重建时，气泡也只该有综合重建这一种：文献原图留下的气泡一并收起。
     const atlas = api();
@@ -241,126 +242,12 @@
 
   /* ---------- 记载卡片：与文献原图同一套写法 ---------- */
 
-  // 记载卡片直接取文献原图那一份，带词例时也照原图的写法在卡片上写明这个词。
-  // 原卡片里承袭链与承袭关系的名字是按钮，点了会跳回文献原图自己的年代；
-  // 综合重建的气泡里这两行只留文字。
-  function plainCard(id, word) {
-    const atlas = api();
-    const card = atlas && atlas.history ? atlas.history.card(id, word) : null;
-    if (!card) return null;
-    const node = card.cloneNode(true);
-    node.querySelectorAll("button.history-lineage-link").forEach(button => {
-      button.replaceWith(el("span", "history-lineage-name", button.textContent));
-    });
-    return node;
-  }
-
-  // 一条记载下挂着的词例：折叠块，第一次展开才填内容，词例数据晚到也能补上。
-  function wordsBox(id, wordId) {
-    const comparison = window.atlasComparison;
-    if (!comparison || !comparison.wordsOf) return null;
-    const details = el("details", "recon-words");
-    const body = el("div", "recon-words-body");
-    details.append(el("summary", "", "词例"), body);
-    const fill = () => {
-      body.replaceChildren();
-      for (const word of comparison.wordsOf(id)) {
-        const row = el("p", "recon-word" + (word.id === wordId ? " is-current" : ""));
-        row.append(el("span", "recon-word-form", [word.concept, word.form].filter(Boolean).join("：")));
-        if (word.scope) row.append(el("span", "recon-word-scope", word.scope));
-        const source = comparison.sourceOf(word.source);
-        if (source) row.append(link(source[1], source[0]));
-        body.append(row);
-      }
-      details.hidden = !body.childElementCount;
-    };
-    details._reconFill = fill;
-    details.addEventListener("toggle", () => {
-      if (details.open) fill();
-      if (popup && popup.isOpen()) popup.update();
-    });
-    fill();
-    if (wordId && !details.hidden) details.open = true;
-    return details;
-  }
-
-  function section(label, count, children, className) {
-    const details = el("details", "recon-section" + (className ? " " + className : ""));
-    const summary = el("summary", "recon-section-summary");
-    summary.append(el("span", "recon-section-name", label));
-    if (count !== null && count !== undefined) summary.append(el("span", "recon-count", String(count)));
-    details.append(summary);
-    for (const child of children) if (child) details.append(child);
-    details.addEventListener("toggle", () => {
-      if (popup && popup.isOpen()) popup.update();
-    });
-    return details;
-  }
-
-  // 一条记载：折叠块，默认收起；焦点指定的那一条直接展开。
-  function recordBlock(id, name, role, focus, reason) {
-    const card = plainCard(id);
-    if (!card) return null;
-    const atlas = api();
-    const label = (atlas && atlas.history ? atlas.history.mapName(id) : "") || name || id;
-    const details = el("details", "recon-record");
-    const summary = el("summary", "recon-record-summary");
-    summary.append(el("span", "recon-record-name", label));
-    const roleText = role && data && data.roles ? data.roles[role] : "";
-    if (roleText) summary.append(el("span", "recon-record-role", roleText));
-    // 画不出范围的记载带上数据里的 reason，不另造说法。
-    if (reason) summary.append(el("span", "recon-record-reason", reason));
-    details.append(summary, card);
-    const words = wordsBox(id, focus ? focus.wordId : "");
-    if (words) details.append(words);
-    details.addEventListener("toggle", () => {
-      if (popup && popup.isOpen()) popup.update();
-    });
-    if (focus && focus.recordId === id) details.open = true;
-    return details;
-  }
-
-  function recordBlocks(items, focus) {
-    return (items || [])
-      .map(item => recordBlock(item.id, item.name, item.role, focus, item.reason))
-      .filter(Boolean);
-  }
-
   // 此前各年代：与文献原图「以往各年代」同一口径，不含本年代，也不含其后的年代。
   function earlierPeriods(pid) {
     if (!data) return [];
     const order = data.periods.map(item => item.id);
     const here = order.indexOf(pid);
     return here < 0 ? [] : data.periods.slice(0, here);
-  }
-
-  // 这个地区在以前的年代有哪些记载：每个年代一节，都收在「以往各年代」里。
-  // 画不出范围的记载在这一节里照样列出，并标明 reason。
-  function earlierSections(areaId, pid) {
-    const area = areas.get(areaId);
-    if (!area || !data) return [];
-    const sections = [];
-    for (const period of earlierPeriods(pid)) {
-      const row = area.periods[period.id];
-      const own = row && row.records ? row.records : [];
-      const pending = data.unplaced.filter(item => item.area === areaId && item.period === period.id);
-      const blocks = recordBlocks(own.concat(pending), null);
-      if (blocks.length) {
-        sections.push(section(periodName(period.id), blocks.length, blocks, "is-nested"));
-      }
-    }
-    return sections;
-  }
-
-  // 一条记载在综合重建里归哪个地区：地区自己的记载表里找，找不到再看待考。
-  function areaOfRecord(id, pid) {
-    if (!data) return "";
-    for (const area of data.areas) {
-      const row = area.periods[pid];
-      if (row && row.records && row.records.some(item => item.id === id)) return area.id;
-    }
-    const pending = data.unplaced.find(item => item.id === id && item.period === pid);
-    return pending ? pending.area : "";
   }
 
   // 气泡开在哪里：优先开在这个地区自己的标签点上，没有范围就开在视野中央。
@@ -380,14 +267,15 @@
   }
 
   // 定位到一条记载：跳到它自己的年代，开综合重建的气泡。
-  // 归在某个地区下的记载开那个地区的气泡并展开这一条，其余记载开它自己的卡片。
+  // 进入对应分区时预选原图记录，其余记载打开自己的卡片。
   // 重建数据还没到就先记下，载入后由 render() 补开。
   let pendingFocus = null;
 
   function openFocused(id, word) {
     const pid = periodId();
-    const areaId = areaOfRecord(id, pid);
-    const focus = { recordId: id, wordId: word && word.id ? word.id : "" };
+    const areaId = mappedArea(id, pid);
+    const focus = { recordId: id, word };
+    if (areaId && excluded.delete(areaId)) render();
     if (areaId) return openArea(areaId, pid, anchorOf(areaId, pid), focus);
     return openRecordAt(id, word);
   }
@@ -411,77 +299,197 @@
     return focusRecord(recordId, word);
   }
 
-  // 点击详情：年代、名称、范围直接写；记载、词例和待考都收在折叠块里，
-  // 每一层都要读者自己展开，弹窗才不会一口气堆出几十条资料。
+  // 两版共用地区编号、时期、原始记录编号。西汉另有郡国模拟的成员清单。
+  function sourcesFor(areaId, pid) {
+    const row = pid === "xihan" && state.simReady ? simArea(areaId) : areas.get(areaId)?.periods[pid];
+    if (!row || row.shape == null) return [];
+    const pending = data.unplaced.filter(item => item.area === areaId && item.period === pid);
+    const ids = [...new Set([...(row.records || []), ...pending].map(item => item.id))];
+    const history = api().history;
+    return ids.filter(id => history.kind(id) === "region" && history.periodIndex(id) === data.periods.findIndex(p => p.id === pid));
+  }
+
+  function mappedArea(id, pid) {
+    return data?.areas.find(area => sourcesFor(area.id, pid).includes(id))?.id || "";
+  }
+
+  function visitArea(areaId, pid, recordId = "", word = null) {
+    notifySelection("");
+    if (pid !== periodId()) api().setPeriod(pid);
+    if (!ownsMap()) setMode("model");
+    if (state.area !== areaId) select(areaId);
+    else if (excluded.delete(areaId)) render();
+    locate();
+    openArea(areaId, pid, anchorOf(areaId, pid), {recordId, word});
+  }
+
+  function navigation(card, actions) {
+    if (!actions.length) return;
+    const bar = el("div", "card-nav");
+    for (const [label, callback] of actions) bar.append(api().history.popupButton(label, callback));
+    card.append(bar);
+  }
+
+  function pointKey(point) {
+    return [point.period, point.lat, point.lon].join("/");
+  }
+
+  const dots = new Map();
+  const selectedPoints = new Map();
+
+  function pointGroup(point) {
+    return data.points.filter(item => pointKey(item) === pointKey(point));
+  }
+
+  function appendLinks(card, id, word) {
+    if (!data) return;
+    const history = api().history;
+    const pid = data.periods[history.periodIndex(id)]?.id;
+    if (!pid) return;
+    const actions = [];
+    const area = mappedArea(id, pid);
+    if (area) actions.push(["查看综合重建", () => visitArea(area, pid, id, word)]);
+    const point = selectedPoints.get(id) || data.points.find(item => item.record === id && item.period === pid);
+    if (point) {
+      actions.push(["查看城邑记载", () => {
+        notifySelection("");
+        if (periodId() !== pid) api().setPeriod(pid);
+        if (!state.points) {
+          state.points = true;
+          byId("reconPoints").checked = true;
+          render();
+        }
+        if (!ownsMap()) setMode("model");
+        openPoint(point);
+      }]);
+    }
+    if (ownsMap() && !area) actions.push(["查看文献原图", () => history.showSource(id)]);
+    if (!ownsMap() && point && !area && history.kind(id) === "site") {
+      const covered = pid === "xihan" && state.simReady ? sim.pointCoverage?.[point.id] : point.coveredBy;
+      if (covered?.length === 1) actions.push(["查看综合重建", () => visitArea(covered[0], pid)]);
+    }
+    navigation(card, actions);
+  }
+
+  function sourcePicker(box, ids, selected, dated) {
+    if (!ids.length) return;
+    const history = api().history;
+    const bar = el("div", "card-nav source-nav");
+    const name = id => (dated ? history.periodName(id) + "　" : "") + history.mapName(id);
+    let choice = ids.includes(selected) ? selected : ids[0];
+    if (ids.length > 1) {
+      const picker = el("select", "result-choices");
+      picker.setAttribute("aria-label", "选择文献原图分区");
+      const labels = ids.map(name);
+      for (const id of ids) {
+        const title = name(id);
+        const original = history.record(id).original;
+        const extra = labels.indexOf(title) !== labels.lastIndexOf(title) && original ? "　" + original : "";
+        picker.add(new Option(title + extra, id, false, id === choice));
+      }
+      picker.onchange = () => { choice = picker.value; };
+      bar.append(picker);
+    } else {
+      bar.append(el("span", "source-name", name(choice)));
+    }
+    bar.append(history.popupButton("查看文献原图", () => history.showSource(choice)));
+    box.append(bar);
+  }
+
   function openArea(areaId, pid, latlng, focus) {
     const info = describe(areaId, pid);
     if (!info) return false;
-    const box = el("div", "recon-popup");
-    box.append(el("p", "popup-kind", info.period));
-    box.append(el("h4", "", info.name));
-    const original = info.row?.displayName;
-    if (original && original !== info.name) box.append(el("p", "recon-original", "原分区名　" + original));
-    box.append(el("p", "recon-scope", info.shortScope));
-    // 对照的是记载所指的地点，不能据此给整个历史分区判定谱系。
-    if (pid === "ming" || pid === "qing") {
-      const links = info.records.map(record => api()?.history?.modern(record.id));
-      const unique = new Set(links.map(link => link?.label));
-      if (unique.size === 1 && links[0]?.today.length && !links[0].today.includes(info.name)) {
-        box.append(el("p", "recon-original", "记载地" + links[0].label));
+    const box = el("article", "recon-popup");
+    box.dataset.area = areaId;
+    box.append(el("p", "popup-kind", info.period + "　综合重建"), el("h4", "", info.name));
+    const ids = sourcesFor(areaId, pid);
+    const meta = el("dl", "popup-meta");
+    api().history.appendRelations(meta, ids);
+    if (meta.childElementCount) box.append(meta);
+    const recordId = focus?.recordId || "";
+    if (ids.length) sourcePicker(box, ids, recordId, false);
+    else {
+      // 空缺期只提供相邻有资料时期的入口。承袭边与现代归属必须出自本期记录。
+      const index = data.periods.findIndex(p => p.id === pid);
+      const neighbors = [];
+      for (const step of [-1, 1]) {
+        for (let i = index + step; data.periods[i]; i += step) {
+          const candidates = sourcesFor(areaId, data.periods[i].id);
+          if (candidates.length) { neighbors.push(...candidates); break; }
+        }
+      }
+      if (neighbors.length) {
+        box.append(el("p", "source-caption", "同一地区的文献"));
+        sourcePicker(box, neighbors, "", true);
       }
     }
-    const own = recordBlocks(info.records || [], focus);
-    if (own.length) {
-      box.append(section(copyText("map.legendGroups.current", "本年代"), own.length, own));
-    }
-    const pending = recordBlocks(info.unplaced || [], focus);
-    if (pending.length) {
-      // 「范围待考」这个说法取自数据里的 reason，界面不另造。
-      const label = (info.unplaced[0] && info.unplaced[0].reason) ||
-        copyText("map.legendGroups.unlocated", "待考");
-      box.append(section(label, pending.length, pending));
-    }
-    const earlier = earlierSections(areaId, pid);
-    if (earlier.length) {
-      box.append(section(copyText("map.legendGroups.earlier", "以往各年代"), earlier.length, earlier, "is-nested"));
+    if (focus?.word) {
+      const word = focus.word;
+      const lead = el("p", "card-lead", [word.concept, word.form].filter(Boolean).join("　"));
+      box.querySelector("h4").after(lead);
+      const source = word.sourceUrl ? [word.sourceName || "查看出处", word.sourceUrl]
+        : window.atlasComparison?.sourceOf(word.source);
+      if (source) lead.append(" ", link(source[1], source[0]));
     }
     openPopup(latlng, box);
-    const recordId = focus && focus.recordId ? focus.recordId : "";
     notifySelection(recordId);
-    rememberFocus(recordId, null);
+    rememberFocus(recordId, focus?.word);
     return true;
   }
 
-  function openPoint(point, latlng) {
-    const box = el("div", "recon-popup");
-    box.append(el("p", "popup-kind", periodName(point.period) + " · " + POINT_LABEL));
-    box.append(el("h4", "", point.place));
-    const detail = [point.featureType, point.sense].filter(Boolean).join(" · ");
-    const value = point.ipa || point.value || "";
-    box.append(el("p", "recon-scope", detail + (value ? "：" + value : "")));
+  function openPoint(point) {
+    const history = api().history;
+    const marker = dots.get(pointKey(point));
+    const box = el("article", "recon-popup town-card");
+    box.append(el("p", "popup-kind", periodName(point.period) + "　" + POINT_LABEL), el("h4", "", point.place));
+    if (point.record) selectedPoints.set(point.record, point);
+    const group = pointGroup(point);
+    if (group.length > 1) {
+      const picker = el("select", "result-choices");
+      picker.setAttribute("aria-label", "选择城邑记载");
+      group.forEach((item, i) => picker.add(new Option(
+        (i + 1) + ". " + (item.sense || item.featureType), i, false, item.id === point.id)));
+      picker.onchange = () => {
+        openPoint(group[picker.selectedIndex]);
+        popup.getElement()?.querySelector("select")?.focus({preventScroll:true});
+      };
+      history.addResultPicker(box, picker, group.length);
+    }
+    const lead = el("p", "card-lead");
+    const sense = group.length === 1 ? point.sense : "";
+    if (sense) lead.append(el("span", "sense-label", sense));
+    lead.append(el("strong", "", point.value || point.ipa || point.featureType));
+    if (point.ipa && point.ipa !== point.value && point.value) lead.append("　", point.ipa);
+    box.append(lead);
+    const meta = el("dl", "popup-meta");
+    const kind = [point.featureType, point.register].filter(Boolean).join("　");
+    if (kind) meta.append(el("dt", "", "类别"), el("dd", "", kind));
     const source = data.sources[point.passage];
     if (source) {
-      const line = el("p", "recon-record");
-      line.append(link(source[1], "查看出处"));
-      line.firstChild.title = source[0];
-      box.append(line);
+      const value = el("dd");
+      value.append(source[1] ? link(source[1], source[0]) : source[0]);
+      meta.append(el("dt", "", "出处"), value);
     }
-    // 模拟图上按模拟范围说落在哪里，其余情况按综合重建的范围说；名字取记载点自己那个年代。
     const simulated = simCovers(point.period);
-    const covered = simulated && sim.pointCoverage
-      ? (sim.pointCoverage[point.id] || [])
-      : (point.coveredBy || []);
+    const covered = (simulated ? sim.pointCoverage?.[point.id] : point.coveredBy) || [];
     if (covered.length) {
-      const names = covered.map(id => {
+      const links = el("dd", "area-links");
+      for (const id of covered) {
         const area = simulated ? simArea(id) : areas.get(id);
-        return area ? displayName(area, point.period) : id;
-      });
-      box.append(el("p", "recon-note", "落在" + names.join("、") + "的范围内。"));
+        if (area) links.append(history.popupButton(displayName(area, point.period), () => visitArea(id, point.period)));
+      }
+      if (links.childElementCount) meta.append(el("dt", "", "方言区"), links);
     }
-    const block = point.record ? recordBlock(point.record, point.place, "", null) : null;
-    if (block) box.append(block);
-    openPopup(latlng, box);
-    // 城邑记载点不是一条记载：地址栏里不记选中项。
+    box.append(meta);
+    const actions = [];
+    const id = point.record;
+    if (id && history.has(id)) {
+      if (history.kind(id) === "site") actions.push(["查看城址", () => openRecordAt(id)]);
+      actions.push(["查看文献原图", () => history.showSource(id)]);
+    }
+    navigation(box, actions);
+    openPopup(history.dotAnchor(marker) || [point.lat, point.lon], box);
+    popup.dotMarker = marker;
     notifySelection("");
     rememberFocus("");
     return true;
@@ -537,16 +545,26 @@
     if (!state.points) return;
     const leaflet = L();
     for (const point of data.points) {
-      if (point.period !== pid) continue;
+      if (point.period !== pid || dots.has(pointKey(point))) continue;
       const marker = leaflet.circleMarker([point.lat, point.lon], {
         pane: "pointsPane", radius: 7,
         className: "evidence-dot point-historical is-current reconstruction-point",
         bubblingMouseEvents: false
       });
-      marker.on("click", () => openPoint(point, marker.getLatLng()));
+      dots.set(pointKey(point), marker);
+      marker.on("click", () => openPoint(point));
       markers.addLayer(marker);
       const node = marker.getElement();
-      if (node) node.setAttribute("aria-label", `城邑记载点 · ${point.place} · ${periodName(pid)}`);
+      if (node) {
+        node.setAttribute("aria-label", `城邑记载点，${point.place}，${periodName(pid)}，${pointGroup(point).length}条`);
+        node.setAttribute("role", "button");
+        node.setAttribute("tabindex", "0");
+        node.addEventListener("keydown", event => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          openPoint(point);
+        });
+      }
     }
   }
 
@@ -657,11 +675,10 @@
   }
 
   function openRecord(id, latlng, word) {
-    const card = plainCard(id, word);
+    const card = api().history.card(id, word);
     if (!card) return false;
-    const box = el("div", "recon-popup");
-    box.append(card);
-    openPopup(latlng, box);
+    card.classList.add("recon-popup");
+    openPopup(latlng, card);
     notifySelection(id);
     rememberFocus(id, word);
     return true;
@@ -682,7 +699,12 @@
   function openRecordAt(id, word) {
     const atlas = api();
     if (!atlas || !atlas.map) return false;
-    return openRecord(id, recordLatLng(id) || atlas.map.getCenter(), word);
+    const site = atlas.history.kind(id) === "site";
+    const marker = site && atlas.history.siteMarker(id);
+    const anchor = marker && atlas.history.dotAnchor(marker);
+    const opened = openRecord(id, anchor || recordLatLng(id) || atlas.map.getCenter(), word);
+    if (opened && marker) popup.dotMarker = marker;
+    return opened;
   }
 
   // 分区以外的记载沿用原图的类型顺序。
@@ -727,7 +749,7 @@
     const pid = periodId();
     const groups = [];
 
-    // 综合重建只列本期实际绘制的分区。文献原称与证据在气泡及原图中查阅。
+    // 综合重建只列本期实际绘制的分区。
     const rows = (simCovers(pid) ? sim : data).areas.filter(area =>
       window.atlasEdits["area:"+area.id]?.legend !== false &&
       window.atlasEdits["layer:history-region"]?.legend !== false && describe(area.id, pid)?.drawn);
@@ -784,7 +806,7 @@
       if (points.length) {
         const items = points.map(point => legendItem(
           point.id, point.place, point.sense ? `（${point.sense}）` : "", "", "history-site", "",
-          () => openPoint(point, [point.lat, point.lon])
+          () => openPoint(point)
         ));
         groups.push(legendNode("site", POINT_LABEL, items.length, 2, [legendList(items)]));
       }
@@ -1021,12 +1043,6 @@
       render();
     });
     document.addEventListener("atlas-period", render);
-    // 词例数据晚到：已经摆出来的「词例」折叠块补上内容。
-    document.addEventListener("atlas-comparison", () => {
-      document.querySelectorAll(".recon-words").forEach(node => {
-        if (node._reconFill) node._reconFill();
-      });
-    });
     const shell = byId("mapShell");
     if (shell && window.MutationObserver) {
       // 检索视图进出时主图要跟着换：只看这一项，别的地方改 class 不必重画。
@@ -1093,6 +1109,8 @@
     sourceLink,
     areaName,
     periodName,
+    eachDot: callback => dots.forEach((marker, key) => callback(marker, key)),
+    appendLinks,
     focusWord,
     focusRecord
   };

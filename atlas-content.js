@@ -102,13 +102,24 @@
           const point = L.circleMarker([row.latitude,row.longitude],{radius:7, color:"#fff",weight:2,
             fillColor:row.color,fillOpacity:1});
           const card = document.createElement("article");
-          card.append(title.cloneNode(true));
+          card.className = "point-popup";
+          for (const [tag, cls, value] of [["p","popup-kind","地图标注"],["h4","",row.label],["p","",row.hint]]) {
+            if (!value) continue;
+            const line = document.createElement(tag);
+            line.className = cls;
+            line.textContent = value;
+            card.append(line);
+          }
           if (core.validURL(row.url)) {
             const link = document.createElement("a");
             link.href = row.url; link.textContent = "查看资料"; link.target = "_blank"; link.rel = "noopener";
             card.append(link);
           }
-          point.bindPopup(card);
+          point.bindPopup(card, {offset: [0,-9]});
+          point.on("popupopen", ({popup}) => {
+            Object.assign(popup.options, window.atlasMap.popupLayout());
+            popup.update();
+          });
           const toggle = document.createElement("input");
           toggle.type = "checkbox"; toggle.checked = row.checked !== false;
           toggle.setAttribute("aria-label","显示"+row.label);
