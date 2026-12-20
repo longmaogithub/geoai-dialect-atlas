@@ -2844,6 +2844,10 @@
       }
       meta.append(el("dt", "history-modern-link-label", copyText("map.modernLinkLabel", "今多属")), value);
     }
+    appendContinuityRow(meta, related);
+  }
+
+  function appendContinuityRow(meta, related) {
     const ordered = [...related.values()].sort((a,b) => {
       if (a.role !== b.role) return a.role === "predecessor" ? -1 : 1;
       return recordPeriodIndex.get(a.other) - recordPeriodIndex.get(b.other);
@@ -2852,7 +2856,9 @@
     const value = el("dd", "relation-list");
     for (const edge of ordered) {
       const line = el("div", "history-lineage");
-      const role = edge.role === "predecessor" ? "前身" : "后继";
+      const role = edge.role === "predecessor"
+        ? copyText("map.continuityPredecessorLabel", "前身")
+        : copyText("map.continuitySuccessorLabel", "后继");
       const button = popupButton(recordPeriodName(edge.other) + "  " + recordCaption(edge.other),
         () => showSource(edge.other), "history-lineage-link");
       button.dataset.history = edge.other;
@@ -2862,7 +2868,7 @@
       line.append(el("span", "history-lineage-arrow", role), button, grade);
       value.append(line);
     }
-    meta.append(el("dt", "history-lineage-label", "承袭关系"), value);
+    meta.append(el("dt", "history-lineage-label", copyText("map.continuityLabel", "承袭关系")), value);
   }
 
   function metadataDetails(title, content) {
