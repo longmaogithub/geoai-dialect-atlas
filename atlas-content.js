@@ -152,7 +152,8 @@
         extras(edits);
         const load = () => {
           const s = document.createElement("script");
-          s.src = "dialect-model.js?v=periods2"; document.body.append(s);
+          s.src = node.dataset.modelSrc;
+          document.body.append(s);
         };
         if (window.requestIdleCallback) requestIdleCallback(load,{timeout:1500});
         else setTimeout(load,300);

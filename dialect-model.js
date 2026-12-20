@@ -69,7 +69,7 @@
     const box = el("div", "model-popup");
     box.dataset.modelPoint = point.id;
     if (point.source) return soundPopup(box, point);
-    box.append(el("p", "popup-kind", "古籍记载"));
+    box.append(el("p", "popup-kind", period.name + "　古籍记载"));
     box.append(el("h4", "", point.place));
 
     const meta = el("dl", "popup-meta");
@@ -104,7 +104,7 @@
   }
 
   function soundPopup(box, point) {
-    box.append(el("p", "popup-kind", "字音表"), el("h4", "", point.place + " · " + (point.year || "近现代")));
+    box.append(el("p", "popup-kind", (point.year || "近现代") + "　字音表"), el("h4", "", point.place));
     box.append(link(point.url, point.source));
     if (point.note) box.append(el("p", "", point.note));
     const pair = sounds.pairs.find(row => row.place === point.place);
@@ -127,9 +127,10 @@
   function openPopup(marker, point, period) {
     const atlas = api();
     if (!atlas || !atlas.map || !window.L) return;
-    popup = window.L.popup({ className: "model-popup-shell", ...atlas.popupLayout() })
-      .setLatLng(marker.getLatLng())
+    popup = window.L.popup({ className: "model-popup-shell", ...atlas.popupLayout(), offset: [0, -9] })
+      .setLatLng(atlas.history.dotAnchor(marker))
       .setContent(buildPopup(point, period));
+    popup.dotMarker = marker;
     popup.openOn(atlas.map);
   }
 
@@ -171,6 +172,8 @@
       }
     } catch (error) {
       console.warn("[atlas] 语料点加载失败", error);
+    } finally {
+      api()?.history.layoutDots();
     }
   }
 
@@ -695,7 +698,6 @@
         section.hidden = false;
         fillCompare();
         fillFeature();
-        renderAll();
         window.atlasModel = {
           ready: true,
           error: "",
@@ -707,8 +709,10 @@
             lat: marker.getLatLng().lat,
             lon: marker.getLatLng().lng
           })),
-          marker: id => markers.get(id) || null
+          marker: id => markers.get(id) || null,
+          eachDot: callback => markers.forEach((marker, id) => callback(marker, "model:" + id))
         };
+        renderAll();
       })
       .catch(error => {
         console.warn("[atlas] 对照资料不可用", error);

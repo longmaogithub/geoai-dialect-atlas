@@ -3426,7 +3426,9 @@
     const node = entry.main && entry.main.getElement && entry.main.getElement();
     if (node) {
       node.classList.toggle("point-offset", moved);
-      node.style.transform = moved ? `translate(${dx}px, ${dy}px)` : "";
+      // HTML 标记的 transform 由 Leaflet 定位，独立的 translate 只负责微调。
+      if (node instanceof HTMLElement) node.style.translate = moved ? `${dx}px ${dy}px` : "";
+      else node.style.transform = moved ? `translate(${dx}px, ${dy}px)` : "";
     }
     const tip = entry.main && entry.main.getTooltip && entry.main.getTooltip();
     if (!tip) return;
@@ -3477,6 +3479,7 @@
     if (!searchView && !isModernEra()) {
       layers.lexicon?.eachLayer(marker => add(marker, "lex:" + marker.getElement()?.dataset.lexicon));
       window.atlasReconstruction?.eachDot(add);
+      window.atlasModel?.eachDot?.(add);
       layers.historyClusters?.eachLayer(marker => add(marker, "group:" + L.stamp(marker)));
     }
     const total = dots.length;
@@ -5160,6 +5163,7 @@
       },
       modern: modernLink,
       appendRelations, showSource, popupButton, addResultPicker,
+      layoutDots: layoutHistorySiteDots,
       dotAnchor,
       siteMarker: id => historyEntries.get(id)?.main,
       lineage: id => lineageChains.get(id) || [],
