@@ -1,11 +1,11 @@
 """跨朝代统一的时空重建：把「记载差异」和「语言变化」分开。
 
 全期共用同一套县级单元。每个「地区 × 单元」是一条 11 期的隐马尔可夫链，状态是
-「本期该单元是否在记载指向的范围内」。缺载期的似然比是 1：某期记载得窄，只说明
+「本期该单元是否在记载覆盖的范围内」。缺载期的似然比是 1：某期记载得窄，只说明
 这位作者写得窄，不说明范围缩小。11 期一次性联合估计，不逐期递推。
 
 只读证据表、地区编目、释地单元清单与县级几何。不读旧图多边形，不读现代方言归属。
-本文件只回答「记载指向哪里」；语言有没有变由 build_dialect_evolution.py 负责。
+本文件只回答「历代记载覆盖的地区」；语言有没有变由 build_dialect_evolution.py 负责。
 
 两条硬规则：
 1. 只在有证据的时期之间推测。某单元最早和最晚的证据之外一律留白，单侧材料不外推。
@@ -25,6 +25,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import shapely
+import period_mobility as mobility
+import period_routes as routes
 from shapely.geometry import MultiPolygon, Polygon
 from shapely.ops import unary_union
 
@@ -364,6 +366,8 @@ def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
             return "broad"
         return "none"
 
+    kernels = routes.kernels(model, adjacency)
+    local = mobility.exposures(model, periods, records, observations)
     # 每个地区只对「全期有过正面证据」的单元建链，其余留白。
     extents: dict[tuple[str, str], set[int]] = {}
     area_stats: dict[str, dict[str, dict]] = defaultdict(dict)
@@ -382,11 +386,16 @@ def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
         posteriors: dict[int, list[float]] = {}
         for index in sorted(candidates):
             kinds = [classify(area, index, period) for period in period_ids]
-            posteriors[index] = forward_backward(kinds, gaps, tau)
+            posteriors[index] = mobility.adjust(kinds, gaps, tau, forward_backward, local, index,
+                                               forward_backward(kinds, gaps, tau))
         for position, period in enumerate(period_ids):
             cells = set()
             if span and span[0] <= position <= span[1]:
-                cells = {index for index, values in posteriors.items() if values[position] >= posterior_min}
+                scores = {i: values[position] for i, values in posteriors.items()}
+                if period in kernels:
+                    fixed = documented.get((area, period), set()) | statement.get((area, period), set())
+                    scores = routes.smooth(scores, fixed, kernels[period], routes.BLEND[period])
+                cells = {index for index, score in scores.items() if score >= posterior_min}
             kept: set[int] = set()
             dropped = 0
             for block in components(cells, adjacency):
@@ -400,6 +409,8 @@ def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
             kinds = Counter(classify(area, index, period) for index in kept)
             area_stats[area][period] = {
                 "units": len(kept),
+                "migration": mobility.describe(local, position, kept, records,
+                                               lambda i: classify(area, i, period)),
                 "documented": kinds.get("documented", 0),
                 "statement": kinds.get("statement", 0),
                 "proxy": kinds.get("proxy", 0),
@@ -529,11 +540,15 @@ def build(tau: float = TAU_YEARS, posterior_min: float = POSTERIOR_MIN,
     return {
         "version": 2,
         "generatedBy": "analysis/build_dialect_reconstruction.py",
-        "purpose": "跨朝代统一的时空重建：记载指向哪里",
+        "purpose": "跨朝代统一的时空重建：历代记载覆盖的地区",
         "inputs": ["data/feature-evidence.json", "data/historical-tracks.json",
                    "data/historical-region-counties.json", "data/historical-periods.js",
-                   "data/county-geometry.json", "data/area-language-names.json"],
-        "params": {"likelihood": LIKELIHOOD, "tauYears": tau, "posteriorMin": posterior_min,
+                   "data/county-geometry.json", "data/area-language-names.json", "data/period-edges.json"],
+        "params": {"neighbourhood": {"blend": routes.BLEND, "steps": routes.STEPS,
+                                    "scaleKm": routes.SCALE_KM, "routes": routes.BY_PERIOD},
+                   "migration": {"decayKm": mobility.DECAY_KM, "maxKm": mobility.MAX_KM,
+                                 "shockYears": mobility.SHOCK_YEARS},
+                   "likelihood": LIKELIHOOD, "tauYears": tau, "posteriorMin": posterior_min,
                    "minComponentUnits": MIN_COMPONENT_UNITS, "snapKm": SNAP_KM},
         "roles": ROLE_NAMES,
         "classes": CLASS_NAMES,

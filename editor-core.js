@@ -28,7 +28,7 @@
     modelUnplacedTitle:"范围不明的记载", modelCommentariesTitle:"古人评音",
     compareWords:"比较历代说法", archiveWords:"历代读音与说法",
     modelHint:"当前显示综合重建，汇集历代文献中的方言分区。",
-    sourceHint:"当前显示文献原图，可逐条查看当期记载。"
+    sourceHint:"当前显示文献原图，可逐条查看出处。"
   };
   const storageKey = "dialect-editor-v1:" + new URL(".", document.baseURI).pathname;
   const validURL = value => {

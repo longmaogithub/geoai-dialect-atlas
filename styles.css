@@ -2298,3 +2298,23 @@ footer {align-items:center}
   border-radius:50%;animation:county-wait .85s linear infinite}
 @keyframes county-wait {to{transform:rotate(360deg)}}
 #countyNote {color:var(--coral)}
+
+/* 近现代县级交界沿用分区面板的纸色、字级和间距。 */
+.contact-control .contact-note {
+  grid-column: 1 / -1;
+  margin: 3px 0 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.contact-survey {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.leaflet-popup-content .contact-survey p {margin: 5px 0}
+.contact-survey strong {font-weight: 650}
+.contact-survey .recon-section {margin-top: 10px}

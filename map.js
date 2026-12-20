@@ -662,6 +662,105 @@
   let countyEnabled = true;
   // 「按方言片着色」开关：默认关闭，保持按大区着色的默认观感。
   let branchColoring = false;
+  let contactOn = false;
+  let contactData = null;
+  let contactLoading = null;
+  let contactError = false;
+  let contactPopup = null;
+
+  function syncContact() {
+    const control = document.getElementById("legendContact");
+    if (!control) return;
+    const note = document.getElementById("contactNote");
+    control.checked = contactOn;
+    control.parentElement.classList.toggle("is-on", contactOn);
+    note.hidden = !contactOn && !contactError;
+    note.textContent = contactError ? "加载失败，再次勾选可重试" :
+      !contactData ? "正在载入方言交界资料…" :
+      "深青色为县内并存，琥珀色为邻县交界。点选县域可查看详情。";
+  }
+
+  function closeContact() {
+    if (contactPopup) contactPopup.remove();
+    contactPopup = null;
+  }
+
+  async function setContact(on) {
+    if (on && branchColoring) setBranchColoring(false);
+    contactOn = on;
+    contactError = false;
+    closeContact();
+    if (on && isModernEra()) {
+      if (!countyEnabled) setFeatureVisible("county", true);
+      if (map.getZoom() < DIALECT_LOCAL_ZOOM) map.setZoom(DIALECT_LOCAL_ZOOM, { animate: false });
+      ensureCountyLayer(true);
+      applyLevel();
+    }
+    syncContact();
+    if (on && !contactData) {
+      if (!contactLoading) {
+        contactLoading = fetch("data/modern-contact.json").then(r => {
+          if (!r.ok) throw new Error("contact");
+          return r.json();
+        }).then(d => {
+          if (!d.counties || !Array.isArray(d.pairs)) throw new Error("contact");
+          contactData = d;
+        }).catch(() => {
+          contactError = contactOn;
+          contactOn = false;
+        }).finally(() => { contactLoading = null; });
+      }
+      await contactLoading;
+    }
+    syncContact();
+    updateCountyStyles();
+  }
+
+  function contactControl() {
+    const block = el("div", "dialect-branch-toggle contact-control");
+    const check = el("input", "dialect-branch-check");
+    check.type = "checkbox";
+    check.id = "legendContact";
+    const label = el("label", "dialect-branch-label", "查看方言交界");
+    label.htmlFor = check.id;
+    const note = el("p", "contact-note");
+    note.id = "contactNote";
+    note.setAttribute("role","status");
+    check.setAttribute("aria-describedby", note.id);
+    check.addEventListener("change", () => setContact(check.checked));
+    block.append(check,label,note);
+    return block;
+  }
+
+  function showContact(unit, latlng) {
+    if (!contactOn || !contactData || !isModernEra() || unit.geoLevel !== "district") return;
+    const [kind, others, ref] = contactData.counties[unit.id] || [0, [], null];
+    const card = el("div","recon-popup contact-card");
+    const local = [...new Set(unit.records.map(r => r.group === "mandarin" ? r.area : r.groupName))];
+    card.append(el("p","popup-kind",["县域方言","邻县交界","县内并存"][kind]),
+      el("h4","",unit.name), el("p","recon-scope",local.join("、")));
+    if (others.length) card.append(el("p","recon-note","相邻县另有" + others.join("、") + "。"));
+    const pair = ref === null ? null : contactData.pairs[ref];
+    if (pair) {
+      const [a,b,n,d,shared,ipa,source] = pair;
+      const body = el("div","contact-survey");
+      body.append(el("strong","",a + "与" + b + "的调查对比"),
+        el("p","", "共同调查 " + n + " 个词目，其中 " + d + " 项用词有别。"));
+      if (ipa !== null) body.append(el("p","", "在 " + shared + " 项同形词中，音标串的平均编辑距离为 " + ipa + "%。"));
+      const cite = source === "beida1964" ? "北京大学《汉语方言词汇》1964 年版" : "刘俐李等，2007 年方言词表";
+      body.append(el("p","",cite));
+      const explain = el("details","recon-section");
+      explain.append(el("summary","recon-section-summary","怎样选取调查点"),
+        el("p","recon-note","从县域中心 " + contactData.radiusKm +
+        " 千米内优先选择距离近、出自同一本词表的两处调查点。将一个音标串改成另一个所需的最少增删和替换次数，除以较长串的长度，得到两地的记音差异。"));
+      body.append(explain);
+      explain.addEventListener("toggle", () => contactPopup?.update());
+      card.append(body);
+    }
+    closeContact();
+    contactPopup = L.popup({...popupLayout(), className:"recon-popup-shell"})
+      .setLatLng(latlng).setContent(card).openOn(map);
+  }
   let branchToggleBox = null;
   let branchToggleWrap = null;
   let branchToggleKey = "";
@@ -899,6 +998,7 @@
     const wanted = countyEnabled && isModernEra() && zoom >= DIALECT_LOCAL_ZOOM;
     if (wanted && !countyLayer) ensureCountyLayer();
     const local = wanted && Boolean(countyLayer);
+    if (!wanted && contactOn) setContact(false);
     const signature = `${zoom}|${level.id}|${wanted}|${local}|${countyLoadError}|${isModernEra()}`;
     if (signature !== levelSignature) {
       levelSignature = signature;
@@ -1147,6 +1247,7 @@
     // 全国视图下看不见的两千多个县每一格滚轮仍然全额重投影。隐藏时真正摘掉，
     // 显示时再挂回来（挂回那一格的一次性投影可以接受）。
     if (!countyLayer) return;
+    if (!visible) closeContact();
     const attached = map.hasLayer(countyLayer);
     if (visible && !attached) countyLayer.addTo(map);
     else if (!visible && attached) map.removeLayer(countyLayer);
@@ -1170,7 +1271,7 @@
 
   function countyStyleKey() {
     const hidden = [...hiddenFeatures].filter(id => id.startsWith("dialect:")).sort().join(",");
-    return `${selectedDialectNodeId}|${selectedDialectUnitId}|${branchColoring}|${dialectScale}|${hidden}`;
+    return `${contactOn && Boolean(contactData)}|${selectedDialectNodeId}|${selectedDialectUnitId}|${branchColoring}|${dialectScale}|${hidden}`;
   }
 
   function updateCountyStyles() {
@@ -1315,6 +1416,8 @@
     const isSelected = selectedDialectUnitId === unit.id;
     const isCity = unit.precision === "地级";
     const ambiguous = unitAmbiguous(unit);
+    const contact = contactOn && contactData && !isCity;
+    const band = contact ? contactData.counties[unit.id]?.[0] || 0 : 0;
     let fillOpacity = isCity ? 0.06 : 0.5;
     let opacity = isCity ? 0.9 : 0.78;
     if (!member) {
@@ -1335,9 +1438,9 @@
       color: isSelected ? "#172b28" : ambiguous ? "#776d5f" : "#fffaf0",
       weight: isSelected ? 2.6 : isCity ? 1.2 : 0.7,
       opacity,
-      fillColor: unitColor(unit),
-      fillOpacity,
-      dashArray: isCity ? "6 4" : ambiguous ? "3 2" : null,
+      fillColor: contact ? ["#D5E2DE", "#D68C37", "#11786F"][band] : unitColor(unit),
+      fillOpacity: contact && member ? (isSelected ? .88 : band ? .72 : .26) : fillOpacity,
+      dashArray: null,
       lineCap: "round",
       lineJoin: "round"
     };
@@ -1347,6 +1450,7 @@
   // （解析虚线 + 请求重画），不调用 _project，投影仍按 cacheCountyProjection 的缓存键复用，
   // 所以不重建县级图层、不重新投影、也不新增任何几何。
   function setBranchColoring(on) {
+    if (on && contactOn) setContact(false);
     branchColoring = Boolean(on);
     if (branchToggleBox) branchToggleBox.checked = branchColoring;
     if (branchToggleWrap) branchToggleWrap.classList.toggle("is-on", branchColoring);
@@ -1506,7 +1610,11 @@
               el("span", "", `${unit.name}，${dialectIndex.unitRanges.get(unit.id).map(id => dialectIndex.nodes.get(rangeNodeId(id))?.name || id).join("、")}${unit.precision === "地级" ? "（地级汇总）" : ""}`),
               { sticky: true, className: "county-tooltip" }
             );
-            layer.on("click", () => selectDialectUnit(unit.id));
+            layer.on("click", e => {
+              selectDialectUnit(unit.id);
+              if (contactOn) layer.closeTooltip();
+              showContact(unit,e.latlng);
+            });
             layer.on("mouseover", () => {
               layer.setStyle({ weight: unit.precision === "地级" ? 2 : 1.7, opacity: 1 });
             });
@@ -2535,7 +2643,8 @@
     );
     branchToggleBox = box;
     branchToggleWrap = toggle;
-    legendDialects.append(toggle);
+    legendDialects.append(toggle, contactControl());
+    syncContact();
 
     const byGroup = new Map(items.map(item => [item.id.replace(/^dialect:/, ""), item]));
     const tree = el("div", "dialect-tree");

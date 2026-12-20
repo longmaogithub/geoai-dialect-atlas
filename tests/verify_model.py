@@ -173,17 +173,17 @@ def exercise(browser, base, width):
             if row["originalScope"] != row["region"]:
                 assert row["originalScope"] in commentaries, row
 
-        # 7. 地区面板：记载指向哪里与语言有没有变分成两栏，记载一栏写重建的范围、依据和出处。
+        # 7. 地区面板：分布范围与语言有没有变分成两栏，记载一栏写重建的范围、依据和出处。
         page.select_option("#historyTrack", "bashu")
         page.wait_for_timeout(420)
         columns = page.evaluate("""() => [...document.querySelectorAll('#modelThemeBody .model-col')].map(node => ({
             name: node.dataset.modelColumn, text: node.innerText
         }))""")
-        assert [column["name"] for column in columns] == ["记载指向哪里", "语言有没有变"], columns
+        assert [column["name"] for column in columns] == ["分布范围", "语言有没有变"], columns
         cover, verdict = columns[0]["text"], columns[1]["text"]
         row = RECON_AREA["bashu"]["periods"]["qing"]
         assert f"{row['units']} 个县" in cover, cover[:200]
-        assert "依据" in cover and "记载与出处" in cover, cover[:200]
+        assert "相关迁徙" in cover and "湖广填四川" in cover and "记载与出处" in cover, cover[:200]
         assert "暂时无法判断" in verdict, verdict[:200]
         assert "益州" in verdict and "蜀语" in verdict
 

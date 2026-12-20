@@ -336,11 +336,11 @@
     const color = info ? info.area.color : byId("historyReadout")?.style.getPropertyValue("--topic-color");
     if (color) name.style.setProperty("--topic-color", color);
     const grid = el("div", "model-two-col");
-    const cover = column("记载指向哪里", "文献所指地域");
+    const cover = column("分布范围", "文献所指地域");
     const verdict = column("语言有没有变", "各时期的语言特征");
     if (info) {
       line(cover, "", info.scope);
-      if (info.drawn) line(cover, "依据", info.basis.length ? info.basis.join("、") + "。" : "全部按前后证据推测。");
+      if (info.drawn && info.basis.length) line(cover, currentPeriodId() === "xihan" ? "依据" : "相关迁徙", info.basis.join("、") + "。");
       if (info.records.length) {
         const box = el("details", "model-scope");
         box.append(el("summary", "", "记载与出处"));

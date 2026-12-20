@@ -161,12 +161,7 @@
   /* ---------- 文案 ---------- */
 
   function basisParts(row) {
-    const parts = [];
-    for (const kind of ["documented", "statement", "proxy"]) {
-      if (row[kind]) parts.push(`${data.classes[kind]} ${row[kind]} 个县`);
-    }
-    if (row.inferred) parts.push(`按前后证据推测 ${row.inferred} 个县`);
-    return parts;
+    return [...new Set((row.migration || []).map(event => event.name))];
   }
 
   // 一个地区在一个年代里的全部说法：图例读数、点击详情和「方言变迁」共用这一份。
@@ -181,7 +176,7 @@
     let scope;
     if (!row) scope = `${period}的记载里没有${name}，图中留白。`;
     else if (!drawn) scope = `${period}有${name}的记载，但画不出范围。`;
-    else scope = `${period}的记载指向${name} ${row.units} 个县。`;
+    else scope = `${period}${name}的重建范围覆盖 ${row.units} 个县。`;
     return {
       area,
       period,
@@ -190,7 +185,7 @@
       name,
       head: `${name} · ${period}`,
       scope,
-      shortScope: drawn ? `记载指向 ${row.units} 个县。` : scope,
+      shortScope: drawn ? `重建范围覆盖 ${row.units} 个县。` : scope,
       basis: drawn ? basisParts(row) : [],
       names: row && row.names ? row.names : [],
       records: row && row.records ? row.records : [],
@@ -822,7 +817,7 @@
     }
     return state.mode === "model"
       ? window.atlasEdits["label:modelHint"]?.text || "当前显示综合重建，汇集历代文献中的方言分区。"
-      : window.atlasEdits["label:sourceHint"]?.text || "当前显示文献原图，可逐条查看当期记载。";
+      : window.atlasEdits["label:sourceHint"]?.text || "当前显示文献原图，可逐条查看出处。";
   }
 
   function syncModeButtons() {
